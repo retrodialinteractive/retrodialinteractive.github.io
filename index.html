@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retro Dial Interactive</title>
+    <meta
+      name="description"
+      content="Tune in to classic pop-culture trivia, throwback game shows, and vintage interactive challenges."
+    />
+    <meta property="og:title" content="Retro Dial Interactive" />
+    <meta
+      property="og:description"
+      content="Tune in to classic pop-culture trivia, throwback game shows, and vintage interactive challenges."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@500;700&family=Righteous&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-cream: #f5eedc;
+        --surface-card: #fbf7ec;
+        --surface-footer: #efe4cc;
+        --surface-walnut: #3d2618;
+        --surface-walnut-dark: #26160d;
+        --ink-espresso: #22160e;
+        --ink-muted: #5c4738;
+        --accent-amber: #c94b0b;
+        --accent-amber-dark: #a63904;
+        --accent-teal: #136f63;
+        --accent-gold: #e39d2e;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-cream);
+        color: var(--ink-espresso);
+        font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg-cream);
+        color: var(--ink-espresso);
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+      }
+
+      img,
+      svg {
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+      }
+
+      .font-display {
+        font-family: "Righteous", "Trebuchet MS", cursive, sans-serif;
+      }
+
+      .font-mono-tabular {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      /* Focus accessibility */
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--accent-amber);
+        outline-offset: 3px;
+      }
+
+      .dark-surface a:focus-visible,
+      .dark-surface button:focus-visible {
+        outline-color: var(--accent-gold);
+      }
+
+      /* Woodgrain & CRT Textures */
+      .woodgrain-cabinet {
+        background-color: #3d2618;
+        background-image:
+          repeating-linear-gradient(
+            90deg,
+            rgba(255, 210, 160, 0.03) 0px,
+            rgba(255, 210, 160, 0.03) 2px,
+            transparent 2px,
+            transparent 7px
+          ),
+          repeating-linear-gradient(
+            92deg,
+            rgba(20, 10, 4, 0.22) 0px,
+            rgba(20, 10, 4, 0.22) 3px,
+            transparent 3px,
+            transparent 14px
+          ),
+          linear-gradient(145deg, #4b2f1e 0%, #341f13 55%, #27160d 100%);
+      }
+
+      .woodgrain-trim {
+        background-color: #492d1c;
+        background-image:
+          repeating-linear-gradient(
+            0deg,
+            rgba(255, 220, 180, 0.04) 0px,
+            rgba(255, 220, 180, 0.04) 1px,
+            transparent 1px,
+            transparent 5px
+          ),
+          linear-gradient(90deg, #563522 0%, #3d2416 50%, #4e301e 100%);
+      }
+
+      .crt-scanlines {
+        background-image: repeating-linear-gradient(
+          to bottom,
+          rgba(16, 12, 10, 0) 0px,
+          rgba(16, 12, 10, 0) 2px,
+          rgba(16, 12, 10, 0.16) 2px,
+          rgba(16, 12, 10, 0.16) 4px
+        );
+      }
+
+      .crt-glass-reflection {
+        background: radial-gradient(
+          115% 95% at 22% 16%,
+          rgba(255, 250, 235, 0.18) 0%,
+          rgba(255, 250, 235, 0.03) 42%,
+          rgba(15, 10, 8, 0.34) 100%
+        );
+      }
+
+      /* Tactile Push-Buttons */
+      .retro-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 24px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #c94b0b 0%, #a63904 100%);
+        color: #fffaf0;
+        border: 1px solid #7d2902;
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 235, 210, 0.35),
+          0 4px 0 #732502,
+          0 6px 14px rgba(34, 22, 14, 0.22);
+        transition:
+          transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+          filter 140ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .retro-btn-primary:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 235, 210, 0.45),
+          0 5px 0 #732502,
+          0 8px 16px rgba(34, 22, 14, 0.26);
+      }
+
+      .retro-btn-primary:active {
+        transform: translateY(3px);
+        box-shadow:
+          inset 0 2px 4px rgba(45, 15, 2, 0.35),
+          0 1px 0 #732502,
+          0 2px 5px rgba(34, 22, 14, 0.18);
+      }
+
+      .retro-btn-compact {
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+      }
+
+      .retro-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 20px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #fbf7ec 0%, #eae0c9 100%);
+        color: #2b1d13;
+        border: 1px solid #bba98c;
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.8),
+          0 3px 0 #9f8c70;
+        transition:
+          transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .retro-btn-secondary:hover {
+        background: linear-gradient(180deg, #fffcf4 0%, #f0e6d0 100%);
+        transform: translateY(-1px);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          0 4px 0 #9f8c70;
+      }
+
+      .retro-btn-secondary:active {
+        transform: translateY(2px);
+        box-shadow:
+          inset 0 2px 3px rgba(34, 22, 14, 0.18),
+          0 1px 0 #9f8c70;
+      }
+
+      .retro-btn-offair {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        width: 100%;
+        padding: 10px 24px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #e5dcc9 0%, #d4c9b4 100%);
+        color: #5c4a3c;
+        border: 1px solid #bdae95;
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        cursor: not-allowed;
+        box-shadow: inset 0 2px 4px rgba(34, 22, 14, 0.1);
+      }
+
+      /* Top Header (3-Zone Contract) */
+      .site-header {
+        border-bottom: 1px solid rgba(61, 38, 24, 0.15);
+        background-color: rgba(251, 247, 236, 0.92);
+        backdrop-filter: blur(4px);
+      }
+
+      .site-header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+      }
+
+      .brand-wordmark {
+        font-size: 1.125rem;
+        letter-spacing: -0.01em;
+        color: var(--ink-espresso);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .site-nav {
+        display: none;
+        align-items: center;
+        gap: 28px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .site-nav a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 140ms ease;
+      }
+
+      .site-nav a:hover {
+        color: var(--ink-espresso);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      /* Hero Section */
+      .hero-section {
+        border-bottom: 1px solid rgba(61, 38, 24, 0.12);
+        padding: 48px 0;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .hero-lockup {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .hero-logo-box {
+        flex-shrink: 0;
+        border-radius: 16px;
+        border: 1px solid rgba(61, 38, 24, 0.15);
+        background-color: var(--surface-card);
+        padding: 12px;
+        box-shadow: 0 2px 6px rgba(34, 22, 14, 0.06);
+      }
+
+      .hero-logo-svg {
+        width: 58px;
+        height: 58px;
+      }
+
+      .kicker-teal {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: var(--accent-teal);
+      }
+
+      .hero-title {
+        margin: 6px 0 0;
+        font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.015em;
+        color: var(--ink-espresso);
+        text-wrap: balance;
+      }
+
+      .hero-subtitle {
+        margin: 24px 0 0;
+        max-width: 36rem;
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: var(--ink-muted);
+      }
+
+      .hero-actions {
+        margin-top: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+      }
+
+      /* Hero Interactive Console TV */
+      .console-tv {
+        position: relative;
+        width: 100%;
+        max-width: 540px;
+        margin: 0 auto;
+        border-radius: 24px;
+        border: 2px solid var(--ink-espresso);
+        padding: 16px;
+        box-shadow: 0 18px 38px rgba(34, 22, 14, 0.22);
+      }
+
+      .console-chassis {
+        border-radius: 18px;
+        border: 1px solid rgba(110, 73, 49, 0.5);
+        background-color: #2a1b12;
+        padding: 14px;
+      }
+
+      .console-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .crt-frame {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 14px;
+        background-color: #1c1612;
+        border: 2px solid #261810;
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .crt-artwork {
+        width: 100%;
+        height: 100%;
+        transition: filter 200ms ease;
+      }
+
+      .crt-artwork.is-offair {
+        filter: brightness(0.76) saturate(0.65);
+      }
+
+      .crt-standby-bar {
+        pointer-events: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .crt-standby-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 12px;
+        background-color: rgba(28, 22, 18, 0.88);
+        color: #f5eedc;
+        font-size: 11px;
+      }
+
+      .crt-smpte-bars {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        height: 6px;
+        width: 100%;
+      }
+
+      .crt-static-flash {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background-color: rgba(245, 238, 220, 0.72);
+        opacity: 0;
+      }
+
+      .crt-static-flash.is-flashing {
+        animation: crt-static-flash 200ms ease-out forwards;
+      }
+
+      @keyframes crt-static-flash {
+        0% {
+          opacity: 0.72;
+        }
+        50% {
+          opacity: 0.35;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .console-nameplate {
+        margin-top: 12px;
+        padding: 0 4px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .console-channel-meta {
+        min-width: 0;
+      }
+
+      .console-channel-kicker {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--accent-gold);
+      }
+
+      .console-channel-title {
+        margin: 2px 0 0;
+        font-size: 1rem;
+        color: var(--surface-card);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .console-offair-pill-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--ink-muted);
+        background-color: #3b2a1f;
+        color: #b9a795;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: not-allowed;
+      }
+
+      /* Right Control Panel */
+      .tuner-panel {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-radius: 12px;
+        border: 1px solid #5a3b27;
+        background-color: #1f140d;
+        padding: 12px;
+      }
+
+      .tuner-dial-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .tuner-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #d6c6b2;
+      }
+
+      .rotary-dial-btn {
+        position: relative;
+        margin-top: 8px;
+        width: 76px;
+        height: 76px;
+        border-radius: 9999px;
+        border: 2px solid #7e573c;
+        background: linear-gradient(180deg, #493020 0%, #26170e 100%);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 150ms ease;
+      }
+
+      .rotary-dial-btn:hover {
+        transform: scale(1.03);
+      }
+
+      .rotary-dial-btn:active {
+        transform: scale(0.97);
+      }
+
+      .rotary-dial-ring {
+        pointer-events: none;
+        position: absolute;
+        inset: 6px;
+        border-radius: 9999px;
+        border: 1px dashed rgba(214, 198, 178, 0.35);
+      }
+
+      .rotary-dial-knob {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border-radius: 9999px;
+        border: 1px solid #bba98c;
+        background: linear-gradient(180deg, #f5eedc 0%, #cbb899 100%);
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .rotary-dial-pointer {
+        position: absolute;
+        top: 6px;
+        width: 6px;
+        height: 14px;
+        border-radius: 9999px;
+        background-color: var(--accent-amber);
+      }
+
+      .tuner-controls-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+        max-width: 120px;
+      }
+
+      .preset-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .preset-btn {
+        min-height: 40px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+        border: 1px solid #5a3d2b;
+        background-color: #362419;
+        color: #e6d9c5;
+        transition: background-color 140ms ease, color 140ms ease;
+      }
+
+      .preset-btn:hover {
+        background-color: #493122;
+      }
+
+      .preset-btn[aria-pressed="true"] {
+        background-color: var(--accent-amber);
+        border-color: #8f3306;
+        color: #fffaf0;
+        box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.28);
+      }
+
+      .sound-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        width: 100%;
+        padding: 4px 8px;
+        border-radius: 6px;
+        border: 1px solid #5a3d2b;
+        background-color: #2d1d14;
+        color: #e6d9c5;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 140ms ease;
+      }
+
+      .sound-toggle-btn:hover {
+        background-color: #3b271b;
+      }
+
+      .speaker-louvers {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        width: 100%;
+        padding-top: 4px;
+      }
+
+      .speaker-slat {
+        height: 4px;
+        width: 100%;
+        border-radius: 9999px;
+        background-color: #120b07;
+      }
+
+      .console-feet {
+        margin-top: 6px;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .console-foot {
+        height: 6px;
+        width: 40px;
+        border-bottom-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+        background-color: #1d110a;
+      }
+
+      .console-badge-text {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        color: rgba(227, 157, 46, 0.85);
+      }
+
+      /* Featured Channel Guide Section */
+      .guide-section {
+        padding: 56px 0 72px;
+        flex: 1;
+      }
+
+      .guide-header {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid rgba(61, 38, 24, 0.15);
+      }
+
+      .guide-title {
+        margin: 6px 0 0;
+        font-size: clamp(1.875rem, 3vw, 2.25rem);
+        line-height: 1.15;
+        color: var(--ink-espresso);
+        text-wrap: balance;
+      }
+
+      .guide-lead {
+        margin: 0;
+        max-width: 28rem;
+        font-size: 0.9375rem;
+        color: var(--ink-muted);
+      }
+
+      .channels-grid {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      /* Channel Card */
+      .channel-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 20px;
+        border: 1px solid rgba(61, 38, 24, 0.2);
+        background-color: var(--surface-card);
+        box-shadow: 0 10px 24px rgba(34, 22, 14, 0.08);
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .channel-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .channel-card-bezel {
+        background-color: #2d1d13;
+        padding: 14px 14px 0;
+      }
+
+      .channel-card-trim {
+        margin-top: 12px;
+        display: flex;
+        height: 14px;
+        align-items: center;
+        justify-content: space-between;
+        border-top-left-radius: 3px;
+        border-top-right-radius: 3px;
+        padding: 0 10px;
+      }
+
+      .trim-vents {
+        display: flex;
+        gap: 4px;
+      }
+
+      .trim-vent {
+        height: 4px;
+        width: 16px;
+        border-radius: 9999px;
+        background-color: rgba(34, 22, 14, 0.6);
+      }
+
+      .trim-led {
+        height: 6px;
+        width: 6px;
+        border-radius: 9999px;
+        background-color: rgba(227, 157, 46, 0.8);
+      }
+
+      .channel-card-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 24px;
+      }
+
+      .channel-kicker {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .channel-kicker.is-live {
+        color: var(--accent-teal);
+      }
+
+      .channel-kicker.is-soon {
+        color: #6a5344;
+      }
+
+      .channel-card-title {
+        margin: 8px 0 0;
+        font-size: 1.5rem;
+        line-height: 1.25;
+        color: var(--ink-espresso);
+      }
+
+      .channel-card-desc {
+        margin: 10px 0 0;
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: var(--ink-muted);
+      }
+
+      .channel-card-action {
+        margin-top: auto;
+        padding-top: 24px;
+      }
+
+      .channel-card-action .retro-btn-primary {
+        width: 100%;
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid rgba(61, 38, 24, 0.15);
+        background-color: var(--surface-footer);
+      }
+
+      .site-footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 32px;
+        padding-bottom: 32px;
+        text-align: center;
+      }
+
+      .footer-signoff {
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--surface-walnut);
+      }
+
+      .footer-copy {
+        margin: 0;
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      /* Responsive Breakpoints */
+      @media (min-width: 640px) {
+        .brand-wordmark {
+          font-size: 1.25rem;
+        }
+        .hero-section {
+          padding: 64px 0;
+        }
+        .hero-lockup {
+          flex-direction: row;
+          align-items: center;
+        }
+        .hero-logo-svg {
+          width: 64px;
+          height: 64px;
+        }
+        .hero-subtitle {
+          font-size: 1.125rem;
+        }
+        .console-tv {
+          padding: 20px;
+        }
+        .console-chassis {
+          padding: 16px;
+        }
+        .console-layout {
+          grid-template-columns: 1fr 136px;
+          align-items: stretch;
+        }
+        .tuner-panel {
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .speaker-louvers {
+          display: flex;
+        }
+        .guide-header {
+          flex-direction: row;
+          align-items: flex-end;
+        }
+        .site-footer-inner {
+          flex-direction: row;
+          text-align: left;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .site-nav {
+          display: flex;
+        }
+        .channels-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .hero-section {
+          padding: 80px 0;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 48px;
+        }
+        .guide-section {
+          padding: 72px 0 84px;
+        }
+        .channels-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .retro-btn-primary,
+        .retro-btn-secondary,
+        .rotary-dial-btn,
+        .rotary-dial-knob,
+        .channel-card,
+        .crt-static-flash.is-flashing {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <a href="#top" class="font-display brand-wordmark">Retro Dial Interactive</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#top">Broadcast</a>
+          <a href="#channel-guide">Channel Guide</a>
+          <a href="#sign-off">Sign-Off</a>
+        </nav>
+
+        <div>
+          <a href="/70s-tv-trivia" class="retro-btn-primary retro-btn-compact">TUNE IN NOW</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Header / Hero Section -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-lockup">
+              <div class="hero-logo-box">
+                <!-- Custom SVG Retro TV & Rotary Dial Logo -->
+                <svg
+                  viewBox="0 0 80 80"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="hero-logo-svg"
+                  aria-hidden="true"
+                >
+                  <path d="M27 19L15 5M53 19L65 5" stroke="#3D2618" stroke-width="3.5" stroke-linecap="round" />
+                  <circle cx="15" cy="5" r="3" fill="#C94B0B" />
+                  <circle cx="65" cy="5" r="3" fill="#C94B0B" />
+                  <rect x="6" y="18" width="68" height="54" rx="12" fill="#3D2618" stroke="#22160E" stroke-width="2.5" />
+                  <rect x="10" y="22" width="60" height="46" rx="9" fill="#533522" />
+                  <rect x="14" y="26" width="36" height="38" rx="7" fill="#136F63" stroke="#22160E" stroke-width="2" />
+                  <path
+                    d="M19 32C19 30.3431 20.3431 29 22 29H35"
+                    stroke="#FBF7EC"
+                    stroke-opacity="0.6"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M20 47C24 41 28 52 33 45C37 40 41 49 45 44"
+                    stroke="#F5EEDC"
+                    stroke-width="2.25"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="60" cy="37" r="7.5" fill="#F5EEDC" stroke="#22160E" stroke-width="2" />
+                  <line x1="60" y1="37" x2="64.5" y2="32.5" stroke="#C94B0B" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="60" cy="54" r="5.5" fill="#E39D2E" stroke="#22160E" stroke-width="2" />
+                  <circle cx="60" cy="54" r="1.5" fill="#22160E" />
+                  <path d="M20 72L16 78M60 72L64 78" stroke="#22160E" stroke-width="3.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-mono-tabular kicker-teal">POP-CULTURE &amp; NOSTALGIA TRIVIA ARCADE</p>
+                <h1 class="font-display hero-title">RETRO DIAL INTERACTIVE</h1>
+              </div>
+            </div>
+
+            <p class="hero-subtitle">
+              Tune in to classic pop-culture trivia, throwback game shows, and vintage interactive challenges.
+            </p>
+
+            <div class="hero-actions">
+              <a href="/70s-tv-trivia" class="retro-btn-primary">TUNE IN NOW</a>
+              <button type="button" id="spin-dial-btn" class="retro-btn-secondary">Turn Channel Dial</button>
+            </div>
+          </div>
+
+          <!-- Interactive 1970s Console TV -->
+          <div>
+            <div class="woodgrain-cabinet console-tv dark-surface" aria-label="Interactive Vintage Television Console">
+              <div class="console-chassis">
+                <div class="console-layout">
+                  <!-- CRT Screen & Nameplate -->
+                  <div>
+                    <div class="crt-frame" id="hero-crt-frame">
+                      <div id="hero-crt-artwork" class="crt-artwork" aria-live="polite"></div>
+                      <div class="crt-scanlines" style="position: absolute; inset: 0; pointer-events: none;" aria-hidden="true"></div>
+                      <div class="crt-glass-reflection" style="position: absolute; inset: 0; pointer-events: none;" aria-hidden="true"></div>
+                      <div id="hero-standby-bar" class="crt-standby-bar" hidden>
+                        <div class="crt-standby-caption font-mono-tabular">
+                          <span id="hero-standby-label">CH 02 · STANDBY</span>
+                          <span style="color: #e39d2e;">OFF AIR</span>
+                        </div>
+                        <div class="crt-smpte-bars" aria-hidden="true">
+                          <span style="background: #f5eedc;"></span>
+                          <span style="background: #e39d2e;"></span>
+                          <span style="background: #136f63;"></span>
+                          <span style="background: #d95d1a;"></span>
+                          <span style="background: #6b5748;"></span>
+                          <span style="background: #22160e;"></span>
+                        </div>
+                      </div>
+                      <div id="hero-static-flash" class="crt-static-flash" aria-hidden="true"></div>
+                    </div>
+
+                    <div class="console-nameplate">
+                      <div class="console-channel-meta">
+                        <p id="hero-tv-kicker" class="font-mono-tabular console-channel-kicker">CH 01 · LIVE</p>
+                        <p id="hero-tv-title" class="font-display console-channel-title">Classic 70's TV Trivia</p>
+                      </div>
+                      <div id="hero-tv-action">
+                        <a href="/70s-tv-trivia" class="retro-btn-primary retro-btn-compact">TUNE IN NOW</a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Rotary Tuner & Controls -->
+                  <div class="tuner-panel">
+                    <div class="tuner-dial-wrap">
+                      <span class="font-mono-tabular tuner-label">VHF TUNER</span>
+                      <button
+                        type="button"
+                        id="rotary-dial-btn"
+                        class="rotary-dial-btn"
+                        aria-label="Turn channel dial. Currently tuned to CH 01: Classic 70's TV Trivia. Click to switch channel."
+                      >
+                        <span class="rotary-dial-ring" aria-hidden="true"></span>
+                        <span id="rotary-dial-knob" class="rotary-dial-knob" style="transform: rotate(-38deg);">
+                          <span class="rotary-dial-pointer"></span>
+                        </span>
+                      </button>
+                    </div>
+
+                    <div class="tuner-controls-stack">
+                      <div class="preset-grid" role="group" aria-label="Channel presets">
+                        <button
+                          type="button"
+                          class="font-mono-tabular preset-btn"
+                          data-channel-index="0"
+                          aria-pressed="true"
+                          aria-label="Tune to CH 01 Classic 70's TV Trivia"
+                        >
+                          01
+                        </button>
+                        <button
+                          type="button"
+                          class="font-mono-tabular preset-btn"
+                          data-channel-index="1"
+                          aria-pressed="false"
+                          aria-label="Tune to CH 02 80's Saturday Morning Cartoons"
+                        >
+                          02
+                        </button>
+                        <button
+                          type="button"
+                          class="font-mono-tabular preset-btn"
+                          data-channel-index="2"
+                          aria-pressed="false"
+                          aria-label="Tune to CH 03 Retro Commercials & Jingles"
+                        >
+                          03
+                        </button>
+                      </div>
+
+                      <button type="button" id="sound-toggle-btn" class="sound-toggle-btn" aria-pressed="true">
+                        <svg
+                          id="sound-icon-on"
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#E39D2E"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                        </svg>
+                        <svg
+                          id="sound-icon-off"
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#A89582"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          style="display: none;"
+                          aria-hidden="true"
+                        >
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                          <line x1="22" y1="9" x2="16" y2="15"></line>
+                          <line x1="16" y1="9" x2="22" y2="15"></line>
+                        </svg>
+                        <span id="sound-toggle-label">Dial Click On</span>
+                      </button>
+                    </div>
+
+                    <div class="speaker-louvers" aria-hidden="true">
+                      <div class="speaker-slat"></div>
+                      <div class="speaker-slat"></div>
+                      <div class="speaker-slat"></div>
+                      <div class="speaker-slat"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="console-feet" aria-hidden="true">
+                <span class="console-foot"></span>
+                <span class="font-mono-tabular console-badge-text">SOLID STATE · COLOR TV</span>
+                <span class="console-foot"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Quizzes Grid (Channel Cards) -->
+      <section id="channel-guide" class="guide-section">
+        <div class="container">
+          <div class="guide-header">
+            <div>
+              <p class="font-mono-tabular kicker-teal">TONIGHT'S BROADCAST SCHEDULE</p>
+              <h2 class="font-display guide-title">Featured Channel Guide</h2>
+            </div>
+            <p class="guide-lead">
+              Pick a live channel to start playing, or check upcoming nostalgia programming queued for broadcast.
+            </p>
+          </div>
+
+          <div class="channels-grid">
+            <!-- Card 1: CH 01 LIVE -->
+            <article class="channel-card">
+              <div class="channel-card-bezel">
+                <div class="crt-frame">
+                  <svg viewBox="0 0 400 300" class="crt-artwork" role="img" aria-label="1970s television sitcom living room studio set with warm tungsten spotlights">
+                    <defs>
+                      <linearGradient id="bg70s" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#3B2315" />
+                        <stop offset="100%" stop-color="#23140B" />
+                      </linearGradient>
+                      <radialGradient id="spot70s" cx="50%" cy="18%" r="72%">
+                        <stop offset="0%" stop-color="#FFCF70" stop-opacity="0.55" />
+                        <stop offset="60%" stop-color="#D95D1A" stop-opacity="0.16" />
+                        <stop offset="100%" stop-color="#23140B" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <rect width="400" height="300" fill="url(#bg70s)" />
+                    <!-- Wood paneling slats -->
+                    <g stroke="#29170D" stroke-width="2" opacity="0.65">
+                      <line x1="40" y1="0" x2="40" y2="230" />
+                      <line x1="80" y1="0" x2="80" y2="230" />
+                      <line x1="120" y1="0" x2="120" y2="230" />
+                      <line x1="160" y1="0" x2="160" y2="230" />
+                      <line x1="200" y1="0" x2="200" y2="230" />
+                      <line x1="240" y1="0" x2="240" y2="230" />
+                      <line x1="280" y1="0" x2="280" y2="230" />
+                      <line x1="320" y1="0" x2="320" y2="230" />
+                      <line x1="360" y1="0" x2="360" y2="230" />
+                    </g>
+                    <!-- Warm studio floor -->
+                    <rect x="0" y="220" width="400" height="80" fill="#593822" />
+                    <rect x="36" y="232" width="328" height="52" rx="8" fill="#8C4E1D" opacity="0.7" />
+                    <!-- Studio spotlight wash -->
+                    <rect width="400" height="300" fill="url(#spot70s)" />
+                    <!-- Wall art frames -->
+                    <rect x="132" y="54" width="54" height="66" rx="4" fill="#F5EEDC" stroke="#22160E" stroke-width="3" />
+                    <circle cx="159" cy="87" r="16" fill="#D95D1A" />
+                    <rect x="214" y="64" width="54" height="56" rx="4" fill="#F5EEDC" stroke="#22160E" stroke-width="3" />
+                    <rect x="226" y="76" width="30" height="32" fill="#136F63" />
+                    <!-- Retro 70s Plaid Sofa -->
+                    <rect x="92" y="148" width="216" height="72" rx="14" fill="#D47422" stroke="#22160E" stroke-width="3" />
+                    <rect x="108" y="162" width="60" height="44" rx="6" fill="#E39D2E" stroke="#22160E" stroke-width="2" />
+                    <rect x="172" y="162" width="56" height="44" rx="6" fill="#C94B0B" stroke="#22160E" stroke-width="2" />
+                    <rect x="232" y="162" width="60" height="44" rx="6" fill="#E39D2E" stroke="#22160E" stroke-width="2" />
+                    <rect x="84" y="174" width="24" height="52" rx="8" fill="#B55814" stroke="#22160E" stroke-width="3" />
+                    <rect x="292" y="174" width="24" height="52" rx="8" fill="#B55814" stroke="#22160E" stroke-width="3" />
+                    <!-- Side table & harvest gold lamp -->
+                    <rect x="24" y="190" width="52" height="44" rx="4" fill="#4B2E1B" stroke="#22160E" stroke-width="2.5" />
+                    <ellipse cx="50" cy="174" rx="12" ry="16" fill="#E39D2E" stroke="#22160E" stroke-width="2.5" />
+                    <polygon points="32,160 68,160 60,126 40,126" fill="#FBF7EC" stroke="#22160E" stroke-width="2.5" />
+                    <!-- Coffee table & classic TV set on right -->
+                    <rect x="136" y="232" width="128" height="16" rx="4" fill="#3D2618" stroke="#22160E" stroke-width="2.5" />
+                    <rect x="148" y="248" width="8" height="18" fill="#22160E" />
+                    <rect x="244" y="248" width="8" height="18" fill="#22160E" />
+                    <!-- Studio boom mic & camera cue -->
+                    <rect x="336" y="34" width="38" height="24" rx="4" fill="#22160E" stroke="#E39D2E" stroke-width="2" />
+                    <circle cx="348" cy="46" r="5" fill="#D95D1A" />
+                    <path d="M358 46H368" stroke="#F5EEDC" stroke-width="2.5" stroke-linecap="round" />
+                  </svg>
+                  <div class="crt-scanlines" style="position: absolute; inset: 0; pointer-events: none;" aria-hidden="true"></div>
+                  <div class="crt-glass-reflection" style="position: absolute; inset: 0; pointer-events: none;" aria-hidden="true"></div>
+                </div>
+                <div class="woodgrain-trim channel-card-trim">
+                  <div class="trim-vents" aria-hidden="true">
+                    <span class="trim-vent"></span>
+                    <span class="trim-vent"></span>
+                    <span class="trim-vent"></span>
+                  </div>
+                  <span class="trim-led" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="channel-card-body">
+                <p class="font-mono-tabular channel-kicker is-live">CH 01 <span aria-hidden="true">•</span> LIVE</p>
+                <h3 class="font-display channel-card-title">Classic 70's TV Trivia</h3>
+                <p class="channel-card-desc">
+                  25 Iconic Shows &amp; 625 Questions. Test your memory on the golden era of sitcoms, cop shows, and variety hours.
+                </p>
+                <div class="channel-card-action">
+                  <a href="/70s-tv-trivia" class="retro-btn-primary">TUNE IN NOW</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: CH 02 COMING SOON -->
+            <article class="channel-card">
+              <div class="channel-card-bezel">
+                <div class="crt-frame">
+                  <svg viewBox="0 0 400 300" class="crt-artwork is-offair" role="img" aria-label="1980s Saturday morning cartoon broadcast illustration with retro cereal bowl">
+                    <rect width="400" height="300" fill="#23373B" />
+                    <!-- Retro wallpaper stripes -->
+                    <rect x="0" y="0" width="400" height="190" fill="#E8DFC8" />
+                    <g fill="#D5C5A3">
+                      <circle cx="45" cy="42" r="9" />
+                      <circle cx="115" cy="42" r="9" />
+                      <circle cx="185" cy="42" r="9" />
+                      <circle cx="255" cy="42" r="9" />
+                      <circle cx="325" cy="42" r="9" />
+                      <circle cx="80" cy="95" r="9" />
+                      <circle cx="150" cy="95" r="9" />
+                      <circle cx="220" cy="95" r="9" />
+                      <circle cx="290" cy="95" r="9" />
+                      <circle cx="360" cy="95" r="9" />
+                    </g>
+                    <!-- Vintage TV Set on Cabinet -->
+                    <rect x="130" y="54" width="214" height="148" rx="18" fill="#492D1C" stroke="#22160E" stroke-width="4" />
+                    <path d="M210 54L176 20M254 54L288 20" stroke="#22160E" stroke-width="4" stroke-linecap="round" />
+                    <rect x="148" y="70" width="136" height="114" rx="14" fill="#136F63" stroke="#22160E" stroke-width="3" />
+                    <!-- Cartoon rocket & stars inside screen -->
+                    <path d="M160 154Q216 122 272 150L272 174L160 174Z" fill="#E39D2E" />
+                    <polygon points="216,88 232,124 200,124" fill="#F5EEDC" stroke="#22160E" stroke-width="2.5" />
+                    <rect x="206" y="124" width="20" height="22" fill="#D95D1A" stroke="#22160E" stroke-width="2.5" />
+                    <circle cx="216" cy="112" r="5" fill="#136F63" />
+                    <circle cx="176" cy="98" r="4" fill="#F5EEDC" />
+                    <circle cx="256" cy="96" r="3" fill="#F5EEDC" />
+                    <!-- TV dials -->
+                    <circle cx="312" cy="100" r="14" fill="#F5EEDC" stroke="#22160E" stroke-width="2.5" />
+                    <line x1="312" y1="100" x2="320" y2="92" stroke="#C94B0B" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="312" cy="142" r="11" fill="#E39D2E" stroke="#22160E" stroke-width="2.5" />
+                    <!-- Living room carpet & tray -->
+                    <rect x="0" y="190" width="400" height="110" fill="#B8935B" />
+                    <rect x="26" y="210" width="176" height="72" rx="10" fill="#3D2618" stroke="#22160E" stroke-width="3" />
+                    <!-- Cereal bowl -->
+                    <path d="M58 214H158C158 248 136 266 108 266C80 266 58 248 58 214Z" fill="#FBF7EC" stroke="#22160E" stroke-width="3" />
+                    <ellipse cx="108" cy="214" rx="50" ry="12" fill="#E39D2E" stroke="#22160E" stroke-width="3" />
+                    <circle cx="88" cy="213" r="5" fill="#D95D1A" />
+                    <circle cx="106" cy="216" r="5" fill="#136F63" />
+                    <circle cx="124" cy="212" r="5" fill="#F5EEDC" />
+                    <path d="M138 192L118 215" stroke="#BBA98C" stroke-width="5" stroke-linecap="round" />
+                  </svg>
+                  <div class="crt-scanlines" style="position: absolute; inset: 0; pointer-events: none;" aria-hidden="true"></div>
+                  <div class="crt-glass-reflection" style="position: absolute; inset: 0; pointer-events: none;" aria-hidden="true"></div>
+                  <div class="crt-standby-bar">
+                    <div class="crt-standby-caption font-mono-tabular">
+                      <span>CH 02 · STANDBY</span>
+                      <span style="color: #e39d2e;">OFF AIR</span>
+                    </div>
+                    <div class="crt-smpte-bars" aria-hidden="true">
+                      <span style="background: #f5eedc;"></span>
+                      <span style="background: #e39d2e;"></span>
+                      <span style="background: #136f63;"></span>
+                      <span style="background: #d95d1a;"></span>
+                      <span style="background: #6b5748;"></span>
+                      <span style="background: #22160e;"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="woodgrain-trim channel-card-trim">
+                  <div class="trim-vents" aria-hidden="true">
+                    <span class="trim-vent"></span>
+                    <span class="trim-vent"></span>
+                    <span class="trim-vent"></span>
+                  </div>
+                  <span class="trim-led" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="channel-card-body">
+                <p class="font-mono-tabular channel-kicker is-soon">CH 02 <span aria-hidden="true">•</span> COMING SOON</p>
+                <h3 class="font-display channel-card-title">80's Saturday Morning Cartoons</h3>
+                <p class="channel-card-desc">
+                  Theme songs, villains, and cereal-bowl classics from the ultimate decade of animation.
+                </p>
+                <div class="channel-card-action">
+                  <button type="button" disabled aria-disabled="true" class="retro-btn-offair">OFF AIR</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: CH 03 COMING SOON -->
+            <article class="channel-card">
+              <div class="channel-card-bezel">
+                <div class="crt-frame">
+                  <svg viewBox="0 0 400 300" class="crt-artwork is-offair" role="img" aria-label="Vintage 1970s commercial soundstage with classic chrome microphone">
+                    <rect width="400" height="300" fill="#2A1C15" />
+                    <!-- Mid-century geometric studio backdrop -->
+                    <rect x="28" y="34" width="84" height="180" fill="#D95D1A" />
+                    <rect x="112" y="34" width="76" height="90" fill="#E39D2E" />
+                    <rect x="112" y="124" width="76" height="90" fill="#F5EEDC" />
+                    <rect x="188" y="34" width="92" height="120" fill="#136F63" />
+                    <rect x="188" y="154" width="92" height="60" fill="#8C6239" />
+                    <rect x="280" y="34" width="92" height="180" fill="#4B2E1B" />
+                    <rect x="28" y="34" width="344" height="180" fill="none" stroke="#22160E" stroke-width="4" />
+                    <!-- Studio floor -->
+                    <rect x="0" y="214" width="400" height="86" fill="#3D2618" />
+                    <!-- Overhead spotlights -->
+                    <polygon points="88,0 130,0 164,214 54,214" fill="#FFCF70" opacity="0.16" />
+                    <polygon points="266,0 308,0 342,214 232,214" fill="#136F63" opacity="0.2" />
+                    <rect x="92" y="4" width="34" height="22" rx="4" fill="#22160E" />
+                    <circle cx="109" cy="18" r="7" fill="#E39D2E" />
+                    <rect x="270" y="4" width="34" height="22" rx="4" fill="#22160E" />
+                    <circle cx="287" cy="18" r="7" fill="#136F63" />
+                    <!-- Classic chrome ribbon microphone on stand -->
+                    <rect x="196" y="138" width="8" height="122" fill="#BBA98C" stroke="#22160E" stroke-width="2" />
+                    <ellipse cx="200" cy="260" rx="34" ry="8" fill="#22160E" />
+                    <rect x="182" y="88" width="36" height="52" rx="16" fill="#E8DFC8" stroke="#22160E" stroke-width="3" />
+                    <g stroke="#22160E" stroke-width="2">
+                      <line x1="186" y1="102" x2="214" y2="102" />
+                      <line x1="186" y1="112" x2="214" y2="112" />
+                      <line x1="186" y1="122" x2="214" y2="122" />
+                    </g>
+                    <!-- Vintage TV camera silhouette on right -->
+                    <rect x="304" y="134" width="66" height="46" rx="6" fill="#22160E" stroke="#BBA98C" stroke-width="2" />
+                    <rect x="282" y="148" width="22" height="18" rx="3" fill="#493020" stroke="#BBA98C" stroke-width="2" />
+                    <circle cx="352" cy="144" r="4" fill="#D95D1A" />
+                    <path d="M336 180L318 258M336 180L354 258" stroke="#22160E" stroke-width="5" stroke-linecap="round" />
+                  </svg>
+                  <div class="crt-scanlines" style="position: absolute; inset: 0; pointer-events: none;" aria-hidden="true"></div>
+                  <div class="crt-glass-reflection" style="position: absolute; inset: 0; pointer-events: none;" aria-hidden="true"></div>
+                  <div class="crt-standby-bar">
+                    <div class="crt-standby-caption font-mono-tabular">
+                      <span>CH 03 · STANDBY</span>
+                      <span style="color: #e39d2e;">OFF AIR</span>
+                    </div>
+                    <div class="crt-smpte-bars" aria-hidden="true">
+                      <span style="background: #f5eedc;"></span>
+                      <span style="background: #e39d2e;"></span>
+                      <span style="background: #136f63;"></span>
+                      <span style="background: #d95d1a;"></span>
+                      <span style="background: #6b5748;"></span>
+                      <span style="background: #22160e;"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="woodgrain-trim channel-card-trim">
+                  <div class="trim-vents" aria-hidden="true">
+                    <span class="trim-vent"></span>
+                    <span class="trim-vent"></span>
+                    <span class="trim-vent"></span>
+                  </div>
+                  <span class="trim-led" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="channel-card-body">
+                <p class="font-mono-tabular channel-kicker is-soon">CH 03 <span aria-hidden="true">•</span> COMING SOON</p>
+                <h3 class="font-display channel-card-title">Retro Commercials &amp; Jingles</h3>
+                <p class="channel-card-desc">
+                  Can you finish the catchphrase? A nostalgic trip through vintage TV ads.
+                </p>
+                <div class="channel-card-action">
+                  <button type="button" disabled aria-disabled="true" class="retro-btn-offair">OFF AIR</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Vintage Sign-Off Footer -->
+    <footer id="sign-off" class="site-footer">
+      <div class="container site-footer-inner">
+        <p class="footer-signoff">
+          Please stand by <span aria-hidden="true">•</span> Broadcast by Retro Dial Interactive
+        </p>
+        <p class="font-mono-tabular footer-copy">
+          &copy; <span id="copyright-year">2026</span> Retro Dial Interactive. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var channels = [
+          {
+            id: "ch-01",
+            number: "CH 01",
+            status: "LIVE",
+            title: "Classic 70's TV Trivia",
+            actionLabel: "TUNE IN NOW",
+            href: "/70s-tv-trivia",
+            isLive: true,
+            dialAngle: -38,
+            artworkIndex: 0
+          },
+          {
+            id: "ch-02",
+            number: "CH 02",
+            status: "COMING SOON",
+            title: "80's Saturday Morning Cartoons",
+            actionLabel: "OFF AIR",
+            href: null,
+            isLive: false,
+            dialAngle: 0,
+            artworkIndex: 1
+          },
+          {
+            id: "ch-03",
+            number: "CH 03",
+            status: "COMING SOON",
+            title: "Retro Commercials & Jingles",
+            actionLabel: "OFF AIR",
+            href: null,
+            isLive: false,
+            dialAngle: 38,
+            artworkIndex: 2
+          }
+        ];
+
+        var activeIndex = 0;
+        var soundEnabled = true;
+        var audioCtx = null;
+        var flashTimer = null;
+
+        var artworkHost = document.getElementById("hero-crt-artwork");
+        var standbyBar = document.getElementById("hero-standby-bar");
+        var standbyLabel = document.getElementById("hero-standby-label");
+        var staticFlash = document.getElementById("hero-static-flash");
+        var tvKicker = document.getElementById("hero-tv-kicker");
+        var tvTitle = document.getElementById("hero-tv-title");
+        var tvAction = document.getElementById("hero-tv-action");
+        var dialBtn = document.getElementById("rotary-dial-btn");
+        var dialKnob = document.getElementById("rotary-dial-knob");
+        var spinBtn = document.getElementById("spin-dial-btn");
+        var soundBtn = document.getElementById("sound-toggle-btn");
+        var soundLabel = document.getElementById("sound-toggle-label");
+        var soundIconOn = document.getElementById("sound-icon-on");
+        var soundIconOff = document.getElementById("sound-icon-off");
+        var presetBtns = document.querySelectorAll(".preset-btn");
+        var cardArtworks = document.querySelectorAll(".channel-card .crt-artwork");
+        var yearEl = document.getElementById("copyright-year");
+
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        function playDialClick() {
+          if (!soundEnabled) return;
+          try {
+            var AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!audioCtx) {
+              audioCtx = new AudioCtx();
+            }
+            if (audioCtx.state === "suspended") {
+              audioCtx.resume();
+            }
+            var now = audioCtx.currentTime;
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(75, now + 0.045);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.055);
+          } catch (e) {
+            // Audio blocked or unavailable
+          }
+        }
+
+        function renderChannel(index, triggerFlash) {
+          var ch = channels[index];
+          activeIndex = index;
+
+          if (artworkHost && cardArtworks[ch.artworkIndex]) {
+            var clonedSvg = cardArtworks[ch.artworkIndex].cloneNode(true);
+            artworkHost.innerHTML = "";
+            artworkHost.appendChild(clonedSvg);
+            artworkHost.classList.toggle("is-offair", !ch.isLive);
+          }
+
+          if (standbyBar && standbyLabel) {
+            standbyBar.hidden = ch.isLive;
+            standbyLabel.textContent = ch.number + " · STANDBY";
+          }
+
+          if (tvKicker) {
+            tvKicker.textContent = ch.number + " · " + ch.status;
+          }
+          if (tvTitle) {
+            tvTitle.textContent = ch.title;
+          }
+
+          if (tvAction) {
+            tvAction.innerHTML = "";
+            if (ch.isLive && ch.href) {
+              var link = document.createElement("a");
+              link.href = ch.href;
+              link.className = "retro-btn-primary retro-btn-compact";
+              link.textContent = ch.actionLabel;
+              tvAction.appendChild(link);
+            } else {
+              var offBtn = document.createElement("button");
+              offBtn.type = "button";
+              offBtn.disabled = true;
+              offBtn.setAttribute("aria-disabled", "true");
+              offBtn.className = "console-offair-pill-btn";
+              offBtn.textContent = ch.actionLabel;
+              tvAction.appendChild(offBtn);
+            }
+          }
+
+          if (dialKnob) {
+            dialKnob.style.transform = "rotate(" + ch.dialAngle + "deg)";
+          }
+          if (dialBtn) {
+            dialBtn.setAttribute(
+              "aria-label",
+              "Turn channel dial. Currently tuned to " + ch.number + ": " + ch.title + ". Click to switch channel."
+            );
+          }
+
+          presetBtns.forEach(function (btn) {
+            var btnIndex = Number(btn.getAttribute("data-channel-index"));
+            btn.setAttribute("aria-pressed", btnIndex === index ? "true" : "false");
+          });
+
+          if (triggerFlash && staticFlash) {
+            staticFlash.classList.remove("is-flashing");
+            void staticFlash.offsetWidth;
+            staticFlash.classList.add("is-flashing");
+            if (flashTimer) window.clearTimeout(flashTimer);
+            flashTimer = window.setTimeout(function () {
+              staticFlash.classList.remove("is-flashing");
+            }, 220);
+          }
+        }
+
+        function switchChannel(nextIndex) {
+          if (nextIndex === activeIndex) return;
+          playDialClick();
+          renderChannel(nextIndex, true);
+        }
+
+        function cycleChannel() {
+          switchChannel((activeIndex + 1) % channels.length);
+        }
+
+        if (dialBtn) {
+          dialBtn.addEventListener("click", cycleChannel);
+        }
+        if (spinBtn) {
+          spinBtn.addEventListener("click", cycleChannel);
+        }
+
+        presetBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.getAttribute("data-channel-index"));
+            switchChannel(idx);
+          });
+        });
+
+        if (soundBtn) {
+          soundBtn.addEventListener("click", function () {
+            soundEnabled = !soundEnabled;
+            soundBtn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+            if (soundLabel) {
+              soundLabel.textContent = soundEnabled ? "Dial Click On" : "Dial Muted";
+            }
+            if (soundIconOn && soundIconOff) {
+              soundIconOn.style.display = soundEnabled ? "block" : "none";
+              soundIconOff.style.display = soundEnabled ? "none" : "block";
+            }
+          });
+        }
+
+        // Initial render of CH 01 into Hero CRT
+        renderChannel(0, false);
+      })();
+    </script>
+  </body>
+</html>
