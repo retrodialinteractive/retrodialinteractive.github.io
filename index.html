@@ -1,14 +1,396 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Retro Dial Interactive</title>
-  </head>
-  <body>
-    <main>
-      <h1>Retro Dial Interactive</h1>
-      <p>A new website is on the way.</p>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retro Dial Interactive — Classic Games. Real Legends. Neon Nights.</title>
+  <meta name="description" content="Retro Dial Interactive: Play 1950s–1980s word finds, pop-culture quizzes, free vintage photo memory scrambles, read true classic stories, and collect personalized badges." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tilt+Neon&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- 1. THE CHANNEL BAR -->
+  <header class="channel-bar">
+    <div class="container channel-inner">
+      <a href="#top" class="brand-lockup" aria-label="Retro Dial Interactive Home">
+        <svg class="dial-emblem" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+          <defs>
+            <linearGradient id="chromeRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e5eaf2" />
+              <stop offset="50%" stop-color="#697182" />
+              <stop offset="100%" stop-color="#cfd6e3" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="29" fill="#121118" stroke="url(#chromeRim)" stroke-width="4" />
+          <circle cx="32" cy="32" r="20" fill="#1d1b26" stroke="#4d5363" stroke-width="1.5" />
+          <line x1="32" y1="7" x2="32" y2="12" stroke="#ffb32c" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="50" y1="14" x2="46" y2="18" stroke="#9aa3b5" stroke-width="2" stroke-linecap="round" />
+          <line x1="57" y1="32" x2="52" y2="32" stroke="#9aa3b5" stroke-width="2" stroke-linecap="round" />
+          <line x1="14" y1="14" x2="18" y2="18" stroke="#9aa3b5" stroke-width="2" stroke-linecap="round" />
+          <line x1="7" y1="32" x2="12" y2="32" stroke="#9aa3b5" stroke-width="2" stroke-linecap="round" />
+          <line x1="32" y1="32" x2="43" y2="21" stroke="#ff2e54" stroke-width="3" stroke-linecap="round" />
+          <circle cx="32" cy="32" r="5" fill="url(#chromeRim)" />
+        </svg>
+        <span class="brand-words">
+          <span class="brand-main">RETRO DIAL</span>
+          <span class="brand-sub">INTERACTIVE</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#jukebox">Jukebox Games</a>
+        <a href="#scramble">Memory Scramble <span class="nav-pill">FREE</span></a>
+        <a href="#stories">Story Vault</a>
+        <a href="#collector-case">My Badge Case <span id="navBadgeCount" class="badge-count">0</span></a>
+        <a href="#box-office">Box Office</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#box-office" class="btn btn-gold btn-sm">★ Unlock All-Access</a>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. THE DRIVE-IN MARQUEE HERO -->
+    <section class="hero-drivein">
+      <div id="heroBackdrop" class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="marquee-board">
+          <div class="marquee-bulbs-top" aria-hidden="true"></div>
+          <div class="marquee-strip">● ○ ● NOW SHOWING AT RETRODIALINTERACTIVE.COM ● ○ ●</div>
+
+          <h1 class="hero-title">Classic Games. Real Legends. Neon Nights.</h1>
+          <p class="hero-sub">
+            Step back into the golden era of 1950s–1980s gaming, classic TV, cult cinema, and timeless vinyl hits.
+            Play fast throwback puzzles, uncover true behind-the-scenes stories, and collect personalized chrome &amp; gold badges stamped with your name.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#jukebox" class="btn btn-neon-red">▶ Drop In &amp; Play Free</a>
+            <a href="#scramble" class="btn btn-neon-teal">🧩 Free Vintage Memory Scramble</a>
+            <a href="#stories" class="btn btn-chrome-outline">📖 Enter Story Vault</a>
+          </div>
+
+          <p class="hero-trust">Play instantly · No sign-up wall · Vintage Memory Scrambles 100% free on every tier</p>
+          <div class="marquee-bulbs-bottom" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE CHROME JUKEBOX (EXPANDABLE GAME HUB) -->
+    <section id="jukebox" class="section-jukebox">
+      <div class="container">
+        <div class="section-header">
+          <p class="neon-sign neon-red">♫ THE CHROME JUKEBOX</p>
+          <h2 class="section-title">Select Your Channel &amp; Play</h2>
+          <p class="section-desc">
+            Every word find and trivia quiz packs real pop-culture history inside gameplay—and awards a numbered collector's badge engraved with your name when you clear the board.
+          </p>
+        </div>
+
+        <div id="jukeboxFilters" class="filter-bar" role="tablist" aria-label="Game categories">
+          <button class="filter-btn active" data-filter="all">All Channels</button>
+          <button class="filter-btn" data-filter="Classic TV">Classic TV</button>
+          <button class="filter-btn" data-filter="Classic Music">Classic Music</button>
+          <button class="filter-btn" data-filter="Classic Movies">Classic Movies</button>
+          <button class="filter-btn" data-filter="Classic Gaming">Classic Gaming</button>
+          <button class="filter-btn" data-filter="wordfind">Word Finds</button>
+          <button class="filter-btn" data-filter="quiz">Trivia Quizzes</button>
+        </div>
+
+        <div class="jukebox-cabinet">
+          <div id="jukeboxGrid" class="jukebox-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THE LOBBY MEMORY SCRAMBLE (100% FREE FOREVER) -->
+    <section id="scramble" class="section-scramble">
+      <div class="container">
+        <div class="section-header">
+          <div class="free-stamp">★ 100% FREE ACROSS ALL TIERS · OPEN TO EVERYONE ★</div>
+          <p class="neon-sign neon-teal">THE LOBBY MEMORY SCRAMBLE</p>
+          <h2 class="section-title">Study the Era. Beat the Scramble.</h2>
+          <p class="section-desc">
+            View real 1950s–1980s scenes in the theater lobby frame, lock the details in your mind, and click <strong>Scramble &amp; Test Memory</strong>. Reassemble the scene to unlock the real historical story and claim your free <strong>Route 66 Chrome Badge</strong>.
+          </p>
+        </div>
+
+        <div id="scrambleEraFilters" class="filter-bar">
+          <button class="filter-btn active" data-era="all">All Eras</button>
+          <button class="filter-btn" data-era="1950s">1950s</button>
+          <button class="filter-btn" data-era="1970s">1970s</button>
+          <button class="filter-btn" data-era="1980s">1980s</button>
+        </div>
+
+        <div class="scramble-workspace">
+          <div class="scramble-selector-list" id="scrambleSelectorList"></div>
+
+          <div class="lobby-frame">
+            <div class="lobby-frame-top">
+              <div>
+                <span id="scrambleEraTag" class="mono-tag">1950s</span>
+                <h3 id="scrambleTitle" class="lobby-title">Loading Scene...</h3>
+              </div>
+              <div class="scramble-controls-top">
+                <label class="difficulty-label">
+                  Grid:
+                  <select id="scrambleGridSize">
+                    <option value="3">3×3 (Easy)</option>
+                    <option value="4">4×4 (Classic)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="puzzle-stage-wrap">
+              <div id="scrambleStage" class="puzzle-stage" aria-live="polite"></div>
+              <div id="scrambleCountdown" class="countdown-overlay hidden">3</div>
+            </div>
+
+            <div class="lobby-frame-bottom">
+              <div class="scramble-stats">
+                <span>Moves: <strong id="scrambleMoves">0</strong></span>
+                <span>Time: <strong id="scrambleTimer">00:00</strong></span>
+                <span id="scrambleStatusText">Study the scene, then hit Scramble!</span>
+              </div>
+              <div class="scramble-buttons">
+                <button id="btnPreviewScene" class="btn btn-chrome-outline btn-sm">👁️ View Original</button>
+                <button id="btnStartScramble" class="btn btn-neon-teal btn-sm">🔀 Scramble &amp; Test Memory</button>
+              </div>
+            </div>
+
+            <div id="scrambleFactBox" class="fact-unlock-box hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THE COLLECTOR'S CASE (PERSONALIZED COLLECTOR BADGES) -->
+    <section id="collector-case" class="section-collector">
+      <div class="container">
+        <div class="section-header">
+          <p class="neon-sign neon-gold">★ THE COLLECTOR'S CASE ★</p>
+          <h2 class="section-title">Stamp Your Name on Every Win. Collect the Full Set.</h2>
+          <p class="section-desc">
+            Every victory across Memory Scrambles, Word Finds, Trivia Quizzes, and future arcade drops forges a numbered collector's plaque engraved with <strong>your name</strong>—ready to save as a PNG card and show off on social media.
+          </p>
+        </div>
+
+        <div class="collector-name-bar">
+          <label for="collectorNameInput">Engrave Badges For:</label>
+          <input id="collectorNameInput" type="text" maxlength="24" placeholder="Enter your name or retro handle..." />
+          <button id="saveCollectorNameBtn" class="btn btn-gold btn-sm">Save Name</button>
+          <span id="collectorNameSavedMsg" class="saved-msg" aria-live="polite"></span>
+        </div>
+
+        <div id="collectorGrid" class="collector-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. THE BACKSTAGE STORY VAULT -->
+    <section id="stories" class="section-stories">
+      <div class="container">
+        <div class="section-header">
+          <p class="neon-sign neon-red">★ BACKSTAGE STORY VAULT ★</p>
+          <h2 class="section-title">Beyond the Screen: True Legends of the Era</h2>
+          <p class="section-desc">
+            Finished a round? Step behind the velvet curtain for the real studio accidents, cast secrets, and hidden history behind every game.
+          </p>
+        </div>
+
+        <div id="storiesGrid" class="stories-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. BOX OFFICE PASSES (STRIPE CHECKOUT + ORDER BUMPS) -->
+    <section id="box-office" class="section-box-office">
+      <div class="container">
+        <div class="section-header">
+          <p class="neon-sign neon-gold">🎟️ THE BOX OFFICE 🎟️</p>
+          <h2 class="section-title">Step Up to the Ticket Window</h2>
+          <p class="section-desc">
+            Play the <strong>Vintage Memory Scramble</strong> and starter games free forever—or claim a pass for the full Jukebox vault, printable packs, and rare Gold Collector Badges.
+          </p>
+        </div>
+
+        <!-- Order Bump Selector -->
+        <div class="order-bump-panel">
+          <div class="bump-header">Optional Checkout Bonus Add-Ons (Order Bumps)</div>
+          <label class="bump-option">
+            <input type="checkbox" id="bumpWordBook" />
+            <span>
+              <strong>+$5 Add-On: 50-Page Printable Retro Word Find Book (PDF)</strong> — Classic 50s–80s TV, movie &amp; music puzzles built for offline nights.
+            </span>
+          </label>
+          <label class="bump-option">
+            <input type="checkbox" id="bumpCheatSheet" />
+            <span>
+              <strong>+$4 Add-On: Golden Era Trivia Cheat Sheet Pack</strong> — 100 wild verified facts for instant bragging rights.
+            </span>
+          </label>
+        </div>
+
+        <div class="tickets-grid">
+          <!-- Free Tier -->
+          <article class="ticket-stub">
+            <div class="ticket-perforation">MATINEE FREE ENTRY</div>
+            <div class="ticket-price">$0 <span>/ Forever</span></div>
+            <p class="ticket-tagline">Best for casual nostalgia seekers.</p>
+            <ul class="ticket-perks">
+              <li>100% Free Vintage Memory Scramble puzzles</li>
+              <li>Starter Word Finds &amp; weekly Trivia Quizzes</li>
+              <li>Featured Backstage Story Vault articles</li>
+              <li>Personalized Route 66 Chrome Badges</li>
+            </ul>
+            <a href="#scramble" class="btn btn-chrome-outline btn-block">Keep Playing Free</a>
+          </article>
+
+          <!-- Monthly Backstage -->
+          <article class="ticket-stub ticket-featured">
+            <div class="ticket-ribbon">MOST POPULAR</div>
+            <div class="ticket-perforation">THE BACKSTAGE PASS</div>
+            <div class="ticket-price">$7 <span>/ Month</span></div>
+            <p class="ticket-tagline">Best for daily players &amp; pop-culture diehards.</p>
+            <ul class="ticket-perks">
+              <li>Everything in Free Entry</li>
+              <li>Full Jukebox library + all future game drops</li>
+              <li>Complete unlocked Backstage Story Vault</li>
+              <li>Exclusive Gold 45 RPM &amp; Silver Screen Badges</li>
+              <li>Clean ad-free late-night play</li>
+            </ul>
+            <button class="btn btn-neon-red btn-block stripe-checkout-btn" data-tier="backstage">
+              🎟️ Claim Backstage Pass via Stripe
+            </button>
+          </article>
+
+          <!-- Annual VIP -->
+          <article class="ticket-stub ticket-gold">
+            <div class="ticket-perforation">VIP COLLECTOR'S BOX</div>
+            <div class="ticket-price">$49 <span>/ Year</span></div>
+            <p class="ticket-tagline">Best value for true collectors &amp; party hosts.</p>
+            <ul class="ticket-perks">
+              <li>Everything in Backstage Pass</li>
+              <li>Early access to every new game release</li>
+              <li>Rare Secret Vault Limited Edition Badges</li>
+              <li>Downloadable Printable Word Find Books</li>
+              <li>Retro Trivia Night Host Sheets &amp; Scorecards</li>
+            </ul>
+            <button class="btn btn-gold btn-block stripe-checkout-btn" data-tier="vip">
+              ★ Lock In VIP Box via Stripe
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FRIDAY MIDNIGHT BROADCAST -->
+    <section class="section-broadcast">
+      <div class="container broadcast-box">
+        <div>
+          <p class="mono-tag">📻 FRIDAY MIDNIGHT BROADCAST</p>
+          <h2>Get One Free Retro Puzzle &amp; One Wild Story Every Friday</h2>
+          <p>Fresh classic games, new vintage memory scrambles, and forgotten 50s–80s secrets—zero spam.</p>
+        </div>
+        <form id="newsletterForm" class="broadcast-form">
+          <input id="newsletterEmail" type="email" required placeholder="Enter your email address..." aria-label="Email address" />
+          <button type="submit" class="btn btn-neon-teal">📻 Tune Me In Free</button>
+        </form>
+        <p id="newsletterMsg" class="saved-msg" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">RETRO DIAL INTERACTIVE</div>
+        <p class="footer-tag">Classic Games. Real Legends. Neon Nights.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#jukebox">Jukebox Games</a>
+        <a href="#scramble">Memory Scramble</a>
+        <a href="#stories">Story Vault</a>
+        <a href="#collector-case">My Badge Case</a>
+        <a href="#box-office">Box Office</a>
+      </div>
+      <p class="footer-copy">© <span id="yearSpan"></span> RetroDialInteractive.com</p>
+    </div>
+  </footer>
+
+  <!-- PLAYABLE GAME MODAL (WORD FIND & QUIZ) -->
+  <div id="gameModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalGameTitle">
+    <div class="modal-backdrop" data-close-modal="gameModal"></div>
+    <div class="modal-card modal-game">
+      <button class="modal-close" data-close-modal="gameModal" aria-label="Close game">✕</button>
+      <div id="modalGameHeader" class="modal-head">
+        <span id="modalGameMeta" class="mono-tag"></span>
+        <h3 id="modalGameTitle"></h3>
+      </div>
+      <div id="modalGameBody"></div>
+    </div>
+  </div>
+
+  <!-- STORY READER MODAL -->
+  <div id="storyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalStoryTitle">
+    <div class="modal-backdrop" data-close-modal="storyModal"></div>
+    <div class="modal-card modal-article">
+      <button class="modal-close" data-close-modal="storyModal" aria-label="Close article">✕</button>
+      <span id="modalStoryMeta" class="mono-tag"></span>
+      <h3 id="modalStoryTitle" class="article-modal-title"></h3>
+      <div id="modalStoryBody" class="article-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- PERSONALIZED BADGE & SOCIAL SHARE MODAL -->
+  <div id="badgeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="badgeModalTitle">
+    <div class="modal-backdrop" data-close-modal="badgeModal"></div>
+    <div class="modal-card modal-badge">
+      <button class="modal-close" data-close-modal="badgeModal" aria-label="Close badge">✕</button>
+      <span class="mono-tag">★ PERSONALIZED COLLECTOR'S BADGE ★</span>
+      <h3 id="badgeModalTitle">Your Official Plaque</h3>
+
+      <div class="badge-name-quick">
+        <label for="modalPlayerNameInput">Engraved Name:</label>
+        <input id="modalPlayerNameInput" type="text" maxlength="24" placeholder="Your name or handle..." />
+        <button id="modalUpdateNameBtn" class="btn btn-gold btn-sm">Update Plaque</button>
+      </div>
+
+      <div class="canvas-preview-wrap">
+        <canvas id="badgeCanvas" width="900" height="520"></canvas>
+      </div>
+
+      <div class="badge-share-actions">
+        <button id="downloadBadgeBtn" class="btn btn-neon-red">⬇ Save Badge PNG</button>
+        <button id="copyBragBtn" class="btn btn-neon-teal">📋 Copy Social Brag Text</button>
+        <a id="shareXBtn" class="btn btn-chrome-outline btn-sm" target="_blank" rel="noopener">Share on X</a>
+        <a id="shareFbBtn" class="btn btn-chrome-outline btn-sm" target="_blank" rel="noopener">Share on Facebook</a>
+      </div>
+      <p id="badgeShareFeedback" class="saved-msg" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- STRIPE SETUP NOTICE MODAL (Shown if Stripe URL is still placeholder) -->
+  <div id="stripeModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="stripeModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal="stripeModal" aria-label="Close">✕</button>
+      <span class="mono-tag">STRIPE CHECKOUT READY</span>
+      <h3>Connect Your Stripe Payment Link</h3>
+      <p id="stripeModalText"></p>
+      <button class="btn btn-gold" data-close-modal="stripeModal">Got It</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>
