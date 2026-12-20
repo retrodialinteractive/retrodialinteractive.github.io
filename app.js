@@ -1032,7 +1032,7 @@
     });
   });
 
-  // ---------- NEWSLETTER (FORMSUBMIT -> retrodialinteractive@gmail.com) ----------
+  // ---------- NEWSLETTER (GOOGLE SHEETS + APPS SCRIPT) ----------
   document.getElementById("newsletterForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const emailInput = document.getElementById("newsletterEmail");
@@ -1046,22 +1046,19 @@
     msgEl.textContent = "";
 
     try {
-      const res = await fetch("https://formsubmit.co/ajax/retrodialinteractive@gmail.com", {
+      const res = await fetch("https://script.google.com/macros/s/AKfycbzKd-vCh79BZiqMVGaKKgd3O5sXablljgA96IL3yf3kgKlwaVH4T5Mtb3QrqK1hh9_t/exec", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          email: email,
-          _subject: "New Friday Midnight Broadcast Signup — Retro Dial Interactive",
-          _captcha: "false"
-        })
+        body: new URLSearchParams({ email })
       });
 
       if (res.ok) {
-        msgEl.textContent = `You're tuned in! (${email}) Watch your inbox on Friday nights.`;
-        e.target.reset();
+        const data = await res.json().catch(() => ({ ok: true }));
+        if (data.ok !== false) {
+          msgEl.textContent = `You're tuned in! (${email}) Check your inbox for your welcome email!`;
+          e.target.reset();
+        } else {
+          msgEl.textContent = "Signal static—please try again in a moment!";
+        }
       } else {
         msgEl.textContent = "Signal static—please try again in a moment!";
       }
