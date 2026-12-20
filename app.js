@@ -1054,7 +1054,8 @@
         },
         body: JSON.stringify({
           email: email,
-          _subject: "New Friday Midnight Broadcast Signup — Retro Dial Interactive"
+          _subject: "New Friday Midnight Broadcast Signup — Retro Dial Interactive",
+          _captcha: "false"
         })
       });
 
