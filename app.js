@@ -57,10 +57,8 @@
     ctx.fillRect(0, height * 0.72, width, height * 0.28);
 
     if (theme === "diner") {
-      // Architectural 1950s chrome diner silhouette + glowing neon sign
       ctx.fillStyle = "#191c26";
       ctx.fillRect(110, height * 0.48, width - 220, height * 0.25);
-      // Chrome roof trim
       const chrome = ctx.createLinearGradient(0, height * 0.45, 0, height * 0.49);
       chrome.addColorStop(0, "#e6ecf5");
       chrome.addColorStop(0.5, "#697282");
@@ -68,7 +66,6 @@
       ctx.fillStyle = chrome;
       ctx.fillRect(95, height * 0.45, width - 190, 22);
 
-      // Warm lit diner windows
       for (let w = 0; w < 5; w++) {
         ctx.fillStyle = "rgba(255, 198, 102, 0.78)";
         ctx.fillRect(150 + w * 138, height * 0.53, 104, 88);
@@ -77,7 +74,6 @@
         ctx.strokeRect(150 + w * 138, height * 0.53, 104, 88);
       }
 
-      // Neon Roof Sign
       ctx.save();
       ctx.strokeStyle = "#ff2e54";
       ctx.shadowColor = "#ff2e54";
@@ -95,20 +91,17 @@
       ctx.fillText("OPEN ALL NIGHT · JUKEBOX INSIDE", width / 2, height * 0.22 + 100);
       ctx.restore();
 
-      // Asphalt neon reflection
       const refl = ctx.createRadialGradient(width / 2, height * 0.85, 20, width / 2, height * 0.85, 340);
       refl.addColorStop(0, "rgba(255,46,84,0.28)");
       refl.addColorStop(1, "rgba(255,46,84,0)");
       ctx.fillStyle = refl;
       ctx.fillRect(0, height * 0.72, width, height * 0.28);
     } else if (theme === "drivein") {
-      // Towering 1970s drive-in movie screen
       ctx.fillStyle = "#262834";
       ctx.fillRect(width * 0.21, height * 0.14, width * 0.58, height * 0.44);
       ctx.fillStyle = "#f3ead3";
       ctx.fillRect(width * 0.23, height * 0.165, width * 0.54, height * 0.36);
 
-      // Projector beam glow
       const beam = ctx.createLinearGradient(width / 2, height * 0.75, width / 2, height * 0.2);
       beam.addColorStop(0, "rgba(255, 224, 150, 0.22)");
       beam.addColorStop(1, "rgba(255, 224, 150, 0.03)");
@@ -129,7 +122,6 @@
       ctx.fillStyle = "#9b1730";
       ctx.fillText("NOW SHOWING · TUNE AM/FM", width / 2, height * 0.42);
 
-      // Neon entrance marquee right
       ctx.save();
       ctx.strokeStyle = "#18e6dc";
       ctx.shadowColor = "#18e6dc";
@@ -141,7 +133,6 @@
       ctx.fillText("DRIVE-IN", 155, height * 0.65);
       ctx.restore();
     } else {
-      // 1980s glowing neon vinyl & jukebox arch
       ctx.save();
       ctx.strokeStyle = "#ffb32c";
       ctx.shadowColor = "#ffb32c";
@@ -166,7 +157,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Vinyl disc center
       ctx.fillStyle = "#111017";
       ctx.beginPath();
       ctx.arc(width / 2, height * 0.52, 92, 0, Math.PI * 2);
@@ -289,9 +279,9 @@
     const size = 12;
     const grid = Array.from({ length: size }, () => Array(size).fill(""));
     const dirs = [
-      [0, 1],   // horizontal
-      [1, 0],   // vertical
-      [1, 1]    // diagonal down-right
+      [0, 1],
+      [1, 0],
+      [1, 1]
     ];
 
     words.forEach((word) => {
@@ -830,7 +820,6 @@
     const W = canvas.width;
     const H = canvas.height;
 
-    // Deep midnight cabinet backdrop
     const bg = ctx.createLinearGradient(0, 0, W, H);
     bg.addColorStop(0, "#120f1e");
     bg.addColorStop(0.5, "#1d1730");
@@ -838,7 +827,6 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Outer chrome & neon trim
     const isGold = data.tier === "gold";
     const accent = isGold ? "#ffb32c" : "#18e6dc";
     ctx.strokeStyle = "#8a92a3";
@@ -853,7 +841,6 @@
     ctx.strokeRect(32, 32, W - 64, H - 64);
     ctx.restore();
 
-    // Left 45 RPM / Chrome Emblem Disc
     ctx.save();
     ctx.fillStyle = "#0e0d15";
     ctx.beginPath();
@@ -880,7 +867,6 @@
     ctx.fillText("RD", 165, H / 2 - 18);
     ctx.restore();
 
-    // Header text
     ctx.fillStyle = accent;
     ctx.font = "bold 18px monospace";
     ctx.fillText(`RETRO DIAL INTERACTIVE · ${data.series.toUpperCase()}`, 305, 86);
@@ -889,7 +875,6 @@
     ctx.font = "bold 16px monospace";
     ctx.fillText(data.card.toUpperCase(), 305, 116);
 
-    // Engraved Nameplate
     ctx.fillStyle = "#f3ead3";
     ctx.fillRect(305, 142, 530, 82);
     ctx.strokeStyle = "#6b7282";
@@ -904,7 +889,6 @@
     ctx.font = "bold 36px sans-serif";
     ctx.fillText((data.player || "Retro Legend").toUpperCase(), 324, 208);
 
-    // Game Title & Score
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 28px sans-serif";
     ctx.fillText(data.title.slice(0, 42), 305, 276);
@@ -913,12 +897,10 @@
     ctx.font = "bold 21px monospace";
     ctx.fillText(`${data.stat}  |  ${data.seal}`, 305, 318);
 
-    // Unlocked Fact Snippet (wrapped cleanly)
     ctx.fillStyle = "#c9c4d6";
     ctx.font = "16px sans-serif";
     wrapCanvasText(ctx, `Fact Unlocked: ${data.fact}`, 305, 368, 520, 22);
 
-    // Bottom Stamp
     ctx.fillStyle = accent;
     ctx.font = "bold 18px monospace";
     ctx.fillText("PLAY & COLLECT AT RETRODIALINTERACTIVE.COM", 305, 458);
@@ -1050,14 +1032,44 @@
     });
   });
 
-  // ---------- NEWSLETTER ----------
-  document.getElementById("newsletterForm").addEventListener("submit", (e) => {
+  // ---------- NEWSLETTER (FORMSUBMIT -> retrodialinteractive@gmail.com) ----------
+  document.getElementById("newsletterForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const email = document.getElementById("newsletterEmail").value.trim();
+    const emailInput = document.getElementById("newsletterEmail");
+    const msgEl = document.getElementById("newsletterMsg");
+    const submitBtn = e.target.querySelector("button[type='submit']");
+    const email = emailInput.value.trim();
     if (!email) return;
-    document.getElementById("newsletterMsg").textContent =
-      `You're tuned in! (${email} — ready to connect to your email provider whenever you launch.)`;
-    e.target.reset();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "📻 Tuning In...";
+    msgEl.textContent = "";
+
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/retrodialinteractive@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          email: email,
+          _subject: "New Friday Midnight Broadcast Signup — Retro Dial Interactive"
+        })
+      });
+
+      if (res.ok) {
+        msgEl.textContent = `You're tuned in! (${email}) Watch your inbox on Friday nights.`;
+        e.target.reset();
+      } else {
+        msgEl.textContent = "Signal static—please try again in a moment!";
+      }
+    } catch {
+      msgEl.textContent = "Signal static—please check your connection and try again.";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "📻 Tune Me In Free";
+    }
   });
 
   // ---------- MODAL HELPERS ----------
