@@ -11,15 +11,116 @@ const THEMED_SETS = [
   {
     id: "mayberry",
     title: "The Mayberry Collection",
-    subtitle: "The Andy Griffith Show · Complete both Mayberry games to unlock your free 10-page Collector's Guide PDF!",
+    subtitle: "The Andy Griffith Show · Complete both Mayberry games to unlock your free Collector's Guide PDF!",
     requiredGameIds: ["mayberry-wordfind", "mayberry-quiz"],
-    giftTitle: "The Ultimate Mayberry Compendium (10-Page PDF)",
+    giftTitle: "The Ultimate Mayberry Compendium (PDF)",
     giftFile: "guides/mayberry-compendium.pdf"
+  },
+  {
+    id: "lucy-desilu",
+    title: "The I Love Lucy & Desilu Collection",
+    subtitle: "1951–1974 Studio Legends · Complete both Lucy & Desilu games to unlock your free Archival Dossier PDF!",
+    requiredGameIds: ["lucy-wordfind", "lucy-quiz"],
+    giftTitle: "I Love Lucy & Desilu: True Behind-the-Scenes Stories (PDF)",
+    giftFile: "guides/lucy-desilu-compendium.pdf"
   }
 ];
 
 // 3. ADD NEW WORD FINDS, QUIZZES & FUTURE GAMES HERE
 const JUKEBOX_GAMES = [
+  {
+    id: "lucy-wordfind",
+    code: "F1",
+    setId: "lucy-desilu",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1950s",
+    title: "I Love Lucy & Desilu Word Find",
+    blurb: "Hunt down 10 iconic Lucy & Desilu names, studios, and landmarks—unlocking real 1950s studio secrets as you play.",
+    badgeSeries: "Desilu Studio Classics",
+    badgeCard: "Card #01 of 02",
+    badgeTier: "gold",
+    words: ["LUCY", "RICKY", "FRED", "ETHEL", "DESILU", "MERTZ", "PEPITO", "TROPICANA", "WESTPORT", "RICARDO"],
+    factDrops: [
+      "In the lost 1951 pilot, Fred and Ethel didn't exist—the plot starred Pepito the Spanish Clown, whose widow kept the only 16mm print under her bed for nearly 40 years!",
+      "Lucille Ball and Desi Arnaz took a pay cut across the first 39 episodes so they could film on 35mm movie stock and keep 100% ownership of the negatives—inventing modern reruns!"
+    ]
+  },
+  {
+    id: "lucy-quiz",
+    code: "F2",
+    setId: "lucy-desilu",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1950s",
+    title: "I Love Lucy & Desilu Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the Ricardos' apartment to Lucille Ball running Desilu Studios. Finish F1 & F2 to unlock your free PDF!",
+    badgeSeries: "Desilu Studio Classics",
+    badgeCard: "Card #02 of 02",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What did Desi Arnaz insist on using instead of lightweight foam for the giant bread gag in 'Pioneer Women'?",
+        options: [
+          "A painted inflatable balloon",
+          "An actual 8-foot loaf of rye bread from a Los Angeles bakery",
+          "Stacked cardboard boxes wrapped in foil"
+        ],
+        answer: 1,
+        fact: "Once filming wrapped, the crew hauled the giant 8-foot loaf onto the stage floor, sliced it up with peanut butter and jelly, and fed sandwiches to the studio audience!"
+      },
+      {
+        q: "What was actually inside the prop Vitameatavegamin bottle in 'Lucy Does a TV Commercial'?",
+        options: [
+          "Apple pectin",
+          "Cold black coffee",
+          "Root beer syrup"
+        ],
+        answer: 0,
+        fact: "Prop technicians chose apple pectin because it had the exact syrupy look needed to pour cleanly on 35mm film—and Lucille Ball actually liked the sweet-tart flavor."
+      },
+      {
+        q: "Why wasn't George Reeves credited by his real name in 'Lucy and Superman'?",
+        options: [
+          "He forgot to sign his Desilu contract",
+          "Adventures of Superman was a rival syndicated hit—so credits listed 'Superman as Himself'",
+          "He only appeared in silhouette"
+        ],
+        answer: 1,
+        fact: "Crediting 'Superman as Himself' resolved the rival network conflict while keeping the magic alive for kids watching at home."
+      },
+      {
+        q: "What unusual 'Yankees clause' did William Frawley negotiate in his contract?",
+        options: [
+          "He was excused from filming whenever the New York Yankees played in the World Series",
+          "Every set snack table had to stock Yankee Stadium hot dogs",
+          "He got front-row seats whenever the Yankees visited California"
+        ],
+        answer: 0,
+        fact: "Die-hard Yankees fan William Frawley was written out of two episodes when the Yankees played in the World Series—and across six seasons, he never missed a single cue."
+      },
+      {
+        q: "How much did CBS pay Desilu in 1956 to buy full syndication rights to the I Love Lucy library?",
+        options: [
+          "$450,000",
+          "$4.3 million",
+          "$12 million"
+        ],
+        answer: 1,
+        fact: "CBS bought back the exact 35mm rerun rights executives had dismissed as 'yesterday's newspapers' five years earlier!"
+      },
+      {
+        q: "Which groundbreaking 1966 sci-fi series did Lucille Ball greenlight as Desilu president after her board urged her to cancel it?",
+        options: [
+          "Lost in Space",
+          "Star Trek",
+          "The Twilight Zone"
+        ],
+        answer: 1,
+        fact: "Ball overruled Desilu's board in 1966 to greenlight both Star Trek (even funding a rare second pilot) and Mission: Impossible!"
+      }
+    ]
+  },
   {
     id: "mayberry-wordfind",
     code: "E1",
@@ -46,7 +147,7 @@ const JUKEBOX_GAMES = [
     category: "Classic TV",
     era: "1960s",
     title: "The Ultimate Mayberry Trivia Quiz",
-    blurb: "Six behind-the-scenes questions straight from Mayberry history. Clear both E1 & E2 to unlock your free 10-page PDF gift!",
+    blurb: "Six behind-the-scenes questions straight from Mayberry history. Clear both E1 & E2 to unlock your free PDF gift!",
     badgeSeries: "Mayberry Collector Series",
     badgeCard: "Card #02 of 02",
     badgeTier: "gold",
@@ -118,7 +219,7 @@ const JUKEBOX_GAMES = [
     code: "A1",
     type: "wordfind",
     category: "Classic TV",
-    era: "1960s–80s",
+    era: "1960s–90s",
     title: "Golden Age Sitcom Living Rooms",
     blurb: "Track down 10 iconic classic TV names & hangouts—with real behind-the-scenes studio facts popping up mid-round.",
     badgeSeries: "Silver Screen Marquee",
@@ -252,6 +353,20 @@ const MEMORY_SCRAMBLES = [
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
   {
+    id: "story-lucy-desilu",
+    category: "Classic TV",
+    readTime: "5 Min Read",
+    title: "How Lucille Ball & Desi Arnaz Took a Pay Cut and Invented Modern Reruns",
+    teaser: "In 1951, live TV disappeared forever after airing once—until Ball and Arnaz gambled on 35mm film and built a Hollywood studio empire.",
+    relatedGameId: "lucy-quiz",
+    body: [
+      "When I Love Lucy launched in 1951, roughly 80% of television aired live from New York, leaving West Coast viewers with blurry 16mm kinescopes filmed off a TV monitor. Lucille Ball and Desi Arnaz insisted on shooting in Los Angeles on crisp 35mm film—adding $10,000 per episode to the budget.",
+      "When CBS and sponsor Philip Morris balked at the price, Arnaz offered to cut their joint weekly salary by $1,000 across the first 39 episodes in exchange for 100% ownership of the film negatives. Five years later, CBS paid Desilu $4.3 million to buy back syndication rights to the exact reruns executives once called 'yesterday's newspapers.'",
+      "Desilu went on to buy RKO Studios' lots—the very studio that had fired Ball as a $50-a-week contract player in the 1930s—and in 1966 studio president Lucille Ball overruled her own board to greenlight Star Trek and Mission: Impossible.",
+      "Want all 13 pages of behind-the-scenes stories—including the lost 1951 pilot found under a bed? Complete both Lucy & Desilu games (Slots F1 & F2) in the Chrome Jukebox to unlock your free PDF!"
+    ]
+  },
+  {
     id: "story-mayberry-secrets",
     category: "Classic TV",
     readTime: "4 Min Read",
@@ -262,7 +377,7 @@ const STORY_ARTICLES = [
       "When The Andy Griffith Show debuted as a February 1960 backdoor pilot on The Danny Thomas Show, Aunt Bee didn't exist yet and Don Knotts wasn't even in the cast. Knotts watched the broadcast from home, called his old No Time for Sergeants buddy Andy Griffith, and pitched the idea of a nervous high-strung deputy.",
       "Soon after, Barney's single .38-caliber bullet started as a safety gag after he kept firing into the courthouse floor and his own holster. Real police officers loved the joke so much they regularly handed Don Knotts loose bullets in person!",
       "Meanwhile, Ford delivered brand-new patrol cars free every season—and prop masters transferred the same JL-327 North Carolina license plate onto each one.",
-      "Want the entire 10-page Ultimate Mayberry Compendium PDF free? Complete both Mayberry games (Slots E1 & E2) in the Chrome Jukebox to unlock your free copy!"
+      "Want the entire Ultimate Mayberry Compendium PDF free? Complete both Mayberry games (Slots E1 & E2) in the Chrome Jukebox to unlock your free copy!"
     ]
   },
   {
