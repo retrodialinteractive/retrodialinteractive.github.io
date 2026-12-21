@@ -9,6 +9,14 @@ const STRIPE_CONFIG = {
 // 2. THEMED COLLECTOR SETS (COMPLETE ALL GAMES IN A SET TO UNLOCK ITS FREE PDF GIFT)
 const THEMED_SETS = [
   {
+    id: "huey-lewis",
+    title: "The Heart of Rock & Roll: Huey Lewis & The News",
+    subtitle: "Classic Music · Complete both Huey Lewis & The News games to unlock your free Behind-the-Scenes Anthology PDF!",
+    requiredGameIds: ["huey-wordfind", "huey-quiz"],
+    giftTitle: "The Heart of Rock & Roll: Huey Lewis & The News Anthology (PDF)",
+    giftFile: "guides/huey-lewis-compendium.pdf"
+  },
+  {
     id: "mayberry",
     title: "The Mayberry Collection",
     subtitle: "The Andy Griffith Show · Complete both Mayberry games to unlock your free Collector's Guide PDF!",
@@ -28,6 +36,99 @@ const THEMED_SETS = [
 
 // 3. ADD NEW WORD FINDS, QUIZZES & FUTURE GAMES HERE
 const JUKEBOX_GAMES = [
+  {
+    id: "huey-wordfind",
+    code: "G1",
+    setId: "huey-lewis",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Huey Lewis & The News Word Find",
+    blurb: "Track down 10 iconic band members, albums, and studio secrets from Marin County to stadium arenas.",
+    badgeSeries: "Jukebox 45 RPM Gold",
+    badgeCard: "Card #01 of 02",
+    badgeTier: "gold",
+    words: ["HUEY", "SPORTS", "FORE", "CLOVER", "LINNDRUM", "EXODISCO", "GIBSON", "COLLA", "HAYES", "HOPPER"],
+    factDrops: [
+      "Fearing corporate chaos during a 1983 merger, Huey hid the master tapes for Sports under his bed—letting engineer Bob Clearmountain mix only one tape at a time!",
+      "While re-cutting 'I Want a New Drug' on a LinnDrum machine, Huey bumped the tempo by just 2 beats per minute (105 to 107 BPM) to lock in the smash groove!"
+    ]
+  },
+  {
+    id: "huey-quiz",
+    code: "G2",
+    setId: "huey-lewis",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1980s",
+    title: "The Heart of Rock & Roll Trivia Quiz",
+    blurb: "Six true stories from hiding Sports tapes under a bed to Back to the Future and the 49ers choir. Beat G1 & G2 for your free Anthology PDF!",
+    badgeSeries: "Jukebox 45 RPM Gold",
+    badgeCard: "Card #02 of 02",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What original band name made Chrysalis Records panic just 24 hours before printing album sleeves in 1980?",
+        options: [
+          "Huey Lewis and the Bay Area Band",
+          "Huey Lewis and the American Express",
+          "Huey Lewis and the Marin County Rebels"
+        ],
+        answer: 1,
+        fact: "Fearing a trademark lawsuit from the credit card giant with only one day before printing deadlines locked, someone suggested 'the News'—and history was made."
+      },
+      {
+        q: "Which landmark 1977 debut album did Huey's bandmates from Clover secretly play on as the studio backing band?",
+        options: [
+          "Elvis Costello's My Aim Is True",
+          "Tom Petty and the Heartbreakers",
+          "The Cars' self-titled debut"
+        ],
+        answer: 0,
+        fact: "While Huey was away on a trip, Clover's backing musicians (including future News keyboardist Sean Hopper) played on classics like 'Alison'!"
+      },
+      {
+        q: "How did Huey Lewis and the News stop 15,000 Doobie Brothers fans from booing them on tour in 1980?",
+        options: [
+          "Played cover songs of Doobie Brothers hits",
+          "Eliminated every second of dead air by counting off the next song instantly",
+          "Passed out free cassette tapes at the doors"
+        ],
+        answer: 1,
+        fact: "Remembering advice from Thin Lizzy's Phil Lynott, drummer Bill Gibson counted off the next track the exact millisecond one song ended—leaving zero quiet moments to boo!"
+      },
+      {
+        q: "Which San Francisco 49ers legends joined Riki Ellison to shout backing vocals on 'Hip to Be Square'?",
+        options: [
+          "Joe Montana, Ronnie Lott, and Dwight Clark",
+          "Jerry Rice, Steve Young, and Roger Craig",
+          "Bill Walsh, Charles Haley, and Merton Hanks"
+        ],
+        answer: 0,
+        fact: "The 49ers even sang the song onstage on New Year's Eve 1986—four days before a playoff loss where NFL broadcaster John Madden joked they lost focus partying with Huey!"
+      },
+      {
+        q: "Whose solo line did Huey Lewis step in to sing at the last minute during the 1985 'We Are the World' session?",
+        options: [
+          "Bruce Springsteen",
+          "Prince",
+          "David Bowie"
+        ],
+        answer: 1,
+        fact: "When Prince didn't show up, Kenny Loggins recommended Huey to take over the solo line right next to Michael Jackson—which Huey nailed unrehearsed with his right leg shaking from adrenaline!"
+      },
+      {
+        q: "What two strict conditions did Huey require before doing his cameo in 'Back to the Future'?",
+        options: [
+          "A speaking scene with Doc Brown and a percentage of box office sales",
+          "He had to wear a disguise and his name could not appear in the credits",
+          "His bandmates had to play the prom band instead of Marvin Berry"
+        ],
+        answer: 1,
+        fact: "Wearing thick horn-rimmed glasses, Huey played the Battle of the Bands judge who tells Marty's band—playing 'The Power of Love'—that they're 'just too darn loud!'"
+      }
+    ]
+  },
   {
     id: "lucy-wordfind",
     code: "F1",
@@ -352,6 +453,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-huey-lewis",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Why Huey Lewis Hid the 'Sports' Master Tapes Under His Bed",
+    teaser: "Before selling 10 million copies, the band survived 15,000 booing fans, a 24-hour trademark scare, and a record label buyout.",
+    relatedGameId: "huey-quiz",
+    body: [
+      "In 1980, Huey Lewis and the News had to change their name from 'Huey Lewis and the American Express' with just 24 hours left before record sleeves went to print—and then spent their first arena tour getting booed by 15,000 Doobie Brothers fans every night.",
+      "By 1983, when Chrysalis Records was being sold during the recording of Sports, Huey physically carried the master tapes home and hid them under his bed so the label couldn't seize or shelve the album—bringing engineer Bob Clearmountain one tape at a time.",
+      "Even after finishing Sports with live drums, Huey stopped the tour bus stereo mid-listen and marched back into the studio to re-cut four tracks with a LinnDrum machine, bumping 'I Want a New Drug' up by just two beats per minute from 105 to 107 BPM.",
+      "Want the complete behind-the-scenes anthology—including Back to the Future, We Are the World, and the 49ers choir? Clear both Huey Lewis games (Slots G1 & G2) in the Chrome Jukebox to unlock your free PDF!"
+    ]
+  },
   {
     id: "story-lucy-desilu",
     category: "Classic TV",
