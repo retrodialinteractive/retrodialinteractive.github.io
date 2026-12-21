@@ -1,12 +1,17 @@
 (() => {
+  const GOOGLE_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbzKd-vCh79BZiqMVGaKKgd3O5sXablljgA96IL3yf3kgKlwaVH4T5Mtb3QrqK1hh9_t/exec";
+
   const STORAGE_KEYS = {
     name: "rdi_collector_name",
-    badges: "rdi_earned_badges"
+    badges: "rdi_earned_badges",
+    gifts: "rdi_unlocked_gifts"
   };
 
   // State
   let collectorName = localStorage.getItem(STORAGE_KEYS.name) || "Retro Legend";
   let earnedBadges = JSON.parse(localStorage.getItem(STORAGE_KEYS.badges) || "{}");
+  let unlockedGifts = JSON.parse(localStorage.getItem(STORAGE_KEYS.gifts) || "{}");
   let activeScramble = MEMORY_SCRAMBLES[0];
   let scrambleOrder = [];
   let scrambleMode = "preview"; // preview | counting | playing | solved
@@ -24,7 +29,6 @@
     c.height = height;
     const ctx = c.getContext("2d");
 
-    // Dusk twilight sky gradient
     const sky = ctx.createLinearGradient(0, 0, 0, height);
     if (theme === "diner") {
       sky.addColorStop(0, "#120d26");
@@ -44,7 +48,6 @@
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle stars
     for (let i = 0; i < 65; i++) {
       const sx = (i * 197) % width;
       const sy = (i * 89) % (height * 0.52);
@@ -52,7 +55,6 @@
       ctx.fillRect(sx, sy, 2, 2);
     }
 
-    // Horizon / Asphalt reflection
     ctx.fillStyle = "#0b0a11";
     ctx.fillRect(0, height * 0.72, width, height * 0.28);
 
@@ -219,6 +221,175 @@
       document.getElementById("collectorNameSavedMsg").textContent = `Engraved as "${collectorName}"!`;
       renderCollectorCase();
     });
+  }
+
+  // ---------- THEMED SETS & EMAIL-TO-UNLOCK GIFT SYSTEM ----------
+  function ensureSetContainersAndModal() {
+    if (!document.getElementById("jukeboxSetsBar")) {
+      const jukeboxCab = document.querySelector(".jukebox-cabinet");
+      const bar = document.createElement("div");
+      bar.id = "jukeboxSetsBar";
+      bar.style.marginBottom = "1.25rem";
+      jukeboxCab.parentNode.insertBefore(bar, jukeboxCab);
+    }
+
+    if (!document.getElementById("collectorSetsBar")) {
+      const colGrid = document.getElementById("collectorGrid");
+      const bar = document.createElement("div");
+      bar.id = "collectorSetsBar";
+      bar.style.marginBottom = "1.4rem";
+      colGrid.parentNode.insertBefore(bar, colGrid);
+    }
+
+    if (!document.getElementById("giftUnlockModal")) {
+      const modal = document.createElement("div");
+      modal.id = "giftUnlockModal";
+      modal.className = "modal hidden";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.innerHTML = `
+        <div class="modal-backdrop" data-close-gift="true"></div>
+        <div class="modal-card">
+          <button class="modal-close" data-close-gift="true" aria-label="Close">✕</button>
+          <span class="mono-tag">🎁 COLLECTOR SET COMPLETE · FREE REWARD</span>
+          <h3 id="giftModalTitle" style="font-family:var(--font-marquee);font-size:2.1rem;margin:0.25rem 0 0.5rem;"></h3>
+          <p id="giftModalDesc" style="margin:0 0 1.1rem;color:var(--text-muted);"></p>
+
+          <form id="giftEmailForm" style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-bottom:0.85rem;">
+            <input id="giftEmailInput" type="email" required placeholder="Enter your email to unlock your PDF..." style="flex:1 1 230px;padding:0.8rem 1rem;border-radius:6px;border:1.5px solid var(--gold);background:#0a0910;color:#fff;" />
+            <button type="submit" class="btn btn-gold">🔓 Unlock Free PDF</button>
+          </form>
+
+          <p id="giftFormMsg" class="saved-msg" aria-live="polite"></p>
+
+          <div id="giftDownloadReady" class="hidden" style="background:var(--marquee-ivory);color:var(--ink-dark);padding:1.15rem;border-radius:8px;border:2.5px solid var(--neon-teal);margin-top:0.85rem;">
+            <strong style="display:block;font-size:1rem;margin-bottom:0.45rem;">★ Your Collector's Guide Is Ready!</strong>
+            <a id="giftDownloadLink" href="#" target="_blank" rel="noopener" download class="btn btn-neon-red">⬇ Download Your Free PDF Guide</a>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      modal.querySelectorAll("[data-close-gift]").forEach((el) => {
+        el.addEventListener("click", () => closeModal("giftUnlockModal"));
+      });
+    }
+  }
+
+  function isSetComplete(setObj) {
+    return setObj.requiredGameIds.every((id) => Boolean(earnedBadges[id]));
+  }
+
+  function renderThemedSets() {
+    if (typeof THEMED_SETS === "undefined" || !THEMED_SETS.length) return;
+    ensureSetContainersAndModal();
+
+    const buildBannerHtml = (setObj) => {
+      const doneCount = setObj.requiredGameIds.filter((id) => Boolean(earnedBadges[id])).length;
+      const totalCount = setObj.requiredGameIds.length;
+      const complete = doneCount === totalCount;
+
+      const pillsHtml = setObj.requiredGameIds
+        .map((gid) => {
+          const g = JUKEBOX_GAMES.find((x) => x.id === gid);
+          const label = g ? `${g.code}: ${g.title}` : gid;
+          const done = Boolean(earnedBadges[gid]);
+          return `<button type="button" class="filter-btn ${done ? "active" : ""} set-jump-game-btn" data-game-id="${gid}" style="${done ? "border-color:var(--neon-teal);background:rgba(24,230,220,0.16);" : ""}">${done ? "✓" : "▶"} ${label}</button>`;
+        })
+        .join("");
+
+      return `
+        <div style="background:linear-gradient(135deg,#1d1429,#111822);border:2.5px solid ${complete ? "var(--gold)" : "var(--neon-teal)"};border-radius:12px;padding:1.15rem 1.35rem;box-shadow:0 0 24px ${complete ? "rgba(255,179,44,0.28)" : "rgba(24,230,220,0.16)"};">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.85rem;">
+            <div>
+              <span class="mono-tag">${complete ? "★ SET COMPLETE · GIFT UNLOCKED!" : `🎁 SET PROGRESS: ${doneCount} OF ${totalCount} COMPLETE`}</span>
+              <h3 style="font-family:var(--font-marquee);font-size:1.75rem;margin:0.15rem 0;letter-spacing:0.03em;">${setObj.title}</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">${setObj.subtitle}</p>
+            </div>
+            <div>
+              ${
+                complete
+                  ? `<button type="button" class="btn btn-gold open-gift-btn" data-set-id="${setObj.id}">🎁 Claim Free 10-Page PDF</button>`
+                  : `<span class="mono-tag" style="border:1px solid var(--gold);padding:0.4rem 0.75rem;border-radius:6px;">Reward: ${setObj.giftTitle}</span>`
+              }
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.85rem;">${pillsHtml}</div>
+        </div>
+      `;
+    };
+
+    const html = THEMED_SETS.map(buildBannerHtml).join("");
+    ["jukeboxSetsBar", "collectorSetsBar"].forEach((barId) => {
+      const el = document.getElementById(barId);
+      el.innerHTML = html;
+      el.querySelectorAll(".set-jump-game-btn").forEach((b) => {
+        b.addEventListener("click", () => openJukeboxGame(b.dataset.gameId));
+      });
+      el.querySelectorAll(".open-gift-btn").forEach((b) => {
+        b.addEventListener("click", () => openGiftModal(b.dataset.setId));
+      });
+    });
+  }
+
+  function openGiftModal(setId) {
+    const setObj = THEMED_SETS.find((s) => s.id === setId);
+    if (!setObj) return;
+    ensureSetContainersAndModal();
+
+    document.getElementById("giftModalTitle").textContent = `Claim: ${setObj.giftTitle}`;
+    document.getElementById("giftModalDesc").textContent =
+      `You conquered ${setObj.title}! Enter your email below to immediately unlock your free downloadable Collector's PDF (and get Friday Midnight Broadcast updates).`;
+
+    const form = document.getElementById("giftEmailForm");
+    const msgEl = document.getElementById("giftFormMsg");
+    const readyBox = document.getElementById("giftDownloadReady");
+    const dlLink = document.getElementById("giftDownloadLink");
+
+    dlLink.href = setObj.giftFile;
+    msgEl.textContent = "";
+
+    if (unlockedGifts[setObj.id]) {
+      form.classList.add("hidden");
+      readyBox.classList.remove("hidden");
+    } else {
+      form.classList.remove("hidden");
+      readyBox.classList.add("hidden");
+    }
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("giftEmailInput").value.trim();
+      if (!email) return;
+
+      const btn = form.querySelector("button[type='submit']");
+      btn.disabled = true;
+      btn.textContent = "🔓 Unlocking...";
+      msgEl.textContent = "";
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          body: new URLSearchParams({ email })
+        });
+        if (res.ok) {
+          unlockedGifts[setObj.id] = true;
+          localStorage.setItem(STORAGE_KEYS.gifts, JSON.stringify(unlockedGifts));
+          form.classList.add("hidden");
+          readyBox.classList.remove("hidden");
+          msgEl.textContent = `Unlocked for ${email}! Click below to download your PDF.`;
+        } else {
+          msgEl.textContent = "Signal static—please try again in a moment!";
+        }
+      } catch {
+        msgEl.textContent = "Signal static—please check your connection and try again.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔓 Unlock Free PDF";
+      }
+    };
+
+    openModal("giftUnlockModal");
   }
 
   // ---------- CHROME JUKEBOX RENDERER ----------
@@ -503,7 +674,7 @@
         if (idx < game.questions.length) {
           drawQuestion();
         } else {
-          const seal = score === game.questions.length ? "★ HEADLINER ★" : score >= 2 ? "CHROME FINISH" : "MATINEE FINISH";
+          const seal = score === game.questions.length ? "★ HEADLINER ★" : score >= 3 ? "CHROME FINISH" : "MATINEE FINISH";
           const badgeData = awardBadge({
             id: game.id,
             title: game.title,
@@ -734,6 +905,7 @@
     earnedBadges[badge.id] = record;
     localStorage.setItem(STORAGE_KEYS.badges, JSON.stringify(earnedBadges));
     renderCollectorCase();
+    renderThemedSets();
     return record;
   }
 
@@ -810,6 +982,38 @@
     const bragText = `Just earned "${currentBadgeContext.title}" (${currentBadgeContext.stat}) on RetroDialInteractive.com! Think you can beat my retro score?`;
     document.getElementById("shareXBtn").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(bragText)}&url=${encodeURIComponent("https://retrodialinteractive.com")}`;
     document.getElementById("shareFbBtn").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent("https://retrodialinteractive.com")}`;
+
+    // Check if this badge belongs to a newly completed Themed Set!
+    let giftBanner = document.getElementById("badgeModalGiftBanner");
+    if (!giftBanner) {
+      giftBanner = document.createElement("div");
+      giftBanner.id = "badgeModalGiftBanner";
+      document.querySelector("#badgeModal .modal-badge").appendChild(giftBanner);
+    }
+
+    const completedSet = (typeof THEMED_SETS !== "undefined" ? THEMED_SETS : []).find(
+      (s) => s.requiredGameIds.includes(badgeData.id) && isSetComplete(s)
+    );
+
+    if (completedSet) {
+      giftBanner.className = "";
+      giftBanner.style.cssText =
+        "margin-top:1rem;padding:1rem;border-radius:8px;background:linear-gradient(135deg,#271d17,#14131d);border:2px solid var(--gold);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;";
+      giftBanner.innerHTML = `
+        <div>
+          <span class="mono-tag">🎁 SET COMPLETE!</span>
+          <strong style="display:block;">You unlocked: ${completedSet.giftTitle}</strong>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm">🎁 Claim My Free PDF →</button>
+      `;
+      giftBanner.querySelector("button").addEventListener("click", () => {
+        closeModal("badgeModal");
+        openGiftModal(completedSet.id);
+      });
+    } else {
+      giftBanner.className = "hidden";
+      giftBanner.innerHTML = "";
+    }
 
     openModal("badgeModal");
   }
@@ -1046,7 +1250,7 @@
     msgEl.textContent = "";
 
     try {
-      const res = await fetch("https://script.google.com/macros/s/AKfycbzKd-vCh79BZiqMVGaKKgd3O5sXablljgA96IL3yf3kgKlwaVH4T5Mtb3QrqK1hh9_t/exec", {
+      const res = await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         body: new URLSearchParams({ email })
       });
@@ -1087,7 +1291,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      ["gameModal", "storyModal", "badgeModal", "stripeModal"].forEach(closeModal);
+      ["gameModal", "storyModal", "badgeModal", "stripeModal", "giftUnlockModal"].forEach(closeModal);
     }
   });
 
@@ -1095,6 +1299,7 @@
   initHeaderAndName();
   initHeroBackdrop();
   renderJukebox("all");
+  renderThemedSets();
   renderScrambleSelectors("all");
   loadScrambleScene(activeScramble);
   renderCollectorCase();

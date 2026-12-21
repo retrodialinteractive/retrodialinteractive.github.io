@@ -1,4 +1,4 @@
-// 1. PASTE YOUR REAL STRIPE PAYMENT LINKS HERE
+// 1. LIVE STRIPE PAYMENT LINKS (PRESERVED)
 const STRIPE_CONFIG = {
   backstageBase: "https://buy.stripe.com/eVq14p93eegPaiG1ioew800",
   backstageWithBumps: "https://buy.stripe.com/eVq14p93eegPaiG1ioew800",
@@ -6,8 +6,113 @@ const STRIPE_CONFIG = {
   vipWithBumps: "https://buy.stripe.com/dRmfZjeny1u3eyW6CIew801"
 };
 
-// 2. ADD NEW WORD FINDS, QUIZZES & FUTURE GAMES HERE
+// 2. THEMED COLLECTOR SETS (COMPLETE ALL GAMES IN A SET TO UNLOCK ITS FREE PDF GIFT)
+const THEMED_SETS = [
+  {
+    id: "mayberry",
+    title: "The Mayberry Collection",
+    subtitle: "The Andy Griffith Show · Complete both Mayberry games to unlock your free 10-page Collector's Guide PDF!",
+    requiredGameIds: ["mayberry-wordfind", "mayberry-quiz"],
+    giftTitle: "The Ultimate Mayberry Compendium (10-Page PDF)",
+    giftFile: "guides/mayberry-compendium.pdf"
+  }
+];
+
+// 3. ADD NEW WORD FINDS, QUIZZES & FUTURE GAMES HERE
 const JUKEBOX_GAMES = [
+  {
+    id: "mayberry-wordfind",
+    code: "E1",
+    setId: "mayberry",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1960s",
+    title: "Mayberry Legends Word Find",
+    blurb: "Find 10 beloved Andy Griffith Show characters and hometown icons—unlocking real Mayberry secrets along the way.",
+    badgeSeries: "Mayberry Collector Series",
+    badgeCard: "Card #01 of 02",
+    badgeTier: "gold",
+    words: ["ANDY", "BARNEY", "AUNTBEE", "OPIE", "FLOYD", "GOMER", "GOOBER", "OTIS", "MAYBERRY", "MOUNTAIRY"],
+    factDrops: [
+      "The whistling theme song 'The Fishin' Hole' was written in 15 minutes by Earle Hagen—who whistled the track himself while his son snapped his fingers!",
+      "In the opening credits, six-year-old Ron Howard couldn't throw the pebble far enough to splash, so a prop man hid behind a bush and tossed a rock on cue!"
+    ]
+  },
+  {
+    id: "mayberry-quiz",
+    code: "E2",
+    setId: "mayberry",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1960s",
+    title: "The Ultimate Mayberry Trivia Quiz",
+    blurb: "Six behind-the-scenes questions straight from Mayberry history. Clear both E1 & E2 to unlock your free 10-page PDF gift!",
+    badgeSeries: "Mayberry Collector Series",
+    badgeCard: "Card #02 of 02",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did Deputy Barney Fife's famous 'single bullet' rule begin?",
+        options: [
+          "Mayberry ran out of ammunition budget in Season 1",
+          "As a safety gag after Barney repeatedly misfired into the courthouse floor, ceiling, and holster",
+          "Don Knotts refused to hold a heavy prop revolver"
+        ],
+        answer: 1,
+        fact: "Andy restricted Barney to carrying an unloaded revolver with one bullet in his left shirt pocket—yet Barney still managed to misfire roughly eight times!"
+      },
+      {
+        q: "What is the ONLY real Mount Airy, NC business still operating today that was mentioned by name on the show?",
+        options: [
+          "Snappy Lunch",
+          "Wally's Service Station",
+          "The Mayberry Bluebird Diner"
+        ],
+        answer: 0,
+        fact: "Opened in 1923 at 125 N. Main St., Snappy Lunch was mentioned in Season 1's 'Andy the Matchmaker'—where young Andy Griffith actually ate hot dogs as a boy."
+      },
+      {
+        q: "Which future Hollywood movie legend appeared twice in Seasons 7 & 8 right before 'Easy Rider' made him a star?",
+        options: [
+          "Clint Eastwood",
+          "Jack Nicholson",
+          "Robert Redford"
+        ],
+        answer: 1,
+        fact: "Jack Nicholson played Mr. Garland in 'Opie Finds a Baby' (1966) and accused thief Marvin Jenkins in 'Aunt Bee, the Juror' (1967)—his final scripted TV series role."
+      },
+      {
+        q: "Why did crew members pre-saw a 1960 AMC Rambler American in 'Goober Takes a Car Apart'?",
+        options: [
+          "Sponsor Ford refused to let a Ford be dismantled on television",
+          "AMC donated leftover prototype frames",
+          "The Rambler was too light to stay parked"
+        ],
+        answer: 0,
+        fact: "Ford supplied brand-new patrol cars free every season—so they insisted Goober couldn't take apart a Ford inside the courthouse!"
+      },
+      {
+        q: "What iconic North Carolina license plate number was transferred onto nearly every Mayberry squad car?",
+        options: [
+          "NC-1960",
+          "JL-327",
+          "MB-404"
+        ],
+        answer: 1,
+        fact: "Prop masters transferred the famous JL-327 North Carolina tag onto each fresh Ford every fall (aside from three early Season 1 episodes using DC-269)."
+      },
+      {
+        q: "Which classic actor from 'Citizen Kane' wrote the forgotten lyrics to 'The Fishin' Hole'?",
+        options: [
+          "Orson Welles",
+          "Everett Sloane",
+          "Howard McNear"
+        ],
+        answer: 1,
+        fact: "Character actor Everett Sloane—who later played Jubal Foster in 1962—penned the folksy lyrics Andy Griffith sang on his 1961 album!"
+      }
+    ]
+  },
   {
     id: "tv-sitcom-wordfind",
     code: "A1",
@@ -32,7 +137,7 @@ const JUKEBOX_GAMES = [
     category: "Classic Music",
     era: "1965–1985",
     title: "Vinyl Vault: Hitmakers & B-Sides",
-    blurb: "Five rapid-fire questions on studio magic, 45 RPM records, and legendary riffs.",
+    blurb: "Four rapid-fire questions on studio magic, 45 RPM records, and legendary riffs.",
     badgeSeries: "Jukebox 45 RPM Gold",
     badgeCard: "Card #03 of 08",
     badgeTier: "gold",
@@ -110,7 +215,7 @@ const JUKEBOX_GAMES = [
   }
 ];
 
-// 3. ADD NEW FREE MEMORY SCRAMBLE PHOTOS HERE (Drop real .jpgs into images/ anytime)
+// 4. ADD NEW FREE MEMORY SCRAMBLE PHOTOS HERE (Drop real .jpgs into images/ anytime)
 const MEMORY_SCRAMBLES = [
   {
     id: "diner-1958",
@@ -144,8 +249,22 @@ const MEMORY_SCRAMBLES = [
   }
 ];
 
-// 4. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
+// 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-mayberry-secrets",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "How Barney Fife's One-Bullet Gag & Ford Squad Cars Made Mayberry Real",
+    teaser: "Before becoming Sheriff Andy Taylor, Andy Griffith played a speed-trap hustler—and Don Knotts wasn't even in the original pilot.",
+    relatedGameId: "mayberry-quiz",
+    body: [
+      "When The Andy Griffith Show debuted as a February 1960 backdoor pilot on The Danny Thomas Show, Aunt Bee didn't exist yet and Don Knotts wasn't even in the cast. Knotts watched the broadcast from home, called his old No Time for Sergeants buddy Andy Griffith, and pitched the idea of a nervous high-strung deputy.",
+      "Soon after, Barney's single .38-caliber bullet started as a safety gag after he kept firing into the courthouse floor and his own holster. Real police officers loved the joke so much they regularly handed Don Knotts loose bullets in person!",
+      "Meanwhile, Ford delivered brand-new patrol cars free every season—and prop masters transferred the same JL-327 North Carolina license plate onto each one.",
+      "Want the entire 10-page Ultimate Mayberry Compendium PDF free? Complete both Mayberry games (Slots E1 & E2) in the Chrome Jukebox to unlock your free copy!"
+    ]
+  },
   {
     id: "story-live-tv",
     category: "Classic TV",
@@ -173,23 +292,10 @@ const STORY_ARTICLES = [
       "What came back through the monitors wasn't clean jazz tone; it was a warm, snarling distortion that rattled jukebox glass from coast to coast. That happy accident became the blueprint for electric rock and roll.",
       "Think you know studio history? Play Slot B2 (Vinyl Vault: Hitmakers & B-Sides) and claim your personalized Gold 45 RPM badge."
     ]
-  },
-  {
-    id: "story-drivein-peaks",
-    category: "Classic Movies",
-    readTime: "6 Min Read",
-    title: "Why Dusk at the Drive-In Became America's Favorite Double Feature",
-    teaser: "From giant wooden towers to heavy window speakers, discover how outdoor theaters owned Friday nights for three decades.",
-    relatedGameId: "drivein-movies-wordfind",
-    body: [
-      "When families pulled onto crushed-gravel ramps at twilight in the 1950s and 1960s, the evening wasn't just about one film—it was a four-hour ritual under neon marquee towers.",
-      "Theater operators timed dusk down to the minute so the giant white screen stayed bright enough to read while classic monster trailers rolled before the main attraction.",
-      "Today, surviving drive-ins still draw packed tailgates every weekend—proving that real nostalgia never truly fades."
-    ]
   }
 ];
 
-// 5. LOCKED VIP SLOTS SHOWN IN THE COLLECTOR'S CASE TO INSPIRE COMPLETION
+// 6. LOCKED VIP SLOTS SHOWN IN THE COLLECTOR'S CASE TO INSPIRE COMPLETION
 const VIP_COLLECTOR_TEASERS = [
   {
     id: "vip-secret-80s",
