@@ -221,6 +221,21 @@
       document.getElementById("collectorNameSavedMsg").textContent = `Engraved as "${collectorName}"!`;
       renderCollectorCase();
     });
+
+    // Site-wide Member Lounge button + Footer Member Login link
+    const memberTier = localStorage.getItem("rdi_member_tier");
+    const navActionBtn = document.querySelector(".nav-actions a.btn-gold");
+    if (navActionBtn && (memberTier === "vip" || memberTier === "backstage")) {
+      navActionBtn.href = "members.html";
+      navActionBtn.textContent = memberTier === "vip" ? "★ VIP Lounge" : "🎟️ Backstage Lounge";
+    }
+    const footerLinks = document.querySelector(".footer-links");
+    if (footerLinks && !footerLinks.querySelector('a[href="members.html"]')) {
+      const mLink = document.createElement("a");
+      mLink.href = "members.html";
+      mLink.textContent = "Member Login";
+      footerLinks.appendChild(mLink);
+    }
   }
 
   // ---------- THEMED SETS & EMAIL-TO-UNLOCK GIFT SYSTEM ----------
@@ -309,7 +324,7 @@
             <div>
               ${
                 complete
-                  ? `<button type="button" class="btn btn-gold open-gift-btn" data-set-id="${setObj.id}">🎁 Claim Free 10-Page PDF</button>`
+                  ? `<button type="button" class="btn btn-gold open-gift-btn" data-set-id="${setObj.id}">🎁 Claim Free PDF Guide</button>`
                   : `<span class="mono-tag" style="border:1px solid var(--gold);padding:0.4rem 0.75rem;border-radius:6px;">Reward: ${setObj.giftTitle}</span>`
               }
             </div>
@@ -983,7 +998,6 @@
     document.getElementById("shareXBtn").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(bragText)}&url=${encodeURIComponent("https://retrodialinteractive.com")}`;
     document.getElementById("shareFbBtn").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent("https://retrodialinteractive.com")}`;
 
-    // Check if this badge belongs to a newly completed Themed Set!
     let giftBanner = document.getElementById("badgeModalGiftBanner");
     if (!giftBanner) {
       giftBanner = document.createElement("div");

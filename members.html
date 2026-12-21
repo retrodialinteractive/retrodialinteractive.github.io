@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Backstage &amp; VIP Lounge — Retro Dial Interactive</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tilt+Neon&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <header class="channel-bar">
+    <div class="container channel-inner">
+      <a href="index.html" class="brand-lockup">
+        <span class="brand-words">
+          <span class="brand-main">RETRO DIAL</span>
+          <span id="memberBarSub" class="brand-sub">MEMBER LOUNGE</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <button id="lockPassBtn" class="btn btn-chrome-outline btn-sm hidden">🔒 Switch / Lock Pass</button>
+        <a href="index.html" class="btn btn-neon-teal btn-sm">← Main Arcade</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 3.5rem 0 5rem;">
+    <div class="container">
+
+      <!-- LOCKED MEMBER DOOR -->
+      <section id="gateScreen" class="marquee-board" style="max-width: 640px;">
+        <div class="marquee-bulbs-top" aria-hidden="true"></div>
+        <div class="marquee-strip">★ MEMBERS-ONLY ACCESS · RETRODIALINTERACTIVE.COM ★</div>
+        <h1 class="hero-title" style="font-size: clamp(2.2rem, 5vw, 3.3rem);">Enter the Backstage &amp; VIP Lounge</h1>
+        <p class="hero-sub">
+          Enter your personal Member Passcode from your welcome screen to unlock your tier's exclusive games, stories, and collector downloads.
+        </p>
+
+        <form id="passcodeForm" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem; max-width:440px; margin:0 auto 1rem;">
+          <input id="passcodeInput" type="text" required placeholder="Enter Passcode (e.g. PLATTER-45)" style="flex:1 1 210px; padding:0.8rem 1rem; border-radius:6px; border:2px solid #353844; background:#14131d; color:#fff; font-family:var(--font-mono); text-transform:uppercase;" />
+          <button type="submit" class="btn btn-neon-red">🔓 Unlock Lounge</button>
+        </form>
+        <p id="gateError" class="saved-msg" style="color:#b01734; font-weight:700;"></p>
+
+        <p style="margin:1rem 0 0; font-size:0.9rem; color:#4a4238;">
+          Don't have a pass yet? <a href="index.html#box-office" style="color:#b01734; font-weight:700;">View Backstage &amp; VIP Box Office Passes →</a>
+        </p>
+        <div class="marquee-bulbs-bottom" aria-hidden="true"></div>
+      </section>
+
+      <!-- UNLOCKED MEMBER LOUNGE -->
+      <section id="memberArea" class="hidden">
+        <div class="section-header" style="margin-bottom:2rem;">
+          <span id="activeTierBadge" class="free-stamp">★ MEMBER PASS ACTIVE ★</span>
+          <h1 class="section-title">Welcome Inside the Retro Lounge</h1>
+          <p class="section-desc">
+            Enjoy your exclusive member games, bonus vault drops, and downloads. Everything on the <a href="index.html" style="color:var(--neon-teal);">main arcade</a> is also unlocked for your browser!
+          </p>
+        </div>
+
+        <!-- LEVEL 1: BACKSTAGE PASS CONTENT ($7/mo + $49/yr) -->
+        <div class="jukebox-cabinet" style="margin-bottom: 2.5rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1.1rem;">
+            <div>
+              <span class="mono-tag">🎟️ BACKSTAGE PASS &amp; VIP ACCESS</span>
+              <h2 style="font-family:var(--font-marquee); font-size:2rem; margin:0.15rem 0 0;">Member-Only Arcade &amp; Bonus Lore</h2>
+            </div>
+            <span class="mono-tag" style="color:var(--neon-teal);">Unlocked for Backstage &amp; VIP</span>
+          </div>
+
+          <div class="jukebox-grid">
+            <!-- Playable Backstage Word Find -->
+            <article class="jukebox-strip">
+              <div>
+                <div class="strip-top">
+                  <span class="strip-code">M1</span>
+                  <span class="strip-cat">Backstage Exclusive · Word Find</span>
+                </div>
+                <h3 class="strip-title">50 Years of Neon &amp; Drive-In Legends</h3>
+                <p class="strip-blurb">A member-only 10-word throwback hunt spanning 1950–1999 arcade, cinema, and vinyl icons.</p>
+              </div>
+              <button id="playMemberWfBtn" class="btn btn-neon-red btn-sm btn-block">▶ Play Backstage Word Find</button>
+            </article>
+
+            <!-- Backstage Bonus Story -->
+            <article class="jukebox-strip">
+              <div>
+                <div class="strip-top">
+                  <span class="strip-code">M2</span>
+                  <span class="strip-cat">Backstage Vault · Member Note</span>
+                </div>
+                <h3 class="strip-title">Backstage Member Drops (Template Slot)</h3>
+                <p class="strip-blurb">Ready for your upcoming Backstage-only Deep Dives, Crosswords, and member quizzes—we can drop new titles right here anytime.</p>
+              </div>
+              <a href="index.html#stories" class="btn btn-neon-teal btn-sm btn-block">📖 Browse Story Vault</a>
+            </article>
+          </div>
+        </div>
+
+        <!-- LEVEL 2: VIP COLLECTOR'S BOX VAULT ($49/yr ONLY) -->
+        <div id="vipLockedBox" class="order-bump-panel hidden" style="text-align:center; padding:2rem 1.5rem;">
+          <span class="mono-tag">🔒 VIP COLLECTOR'S BOX ONLY ($49 / YEAR)</span>
+          <h2 style="font-family:var(--font-marquee); font-size:2.1rem; margin:0.35rem 0;">Unlock Printable Books, Host Kits &amp; Secret Vault Games</h2>
+          <p style="max-width:580px; margin:0 auto 1.25rem; color:var(--text-muted);">
+            You are signed in with a <strong>$7/mo Backstage Pass</strong>. Upgrade to the <strong>VIP Collector's Box ($49/yr)</strong> to unlock Printable Word Find Books, Trivia Night Host Sheets, Early Releases, and Rare Secret Vault Gold Badges!
+          </p>
+          <a href="https://buy.stripe.com/dRmfZjeny1u3eyW6CIew801" target="_blank" rel="noopener" class="btn btn-gold">★ Upgrade to VIP Collector's Box via Stripe</a>
+        </div>
+
+        <div id="vipVaultContent" class="hidden">
+          <div class="lobby-frame" style="margin-bottom:2rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1.1rem;">
+              <div>
+                <span class="mono-tag">★ VIP COLLECTOR'S BOX EXCLUSIVE (JUKEBOX-88)</span>
+                <h2 style="font-family:var(--font-marquee); font-size:2rem; margin:0.15rem 0 0;">Secret Vault, Printable Books &amp; Party Host Kits</h2>
+              </div>
+              <span class="mono-tag" style="color:var(--gold);">Full Site-Wide VIP Active</span>
+            </div>
+
+            <div class="jukebox-grid">
+              <!-- Playable VIP Secret Vault Quiz -->
+              <article class="jukebox-strip">
+                <div>
+                  <div class="strip-top">
+                    <span class="strip-code">VIP-1</span>
+                    <span class="strip-cat">VIP Exclusive · Trivia Quiz</span>
+                  </div>
+                  <h3 class="strip-title">1984 Midnight Neon Vault Showdown</h3>
+                  <p class="strip-blurb">Four multi-decade VIP questions across 1950–1999 TV, movies, music, and gaming. Beat it to claim Card #08 of 08!</p>
+                </div>
+                <button id="playVipQuizBtn" class="btn btn-gold btn-sm btn-block">★ Play &amp; Claim Secret Vault Badge</button>
+              </article>
+
+              <!-- Printable Word Find Book Slot -->
+              <article class="jukebox-strip">
+                <div>
+                  <div class="strip-top">
+                    <span class="strip-code">PDF-1</span>
+                    <span class="strip-cat">VIP Printable Shelf</span>
+                  </div>
+                  <h3 class="strip-title">50-Page Printable Word Find Book</h3>
+                  <p class="strip-blurb">Reserved VIP shelf slot—whenever you finish this PDF and drop it in <code>guides/</code>, we'll wire the download button right here.</p>
+                </div>
+                <span class="mono-tag" style="color:#8a162b;">Coming Soon · VIP Shelf Ready</span>
+              </article>
+
+              <!-- Trivia Night Host Kit Slot -->
+              <article class="jukebox-strip">
+                <div>
+                  <div class="strip-top">
+                    <span class="strip-code">KIT-1</span>
+                    <span class="strip-cat">VIP Party Host Shelf</span>
+                  </div>
+                  <h3 class="strip-title">Retro Trivia Night Host Kit</h3>
+                  <p class="strip-blurb">Reserved VIP shelf slot for your printable scorecards, host scripts, and 5-decade party trivia rounds.</p>
+                </div>
+                <span class="mono-tag" style="color:#8a162b;">Coming Soon · VIP Shelf Ready</span>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <p style="text-align:center; color:var(--text-muted); font-size:0.88rem;">
+          Need to update your payment card or manage your subscription? Check the <strong>Manage subscription</strong> link inside your Stripe receipt email anytime.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <!-- MEMBER GAME MODAL -->
+  <div id="memberGameModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-mg="true"></div>
+    <div class="modal-card modal-game">
+      <button class="modal-close" data-close-mg="true" aria-label="Close">✕</button>
+      <div class="modal-head">
+        <span id="mgMeta" class="mono-tag"></span>
+        <h3 id="mgTitle"></h3>
+      </div>
+      <div id="mgBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">RETRO DIAL INTERACTIVE</div>
+      <p class="footer-tag">Classic Games. Real Legends. Neon Nights.</p>
+      <p class="footer-copy">© <span id="mYear"></span> RetroDialInteractive.com</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      document.getElementById("mYear").textContent = new Date().getFullYear();
+
+      const PASSCODES = {
+        "PLATTER-45": "backstage",
+        "JUKEBOX-88": "vip"
+      };
+
+      function getTier() {
+        return localStorage.getItem("rdi_member_tier") || "";
+      }
+
+      function renderLounge() {
+        const tier = getTier();
+        const gate = document.getElementById("gateScreen");
+        const area = document.getElementById("memberArea");
+        const lockBtn = document.getElementById("lockPassBtn");
+
+        if (tier === "backstage" || tier === "vip") {
+          gate.classList.add("hidden");
+          area.classList.remove("hidden");
+          lockBtn.classList.remove("hidden");
+
+          if (tier === "vip") {
+            document.getElementById("memberBarSub").textContent = "VIP COLLECTOR'S BOX";
+            document.getElementById("activeTierBadge").textContent = "★ VIP COLLECTOR'S BOX ACTIVE (ALL-ACCESS) ★";
+            document.getElementById("vipVaultContent").classList.remove("hidden");
+            document.getElementById("vipLockedBox").classList.add("hidden");
+          } else {
+            document.getElementById("memberBarSub").textContent = "BACKSTAGE PASS";
+            document.getElementById("activeTierBadge").textContent = "🎟️ BACKSTAGE PASS ACTIVE ★";
+            document.getElementById("vipVaultContent").classList.add("hidden");
+            document.getElementById("vipLockedBox").classList.remove("hidden");
+          }
+        } else {
+          gate.classList.remove("hidden");
+          area.classList.add("hidden");
+          lockBtn.classList.add("hidden");
+          document.getElementById("memberBarSub").textContent = "MEMBER LOUNGE";
+        }
+      }
+
+      document.getElementById("passcodeForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = document.getElementById("passcodeInput").value.trim().toUpperCase();
+        const matched = PASSCODES[raw];
+        if (!matched) {
+          document.getElementById("gateError").textContent = "Passcode not recognized—check your welcome confirmation and try again.";
+          return;
+        }
+        localStorage.setItem("rdi_member_tier", matched);
+        document.getElementById("gateError").textContent = "";
+        e.target.reset();
+        renderLounge();
+      });
+
+      document.getElementById("lockPassBtn").addEventListener("click", () => {
+        localStorage.removeItem("rdi_member_tier");
+        renderLounge();
+      });
+
+      // --- MEMBER SAMPLE GAME 1: WORD FIND ---
+      document.getElementById("playMemberWfBtn").addEventListener("click", () => {
+        const words = ["ARCADE", "JUKEBOX", "MARQUEE", "DRIVEIN", "VINYL", "NEON", "SITCOM", "MATINEE", "CASSETTE", "CLASSIC"];
+        const size = 12;
+        const grid = Array.from({ length: size }, () => Array(size).fill(""));
+        const dirs = [[0, 1], [1, 0], [1, 1]];
+        words.forEach((word) => {
+          let placed = false;
+          for (let t = 0; t < 250 && !placed; t++) {
+            const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+            const r0 = Math.floor(Math.random() * size);
+            const c0 = Math.floor(Math.random() * size);
+            const rE = r0 + dr * (word.length - 1);
+            const cE = c0 + dc * (word.length - 1);
+            if (rE < 0 || rE >= size || cE < 0 || cE >= size) continue;
+            let ok = true;
+            for (let i = 0; i < word.length; i++) {
+              const ch = grid[r0 + dr * i][c0 + dc * i];
+              if (ch !== "" && ch !== word[i]) { ok = false; break; }
+            }
+            if (ok) {
+              for (let i = 0; i < word.length; i++) grid[r0 + dr * i][c0 + dc * i] = word[i];
+              placed = true;
+            }
+          }
+        });
+        const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!grid[r][c]) grid[r][c] = alpha[Math.floor(Math.random() * alpha.length)];
+          }
+        }
+
+        document.getElementById("mgMeta").textContent = "M1 · BACKSTAGE WORD FIND";
+        document.getElementById("mgTitle").textContent = "50 Years of Neon & Drive-In Legends";
+        const body = document.getElementById("mgBody");
+        body.innerHTML = `
+          <p style="margin-top:0;color:var(--text-muted);font-size:0.9rem;">Click the <strong>first</strong> and <strong>last</strong> letter of any word.</p>
+          <div class="wordfind-layout">
+            <div id="mWfGrid" class="wf-grid"></div>
+            <div class="wf-bank">
+              <span class="mono-tag">Words (<span id="mWfCount">0</span>/${words.length})</span>
+              <ul id="mWfList"></ul>
+            </div>
+          </div>
+          <div id="mWfWin" class="fact-unlock-box hidden"></div>
+        `;
+
+        const listEl = body.querySelector("#mWfList");
+        words.forEach((w) => {
+          const li = document.createElement("li");
+          li.textContent = w;
+          li.dataset.word = w;
+          listEl.appendChild(li);
+        });
+
+        const found = new Set();
+        let start = null;
+        const cells = [];
+        const gridEl = body.querySelector("#mWfGrid");
+
+        for (let r = 0; r < size; r++) {
+          cells[r] = [];
+          for (let c = 0; c < size; c++) {
+            const d = document.createElement("div");
+            d.className = "wf-cell";
+            d.textContent = grid[r][c];
+            d.addEventListener("click", () => {
+              if (!start) {
+                start = { r, c };
+                d.classList.add("wf-start");
+                return;
+              }
+              cells[start.r][start.c].classList.remove("wf-start");
+              const dr = r - start.r;
+              const dc = c - start.c;
+              const steps = Math.max(Math.abs(dr), Math.abs(dc));
+              if (!(steps > 0 && (dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc)))) {
+                start = null;
+                return;
+              }
+              const sR = dr === 0 ? 0 : dr / Math.abs(dr);
+              const sC = dc === 0 ? 0 : dc / Math.abs(dc);
+              let wordStr = "";
+              const coords = [];
+              for (let i = 0; i <= steps; i++) {
+                const rr = start.r + sR * i;
+                const cc = start.c + sC * i;
+                wordStr += grid[rr][cc];
+                coords.push([rr, cc]);
+              }
+              const rev = wordStr.split("").reverse().join("");
+              const match = words.find((w) => !found.has(w) && (w === wordStr || w === rev));
+              if (match) {
+                found.add(match);
+                coords.forEach(([rr, cc]) => cells[rr][cc].classList.add("wf-found"));
+                listEl.querySelector(`li[data-word="${match}"]`).classList.add("found");
+                body.querySelector("#mWfCount").textContent = found.size;
+                if (found.size === words.length) {
+                  const winBox = body.querySelector("#mWfWin");
+                  winBox.classList.remove("hidden");
+                  winBox.innerHTML = "<strong>★ BACKSTAGE BOARD CLEARED!</strong> Nice work, member—more exclusive puzzles &amp; crosswords dropping soon!";
+                }
+              }
+              start = null;
+            });
+            gridEl.appendChild(d);
+            cells[r][c] = d;
+          }
+        }
+        openMg();
+      });
+
+      // --- MEMBER SAMPLE GAME 2: VIP SECRET VAULT QUIZ ---
+      document.getElementById("playVipQuizBtn").addEventListener("click", () => {
+        const questions = [
+          {
+            q: "In what year did the 7-inch 45 RPM vinyl record—the heart of classic jukeboxes—first debut?",
+            options: ["1939", "1949", "1959"],
+            answer: 1,
+            fact: "RCA Victor introduced the 45 RPM single in 1949 with a large center hole engineered specifically for automatic jukebox changers."
+          },
+          {
+            q: "Which 1990s sitcom was co-created by Jerry Seinfeld and Larry David as a 'show about nothing'?",
+            options: ["Frasier", "Seinfeld", "NewsRadio"],
+            answer: 1,
+            fact: "Seinfeld debuted in July 1989 and dominated 1990s Thursday nights—falling right inside Retro Dial's 1950–1999 window!"
+          },
+          {
+            q: "How many outdoor drive-in movie theaters operated across the U.S. at their late-1950s peak?",
+            options: ["Around 600", "Over 4,000", "About 12,000"],
+            answer: 1,
+            fact: "More than 4,000 drive-in screens lit up American summer nights in the late 1950s."
+          },
+          {
+            q: "Which 1985 blockbuster featured a secret uncredited cameo by Huey Lewis as a Battle of the Bands judge?",
+            options: ["The Breakfast Club", "Back to the Future", "Ferris Bueller's Day Off"],
+            answer: 1,
+            fact: "Wearing horn-rimmed glasses, Huey interrupted Marty McFly's band playing 'The Power of Love' to say they were 'just too darn loud!'"
+          }
+        ];
+
+        let idx = 0;
+        let score = 0;
+        document.getElementById("mgMeta").textContent = "VIP-1 · SECRET VAULT QUIZ";
+        document.getElementById("mgTitle").textContent = "1984 Midnight Neon Vault Showdown";
+        const body = document.getElementById("mgBody");
+
+        function drawQ() {
+          const q = questions[idx];
+          body.innerHTML = `
+            <p class="mono-tag">Question ${idx + 1} of ${questions.length} · Score: ${score}</p>
+            <h4 style="font-size:1.2rem;margin:0.5rem 0 1rem;">${q.q}</h4>
+            <div class="quiz-options"></div>
+            <div id="vqFact" class="fact-unlock-box hidden"></div>
+          `;
+          const wrap = body.querySelector(".quiz-options");
+          q.options.forEach((opt, i) => {
+            const b = document.createElement("button");
+            b.className = "quiz-opt";
+            b.textContent = opt;
+            b.addEventListener("click", () => {
+              wrap.querySelectorAll(".quiz-opt").forEach((x) => (x.disabled = true));
+              if (i === q.answer) { score++; b.classList.add("correct"); }
+              else { b.classList.add("wrong"); wrap.querySelectorAll(".quiz-opt")[q.answer].classList.add("correct"); }
+              const fb = body.querySelector("#vqFact");
+              fb.classList.remove("hidden");
+              fb.innerHTML = `<strong>✦ VAULT FACT:</strong> ${q.fact}<div style="margin-top:0.8rem;"><button id="vqNext" class="btn btn-gold btn-sm">${idx + 1 < questions.length ? "Next Question →" : "★ Unlock Card #08 Badge"}</button></div>`;
+              body.querySelector("#vqNext").addEventListener("click", () => {
+                idx++;
+                if (idx < questions.length) drawQ();
+                else finishVipQuiz();
+              });
+            });
+            wrap.appendChild(b);
+          });
+        }
+
+        function finishVipQuiz() {
+          const player = localStorage.getItem("rdi_collector_name") || "VIP Legend";
+          const badges = JSON.parse(localStorage.getItem("rdi_earned_badges") || "{}");
+          badges["vip-secret-80s"] = {
+            id: "vip-secret-80s",
+            title: "1984 Midnight Neon Vault Master",
+            series: "Secret Vault Limited",
+            card: "Card #08 of 08",
+            tier: "gold",
+            stat: `Scored ${score}/${questions.length}`,
+            seal: "★ SECRET VAULT ★",
+            fact: "Conquered the VIP Collector's Box 1984 Midnight Neon Vault Showdown.",
+            player,
+            earnedAt: new Date().toLocaleDateString()
+          };
+          localStorage.setItem("rdi_earned_badges", JSON.stringify(badges));
+          body.innerHTML = `
+            <div class="fact-unlock-box">
+              <strong>★ SECRET VAULT COMPLETE (${score}/${questions.length})!</strong><br/>
+              Card #08 of 08 (<em>1984 Midnight Neon Vault Master</em>) is now unlocked in your Collector's Case on the main page!
+              <div style="margin-top:0.9rem;">
+                <a href="index.html#collector-case" class="btn btn-gold btn-sm">🏆 Open My Badge Case →</a>
+              </div>
+            </div>
+          `;
+        }
+
+        drawQ();
+        openMg();
+      });
+
+      function openMg() {
+        document.getElementById("memberGameModal").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+      function closeMg() {
+        document.getElementById("memberGameModal").classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+      document.querySelectorAll("[data-close-mg]").forEach((el) => el.addEventListener("click", closeMg));
+
+      renderLounge();
+    })();
+  </script>
+</body>
+</html>

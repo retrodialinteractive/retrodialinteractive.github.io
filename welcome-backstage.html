@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Welcome Backstage — Retro Dial Interactive</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tilt+Neon&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <header class="channel-bar">
+    <div class="container channel-inner">
+      <a href="index.html" class="brand-lockup">
+        <span class="brand-words">
+          <span class="brand-main">RETRO DIAL</span>
+          <span class="brand-sub">BACKSTAGE PASS</span>
+        </span>
+      </a>
+      <a href="members.html" class="btn btn-neon-red btn-sm">🎟️ Enter Backstage Lounge</a>
+    </div>
+  </header>
+
+  <main style="padding: 4rem 0 5rem;">
+    <div class="container">
+      <div class="marquee-board" style="max-width: 780px;">
+        <div class="marquee-bulbs-top" aria-hidden="true"></div>
+        <div class="marquee-strip">🎟️ BACKSTAGE PASS CONFIRMED · MEMBER ACCESS READY ★</div>
+
+        <h1 class="hero-title" style="font-size: clamp(2.3rem, 5vw, 3.6rem);">
+          You're Officially Backstage!
+        </h1>
+        <p class="hero-sub">
+          Your device has been <strong>automatically unlocked</strong> for the Backstage Lounge! Bookmark <code>members.html</code> and save your backup passcode below in case you sign in from another device.
+        </p>
+
+        <div style="background:#161321; color:#f4efe4; border:2.5px solid #ff2e54; border-radius:10px; padding:1.25rem; margin:1.25rem auto; max-width:600px;">
+          <span class="mono-tag">🔑 YOUR MULTI-DEVICE BACKSTAGE PASSCODE</span>
+          <div style="font-family:var(--font-mono); font-size:1.9rem; font-weight:700; color:#18e6dc; letter-spacing:0.12em; margin:0.35rem 0;">
+            PLATTER-45
+          </div>
+          <a href="members.html" class="btn btn-neon-red btn-sm" style="margin-top:0.4rem;">🎟️ Enter Backstage Lounge Now →</a>
+        </div>
+
+        <div style="background:rgba(26,23,21,0.08); border:2px dashed #8a7f68; border-radius:8px; padding:1.1rem 1.3rem; margin:1.25rem auto; max-width:600px; text-align:left; font-size:0.93rem;">
+          <ul style="margin:0; padding-left:1.2rem; color:#2f2923;">
+            <li><strong>Bookmark:</strong> <code>retrodialinteractive.com/members.html</code> to jump straight to Backstage games anytime.</li>
+            <li><strong>Want Printable Books &amp; Host Kits too?</strong> <a href="https://buy.stripe.com/dRmfZjeny1u3eyW6CIew801" target="_blank" rel="noopener" style="color:#b01734; font-weight:700;">Upgrade to the VIP Collector's Box ($49/yr)</a> anytime!</li>
+            <li><strong>Manage or cancel anytime:</strong> Use the link inside your Stripe receipt email.</li>
+          </ul>
+        </div>
+
+        <div class="marquee-bulbs-bottom" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">RETRO DIAL INTERACTIVE</div>
+      <p class="footer-tag">Classic Games. Real Legends. Neon Nights.</p>
+      <p class="footer-copy">© <span id="wbYear"></span> RetroDialInteractive.com</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("wbYear").textContent = new Date().getFullYear();
+    if (localStorage.getItem("rdi_member_tier") !== "vip") {
+      localStorage.setItem("rdi_member_tier", "backstage");
+    }
+  </script>
+</body>
+</html>
