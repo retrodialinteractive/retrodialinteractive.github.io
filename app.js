@@ -222,7 +222,6 @@
       renderCollectorCase();
     });
 
-    // Site-wide Member Lounge button
     const memberTier = localStorage.getItem("rdi_member_tier");
     const navActionBtn = document.querySelector(".nav-actions a.btn-gold");
     if (navActionBtn && (memberTier === "vip" || memberTier === "backstage")) {
@@ -352,7 +351,14 @@
       card.className = "jukebox-strip";
 
       const isSoon = game.type === "coming-soon";
-      const typeLabel = game.type === "wordfind" ? "WORD FIND" : game.type === "quiz" ? "TRIVIA QUIZ" : "COMING SOON";
+      const typeLabel =
+        game.type === "wordfind"
+          ? "WORD FIND"
+          : game.type === "crossword"
+          ? "CROSSWORD"
+          : game.type === "quiz"
+          ? "TRIVIA QUIZ"
+          : "COMING SOON";
 
       card.innerHTML = `
         <div>
@@ -448,6 +454,8 @@
 
     if (game.type === "wordfind") {
       renderWordFindModal(game, body);
+    } else if (game.type === "crossword") {
+      renderCrosswordModal(game, body);
     } else if (game.type === "quiz") {
       renderQuizModal(game, body);
     }
@@ -564,6 +572,311 @@
       }
       startCell = null;
     }
+  }
+
+  // ---------- CROSSWORD ENGINE ----------
+  function renderCrosswordModal(game, container) {
+    const size = 12;
+    const model = Array.from({ length: size }, (_, r) =>
+      Array.from({ length: size }, (_, c) => ({
+        r,
+        c,
+        letter: null,
+        user: "",
+        num: null,
+        acrossEntry: null,
+        downEntry: null,
+        el: null,
+        input: null
+      }))
+    );
+
+    const entries = game.entries.map((e, idx) => ({ ...e, id: idx, num: 0, cells: [] }));
+
+    entries.forEach((entry) => {
+      const dr = entry.dir === "D" ? 1 : 0;
+      const dc = entry.dir === "A" ? 1 : 0;
+      for (let i = 0; i < entry.answer.length; i++) {
+        const cell = model[entry.row + dr * i][entry.col + dc * i];
+        cell.letter = entry.answer[i].toUpperCase();
+        if (entry.dir === "A") cell.acrossEntry = entry;
+        else cell.downEntry = entry;
+        entry.cells.push(cell);
+      }
+    });
+
+    let clueCounter = 1;
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const startsA = entries.find((e) => e.dir === "A" && e.row === r && e.col === c);
+        const startsD = entries.find((e) => e.dir === "D" && e.row === r && e.col === c);
+        if (startsA || startsD) {
+          model[r][c].num = clueCounter;
+          if (startsA) startsA.num = clueCounter;
+          if (startsD) startsD.num = clueCounter;
+          clueCounter++;
+        }
+      }
+    }
+
+    const acrossList = entries.filter((e) => e.dir === "A").sort((a, b) => a.num - b.num);
+    const downList = entries.filter((e) => e.dir === "D").sort((a, b) => a.num - b.num);
+
+    container.innerHTML = `
+      <p style="margin-top:0;color:var(--text-muted);font-size:0.9rem;">
+        Click any square or clue and type to fill the grid. Tap the same square again to switch Across/Down.
+      </p>
+      <div class="cw-layout">
+        <div>
+          <div id="cwBoard" class="cw-board"></div>
+          <div class="cw-controls">
+            <button id="cwCheckBtn" class="btn btn-neon-teal btn-sm">✓ Check Answers</button>
+            <button id="cwHintBtn" class="btn btn-chrome-outline btn-sm">💡 Reveal Letter</button>
+            <span id="cwStatus" class="saved-msg"></span>
+          </div>
+        </div>
+        <div class="cw-clues-panel">
+          <div>
+            <span class="mono-tag">Across</span>
+            <ul id="cwAcrossList" class="cw-clue-list"></ul>
+          </div>
+          <div>
+            <span class="mono-tag">Down</span>
+            <ul id="cwDownList" class="cw-clue-list"></ul>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const boardEl = container.querySelector("#cwBoard");
+    const acrossEl = container.querySelector("#cwAcrossList");
+    const downEl = container.querySelector("#cwDownList");
+    const statusEl = container.querySelector("#cwStatus");
+
+    let activeEntry = acrossList[0] || downList[0];
+    let activeCell = activeEntry.cells[0];
+    let won = false;
+
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const cell = model[r][c];
+        const div = document.createElement("div");
+        div.className = `cw-cell ${cell.letter ? "cw-open" : ""}`;
+        cell.el = div;
+
+        if (cell.letter) {
+          if (cell.num) {
+            const numSpan = document.createElement("span");
+            numSpan.className = "cw-num";
+            numSpan.textContent = cell.num;
+            div.appendChild(numSpan);
+          }
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.maxLength = 1;
+          inp.setAttribute("aria-label", `Row ${r + 1} Column ${c + 1}`);
+          inp.autocomplete = "off";
+          inp.autocapitalize = "characters";
+          cell.input = inp;
+
+          inp.addEventListener("mousedown", () => {
+            if (activeCell === cell && cell.acrossEntry && cell.downEntry) {
+              activeEntry = activeEntry === cell.acrossEntry ? cell.downEntry : cell.acrossEntry;
+            } else {
+              activeCell = cell;
+              if (activeEntry !== cell.acrossEntry && activeEntry !== cell.downEntry) {
+                activeEntry = cell.acrossEntry || cell.downEntry;
+              }
+            }
+            updateHighlights();
+          });
+
+          inp.addEventListener("focus", () => {
+            activeCell = cell;
+            if (activeEntry !== cell.acrossEntry && activeEntry !== cell.downEntry) {
+              activeEntry = cell.acrossEntry || cell.downEntry;
+            }
+            updateHighlights();
+          });
+
+          inp.addEventListener("input", () => {
+            if (won) return;
+            const ch = inp.value.replace(/[^a-zA-Z]/g, "").slice(-1).toUpperCase();
+            inp.value = ch;
+            cell.user = ch;
+            cell.el.classList.remove("cw-correct", "cw-wrong");
+            statusEl.textContent = "";
+
+            if (ch && activeEntry) {
+              const i = activeEntry.cells.indexOf(cell);
+              if (i >= 0 && i + 1 < activeEntry.cells.length) {
+                const nextCell = activeEntry.cells[i + 1];
+                activeCell = nextCell;
+                nextCell.input.focus();
+              }
+            }
+            checkAutoWin();
+          });
+
+          inp.addEventListener("keydown", (e) => {
+            if (won) return;
+            if (e.key === "Backspace" && !inp.value && activeEntry) {
+              e.preventDefault();
+              const i = activeEntry.cells.indexOf(cell);
+              if (i > 0) {
+                const prev = activeEntry.cells[i - 1];
+                prev.user = "";
+                prev.input.value = "";
+                prev.el.classList.remove("cw-correct", "cw-wrong");
+                activeCell = prev;
+                prev.input.focus();
+              }
+            } else if (e.key === "ArrowRight") moveArrow(r, c, 0, 1);
+            else if (e.key === "ArrowLeft") moveArrow(r, c, 0, -1);
+            else if (e.key === "ArrowDown") moveArrow(r, c, 1, 0);
+            else if (e.key === "ArrowUp") moveArrow(r, c, -1, 0);
+          });
+
+          div.appendChild(inp);
+        }
+        boardEl.appendChild(div);
+      }
+    }
+
+    function moveArrow(r, c, dr, dc) {
+      let nr = r + dr;
+      let nc = c + dc;
+      while (nr >= 0 && nr < size && nc >= 0 && nc < size) {
+        if (model[nr][nc].input) {
+          activeCell = model[nr][nc];
+          if (dr !== 0 && model[nr][nc].downEntry) activeEntry = model[nr][nc].downEntry;
+          else if (dc !== 0 && model[nr][nc].acrossEntry) activeEntry = model[nr][nc].acrossEntry;
+          model[nr][nc].input.focus();
+          return;
+        }
+        nr += dr;
+        nc += dc;
+      }
+    }
+
+    function buildClueList(list, targetEl) {
+      list.forEach((entry) => {
+        const li = document.createElement("li");
+        li.textContent = `${entry.num}. ${entry.clue}`;
+        li.dataset.entryId = entry.id;
+        li.addEventListener("click", () => {
+          activeEntry = entry;
+          const firstEmpty = entry.cells.find((c) => !c.user) || entry.cells[0];
+          activeCell = firstEmpty;
+          firstEmpty.input.focus();
+          updateHighlights();
+        });
+        targetEl.appendChild(li);
+      });
+    }
+
+    buildClueList(acrossList, acrossEl);
+    buildClueList(downList, downEl);
+
+    function updateHighlights() {
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const cell = model[r][c];
+          if (!cell.el) continue;
+          cell.el.classList.remove("cw-word-hi", "cw-active");
+        }
+      }
+      if (activeEntry) {
+        activeEntry.cells.forEach((cell) => cell.el.classList.add("cw-word-hi"));
+      }
+      if (activeCell) {
+        activeCell.el.classList.add("cw-active");
+      }
+      container.querySelectorAll(".cw-clue-list li").forEach((li) => {
+        li.classList.toggle("active-clue", activeEntry && Number(li.dataset.entryId) === activeEntry.id);
+      });
+    }
+
+    function checkAutoWin() {
+      let allFilled = true;
+      let allCorrect = true;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const cell = model[r][c];
+          if (cell.letter) {
+            if (!cell.user) allFilled = false;
+            if (cell.user !== cell.letter) allCorrect = false;
+          }
+        }
+      }
+      if (allFilled && allCorrect && !won) {
+        won = true;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const cell = model[r][c];
+            if (cell.letter) {
+              cell.el.classList.remove("cw-wrong", "cw-active", "cw-word-hi");
+              cell.el.classList.add("cw-correct");
+              cell.input.disabled = true;
+            }
+          }
+        }
+        statusEl.textContent = "★ CROSSWORD COMPLETE!";
+        const badgeData = awardBadge({
+          id: game.id,
+          title: game.title,
+          series: game.badgeSeries,
+          card: game.badgeCard,
+          tier: game.badgeTier,
+          stat: `${entries.length}/${entries.length} Clues Solved`,
+          seal: "★ HEADLINER ★",
+          fact: game.fact || "Crossword master!"
+        });
+        setTimeout(() => {
+          closeModal("gameModal");
+          openBadgeModal(badgeData);
+        }, 450);
+      }
+    }
+
+    container.querySelector("#cwCheckBtn").addEventListener("click", () => {
+      if (won) return;
+      let mistakes = 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const cell = model[r][c];
+          if (cell.letter && cell.user) {
+            if (cell.user === cell.letter) {
+              cell.el.classList.remove("cw-wrong");
+              cell.el.classList.add("cw-correct");
+            } else {
+              cell.el.classList.remove("cw-correct");
+              cell.el.classList.add("cw-wrong");
+              mistakes++;
+            }
+          }
+        }
+      }
+      statusEl.textContent = mistakes ? `${mistakes} letter(s) need another look.` : "All filled letters look good so far!";
+      checkAutoWin();
+    });
+
+    container.querySelector("#cwHintBtn").addEventListener("click", () => {
+      if (won) return;
+      let target = activeCell && activeCell.letter && activeCell.user !== activeCell.letter ? activeCell : null;
+      if (!target && activeEntry) {
+        target = activeEntry.cells.find((c) => c.user !== c.letter) || null;
+      }
+      if (!target) return;
+      target.user = target.letter;
+      target.input.value = target.letter;
+      target.el.classList.remove("cw-wrong");
+      target.el.classList.add("cw-correct");
+      checkAutoWin();
+    });
+
+    updateHighlights();
+    setTimeout(() => activeCell.input && activeCell.input.focus(), 60);
   }
 
   // ---------- TRIVIA QUIZ ENGINE ----------
@@ -880,7 +1193,7 @@
         <div>
           <span class="slot-series" style="color:var(--neon-teal);">🎁 FREE COLLECTOR PDF SETS</span>
           <h3 class="slot-title">${completedSets} of ${totalSets} Sets Complete</h3>
-          <p class="slot-meta">Beat all games in any themed set to unlock its free Behind-the-Scenes PDF guide.</p>
+          <p class="slot-meta">Beat all 3 games (Word Find, Crossword &amp; Quiz) in a set to unlock its free PDF guide.</p>
         </div>
         <a href="rewards.html" class="btn btn-neon-teal btn-sm">🎁 Open Free Gifts Page →</a>
       </article>

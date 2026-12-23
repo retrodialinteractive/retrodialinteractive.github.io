@@ -6,35 +6,35 @@ const STRIPE_CONFIG = {
   vipWithBumps: "https://buy.stripe.com/dRmfZjeny1u3eyW6CIew801"
 };
 
-// 2. THEMED COLLECTOR SETS (COMPLETE ALL GAMES IN A SET TO UNLOCK ITS FREE PDF GIFT)
+// 2. THEMED COLLECTOR SETS (1 WORD FIND + 1 CROSSWORD + 1 TRIVIA QUIZ = FREE PDF GIFT!)
 const THEMED_SETS = [
   {
     id: "huey-lewis",
     title: "The Heart of Rock & Roll: Huey Lewis & The News",
-    subtitle: "Classic Music · Complete both Huey Lewis games to unlock your free 10 Wildest Rock Secrets Highlights PDF!",
-    requiredGameIds: ["huey-wordfind", "huey-quiz"],
+    subtitle: "Classic Music · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Rock Secrets Highlights PDF!",
+    requiredGameIds: ["huey-wordfind", "huey-crossword", "huey-quiz"],
     giftTitle: "Huey Lewis & The News: 10 Wildest Rock Secrets (Free Highlights PDF)",
     giftFile: "guides/huey-lewis-highlights.pdf"
   },
   {
     id: "mayberry",
     title: "The Mayberry Collection",
-    subtitle: "The Andy Griffith Show · Complete both Mayberry games to unlock your free Collector's Guide PDF!",
-    requiredGameIds: ["mayberry-wordfind", "mayberry-quiz"],
+    subtitle: "The Andy Griffith Show · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free Collector's Guide PDF!",
+    requiredGameIds: ["mayberry-wordfind", "mayberry-crossword", "mayberry-quiz"],
     giftTitle: "The Ultimate Mayberry Compendium (PDF)",
     giftFile: "guides/mayberry-compendium.pdf"
   },
   {
     id: "lucy-desilu",
     title: "The I Love Lucy & Desilu Collection",
-    subtitle: "1951–1974 Studio Legends · Complete both Lucy & Desilu games to unlock your free 10 Wildest Secrets Highlights PDF!",
-    requiredGameIds: ["lucy-wordfind", "lucy-quiz"],
+    subtitle: "1951–1974 Studio Legends · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["lucy-wordfind", "lucy-crossword", "lucy-quiz"],
     giftTitle: "I Love Lucy & Desilu: 10 Wildest Secrets (Free Highlights PDF)",
     giftFile: "guides/lucy-highlights.pdf"
   }
 ];
 
-// 3. ADD NEW WORD FINDS, QUIZZES & FUTURE GAMES HERE
+// 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
   {
     id: "huey-wordfind",
@@ -46,7 +46,7 @@ const JUKEBOX_GAMES = [
     title: "Huey Lewis & The News Word Find",
     blurb: "Track down 10 iconic band members, albums, and studio secrets from Marin County to stadium arenas.",
     badgeSeries: "Jukebox 45 RPM Gold",
-    badgeCard: "Card #01 of 02",
+    badgeCard: "Card #01 of 03",
     badgeTier: "gold",
     words: ["HUEY", "SPORTS", "FORE", "CLOVER", "LINNDRUM", "EXODISCO", "GIBSON", "COLLA", "HAYES", "HOPPER"],
     factDrops: [
@@ -55,16 +55,42 @@ const JUKEBOX_GAMES = [
     ]
   },
   {
-    id: "huey-quiz",
+    id: "huey-crossword",
     code: "G2",
+    setId: "huey-lewis",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Huey Lewis & The News Crossword",
+    blurb: "Ten intersecting clues from Chrysalis Records to Cleveland's Agora Ballroom—100% fresh words not found in G1!",
+    badgeSeries: "Jukebox 45 RPM Gold",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Every word in this crossword comes straight from the Huey Lewis Anthology—from super-producer Mutt Lange to 49ers legend Ronnie Lott!",
+    entries: [
+      { dir: "A", row: 1, col: 2, answer: "CHRYSALIS", clue: "Record label that panicked 24 hours before sleeves went to press" },
+      { dir: "D", row: 0, col: 7, answer: "MARIN", clue: "California county where Monday night jams at Uncle Charlie's began" },
+      { dir: "A", row: 4, col: 4, answer: "PRINCE", clue: "Superstar whose solo line Huey sang last-minute on 'We Are the World'" },
+      { dir: "D", row: 4, col: 4, answer: "POWER", clue: "'The ___ of Love': first Billboard Hot 100 No. 1 hit" },
+      { dir: "A", row: 6, col: 4, answer: "WEATHER", clue: "2020 final studio album mixed on Huey's last 3 days of hearing" },
+      { dir: "D", row: 6, col: 6, answer: "AGORA", clue: "Cleveland's legendary ___ Ballroom that inspired 'The Heart of Rock & Roll'" },
+      { dir: "A", row: 8, col: 2, answer: "MARIO", clue: "Bassist ___ Cipollina, who played 16 years with The News" },
+      { dir: "D", row: 8, col: 2, answer: "MUTT", clue: "Producer '___' Lange who wrote 'Do You Believe in Love'" },
+      { dir: "A", row: 10, col: 5, answer: "MADDEN", clue: "NFL broadcaster John ___ who called out the 49ers on CBS" },
+      { dir: "A", row: 11, col: 0, answer: "LOTT", clue: "49ers legend Ronnie ___ who sang backup on 'Hip to Be Square'" }
+    ]
+  },
+  {
+    id: "huey-quiz",
+    code: "G3",
     setId: "huey-lewis",
     type: "quiz",
     category: "Classic Music",
     era: "1980s",
     title: "The Heart of Rock & Roll Trivia Quiz",
-    blurb: "Six true stories from hiding Sports tapes under a bed to Back to the Future and the 49ers choir. Beat G1 & G2 for your free Highlights PDF!",
+    blurb: "Six true stories from hiding Sports tapes under a bed to Back to the Future and the 49ers choir. Beat G1, G2 & G3 for your free PDF!",
     badgeSeries: "Jukebox 45 RPM Gold",
-    badgeCard: "Card #02 of 02",
+    badgeCard: "Card #03 of 03",
     badgeTier: "gold",
     questions: [
       {
@@ -139,7 +165,7 @@ const JUKEBOX_GAMES = [
     title: "I Love Lucy & Desilu Word Find",
     blurb: "Hunt down 10 iconic Lucy & Desilu names, studios, and landmarks—unlocking real 1950s studio secrets as you play.",
     badgeSeries: "Desilu Studio Classics",
-    badgeCard: "Card #01 of 02",
+    badgeCard: "Card #01 of 03",
     badgeTier: "gold",
     words: ["LUCY", "RICKY", "FRED", "ETHEL", "DESILU", "MERTZ", "PEPITO", "TROPICANA", "WESTPORT", "RICARDO"],
     factDrops: [
@@ -148,16 +174,43 @@ const JUKEBOX_GAMES = [
     ]
   },
   {
-    id: "lucy-quiz",
+    id: "lucy-crossword",
     code: "F2",
+    setId: "lucy-desilu",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1950s",
+    title: "I Love Lucy & Desilu Crossword",
+    blurb: "Eleven intersecting clues from RKO Studios to the chocolate factory—100% different words from F1!",
+    badgeSeries: "Desilu Studio Classics",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "In 1957, Desilu bought the exact RKO Studios lot that had fired Lucille Ball when she was a $50-a-week contract player in the 1930s!",
+    entries: [
+      { dir: "A", row: 1, col: 2, answer: "STARTREK", clue: "1966 sci-fi series Lucille Ball greenlit over her board's advice (2 words)" },
+      { dir: "D", row: 1, col: 4, answer: "ARNAZ", clue: "Desi ___, who traded a pay cut for 35mm film ownership" },
+      { dir: "D", row: 1, col: 7, answer: "RKO", clue: "Studio bought by Desilu in 1957 that once fired young Lucille Ball" },
+      { dir: "A", row: 3, col: 6, answer: "GORDON", clue: "Gale ___, first choice for Fred and co-star on The Lucy Show" },
+      { dir: "D", row: 1, col: 11, answer: "VANCE", clue: "Vivian ___, Broadway star who played Ethel Mertz" },
+      { dir: "A", row: 4, col: 1, answer: "CUBA", clue: "Homeland of bandleader Desi Arnaz" },
+      { dir: "D", row: 4, col: 1, answer: "CANDY", clue: "Type of conveyor-belt factory in 'Job Switching'" },
+      { dir: "A", row: 7, col: 1, answer: "DEDE", clue: "Lucille Ball's mother ___ whose laugh is heard in the audience" },
+      { dir: "A", row: 5, col: 7, answer: "GRAPE", clue: "Fruit in the Italian vat where Lucy nearly drowned" },
+      { dir: "D", row: 5, col: 9, answer: "APPLE", clue: "___ pectin: what actually filled the Vitameatavegamin bottle" },
+      { dir: "A", row: 8, col: 6, answer: "BALL", clue: "First woman to run a major Hollywood studio: Lucille ___" }
+    ]
+  },
+  {
+    id: "lucy-quiz",
+    code: "F3",
     setId: "lucy-desilu",
     type: "quiz",
     category: "Classic TV",
     era: "1950s",
     title: "I Love Lucy & Desilu Trivia Quiz",
-    blurb: "Six true behind-the-scenes questions from the Ricardos' apartment to Lucille Ball running Desilu Studios. Finish F1 & F2 to unlock your free Highlights PDF!",
+    blurb: "Six true behind-the-scenes questions from the Ricardos' apartment to Lucille Ball running Desilu Studios. Finish F1, F2 & F3 for your free PDF!",
     badgeSeries: "Desilu Studio Classics",
-    badgeCard: "Card #02 of 02",
+    badgeCard: "Card #03 of 03",
     badgeTier: "gold",
     questions: [
       {
@@ -232,7 +285,7 @@ const JUKEBOX_GAMES = [
     title: "Mayberry Legends Word Find",
     blurb: "Find 10 beloved Andy Griffith Show characters and hometown icons—unlocking real Mayberry secrets along the way.",
     badgeSeries: "Mayberry Collector Series",
-    badgeCard: "Card #01 of 02",
+    badgeCard: "Card #01 of 03",
     badgeTier: "gold",
     words: ["ANDY", "BARNEY", "AUNTBEE", "OPIE", "FLOYD", "GOMER", "GOOBER", "OTIS", "MAYBERRY", "MOUNTAIRY"],
     factDrops: [
@@ -241,16 +294,42 @@ const JUKEBOX_GAMES = [
     ]
   },
   {
-    id: "mayberry-quiz",
+    id: "mayberry-crossword",
     code: "E2",
+    setId: "mayberry",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1960s",
+    title: "Mayberry Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting Mayberry clues from Snappy Lunch to Ford squad cars—100% different words from E1!",
+    badgeSeries: "Mayberry Collector Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Ford delivered brand-new patrol cars free every season—and prop masters moved the same JL-327 license plate onto each one!",
+    entries: [
+      { dir: "A", row: 1, col: 1, answer: "PICKLES", clue: "Aunt Bee's kerosene-tasting fair entry secretly swapped by Andy & Barney" },
+      { dir: "D", row: 1, col: 1, answer: "PILOT", clue: "Mount ___: fictional town named after real Pilot Mountain, NC" },
+      { dir: "D", row: 0, col: 3, answer: "MCNEAR", clue: "Howard ___, beloved actor who played Floyd after his stroke" },
+      { dir: "D", row: 1, col: 7, answer: "SNAPPY", clue: "___ Lunch: real Mount Airy hot dog spot mentioned in Season 1" },
+      { dir: "A", row: 6, col: 5, answer: "TAYLOR", clue: "Last name of Mayberry's wise sheriff" },
+      { dir: "D", row: 6, col: 10, answer: "RFD", clue: "Mayberry ___: 1968–1971 continuation starring Ken Berry" },
+      { dir: "A", row: 8, col: 7, answer: "FORD", clue: "Automaker that supplied free Mayberry squad cars every fall" },
+      { dir: "D", row: 8, col: 7, answer: "FIFE", clue: "Last name of Don Knotts's single-bullet deputy" },
+      { dir: "A", row: 11, col: 4, answer: "HELEN", clue: "Schoolteacher Miss Crump's first name" },
+      { dir: "D", row: 7, col: 4, answer: "LUNCH", clue: "Snappy ___: opened in 1923 at 125 N. Main St." }
+    ]
+  },
+  {
+    id: "mayberry-quiz",
+    code: "E3",
     setId: "mayberry",
     type: "quiz",
     category: "Classic TV",
     era: "1960s",
     title: "The Ultimate Mayberry Trivia Quiz",
-    blurb: "Six behind-the-scenes questions straight from Mayberry history. Clear both E1 & E2 to unlock your free PDF gift!",
+    blurb: "Six behind-the-scenes questions straight from Mayberry history. Clear E1, E2 & E3 to unlock your free PDF gift!",
     badgeSeries: "Mayberry Collector Series",
-    badgeCard: "Card #02 of 02",
+    badgeCard: "Card #03 of 03",
     badgeTier: "gold",
     questions: [
       {
@@ -474,7 +553,7 @@ const STORY_ARTICLES = [
       "In 1980, Huey Lewis and the News had to change their name from 'Huey Lewis and the American Express' with just 24 hours left before record sleeves went to print—and then spent their first arena tour getting booed by 15,000 Doobie Brothers fans every night.",
       "By 1983, when Chrysalis Records was being sold during the recording of Sports, Huey physically carried the master tapes home and hid them under his bed so the label couldn't seize or shelve the album—bringing engineer Bob Clearmountain one tape at a time.",
       "Even after finishing Sports with live drums, Huey stopped the tour bus stereo mid-listen and marched back into the studio to re-cut four tracks with a LinnDrum machine, bumping 'I Want a New Drug' up by just two beats per minute from 105 to 107 BPM.",
-      "Clear both Huey Lewis games (Slots G1 & G2) in the Chrome Jukebox to unlock your free 10 Wildest Rock Secrets Highlights PDF—or join Backstage/VIP for the complete uncut 13-page Anthology!"
+      "Clear all three Huey Lewis games (Slots G1, G2 & G3) in the Chrome Jukebox to unlock your free 10 Wildest Rock Secrets Highlights PDF—or join Backstage/VIP for the complete uncut 13-page Anthology!"
     ]
   },
   {
@@ -488,7 +567,7 @@ const STORY_ARTICLES = [
       "When I Love Lucy launched in 1951, roughly 80% of television aired live from New York, leaving West Coast viewers with blurry 16mm kinescopes filmed off a TV monitor. Lucille Ball and Desi Arnaz insisted on shooting in Los Angeles on crisp 35mm film—adding $10,000 per episode to the budget.",
       "When CBS and sponsor Philip Morris balked at the price, Arnaz offered to cut their joint weekly salary by $1,000 across the first 39 episodes in exchange for 100% ownership of the film negatives. Five years later, CBS paid Desilu $4.3 million to buy back syndication rights to the exact reruns executives once called 'yesterday's newspapers.'",
       "Desilu went on to buy RKO Studios' lots—the very studio that had fired Ball as a $50-a-week contract player in the 1930s—and in 1966 studio president Lucille Ball overruled her own board to greenlight Star Trek and Mission: Impossible.",
-      "Complete both Lucy & Desilu games (Slots F1 & F2) in the Chrome Jukebox to unlock your free Highlights PDF—or join Backstage/VIP for the full uncut 9-page Archival Dossier!"
+      "Complete all three Lucy & Desilu games (Slots F1, F2 & F3) in the Chrome Jukebox to unlock your free Highlights PDF—or join Backstage/VIP for the full uncut 9-page Archival Dossier!"
     ]
   },
   {
@@ -502,7 +581,7 @@ const STORY_ARTICLES = [
       "When The Andy Griffith Show debuted as a February 1960 backdoor pilot on The Danny Thomas Show, Aunt Bee didn't exist yet and Don Knotts wasn't even in the cast. Knotts watched the broadcast from home, called his old No Time for Sergeants buddy Andy Griffith, and pitched the idea of a nervous high-strung deputy.",
       "Soon after, Barney's single .38-caliber bullet started as a safety gag after he kept firing into the courthouse floor and his own holster. Real police officers loved the joke so much they regularly handed Don Knotts loose bullets in person!",
       "Meanwhile, Ford delivered brand-new patrol cars free every season—and prop masters transferred the same JL-327 North Carolina license plate onto each one.",
-      "Want the entire Ultimate Mayberry Compendium PDF free? Complete both Mayberry games (Slots E1 & E2) in the Chrome Jukebox to unlock your free copy!"
+      "Want the entire Ultimate Mayberry Compendium PDF free? Complete all three Mayberry games (Slots E1, E2 & E3) in the Chrome Jukebox to unlock your free copy!"
     ]
   },
   {
