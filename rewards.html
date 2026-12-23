@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Collector Gifts &amp; Sets — Retro Dial Interactive</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tilt+Neon&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <header class="channel-bar">
+    <div class="container channel-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Retro Dial Interactive Home">
+        <span class="brand-words">
+          <span class="brand-main">RETRO DIAL</span>
+          <span class="brand-sub">FREE GIFT CLAIMS</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html#jukebox">Jukebox Games</a>
+        <a href="index.html#scramble">Memory Scramble <span class="nav-pill">FREE</span></a>
+        <a href="index.html#stories">Story Vault</a>
+        <a href="index.html#collector-case">My Badge Case</a>
+        <a href="rewards.html" style="color:#fff;">🎁 Free Gifts</a>
+        <a href="index.html#box-office">Box Office</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a id="rewardsNavCta" href="index.html#box-office" class="btn btn-gold btn-sm">★ Unlock All-Access</a>
+        <button id="rewardsMobileBtn" class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 3.5rem 0 5rem;">
+    <div class="container">
+      <div class="marquee-board" style="margin-bottom: 2.75rem;">
+        <div class="marquee-bulbs-top" aria-hidden="true"></div>
+        <div class="marquee-strip">🎁 FREE COLLECTOR REWARDS · RETRODIALINTERACTIVE.COM 🎁</div>
+        <h1 class="hero-title" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">Complete a Set. Claim Your Free Guide.</h1>
+        <p class="hero-sub">
+          Beat every game inside any themed set below to unlock its matching behind-the-scenes Collector's PDF—100% free. Click any game button below to jump straight into play!
+        </p>
+        <div class="hero-ctas">
+          <a href="index.html#jukebox" class="btn btn-neon-red">▶ Back to Jukebox Games</a>
+          <a href="index.html#collector-case" class="btn btn-neon-teal">🏆 Open My Badge Case</a>
+        </div>
+        <div class="marquee-bulbs-bottom" aria-hidden="true"></div>
+      </div>
+
+      <div id="rewardsSetsGrid" style="display:grid; gap:1.5rem;"></div>
+    </div>
+  </main>
+
+  <!-- EMAIL-TO-UNLOCK GIFT MODAL -->
+  <div id="giftUnlockModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-gift="true"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close-gift="true" aria-label="Close">✕</button>
+      <span class="mono-tag">🎁 COLLECTOR SET COMPLETE · FREE REWARD</span>
+      <h3 id="giftModalTitle" style="font-family:var(--font-marquee);font-size:2.1rem;margin:0.25rem 0 0.5rem;"></h3>
+      <p id="giftModalDesc" style="margin:0 0 1.1rem;color:var(--text-muted);"></p>
+
+      <form id="giftEmailForm" style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-bottom:0.85rem;">
+        <input id="giftEmailInput" type="email" required placeholder="Enter your email to unlock your PDF..." style="flex:1 1 230px;padding:0.8rem 1rem;border-radius:6px;border:1.5px solid var(--gold);background:#0a0910;color:#fff;" />
+        <button type="submit" class="btn btn-gold">🔓 Unlock Free PDF</button>
+      </form>
+
+      <p id="giftFormMsg" class="saved-msg" aria-live="polite"></p>
+
+      <div id="giftDownloadReady" class="hidden" style="background:var(--marquee-ivory);color:var(--ink-dark);padding:1.15rem;border-radius:8px;border:2.5px solid var(--neon-teal);margin-top:0.85rem;">
+        <strong style="display:block;font-size:1rem;margin-bottom:0.45rem;">★ Your Collector's Guide Is Ready!</strong>
+        <a id="giftDownloadLink" href="#" target="_blank" rel="noopener" download class="btn btn-neon-red">⬇ Download Your Free PDF Guide</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">RETRO DIAL INTERACTIVE</div>
+        <p class="footer-tag">Classic Games. Real Legends. Neon Nights.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#jukebox">Jukebox Games</a>
+        <a href="index.html#scramble">Memory Scramble</a>
+        <a href="index.html#stories">Story Vault</a>
+        <a href="members.html">Member Login</a>
+      </div>
+      <p class="footer-copy">© <span id="rYear"></span> RetroDialInteractive.com</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    (() => {
+      const GOOGLE_SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbzKd-vCh79BZiqMVGaKKgd3O5sXablljgA96IL3yf3kgKlwaVH4T5Mtb3QrqK1hh9_t/exec";
+
+      document.getElementById("rYear").textContent = new Date().getFullYear();
+      document.getElementById("rewardsMobileBtn").addEventListener("click", () => {
+        document.querySelector(".main-nav").classList.toggle("open");
+      });
+
+      const memberTier = localStorage.getItem("rdi_member_tier");
+      const navCta = document.getElementById("rewardsNavCta");
+      if (navCta && (memberTier === "vip" || memberTier === "backstage")) {
+        navCta.href = "members.html";
+        navCta.textContent = memberTier === "vip" ? "★ VIP Lounge" : "🎟️ Backstage Lounge";
+      }
+
+      const earnedBadges = JSON.parse(localStorage.getItem("rdi_earned_badges") || "{}");
+      const unlockedGifts = JSON.parse(localStorage.getItem("rdi_unlocked_gifts") || "{}");
+
+      function renderRewards() {
+        const grid = document.getElementById("rewardsSetsGrid");
+        grid.innerHTML = "";
+
+        THEMED_SETS.forEach((setObj) => {
+          const doneCount = setObj.requiredGameIds.filter((id) => Boolean(earnedBadges[id])).length;
+          const totalCount = setObj.requiredGameIds.length;
+          const complete = doneCount === totalCount;
+
+          const pillsHtml = setObj.requiredGameIds
+            .map((gid) => {
+              const g = JUKEBOX_GAMES.find((x) => x.id === gid);
+              const label = g ? `${g.code}: ${g.title}` : gid;
+              const done = Boolean(earnedBadges[gid]);
+              return `<a href="index.html?play=${encodeURIComponent(gid)}#jukebox" class="filter-btn ${done ? "active" : ""}" style="text-decoration:none;${done ? "border-color:var(--neon-teal);background:rgba(24,230,220,0.16);" : ""}">${done ? "✓ Completed:" : "▶ Play:"} ${label}</a>`;
+            })
+            .join("");
+
+          const card = document.createElement("article");
+          card.style.cssText = `background:linear-gradient(135deg,#1d1429,#111822);border:3px solid ${complete ? "var(--gold)" : "var(--neon-teal)"};border-radius:14px;padding:1.5rem;box-shadow:0 0 24px ${complete ? "rgba(255,179,44,0.28)" : "rgba(24,230,220,0.16)"};`;
+
+          card.innerHTML = `
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+              <div>
+                <span class="mono-tag">${complete ? "★ SET COMPLETE · READY TO CLAIM!" : `🎁 SET PROGRESS: ${doneCount} OF ${totalCount} COMPLETE`}</span>
+                <h2 style="font-family:var(--font-marquee);font-size:2rem;margin:0.2rem 0;letter-spacing:0.03em;">${setObj.title}</h2>
+                <p style="margin:0;color:var(--text-muted);">${setObj.subtitle}</p>
+              </div>
+              <div>
+                ${
+                  complete
+                    ? `<button type="button" class="btn btn-gold open-gift-btn" data-set-id="${setObj.id}">🎁 Claim Free PDF Gift</button>`
+                    : `<span class="mono-tag" style="border:1.5px solid var(--gold);padding:0.5rem 0.85rem;border-radius:6px;">Reward: ${setObj.giftTitle}</span>`
+                }
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.1rem;">${pillsHtml}</div>
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll(".open-gift-btn").forEach((b) => {
+          b.addEventListener("click", () => openGiftModal(b.dataset.setId));
+        });
+      }
+
+      function openGiftModal(setId) {
+        const setObj = THEMED_SETS.find((s) => s.id === setId);
+        if (!setObj) return;
+
+        document.getElementById("giftModalTitle").textContent = `Claim: ${setObj.giftTitle}`;
+        document.getElementById("giftModalDesc").textContent =
+          `You conquered ${setObj.title}! Enter your email below to immediately unlock your free downloadable Collector's PDF (and get Friday Midnight Broadcast updates).`;
+
+        const form = document.getElementById("giftEmailForm");
+        const msgEl = document.getElementById("giftFormMsg");
+        const readyBox = document.getElementById("giftDownloadReady");
+        const dlLink = document.getElementById("giftDownloadLink");
+
+        dlLink.href = setObj.giftFile;
+        msgEl.textContent = "";
+
+        if (unlockedGifts[setObj.id]) {
+          form.classList.add("hidden");
+          readyBox.classList.remove("hidden");
+        } else {
+          form.classList.remove("hidden");
+          readyBox.classList.add("hidden");
+        }
+
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          const email = document.getElementById("giftEmailInput").value.trim();
+          if (!email) return;
+
+          const btn = form.querySelector("button[type='submit']");
+          btn.disabled = true;
+          btn.textContent = "🔓 Unlocking...";
+          msgEl.textContent = "";
+
+          try {
+            const res = await fetch(GOOGLE_SCRIPT_URL, {
+              method: "POST",
+              body: new URLSearchParams({ email })
+            });
+            if (res.ok) {
+              unlockedGifts[setObj.id] = true;
+              localStorage.setItem("rdi_unlocked_gifts", JSON.stringify(unlockedGifts));
+              form.classList.add("hidden");
+              readyBox.classList.remove("hidden");
+              msgEl.textContent = `Unlocked for ${email}! Click below to download your PDF.`;
+            } else {
+              msgEl.textContent = "Signal static—please try again in a moment!";
+            }
+          } catch {
+            msgEl.textContent = "Signal static—please check your connection and try again.";
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "🔓 Unlock Free PDF";
+          }
+        };
+
+        document.getElementById("giftUnlockModal").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      document.querySelectorAll("[data-close-gift]").forEach((el) => {
+        el.addEventListener("click", () => {
+          document.getElementById("giftUnlockModal").classList.add("hidden");
+          document.body.style.overflow = "";
+        });
+      });
+
+      renderRewards();
+    })();
+  </script>
+</body>
+</html>

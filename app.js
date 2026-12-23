@@ -222,7 +222,18 @@
       renderCollectorCase();
     });
 
-    // Site-wide Member Lounge button + Footer Member Login link
+    // Add "Free Gifts" link to Top Nav & Footer
+    const mainNav = document.querySelector(".main-nav");
+    if (mainNav && !mainNav.querySelector('a[href="rewards.html"]')) {
+      const gLink = document.createElement("a");
+      gLink.href = "rewards.html";
+      gLink.textContent = "🎁 Free Gifts";
+      const boxLink = mainNav.querySelector('a[href="#box-office"]');
+      if (boxLink) mainNav.insertBefore(gLink, boxLink);
+      else mainNav.appendChild(gLink);
+    }
+
+    // Site-wide Member Lounge button + Footer links
     const memberTier = localStorage.getItem("rdi_member_tier");
     const navActionBtn = document.querySelector(".nav-actions a.btn-gold");
     if (navActionBtn && (memberTier === "vip" || memberTier === "backstage")) {
@@ -230,24 +241,24 @@
       navActionBtn.textContent = memberTier === "vip" ? "★ VIP Lounge" : "🎟️ Backstage Lounge";
     }
     const footerLinks = document.querySelector(".footer-links");
-    if (footerLinks && !footerLinks.querySelector('a[href="members.html"]')) {
-      const mLink = document.createElement("a");
-      mLink.href = "members.html";
-      mLink.textContent = "Member Login";
-      footerLinks.appendChild(mLink);
+    if (footerLinks) {
+      if (!footerLinks.querySelector('a[href="rewards.html"]')) {
+        const rgLink = document.createElement("a");
+        rgLink.href = "rewards.html";
+        rgLink.textContent = "Free Gifts";
+        footerLinks.appendChild(rgLink);
+      }
+      if (!footerLinks.querySelector('a[href="members.html"]')) {
+        const mLink = document.createElement("a");
+        mLink.href = "members.html";
+        mLink.textContent = "Member Login";
+        footerLinks.appendChild(mLink);
+      }
     }
   }
 
-  // ---------- THEMED SETS & EMAIL-TO-UNLOCK GIFT SYSTEM ----------
+  // ---------- THEMED SETS LINK BAR (KEEPS JUKEBOX TABS UNCLUTTERED!) ----------
   function ensureSetContainersAndModal() {
-    if (!document.getElementById("jukeboxSetsBar")) {
-      const jukeboxCab = document.querySelector(".jukebox-cabinet");
-      const bar = document.createElement("div");
-      bar.id = "jukeboxSetsBar";
-      bar.style.marginBottom = "1.25rem";
-      jukeboxCab.parentNode.insertBefore(bar, jukeboxCab);
-    }
-
     if (!document.getElementById("collectorSetsBar")) {
       const colGrid = document.getElementById("collectorGrid");
       const bar = document.createElement("div");
@@ -299,52 +310,17 @@
     if (typeof THEMED_SETS === "undefined" || !THEMED_SETS.length) return;
     ensureSetContainersAndModal();
 
-    const buildBannerHtml = (setObj) => {
-      const doneCount = setObj.requiredGameIds.filter((id) => Boolean(earnedBadges[id])).length;
-      const totalCount = setObj.requiredGameIds.length;
-      const complete = doneCount === totalCount;
-
-      const pillsHtml = setObj.requiredGameIds
-        .map((gid) => {
-          const g = JUKEBOX_GAMES.find((x) => x.id === gid);
-          const label = g ? `${g.code}: ${g.title}` : gid;
-          const done = Boolean(earnedBadges[gid]);
-          return `<button type="button" class="filter-btn ${done ? "active" : ""} set-jump-game-btn" data-game-id="${gid}" style="${done ? "border-color:var(--neon-teal);background:rgba(24,230,220,0.16);" : ""}">${done ? "✓" : "▶"} ${label}</button>`;
-        })
-        .join("");
-
-      return `
-        <div style="background:linear-gradient(135deg,#1d1429,#111822);border:2.5px solid ${complete ? "var(--gold)" : "var(--neon-teal)"};border-radius:12px;padding:1.15rem 1.35rem;box-shadow:0 0 24px ${complete ? "rgba(255,179,44,0.28)" : "rgba(24,230,220,0.16)"};">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.85rem;">
-            <div>
-              <span class="mono-tag">${complete ? "★ SET COMPLETE · GIFT UNLOCKED!" : `🎁 SET PROGRESS: ${doneCount} OF ${totalCount} COMPLETE`}</span>
-              <h3 style="font-family:var(--font-marquee);font-size:1.75rem;margin:0.15rem 0;letter-spacing:0.03em;">${setObj.title}</h3>
-              <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">${setObj.subtitle}</p>
-            </div>
-            <div>
-              ${
-                complete
-                  ? `<button type="button" class="btn btn-gold open-gift-btn" data-set-id="${setObj.id}">🎁 Claim Free PDF Guide</button>`
-                  : `<span class="mono-tag" style="border:1px solid var(--gold);padding:0.4rem 0.75rem;border-radius:6px;">Reward: ${setObj.giftTitle}</span>`
-              }
-            </div>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.85rem;">${pillsHtml}</div>
+    const completedCount = THEMED_SETS.filter((s) => isSetComplete(s)).length;
+    const bar = document.getElementById("collectorSetsBar");
+    bar.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.85rem;background:linear-gradient(135deg,#1d1429,#111822);border:2px solid var(--neon-teal);border-radius:10px;padding:1rem 1.25rem;">
+        <div>
+          <span class="mono-tag">🎁 FREE COLLECTOR REWARDS · ${completedCount} OF ${THEMED_SETS.length} SETS COMPLETE</span>
+          <p style="margin:0.2rem 0 0;color:var(--text-muted);font-size:0.92rem;">Track your set progress or claim your free Collector's Guide PDFs on our dedicated Free Gifts page.</p>
         </div>
-      `;
-    };
-
-    const html = THEMED_SETS.map(buildBannerHtml).join("");
-    ["jukeboxSetsBar", "collectorSetsBar"].forEach((barId) => {
-      const el = document.getElementById(barId);
-      el.innerHTML = html;
-      el.querySelectorAll(".set-jump-game-btn").forEach((b) => {
-        b.addEventListener("click", () => openJukeboxGame(b.dataset.gameId));
-      });
-      el.querySelectorAll(".open-gift-btn").forEach((b) => {
-        b.addEventListener("click", () => openGiftModal(b.dataset.setId));
-      });
-    });
+        <a href="rewards.html" class="btn btn-gold btn-sm">🎁 Open Free Gifts Page →</a>
+      </div>
+    `;
   }
 
   function openGiftModal(setId) {
@@ -1318,4 +1294,10 @@
   loadScrambleScene(activeScramble);
   renderCollectorCase();
   renderStories();
+
+  const params = new URLSearchParams(window.location.search);
+  const autoPlayId = params.get("play");
+  if (autoPlayId) {
+    setTimeout(() => openJukeboxGame(autoPlayId), 150);
+  }
 })();
