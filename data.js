@@ -11,10 +11,10 @@ const THEMED_SETS = [
   {
     id: "huey-lewis",
     title: "The Heart of Rock & Roll: Huey Lewis & The News",
-    subtitle: "Classic Music · Complete both Huey Lewis & The News games to unlock your free Behind-the-Scenes Anthology PDF!",
+    subtitle: "Classic Music · Complete both Huey Lewis games to unlock your free 10 Wildest Rock Secrets Highlights PDF!",
     requiredGameIds: ["huey-wordfind", "huey-quiz"],
-    giftTitle: "The Heart of Rock & Roll: Huey Lewis & The News Anthology (PDF)",
-    giftFile: "guides/huey-lewis-compendium.pdf"
+    giftTitle: "Huey Lewis & The News: 10 Wildest Rock Secrets (Free Highlights PDF)",
+    giftFile: "guides/huey-lewis-highlights.pdf"
   },
   {
     id: "mayberry",
@@ -27,10 +27,10 @@ const THEMED_SETS = [
   {
     id: "lucy-desilu",
     title: "The I Love Lucy & Desilu Collection",
-    subtitle: "1951–1974 Studio Legends · Complete both Lucy & Desilu games to unlock your free Archival Dossier PDF!",
+    subtitle: "1951–1974 Studio Legends · Complete both Lucy & Desilu games to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["lucy-wordfind", "lucy-quiz"],
-    giftTitle: "I Love Lucy & Desilu: True Behind-the-Scenes Stories (PDF)",
-    giftFile: "guides/lucy-desilu-compendium.pdf"
+    giftTitle: "I Love Lucy & Desilu: 10 Wildest Secrets (Free Highlights PDF)",
+    giftFile: "guides/lucy-highlights.pdf"
   }
 ];
 
@@ -62,7 +62,7 @@ const JUKEBOX_GAMES = [
     category: "Classic Music",
     era: "1980s",
     title: "The Heart of Rock & Roll Trivia Quiz",
-    blurb: "Six true stories from hiding Sports tapes under a bed to Back to the Future and the 49ers choir. Beat G1 & G2 for your free Anthology PDF!",
+    blurb: "Six true stories from hiding Sports tapes under a bed to Back to the Future and the 49ers choir. Beat G1 & G2 for your free Highlights PDF!",
     badgeSeries: "Jukebox 45 RPM Gold",
     badgeCard: "Card #02 of 02",
     badgeTier: "gold",
@@ -155,7 +155,7 @@ const JUKEBOX_GAMES = [
     category: "Classic TV",
     era: "1950s",
     title: "I Love Lucy & Desilu Trivia Quiz",
-    blurb: "Six true behind-the-scenes questions from the Ricardos' apartment to Lucille Ball running Desilu Studios. Finish F1 & F2 to unlock your free PDF!",
+    blurb: "Six true behind-the-scenes questions from the Ricardos' apartment to Lucille Ball running Desilu Studios. Finish F1 & F2 to unlock your free Highlights PDF!",
     badgeSeries: "Desilu Studio Classics",
     badgeCard: "Card #02 of 02",
     badgeTier: "gold",
@@ -464,7 +464,7 @@ const STORY_ARTICLES = [
       "In 1980, Huey Lewis and the News had to change their name from 'Huey Lewis and the American Express' with just 24 hours left before record sleeves went to print—and then spent their first arena tour getting booed by 15,000 Doobie Brothers fans every night.",
       "By 1983, when Chrysalis Records was being sold during the recording of Sports, Huey physically carried the master tapes home and hid them under his bed so the label couldn't seize or shelve the album—bringing engineer Bob Clearmountain one tape at a time.",
       "Even after finishing Sports with live drums, Huey stopped the tour bus stereo mid-listen and marched back into the studio to re-cut four tracks with a LinnDrum machine, bumping 'I Want a New Drug' up by just two beats per minute from 105 to 107 BPM.",
-      "Want the complete behind-the-scenes anthology—including Back to the Future, We Are the World, and the 49ers choir? Clear both Huey Lewis games (Slots G1 & G2) in the Chrome Jukebox to unlock your free PDF!"
+      "Clear both Huey Lewis games (Slots G1 & G2) in the Chrome Jukebox to unlock your free 10 Wildest Rock Secrets Highlights PDF—or join Backstage/VIP for the complete uncut 21-page Anthology!"
     ]
   },
   {
@@ -478,7 +478,7 @@ const STORY_ARTICLES = [
       "When I Love Lucy launched in 1951, roughly 80% of television aired live from New York, leaving West Coast viewers with blurry 16mm kinescopes filmed off a TV monitor. Lucille Ball and Desi Arnaz insisted on shooting in Los Angeles on crisp 35mm film—adding $10,000 per episode to the budget.",
       "When CBS and sponsor Philip Morris balked at the price, Arnaz offered to cut their joint weekly salary by $1,000 across the first 39 episodes in exchange for 100% ownership of the film negatives. Five years later, CBS paid Desilu $4.3 million to buy back syndication rights to the exact reruns executives once called 'yesterday's newspapers.'",
       "Desilu went on to buy RKO Studios' lots—the very studio that had fired Ball as a $50-a-week contract player in the 1930s—and in 1966 studio president Lucille Ball overruled her own board to greenlight Star Trek and Mission: Impossible.",
-      "Want all 13 pages of behind-the-scenes stories—including the lost 1951 pilot found under a bed? Complete both Lucy & Desilu games (Slots F1 & F2) in the Chrome Jukebox to unlock your free PDF!"
+      "Complete both Lucy & Desilu games (Slots F1 & F2) in the Chrome Jukebox to unlock your free Highlights PDF—or join Backstage/VIP for the full uncut 13-page Archival Dossier!"
     ]
   },
   {
