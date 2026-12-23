@@ -420,6 +420,16 @@ const JUKEBOX_GAMES = [
 // 4. ADD NEW FREE MEMORY SCRAMBLE PHOTOS HERE (Drop real .jpgs into images/ anytime)
 const MEMORY_SCRAMBLES = [
   {
+    id: "palmsprings-1959",
+    era: "1950s",
+    title: "1959 · Palm Canyon Drive, Palm Springs",
+    image: "images/palmsprings-1959.jpg",
+    fallbackTheme: "diner",
+    badgeSeries: "Route 66 Chrome",
+    badgeCard: "Card #04 of 08",
+    fact: "Postmarked in February 1959, Palm Canyon Drive was already a legendary 1950s desert playground lined with neon storefronts, palm trees, and mid-century Hollywood hideaways."
+  },
+  {
     id: "diner-1958",
     era: "1950s",
     title: "1958 · Route 66 Neon Diner",
@@ -464,7 +474,7 @@ const STORY_ARTICLES = [
       "In 1980, Huey Lewis and the News had to change their name from 'Huey Lewis and the American Express' with just 24 hours left before record sleeves went to print—and then spent their first arena tour getting booed by 15,000 Doobie Brothers fans every night.",
       "By 1983, when Chrysalis Records was being sold during the recording of Sports, Huey physically carried the master tapes home and hid them under his bed so the label couldn't seize or shelve the album—bringing engineer Bob Clearmountain one tape at a time.",
       "Even after finishing Sports with live drums, Huey stopped the tour bus stereo mid-listen and marched back into the studio to re-cut four tracks with a LinnDrum machine, bumping 'I Want a New Drug' up by just two beats per minute from 105 to 107 BPM.",
-      "Clear both Huey Lewis games (Slots G1 & G2) in the Chrome Jukebox to unlock your free 10 Wildest Rock Secrets Highlights PDF—or join Backstage/VIP for the complete uncut 21-page Anthology!"
+      "Clear both Huey Lewis games (Slots G1 & G2) in the Chrome Jukebox to unlock your free 10 Wildest Rock Secrets Highlights PDF—or join Backstage/VIP for the complete uncut 13-page Anthology!"
     ]
   },
   {
@@ -478,7 +488,7 @@ const STORY_ARTICLES = [
       "When I Love Lucy launched in 1951, roughly 80% of television aired live from New York, leaving West Coast viewers with blurry 16mm kinescopes filmed off a TV monitor. Lucille Ball and Desi Arnaz insisted on shooting in Los Angeles on crisp 35mm film—adding $10,000 per episode to the budget.",
       "When CBS and sponsor Philip Morris balked at the price, Arnaz offered to cut their joint weekly salary by $1,000 across the first 39 episodes in exchange for 100% ownership of the film negatives. Five years later, CBS paid Desilu $4.3 million to buy back syndication rights to the exact reruns executives once called 'yesterday's newspapers.'",
       "Desilu went on to buy RKO Studios' lots—the very studio that had fired Ball as a $50-a-week contract player in the 1930s—and in 1966 studio president Lucille Ball overruled her own board to greenlight Star Trek and Mission: Impossible.",
-      "Complete both Lucy & Desilu games (Slots F1 & F2) in the Chrome Jukebox to unlock your free Highlights PDF—or join Backstage/VIP for the full uncut 13-page Archival Dossier!"
+      "Complete both Lucy & Desilu games (Slots F1 & F2) in the Chrome Jukebox to unlock your free Highlights PDF—or join Backstage/VIP for the full uncut 9-page Archival Dossier!"
     ]
   },
   {
