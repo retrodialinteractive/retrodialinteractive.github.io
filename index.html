@@ -46,12 +46,13 @@
         <a href="#jukebox">Jukebox Games</a>
         <a href="#scramble">Memory Scramble <span class="nav-pill">FREE</span></a>
         <a href="#stories">Story Vault</a>
-        <a href="#collector-case">My Badge Case <span id="navBadgeCount" class="badge-count">0</span></a>
-        <a href="#box-office">Box Office</a>
+        <a href="badges.html">My Badge Case <span id="navBadgeCount" class="badge-count">0</span></a>
+        <a href="rewards.html">🎁 Free Gifts</a>
+        <a href="box-office.html">Box Office</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#box-office" class="btn btn-gold btn-sm">★ Unlock All-Access</a>
+        <a href="box-office.html" class="btn btn-gold btn-sm">★ Unlock All-Access</a>
         <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
@@ -177,14 +178,14 @@
       </div>
     </section>
 
-    <!-- 5. THE COLLECTOR'S CASE (PERSONALIZED COLLECTOR BADGES) -->
+    <!-- 5. THE COLLECTOR'S CASE (COMPACT SUMMARY BAR) -->
     <section id="collector-case" class="section-collector">
       <div class="container">
         <div class="section-header">
-          <p class="neon-sign neon-gold">★ THE COLLECTOR'S CASE ★</p>
+          <p class="neon-sign neon-gold">★ THE COLLECTOR'S CASE &amp; FREE REWARDS ★</p>
           <h2 class="section-title">Stamp Your Name on Every Win. Collect the Full Set.</h2>
           <p class="section-desc">
-            Every victory across Memory Scrambles, Word Finds, Trivia Quizzes, and future arcade drops forges a numbered collector's plaque engraved with <strong>your name</strong>—ready to save as a PNG card and show off on social media.
+            Every victory across Memory Scrambles, Word Finds, and Trivia Quizzes forges a numbered collector's plaque engraved with <strong>your name</strong>—ready to save as a PNG card and post on social media.
           </p>
         </div>
 
@@ -214,83 +215,23 @@
       </div>
     </section>
 
-    <!-- 7. BOX OFFICE PASSES (STRIPE CHECKOUT + ORDER BUMPS) -->
-    <section id="box-office" class="section-box-office">
+    <!-- 7. SLEEK BOX OFFICE BANNER (FULL TICKETS ON box-office.html) -->
+    <section id="box-office" class="section-box-office" style="padding: 3.5rem 0;">
       <div class="container">
-        <div class="section-header">
-          <p class="neon-sign neon-gold">🎟️ THE BOX OFFICE 🎟️</p>
-          <h2 class="section-title">Step Up to the Ticket Window</h2>
-          <p class="section-desc">
-            Play the <strong>Vintage Memory Scramble</strong> and starter games free forever—or claim a pass for the full Jukebox vault, printable packs, and rare Gold Collector Badges.
+        <div class="marquee-board" style="max-width: 820px; padding: 2rem 1.75rem;">
+          <div class="marquee-bulbs-top" aria-hidden="true"></div>
+          <div class="marquee-strip">🎟️ THE BOX OFFICE · PASSES STARTING AT $7 / MONTH 🎟️</div>
+          <h2 class="hero-title" style="font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 0.65rem;">
+            Want Full Uncut Anthologies &amp; Secret Vault Games?
+          </h2>
+          <p class="hero-sub" style="margin-bottom: 1.35rem;">
+            Play free forever—or step up to the Box Office for the <strong>Backstage Pass ($7/mo)</strong> and <strong>VIP Collector's Box ($49/yr)</strong> featuring complete 9-page &amp; 13-page uncut PDFs, member puzzles, and Secret Vault Badges.
           </p>
-        </div>
-
-        <!-- Order Bump Selector -->
-        <div class="order-bump-panel">
-          <div class="bump-header">Optional Checkout Bonus Add-Ons (Order Bumps)</div>
-          <label class="bump-option">
-            <input type="checkbox" id="bumpWordBook" />
-            <span>
-              <strong>+$5 Add-On: 50-Page Printable Retro Word Find Book (PDF)</strong> — Puzzles spanning 50 years of classic TV, movies &amp; music—built for road trips and offline nights.
-            </span>
-          </label>
-          <label class="bump-option">
-            <input type="checkbox" id="bumpCheatSheet" />
-            <span>
-              <strong>+$4 Add-On: Golden Era Trivia Cheat Sheet Pack</strong> — 100 wild verified facts for instant bragging rights.
-            </span>
-          </label>
-        </div>
-
-        <div class="tickets-grid">
-          <!-- Free Tier -->
-          <article class="ticket-stub">
-            <div class="ticket-perforation">MATINEE FREE ENTRY</div>
-            <div class="ticket-price">$0 <span>/ Forever</span></div>
-            <p class="ticket-tagline">Best for casual nostalgia seekers.</p>
-            <ul class="ticket-perks">
-              <li>100% Free Vintage Memory Scramble puzzles</li>
-              <li>Starter Word Finds &amp; weekly Trivia Quizzes</li>
-              <li>Featured Backstage Story Vault articles</li>
-              <li>Personalized Route 66 Chrome Badges</li>
-            </ul>
-            <a href="#scramble" class="btn btn-chrome-outline btn-block">Keep Playing Free</a>
-          </article>
-
-          <!-- Monthly Backstage -->
-          <article class="ticket-stub ticket-featured">
-            <div class="ticket-ribbon">MOST POPULAR</div>
-            <div class="ticket-perforation">THE BACKSTAGE PASS</div>
-            <div class="ticket-price">$7 <span>/ Month</span></div>
-            <p class="ticket-tagline">Best for daily players &amp; pop-culture diehards.</p>
-            <ul class="ticket-perks">
-              <li>Everything in Free Entry</li>
-              <li>Full Jukebox library + all future game drops</li>
-              <li>Complete unlocked Backstage Story Vault</li>
-              <li>Exclusive Gold 45 RPM &amp; Silver Screen Badges</li>
-              <li>Clean ad-free late-night play</li>
-            </ul>
-            <button class="btn btn-neon-red btn-block stripe-checkout-btn" data-tier="backstage">
-              🎟️ Claim Backstage Pass via Stripe
-            </button>
-          </article>
-
-          <!-- Annual VIP -->
-          <article class="ticket-stub ticket-gold">
-            <div class="ticket-perforation">VIP COLLECTOR'S BOX</div>
-            <div class="ticket-price">$49 <span>/ Year</span></div>
-            <p class="ticket-tagline">Best value for true collectors &amp; party hosts.</p>
-            <ul class="ticket-perks">
-              <li>Everything in Backstage Pass</li>
-              <li>Early access to every new game release</li>
-              <li>Rare Secret Vault Limited Edition Badges</li>
-              <li>Downloadable Printable Word Find Books</li>
-              <li>Retro Trivia Night Host Sheets &amp; Scorecards</li>
-            </ul>
-            <button class="btn btn-gold btn-block stripe-checkout-btn" data-tier="vip">
-              ★ Lock In VIP Box via Stripe
-            </button>
-          </article>
+          <div class="hero-ctas" style="margin-bottom: 0.25rem;">
+            <a href="box-office.html" class="btn btn-neon-red">🎟️ Visit the Box Office →</a>
+            <a href="members.html" class="btn btn-neon-teal">🔑 Already a Member? Enter Lounge</a>
+          </div>
+          <div class="marquee-bulbs-bottom" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -322,8 +263,10 @@
         <a href="#jukebox">Jukebox Games</a>
         <a href="#scramble">Memory Scramble</a>
         <a href="#stories">Story Vault</a>
-        <a href="#collector-case">My Badge Case</a>
-        <a href="#box-office">Box Office</a>
+        <a href="badges.html">My Badge Case</a>
+        <a href="rewards.html">Free Gifts</a>
+        <a href="box-office.html">Box Office</a>
+        <a href="members.html">Member Login</a>
       </div>
       <p class="footer-copy">© <span id="yearSpan"></span> RetroDialInteractive.com</p>
     </div>
@@ -378,18 +321,6 @@
         <a id="shareFbBtn" class="btn btn-chrome-outline btn-sm" target="_blank" rel="noopener">Share on Facebook</a>
       </div>
       <p id="badgeShareFeedback" class="saved-msg" aria-live="polite"></p>
-    </div>
-  </div>
-
-  <!-- STRIPE SETUP NOTICE MODAL (Shown if Stripe URL is still placeholder) -->
-  <div id="stripeModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" data-close-modal="stripeModal"></div>
-    <div class="modal-card">
-      <button class="modal-close" data-close-modal="stripeModal" aria-label="Close">✕</button>
-      <span class="mono-tag">STRIPE CHECKOUT READY</span>
-      <h3>Connect Your Stripe Payment Link</h3>
-      <p id="stripeModalText"></p>
-      <button class="btn btn-gold" data-close-modal="stripeModal">Got It</button>
     </div>
   </div>
 

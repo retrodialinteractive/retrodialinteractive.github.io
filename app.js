@@ -222,50 +222,16 @@
       renderCollectorCase();
     });
 
-    // Point Top Nav "My Badge Case" -> badges.html & add "Free Gifts" -> rewards.html
-    const mainNav = document.querySelector(".main-nav");
-    if (mainNav) {
-      const badgeNavLink = mainNav.querySelector('a[href="#collector-case"]');
-      if (badgeNavLink) badgeNavLink.href = "badges.html";
-
-      if (!mainNav.querySelector('a[href="rewards.html"]')) {
-        const gLink = document.createElement("a");
-        gLink.href = "rewards.html";
-        gLink.textContent = "🎁 Free Gifts";
-        const boxLink = mainNav.querySelector('a[href="#box-office"]');
-        if (boxLink) mainNav.insertBefore(gLink, boxLink);
-        else mainNav.appendChild(gLink);
-      }
-    }
-
-    // Site-wide Member Lounge button + Footer links
+    // Site-wide Member Lounge button
     const memberTier = localStorage.getItem("rdi_member_tier");
     const navActionBtn = document.querySelector(".nav-actions a.btn-gold");
     if (navActionBtn && (memberTier === "vip" || memberTier === "backstage")) {
       navActionBtn.href = "members.html";
       navActionBtn.textContent = memberTier === "vip" ? "★ VIP Lounge" : "🎟️ Backstage Lounge";
     }
-    const footerLinks = document.querySelector(".footer-links");
-    if (footerLinks) {
-      const footerBadge = footerLinks.querySelector('a[href="#collector-case"]');
-      if (footerBadge) footerBadge.href = "badges.html";
-
-      if (!footerLinks.querySelector('a[href="rewards.html"]')) {
-        const rgLink = document.createElement("a");
-        rgLink.href = "rewards.html";
-        rgLink.textContent = "Free Gifts";
-        footerLinks.appendChild(rgLink);
-      }
-      if (!footerLinks.querySelector('a[href="members.html"]')) {
-        const mLink = document.createElement("a");
-        mLink.href = "members.html";
-        mLink.textContent = "Member Login";
-        footerLinks.appendChild(mLink);
-      }
-    }
   }
 
-  // ---------- COMPACT HUB CARDS (LINKS TO badges.html & rewards.html) ----------
+  // ---------- GIFT UNLOCK MODAL ----------
   function ensureSetContainersAndModal() {
     if (!document.getElementById("giftUnlockModal")) {
       const modal = document.createElement("div");
@@ -1159,31 +1125,6 @@
     openModal("storyModal");
   }
 
-  // ---------- STRIPE CHECKOUT HANDLER ----------
-  document.querySelectorAll(".stripe-checkout-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const tier = btn.dataset.tier;
-      const hasBumps =
-        document.getElementById("bumpWordBook").checked ||
-        document.getElementById("bumpCheatSheet").checked;
-
-      let url = "";
-      if (tier === "backstage") {
-        url = hasBumps ? STRIPE_CONFIG.backstageWithBumps : STRIPE_CONFIG.backstageBase;
-      } else {
-        url = hasBumps ? STRIPE_CONFIG.vipWithBumps : STRIPE_CONFIG.vipBase;
-      }
-
-      if (!url || url.includes("YOUR_")) {
-        document.getElementById("stripeModalText").textContent =
-          `Open data.js and paste your live Stripe Payment Link into STRIPE_CONFIG.${tier}${hasBumps ? "WithBumps" : "Base"} to send buyers straight to Stripe Checkout.`;
-        openModal("stripeModal");
-      } else {
-        window.open(url, "_blank", "noopener");
-      }
-    });
-  });
-
   // ---------- NEWSLETTER (GOOGLE SHEETS + APPS SCRIPT) ----------
   document.getElementById("newsletterForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1224,12 +1165,16 @@
 
   // ---------- MODAL HELPERS ----------
   function openModal(id) {
-    document.getElementById(id).classList.remove("hidden");
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove("hidden");
     document.body.style.overflow = "hidden";
   }
 
   function closeModal(id) {
-    document.getElementById(id).classList.add("hidden");
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add("hidden");
     document.body.style.overflow = "";
   }
 
@@ -1239,7 +1184,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      ["gameModal", "storyModal", "badgeModal", "stripeModal", "giftUnlockModal"].forEach(closeModal);
+      ["gameModal", "storyModal", "badgeModal", "giftUnlockModal"].forEach(closeModal);
     }
   });
 

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Box Office Passes — Retro Dial Interactive</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tilt+Neon&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <header class="channel-bar">
+    <div class="container channel-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Retro Dial Interactive Home">
+        <span class="brand-words">
+          <span class="brand-main">RETRO DIAL</span>
+          <span class="brand-sub">THE BOX OFFICE</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html#jukebox">Jukebox Games</a>
+        <a href="index.html#scramble">Memory Scramble <span class="nav-pill">FREE</span></a>
+        <a href="index.html#stories">Story Vault</a>
+        <a href="badges.html">My Badge Case <span id="navBadgeCount" class="badge-count">0</span></a>
+        <a href="rewards.html">🎁 Free Gifts</a>
+        <a href="box-office.html" style="color:#fff;">Box Office</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a id="boxNavCta" href="members.html" class="btn btn-gold btn-sm">🔑 Member Login</a>
+        <button id="boxMobileBtn" class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 3.5rem 0 5rem;">
+    <div class="container">
+      <div class="marquee-board" style="margin-bottom: 2.75rem;">
+        <div class="marquee-bulbs-top" aria-hidden="true"></div>
+        <div class="marquee-strip">🎟️ THE BOX OFFICE · RETRODIALINTERACTIVE.COM 🎟️</div>
+        <h1 class="hero-title" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">Step Up to the Ticket Window</h1>
+        <p class="hero-sub">
+          Play the <strong>Vintage Memory Scramble</strong> and starter sets free forever—or claim a pass to unlock full uncut collector anthologies, member-only games, and Secret Vault Gold Badges.
+        </p>
+        <div class="marquee-bulbs-bottom" aria-hidden="true"></div>
+      </div>
+
+      <div class="tickets-grid">
+        <!-- Free Tier -->
+        <article class="ticket-stub">
+          <div class="ticket-perforation">MATINEE FREE ENTRY</div>
+          <div class="ticket-price">$0 <span>/ Forever</span></div>
+          <p class="ticket-tagline">Best for casual nostalgia seekers.</p>
+          <ul class="ticket-perks">
+            <li>100% Free Vintage Memory Scramble puzzles</li>
+            <li>All public Jukebox Word Finds &amp; Trivia Quizzes</li>
+            <li>Free Highlights PDFs (Mayberry, Lucy &amp; Huey Lewis)</li>
+            <li>Personalized Route 66 Chrome &amp; Set Badges</li>
+          </ul>
+          <a href="index.html#jukebox" class="btn btn-chrome-outline btn-block">Keep Playing Free</a>
+        </article>
+
+        <!-- Monthly Backstage -->
+        <article class="ticket-stub ticket-featured">
+          <div class="ticket-ribbon">MOST POPULAR</div>
+          <div class="ticket-perforation">THE BACKSTAGE PASS</div>
+          <div class="ticket-price">$7 <span>/ Month</span></div>
+          <p class="ticket-tagline">Best for daily players &amp; pop-culture diehards.</p>
+          <ul class="ticket-perks">
+            <li>Everything in Free Entry</li>
+            <li><strong>Full Uncut 9-Page</strong> <em>I Love Lucy &amp; Desilu</em> Dossier (PDF)</li>
+            <li><strong>Full Uncut 13-Page</strong> <em>Huey Lewis &amp; The News</em> Anthology (PDF)</li>
+            <li>Backstage-only <em>50 Years of Neon Legends</em> Word Find + future drops</li>
+            <li>Exclusive Gold 45 RPM &amp; Silver Screen Badges</li>
+          </ul>
+          <button class="btn btn-neon-red btn-block stripe-checkout-btn" data-tier="backstage">
+            🎟️ Claim Backstage Pass via Stripe
+          </button>
+        </article>
+
+        <!-- Annual VIP -->
+        <article class="ticket-stub ticket-gold">
+          <div class="ticket-perforation">VIP COLLECTOR'S BOX</div>
+          <div class="ticket-price">$49 <span>/ Year</span></div>
+          <p class="ticket-tagline">Best value for true collectors &amp; party hosts.</p>
+          <ul class="ticket-perks">
+            <li>Everything in Backstage Pass</li>
+            <li>Playable <strong>1984 Midnight Neon Vault Showdown</strong> Quiz</li>
+            <li>Rare <strong>Secret Vault Card #08 of 08</strong> Gold Badge</li>
+            <li>Early access to every new game &amp; Crossword release</li>
+            <li>VIP Shelf access for upcoming Printable Word Find Books &amp; Trivia Host Kits</li>
+          </ul>
+          <button class="btn btn-gold btn-block stripe-checkout-btn" data-tier="vip">
+            ★ Lock In VIP Box via Stripe
+          </button>
+        </article>
+      </div>
+
+      <!-- Clean Checkout Bonus Banner (No Confusing Checkboxes) -->
+      <div class="order-bump-panel" style="margin-top: 2.25rem; text-align:center;">
+        <div class="bump-header">★ Optional Bonus Add-Ons Available Inside Stripe Checkout</div>
+        <p style="margin:0; font-size:0.95rem; color:var(--text-light);">
+          Want offline puzzles or instant trivia bragging rights? You can add our
+          <strong>50-Page Printable Retro Word Find Book ($5)</strong> or
+          <strong>Golden Era Trivia Cheat Sheet Pack ($4)</strong> with one click right on the Stripe checkout screen!
+        </p>
+      </div>
+
+      <p style="text-align:center; margin-top:1.25rem; color:var(--text-muted);">
+        Already have a pass? <a href="members.html" style="color:var(--neon-teal); font-weight:700;">Enter the Backstage &amp; VIP Lounge →</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">RETRO DIAL INTERACTIVE</div>
+        <p class="footer-tag">Classic Games. Real Legends. Neon Nights.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#jukebox">Jukebox Games</a>
+        <a href="index.html#scramble">Memory Scramble</a>
+        <a href="badges.html">My Badge Case</a>
+        <a href="rewards.html">Free Gifts</a>
+        <a href="members.html">Member Login</a>
+      </div>
+      <p class="footer-copy">© <span id="boYear"></span> RetroDialInteractive.com</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    (() => {
+      document.getElementById("boYear").textContent = new Date().getFullYear();
+      document.getElementById("boxMobileBtn").addEventListener("click", () => {
+        document.querySelector(".main-nav").classList.toggle("open");
+      });
+
+      const earned = JSON.parse(localStorage.getItem("rdi_earned_badges") || "{}");
+      document.getElementById("navBadgeCount").textContent = Object.keys(earned).length;
+
+      const memberTier = localStorage.getItem("rdi_member_tier");
+      const navCta = document.getElementById("boxNavCta");
+      if (navCta && (memberTier === "vip" || memberTier === "backstage")) {
+        navCta.textContent = memberTier === "vip" ? "★ VIP Lounge" : "🎟️ Backstage Lounge";
+      }
+
+      document.querySelectorAll(".stripe-checkout-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tier = btn.dataset.tier;
+          const url = tier === "backstage" ? STRIPE_CONFIG.backstageBase : STRIPE_CONFIG.vipBase;
+          if (url && !url.includes("YOUR_")) {
+            window.open(url, "_blank", "noopener");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
