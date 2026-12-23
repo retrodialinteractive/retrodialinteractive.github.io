@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Collector's Badge Case — Retro Dial Interactive</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tilt+Neon&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <header class="channel-bar">
+    <div class="container channel-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Retro Dial Interactive Home">
+        <span class="brand-words">
+          <span class="brand-main">RETRO DIAL</span>
+          <span class="brand-sub">COLLECTOR'S CASE</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html#jukebox">Jukebox Games</a>
+        <a href="index.html#scramble">Memory Scramble <span class="nav-pill">FREE</span></a>
+        <a href="index.html#stories">Story Vault</a>
+        <a href="badges.html" style="color:#fff;">My Badge Case <span id="navBadgeCount" class="badge-count">0</span></a>
+        <a href="rewards.html">🎁 Free Gifts</a>
+        <a href="index.html#box-office">Box Office</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a id="badgesNavCta" href="index.html#box-office" class="btn btn-gold btn-sm">★ Unlock All-Access</a>
+        <button id="badgesMobileBtn" class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 3.5rem 0 5rem;">
+    <div class="container">
+      <div class="marquee-board" style="margin-bottom: 2.25rem;">
+        <div class="marquee-bulbs-top" aria-hidden="true"></div>
+        <div class="marquee-strip">🏆 OFFICIAL COLLECTOR'S TROPHY CASE · RETRODIALINTERACTIVE.COM 🏆</div>
+        <h1 class="hero-title" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">Stamp Your Name on Every Win.</h1>
+        <p class="hero-sub">
+          Every Memory Scramble, Word Find, and Trivia Quiz awards a numbered retro plaque engraved with your name. Save any earned badge as a PNG card and show it off on social media!
+        </p>
+        <div class="hero-ctas">
+          <a href="index.html#jukebox" class="btn btn-neon-red">▶ Play Jukebox Games</a>
+          <a href="rewards.html" class="btn btn-neon-teal">🎁 Claim Free Set PDFs</a>
+        </div>
+        <div class="marquee-bulbs-bottom" aria-hidden="true"></div>
+      </div>
+
+      <div class="collector-name-bar">
+        <label for="collectorNameInput">Engrave Badges For:</label>
+        <input id="collectorNameInput" type="text" maxlength="24" placeholder="Enter your name or retro handle..." />
+        <button id="saveCollectorNameBtn" class="btn btn-gold btn-sm">Save Name</button>
+        <span id="collectorNameSavedMsg" class="saved-msg" aria-live="polite"></span>
+      </div>
+
+      <div id="badgeFilters" class="filter-bar">
+        <button class="filter-btn active" data-bfilter="all">All Badges (<span id="countAll">0</span>)</button>
+        <button class="filter-btn" data-bfilter="unlocked">Unlocked (<span id="countUnlocked">0</span>)</button>
+        <button class="filter-btn" data-bfilter="locked">Locked (<span id="countLocked">0</span>)</button>
+      </div>
+
+      <div id="collectorGrid" class="collector-grid"></div>
+    </div>
+  </main>
+
+  <!-- PERSONALIZED BADGE & SOCIAL SHARE MODAL -->
+  <div id="badgeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="badgeModalTitle">
+    <div class="modal-backdrop" data-close-badge="true"></div>
+    <div class="modal-card modal-badge">
+      <button class="modal-close" data-close-badge="true" aria-label="Close badge">✕</button>
+      <span class="mono-tag">★ PERSONALIZED COLLECTOR'S BADGE ★</span>
+      <h3 id="badgeModalTitle">Your Official Plaque</h3>
+
+      <div class="badge-name-quick">
+        <label for="modalPlayerNameInput">Engraved Name:</label>
+        <input id="modalPlayerNameInput" type="text" maxlength="24" placeholder="Your name or handle..." />
+        <button id="modalUpdateNameBtn" class="btn btn-gold btn-sm">Update Plaque</button>
+      </div>
+
+      <div class="canvas-preview-wrap">
+        <canvas id="badgeCanvas" width="900" height="520"></canvas>
+      </div>
+
+      <div class="badge-share-actions">
+        <button id="downloadBadgeBtn" class="btn btn-neon-red">⬇ Save Badge PNG</button>
+        <button id="copyBragBtn" class="btn btn-neon-teal">📋 Copy Social Brag Text</button>
+        <a id="shareXBtn" class="btn btn-chrome-outline btn-sm" target="_blank" rel="noopener">Share on X</a>
+        <a id="shareFbBtn" class="btn btn-chrome-outline btn-sm" target="_blank" rel="noopener">Share on Facebook</a>
+      </div>
+      <p id="badgeShareFeedback" class="saved-msg" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">RETRO DIAL INTERACTIVE</div>
+        <p class="footer-tag">Classic Games. Real Legends. Neon Nights.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#jukebox">Jukebox Games</a>
+        <a href="index.html#scramble">Memory Scramble</a>
+        <a href="rewards.html">Free Gifts</a>
+        <a href="members.html">Member Login</a>
+      </div>
+      <p class="footer-copy">© <span id="bYear"></span> RetroDialInteractive.com</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    (() => {
+      const STORAGE_KEYS = {
+        name: "rdi_collector_name",
+        badges: "rdi_earned_badges"
+      };
+
+      let collectorName = localStorage.getItem(STORAGE_KEYS.name) || "Retro Legend";
+      let earnedBadges = JSON.parse(localStorage.getItem(STORAGE_KEYS.badges) || "{}");
+      let activeFilter = "all";
+      let currentBadgeContext = null;
+
+      document.getElementById("bYear").textContent = new Date().getFullYear();
+      document.getElementById("collectorNameInput").value = collectorName;
+      document.getElementById("modalPlayerNameInput").value = collectorName;
+
+      document.getElementById("badgesMobileBtn").addEventListener("click", () => {
+        document.querySelector(".main-nav").classList.toggle("open");
+      });
+
+      const memberTier = localStorage.getItem("rdi_member_tier");
+      const navCta = document.getElementById("badgesNavCta");
+      if (navCta && (memberTier === "vip" || memberTier === "backstage")) {
+        navCta.href = "members.html";
+        navCta.textContent = memberTier === "vip" ? "★ VIP Lounge" : "🎟️ Backstage Lounge";
+      }
+
+      document.getElementById("saveCollectorNameBtn").addEventListener("click", () => {
+        const val = document.getElementById("collectorNameInput").value.trim();
+        collectorName = val || "Retro Legend";
+        localStorage.setItem(STORAGE_KEYS.name, collectorName);
+        document.getElementById("modalPlayerNameInput").value = collectorName;
+        document.getElementById("collectorNameSavedMsg").textContent = `Engraved as "${collectorName}"!`;
+        renderCase();
+      });
+
+      document.getElementById("badgeFilters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        document.querySelectorAll("#badgeFilters .filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.bfilter;
+        renderCase();
+      });
+
+      function getAllSlots() {
+        return [
+          ...MEMORY_SCRAMBLES.map((s) => ({
+            id: s.id,
+            title: s.title,
+            series: s.badgeSeries,
+            card: s.badgeCard,
+            source: "Free Memory Scramble",
+            playUrl: "index.html#scramble"
+          })),
+          ...JUKEBOX_GAMES.filter((g) => g.type !== "coming-soon").map((g) => ({
+            id: g.id,
+            title: g.title,
+            series: g.badgeSeries,
+            card: g.badgeCard,
+            source: `Jukebox ${g.code}`,
+            playUrl: `index.html?play=${encodeURIComponent(g.id)}#jukebox`
+          })),
+          ...VIP_COLLECTOR_TEASERS.map((v) => ({
+            id: v.id,
+            title: v.title,
+            series: v.badgeSeries,
+            card: v.badgeCard,
+            source: v.note,
+            playUrl: "members.html"
+          }))
+        ];
+      }
+
+      function renderCase() {
+        const allPossible = getAllSlots();
+        const unlockedTotal = allPossible.filter((s) => Boolean(earnedBadges[s.id])).length;
+        document.getElementById("navBadgeCount").textContent = unlockedTotal;
+        document.getElementById("countAll").textContent = allPossible.length;
+        document.getElementById("countUnlocked").textContent = unlockedTotal;
+        document.getElementById("countLocked").textContent = allPossible.length - unlockedTotal;
+
+        const filtered = allPossible.filter((slot) => {
+          const isEarned = Boolean(earnedBadges[slot.id]);
+          if (activeFilter === "unlocked") return isEarned;
+          if (activeFilter === "locked") return !isEarned;
+          return true;
+        });
+
+        const grid = document.getElementById("collectorGrid");
+        grid.innerHTML = "";
+
+        if (!filtered.length) {
+          grid.innerHTML = `<p style="text-align:center;color:var(--text-muted);grid-column:1/-1;">No badges in this filter yet—jump into a game to start collecting!</p>`;
+          return;
+        }
+
+        filtered.forEach((slot) => {
+          const earned = earnedBadges[slot.id];
+          const div = document.createElement("article");
+          div.className = `collector-slot ${earned ? "unlocked" : "locked"}`;
+
+          if (earned) {
+            div.innerHTML = `
+              <div>
+                <span class="slot-series">${earned.series} · ${earned.card}</span>
+                <h3 class="slot-title">🏆 ${slot.title}</h3>
+                <p class="slot-meta">Issued to: <strong class="slot-player"></strong></p>
+                <p class="slot-meta">${earned.stat} · ${earned.seal}</p>
+              </div>
+              <button class="btn btn-gold btn-sm open-earned-badge-btn">⬇ View / Share Plaque</button>
+            `;
+            div.querySelector(".slot-player").textContent = collectorName;
+            div.querySelector(".open-earned-badge-btn").addEventListener("click", () => {
+              openBadgeModal({ ...earned, player: collectorName });
+            });
+          } else {
+            div.innerHTML = `
+              <div>
+                <span class="slot-series">${slot.series} · ${slot.card}</span>
+                <h3 class="slot-title">🔒 ${slot.title}</h3>
+                <p class="slot-meta">Locked · Earn in ${slot.source}</p>
+              </div>
+              <a href="${slot.playUrl}" class="btn btn-neon-teal btn-sm">▶ Play to Claim</a>
+            `;
+          }
+          grid.appendChild(div);
+        });
+      }
+
+      function openBadgeModal(badgeData) {
+        currentBadgeContext = { ...badgeData, player: collectorName };
+        document.getElementById("modalPlayerNameInput").value = collectorName;
+        document.getElementById("badgeShareFeedback").textContent = "";
+        drawBadgeCanvas(currentBadgeContext);
+
+        const bragText = `Just earned "${currentBadgeContext.title}" (${currentBadgeContext.stat}) on RetroDialInteractive.com! Think you can beat my retro score?`;
+        document.getElementById("shareXBtn").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(bragText)}&url=${encodeURIComponent("https://retrodialinteractive.com")}`;
+        document.getElementById("shareFbBtn").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent("https://retrodialinteractive.com")}`;
+
+        document.getElementById("badgeModal").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      function drawBadgeCanvas(data) {
+        const canvas = document.getElementById("badgeCanvas");
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width;
+        const H = canvas.height;
+
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#120f1e");
+        bg.addColorStop(0.5, "#1d1730");
+        bg.addColorStop(1, "#09080e");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const isGold = data.tier === "gold";
+        const accent = isGold ? "#ffb32c" : "#18e6dc";
+        ctx.strokeStyle = "#8a92a3";
+        ctx.lineWidth = 10;
+        ctx.strokeRect(18, 18, W - 36, H - 36);
+
+        ctx.save();
+        ctx.strokeStyle = accent;
+        ctx.shadowColor = accent;
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(32, 32, W - 64, H - 64);
+        ctx.restore();
+
+        ctx.save();
+        ctx.fillStyle = "#0e0d15";
+        ctx.beginPath();
+        ctx.arc(165, H / 2, 106, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#4b5163";
+        for (let r = 56; r <= 96; r += 10) {
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(165, H / 2, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = isGold ? "#ffb32c" : "#d0d7e3";
+        ctx.beginPath();
+        ctx.arc(165, H / 2, 42, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#09080e";
+        ctx.beginPath();
+        ctx.arc(165, H / 2, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillStyle = "#161311";
+        ctx.textAlign = "center";
+        ctx.fillText("RD", 165, H / 2 - 18);
+        ctx.restore();
+
+        ctx.fillStyle = accent;
+        ctx.font = "bold 18px monospace";
+        ctx.fillText(`RETRO DIAL INTERACTIVE · ${data.series.toUpperCase()}`, 305, 86);
+
+        ctx.fillStyle = "#b5b0c4";
+        ctx.font = "bold 16px monospace";
+        ctx.fillText(data.card.toUpperCase(), 305, 116);
+
+        ctx.fillStyle = "#f3ead3";
+        ctx.fillRect(305, 142, 530, 82);
+        ctx.strokeStyle = "#6b7282";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(305, 142, 530, 82);
+
+        ctx.fillStyle = "#8a162b";
+        ctx.font = "bold 14px monospace";
+        ctx.fillText("OFFICIAL COLLECTOR PLAQUE ISSUED TO:", 324, 168);
+
+        ctx.fillStyle = "#161311";
+        ctx.font = "bold 36px sans-serif";
+        ctx.fillText((data.player || "Retro Legend").toUpperCase(), 324, 208);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 28px sans-serif";
+        ctx.fillText(data.title.slice(0, 42), 305, 276);
+
+        ctx.fillStyle = "#ffb32c";
+        ctx.font = "bold 21px monospace";
+        ctx.fillText(`${data.stat}  |  ${data.seal}`, 305, 318);
+
+        ctx.fillStyle = "#c9c4d6";
+        ctx.font = "16px sans-serif";
+        wrapCanvasText(ctx, `Fact Unlocked: ${data.fact}`, 305, 368, 520, 22);
+
+        ctx.fillStyle = accent;
+        ctx.font = "bold 18px monospace";
+        ctx.fillText("PLAY & COLLECT AT RETRODIALINTERACTIVE.COM", 305, 458);
+      }
+
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(" ");
+        let line = "";
+        let lines = 0;
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line + words[i] + " ";
+          if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+            ctx.fillText(line, x, y);
+            line = words[i] + " ";
+            y += lineHeight;
+            lines++;
+            if (lines >= 2) break;
+          } else {
+            line = testLine;
+          }
+        }
+        if (lines < 3) ctx.fillText(line, x, y);
+      }
+
+      document.getElementById("modalUpdateNameBtn").addEventListener("click", () => {
+        const val = document.getElementById("modalPlayerNameInput").value.trim();
+        collectorName = val || "Retro Legend";
+        localStorage.setItem(STORAGE_KEYS.name, collectorName);
+        document.getElementById("collectorNameInput").value = collectorName;
+        if (currentBadgeContext) {
+          currentBadgeContext.player = collectorName;
+          earnedBadges[currentBadgeContext.id] = currentBadgeContext;
+          localStorage.setItem(STORAGE_KEYS.badges, JSON.stringify(earnedBadges));
+          drawBadgeCanvas(currentBadgeContext);
+          renderCase();
+        }
+      });
+
+      document.getElementById("downloadBadgeBtn").addEventListener("click", () => {
+        const canvas = document.getElementById("badgeCanvas");
+        const link = document.createElement("a");
+        const slug = (currentBadgeContext?.id || "retro-badge").replace(/[^a-z0-9-]/gi, "");
+        link.download = `retrodial-${slug}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        document.getElementById("badgeShareFeedback").textContent = "PNG plaque saved—ready to post on social media!";
+      });
+
+      document.getElementById("copyBragBtn").addEventListener("click", async () => {
+        if (!currentBadgeContext) return;
+        const text = `Just unlocked "${currentBadgeContext.title}" (${currentBadgeContext.stat} · ${currentBadgeContext.seal}) stamped for ${collectorName} at https://retrodialinteractive.com — think you can top it?`;
+        try {
+          await navigator.clipboard.writeText(text);
+          document.getElementById("badgeShareFeedback").textContent = "Brag text copied! Paste straight into Facebook, Instagram, or X.";
+        } catch {
+          document.getElementById("badgeShareFeedback").textContent = text;
+        }
+      });
+
+      document.querySelectorAll("[data-close-badge]").forEach((el) => {
+        el.addEventListener("click", () => {
+          document.getElementById("badgeModal").classList.add("hidden");
+          document.body.style.overflow = "";
+        });
+      });
+
+      renderCase();
+    })();
+  </script>
+</body>
+</html>

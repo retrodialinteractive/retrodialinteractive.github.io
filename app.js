@@ -222,15 +222,20 @@
       renderCollectorCase();
     });
 
-    // Add "Free Gifts" link to Top Nav & Footer
+    // Point Top Nav "My Badge Case" -> badges.html & add "Free Gifts" -> rewards.html
     const mainNav = document.querySelector(".main-nav");
-    if (mainNav && !mainNav.querySelector('a[href="rewards.html"]')) {
-      const gLink = document.createElement("a");
-      gLink.href = "rewards.html";
-      gLink.textContent = "🎁 Free Gifts";
-      const boxLink = mainNav.querySelector('a[href="#box-office"]');
-      if (boxLink) mainNav.insertBefore(gLink, boxLink);
-      else mainNav.appendChild(gLink);
+    if (mainNav) {
+      const badgeNavLink = mainNav.querySelector('a[href="#collector-case"]');
+      if (badgeNavLink) badgeNavLink.href = "badges.html";
+
+      if (!mainNav.querySelector('a[href="rewards.html"]')) {
+        const gLink = document.createElement("a");
+        gLink.href = "rewards.html";
+        gLink.textContent = "🎁 Free Gifts";
+        const boxLink = mainNav.querySelector('a[href="#box-office"]');
+        if (boxLink) mainNav.insertBefore(gLink, boxLink);
+        else mainNav.appendChild(gLink);
+      }
     }
 
     // Site-wide Member Lounge button + Footer links
@@ -242,6 +247,9 @@
     }
     const footerLinks = document.querySelector(".footer-links");
     if (footerLinks) {
+      const footerBadge = footerLinks.querySelector('a[href="#collector-case"]');
+      if (footerBadge) footerBadge.href = "badges.html";
+
       if (!footerLinks.querySelector('a[href="rewards.html"]')) {
         const rgLink = document.createElement("a");
         rgLink.href = "rewards.html";
@@ -257,16 +265,8 @@
     }
   }
 
-  // ---------- THEMED SETS LINK BAR (KEEPS JUKEBOX TABS UNCLUTTERED!) ----------
+  // ---------- COMPACT HUB CARDS (LINKS TO badges.html & rewards.html) ----------
   function ensureSetContainersAndModal() {
-    if (!document.getElementById("collectorSetsBar")) {
-      const colGrid = document.getElementById("collectorGrid");
-      const bar = document.createElement("div");
-      bar.id = "collectorSetsBar";
-      bar.style.marginBottom = "1.4rem";
-      colGrid.parentNode.insertBefore(bar, colGrid);
-    }
-
     if (!document.getElementById("giftUnlockModal")) {
       const modal = document.createElement("div");
       modal.id = "giftUnlockModal";
@@ -307,20 +307,8 @@
   }
 
   function renderThemedSets() {
-    if (typeof THEMED_SETS === "undefined" || !THEMED_SETS.length) return;
     ensureSetContainersAndModal();
-
-    const completedCount = THEMED_SETS.filter((s) => isSetComplete(s)).length;
-    const bar = document.getElementById("collectorSetsBar");
-    bar.innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.85rem;background:linear-gradient(135deg,#1d1429,#111822);border:2px solid var(--neon-teal);border-radius:10px;padding:1rem 1.25rem;">
-        <div>
-          <span class="mono-tag">🎁 FREE COLLECTOR REWARDS · ${completedCount} OF ${THEMED_SETS.length} SETS COMPLETE</span>
-          <p style="margin:0.2rem 0 0;color:var(--text-muted);font-size:0.92rem;">Track your set progress or claim your free Collector's Guide PDFs on our dedicated Free Gifts page.</p>
-        </div>
-        <a href="rewards.html" class="btn btn-gold btn-sm">🎁 Open Free Gifts Page →</a>
-      </div>
-    `;
+    renderCollectorCase();
   }
 
   function openGiftModal(setId) {
@@ -886,7 +874,7 @@
   document.getElementById("btnPreviewScene").addEventListener("click", () => loadScrambleScene(activeScramble));
   document.getElementById("scrambleGridSize").addEventListener("change", () => loadScrambleScene(activeScramble));
 
-  // ---------- PERSONALIZED COLLECTOR'S BADGES & PNG GENERATOR ----------
+  // ---------- PERSONALIZED COLLECTOR'S BADGES (COMPACT HOME SUMMARY + PNG GENERATOR) ----------
   function awardBadge(badge) {
     const record = {
       ...badge,
@@ -896,72 +884,42 @@
     earnedBadges[badge.id] = record;
     localStorage.setItem(STORAGE_KEYS.badges, JSON.stringify(earnedBadges));
     renderCollectorCase();
-    renderThemedSets();
     return record;
   }
 
   function renderCollectorCase() {
-    const grid = document.getElementById("collectorGrid");
-    grid.innerHTML = "";
-
-    const allPossible = [
-      ...MEMORY_SCRAMBLES.map((s) => ({
-        id: s.id,
-        title: s.title,
-        series: s.badgeSeries,
-        card: s.badgeCard,
-        source: "Free Memory Scramble"
-      })),
-      ...JUKEBOX_GAMES.filter((g) => g.type !== "coming-soon").map((g) => ({
-        id: g.id,
-        title: g.title,
-        series: g.badgeSeries,
-        card: g.badgeCard,
-        source: `Jukebox ${g.code}`
-      })),
-      ...VIP_COLLECTOR_TEASERS.map((v) => ({
-        id: v.id,
-        title: v.title,
-        series: v.badgeSeries,
-        card: v.badgeCard,
-        source: v.note
-      }))
-    ];
+    const totalBadges =
+      MEMORY_SCRAMBLES.length +
+      JUKEBOX_GAMES.filter((g) => g.type !== "coming-soon").length +
+      VIP_COLLECTOR_TEASERS.length;
 
     const unlockedCount = Object.keys(earnedBadges).length;
     document.getElementById("navBadgeCount").textContent = unlockedCount;
 
-    allPossible.forEach((slot) => {
-      const earned = earnedBadges[slot.id];
-      const div = document.createElement("article");
-      div.className = `collector-slot ${earned ? "unlocked" : "locked"}`;
+    const totalSets = typeof THEMED_SETS !== "undefined" ? THEMED_SETS.length : 0;
+    const completedSets = (typeof THEMED_SETS !== "undefined" ? THEMED_SETS : []).filter((s) => isSetComplete(s)).length;
 
-      if (earned) {
-        div.innerHTML = `
-          <div>
-            <span class="slot-series">${earned.series} · ${earned.card}</span>
-            <h3 class="slot-title">🏆 ${slot.title}</h3>
-            <p class="slot-meta">Issued to: <strong class="slot-player"></strong></p>
-            <p class="slot-meta">${earned.stat} · ${earned.seal}</p>
-          </div>
-          <button class="btn btn-gold btn-sm open-earned-badge-btn">⬇ View / Share Plaque</button>
-        `;
-        div.querySelector(".slot-player").textContent = collectorName;
-        div.querySelector(".open-earned-badge-btn").addEventListener("click", () => {
-          openBadgeModal({ ...earned, player: collectorName });
-        });
-      } else {
-        div.innerHTML = `
-          <div>
-            <span class="slot-series">${slot.series} · ${slot.card}</span>
-            <h3 class="slot-title">🔒 ${slot.title}</h3>
-            <p class="slot-meta">Locked · Earn in ${slot.source}</p>
-          </div>
-          <span class="mono-tag" style="color:var(--text-muted);">Empty Collector Slot</span>
-        `;
-      }
-      grid.appendChild(div);
-    });
+    const grid = document.getElementById("collectorGrid");
+    grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(290px, 1fr))";
+    grid.innerHTML = `
+      <article class="collector-slot unlocked">
+        <div>
+          <span class="slot-series">🏆 YOUR TROPHY WALL</span>
+          <h3 class="slot-title">${unlockedCount} of ${totalBadges} Badges Claimed</h3>
+          <p class="slot-meta">Engraved for: <strong class="summary-player-name"></strong> · Save any earned plaque as a PNG social card.</p>
+        </div>
+        <a href="badges.html" class="btn btn-gold btn-sm">🏆 Open Full Badge Case →</a>
+      </article>
+      <article class="collector-slot" style="border-color:var(--neon-teal);box-shadow:0 0 18px rgba(24,230,220,0.18);">
+        <div>
+          <span class="slot-series" style="color:var(--neon-teal);">🎁 FREE COLLECTOR PDF SETS</span>
+          <h3 class="slot-title">${completedSets} of ${totalSets} Sets Complete</h3>
+          <p class="slot-meta">Beat all games in any themed set to unlock its free Behind-the-Scenes PDF guide.</p>
+        </div>
+        <a href="rewards.html" class="btn btn-neon-teal btn-sm">🎁 Open Free Gifts Page →</a>
+      </article>
+    `;
+    grid.querySelector(".summary-player-name").textContent = collectorName;
   }
 
   function openBadgeModal(badgeData) {
@@ -1292,7 +1250,6 @@
   renderThemedSets();
   renderScrambleSelectors("all");
   loadScrambleScene(activeScramble);
-  renderCollectorCase();
   renderStories();
 
   const params = new URLSearchParams(window.location.search);
