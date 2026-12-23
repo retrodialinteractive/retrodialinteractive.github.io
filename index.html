@@ -87,7 +87,7 @@
       </div>
     </section>
 
-    <!-- 3. THE CHROME JUKEBOX (EXPANDABLE GAME HUB) -->
+    <!-- 3. THE CHROME JUKEBOX (WITH EARLY BADGE NAME PERSONALIZATION) -->
     <section id="jukebox" class="section-jukebox">
       <div class="container">
         <div class="section-header">
@@ -96,6 +96,13 @@
           <p class="section-desc">
             Every word find and trivia quiz packs real pop-culture history inside gameplay—and awards a numbered collector's badge engraved with your name when you clear the board.
           </p>
+        </div>
+
+        <div class="collector-name-bar" style="margin-bottom: 1.5rem;">
+          <label for="collectorNameInput">🏆 Engrave Your Name on Every Badge:</label>
+          <input id="collectorNameInput" type="text" maxlength="24" placeholder="Enter your name or retro handle..." />
+          <button id="saveCollectorNameBtn" class="btn btn-gold btn-sm">Save Name</button>
+          <span id="collectorNameSavedMsg" class="saved-msg" aria-live="polite"></span>
         </div>
 
         <div id="jukeboxFilters" class="filter-bar" role="tablist" aria-label="Game categories">
@@ -183,17 +190,10 @@
       <div class="container">
         <div class="section-header">
           <p class="neon-sign neon-gold">★ THE COLLECTOR'S CASE &amp; FREE REWARDS ★</p>
-          <h2 class="section-title">Stamp Your Name on Every Win. Collect the Full Set.</h2>
+          <h2 class="section-title">Track Your Plaques. Unlock Free Collector PDFs.</h2>
           <p class="section-desc">
-            Every victory across Memory Scrambles, Word Finds, and Trivia Quizzes forges a numbered collector's plaque engraved with <strong>your name</strong>—ready to save as a PNG card and post on social media.
+            Every victory across Memory Scrambles, Word Finds, and Trivia Quizzes forges a numbered plaque ready to save as a PNG and post on social media.
           </p>
-        </div>
-
-        <div class="collector-name-bar">
-          <label for="collectorNameInput">Engrave Badges For:</label>
-          <input id="collectorNameInput" type="text" maxlength="24" placeholder="Enter your name or retro handle..." />
-          <button id="saveCollectorNameBtn" class="btn btn-gold btn-sm">Save Name</button>
-          <span id="collectorNameSavedMsg" class="saved-msg" aria-live="polite"></span>
         </div>
 
         <div id="collectorGrid" class="collector-grid"></div>
