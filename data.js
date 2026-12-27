@@ -9,6 +9,14 @@ const STRIPE_CONFIG = {
 // 2. THEMED COLLECTOR SETS (1 WORD FIND + 1 CROSSWORD + 1 TRIVIA QUIZ = FREE PDF GIFT!)
 const THEMED_SETS = [
   {
+    id: "all-in-the-family",
+    title: "The All in the Family Collection",
+    subtitle: "Classic TV (1971–1979) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["all-in-the-family-wordfind", "all-in-the-family-crossword", "all-in-the-family-quiz"],
+    giftTitle: "All in the Family: 10 Wildest Behind-the-Scenes Secrets (Highlights PDF)",
+    giftFile: "guides/all-in-the-family-highlights.pdf"
+  },
+  {
     id: "huey-lewis",
     title: "The Heart of Rock & Roll: Huey Lewis & The News",
     subtitle: "Classic Music · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Rock Secrets Highlights PDF!",
@@ -36,6 +44,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "all-in-the-family-wordfind",
+    code: "H1",
+    setId: "all-in-the-family",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1970s",
+    title: "All in the Family Word Find",
+    blurb: "Track down 10 iconic Bunker household names, creators, and Queens landmarks—unlocking real CBS censorship secrets along the way.",
+    badgeSeries: "704 Hauser Street Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["ARCHIE", "EDITH", "GLORIA", "MEATHEAD", "BUNKER", "QUEENS", "STIVIC", "MAUDE", "LEAR", "STEPHANIE"],
+    factDrops: [
+      "Anticipating nationwide outrage on January 12, 1971, CBS hired extra switchboard operators and aired an on-screen disclaimer—only for callers to praise the show!",
+      "Norman Lear refused artificial laugh tracks and taped every episode twice in one night before two live studio audiences, rewriting flat jokes between shows."
+    ]
+  },
+  {
+    id: "all-in-the-family-crossword",
+    code: "H2",
+    setId: "all-in-the-family",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1970s",
+    title: "All in the Family Backstage Crossword",
+    blurb: "Ten intersecting clues from cast surnames to pilot history—100% fresh words not found in H1!",
+    badgeSeries: "704 Hauser Street Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Every word in this crossword comes straight from your All in the Family Archive—from co-creator Bud Yorkin to Edith's Cousin Liz!",
+    entries: [
+      { dir: "A", row: 1, col: 1, answer: "STAPLETON", clue: "Jean ___, Emmy-winning actress who played Edith" },
+      { dir: "D", row: 1, col: 1, answer: "STRUTHERS", clue: "Sally ___, who played 'Daddy's little girl' Gloria" },
+      { dir: "D", row: 0, col: 8, answer: "YORKIN", clue: "Co-creator Bud ___ who developed the show with Norman Lear" },
+      { dir: "A", row: 3, col: 1, answer: "REINER", clue: "Rob ___, who won the role of Mike at age 23" },
+      { dir: "A", row: 5, col: 5, answer: "OCONNOR", clue: "Carroll ___, who grounded Archie in real Queens conviction" },
+      { dir: "A", row: 7, col: 0, answer: "HEFNER", clue: "Barney ___, Archie's easygoing next-door neighbor and lodge buddy" },
+      { dir: "D", row: 4, col: 10, answer: "LORENZO", clue: "Next-door neighbors Irene & Frank ___" },
+      { dir: "A", row: 9, col: 1, answer: "STIFLE", clue: "Archie's signature command to Edith: '___ yourself!'" },
+      { dir: "A", row: 10, col: 7, answer: "PILOT", clue: "1968 or 1969 test episode ABC passed on before CBS picked up the show" },
+      { dir: "D", row: 9, col: 5, answer: "LIZ", clue: "Edith's late Cousin ___ in the Emmy-winning 1977 episode" }
+    ]
+  },
+  {
+    id: "all-in-the-family-quiz",
+    code: "H3",
+    setId: "all-in-the-family",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1970s",
+    title: "All in the Family Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the 1971 disclaimer to Edith's pink slipper. Beat H1, H2 & H3 for your free PDF!",
+    badgeSeries: "704 Hauser Street Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What everyday household sound did All in the Family famously become the first American network TV show to air?",
+        options: [
+          "A vacuum cleaner running",
+          "A flushing toilet",
+          "A microwave beeping"
+        ],
+        answer: 1,
+        fact: "CBS Standards and Practices fought over the off-screen toilet flush during Mike and Gloria's wedding episode—making TV history when it aired."
+      },
+      {
+        q: "Why did CBS hire dozens of extra switchboard operators for the January 12, 1971 premiere?",
+        options: [
+          "To run a live viewer trivia contest",
+          "Executives braced for nationwide viewer outrage—though phones lit up with overwhelming support",
+          "To take orders for the theme song record"
+        ],
+        answer: 1,
+        fact: "CBS even aired an unprecedented on-screen disclaimer before Episode 1, yet audiences embraced the show and made it No. 1 for five straight years."
+      },
+      {
+        q: "How did Norman Lear tape each episode without using artificial canned laugh tracks?",
+        options: [
+          "He taped every episode twice in one night before two live studio audiences, rewriting flat jokes in between",
+          "He hired professional comedians to sit in the front row",
+          "He recorded audience laughter at Broadway plays"
+        ],
+        answer: 0,
+        fact: "Lear warmed up the crowd personally, then gathered writers and cast onstage between the two tapings to sharpen lines before the second audience arrived."
+      },
+      {
+        q: "Which two future Hollywood movie stars were considered for Mike 'Meathead' Stivic before 23-year-old Rob Reiner won the role?",
+        options: [
+          "Al Pacino and Robert De Niro",
+          "Harrison Ford and Richard Dreyfuss",
+          "Jack Nicholson and Dustin Hoffman"
+        ],
+        answer: 1,
+        fact: "Lear initially thought Reiner was too young in 1968, but after seeing him on Headmaster in 1970, Reiner re-auditioned and won the part in minutes."
+      },
+      {
+        q: "Which Season 8 storyline won a writing Emmy and was adopted by the NYPD as a training film?",
+        options: [
+          "Sammy's Visit",
+          "Edith's 50th Birthday",
+          "The Draft Dodger"
+        ],
+        answer: 1,
+        fact: "Consulted with Gail Abarbanel of the Santa Monica Rape Treatment Center, the episode saw Edith fight off an attacker by slamming a hot cake pan into his face."
+      },
+      {
+        q: "In Archie Bunker's Place ('Archie Alone'), what item did Archie find under their bed that finally made him break down over Edith's death?",
+        options: [
+          "Her handwritten recipe book",
+          "Her pink slipper",
+          "Her wedding photograph"
+        ],
+        answer: 1,
+        fact: "After Jean Stapleton stepped away following nine seasons, Archie suppressed his grief until finding Edith's pink slipper—becoming one of TV's most powerful scenes."
+      }
+    ]
+  },
   {
     id: "huey-wordfind",
     code: "G1",
@@ -395,23 +522,6 @@ const JUKEBOX_GAMES = [
     ]
   },
   {
-    id: "tv-sitcom-wordfind",
-    code: "A1",
-    type: "wordfind",
-    category: "Classic TV",
-    era: "1960s–90s",
-    title: "Golden Age Sitcom Living Rooms",
-    blurb: "Track down 10 iconic classic TV names & hangouts—with real behind-the-scenes studio facts popping up mid-round.",
-    badgeSeries: "Silver Screen Marquee",
-    badgeCard: "Card #01 of 08",
-    badgeTier: "chrome",
-    words: ["LUCY", "FONZIE", "KOJAK", "COLUMBO", "CARSON", "BUNKERS", "CHEERS", "MASH", "DALLAS", "SEINFELD"],
-    factDrops: [
-      "Johnny Carson taped almost 30 years of The Tonight Show—and his iconic golf swing was ad-libbed.",
-      "Arthur 'Fonzie' Fonzarelli's leather jacket was originally banned by network censors until producers argued he needed it for motorcycle safety."
-    ]
-  },
-  {
     id: "vinyl-hitmakers-quiz",
     code: "B2",
     type: "quiz",
@@ -543,6 +653,20 @@ const MEMORY_SCRAMBLES = [
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
   {
+    id: "story-all-in-the-family",
+    category: "Classic TV",
+    readTime: "5 Min Read",
+    title: "Why CBS Hired Extra Switchboard Operators Before 'All in the Family' Aired",
+    teaser: "Two failed ABC pilots, TV's first flushing toilet, and how Norman Lear taped every episode twice in one night.",
+    relatedGameId: "all-in-the-family-quiz",
+    body: [
+      "Before CBS ordered Season 1 of All in the Family, Norman Lear and Bud Yorkin filmed two earlier pilots—Justice for All (1968) and Those Were the Days (1969)—that ABC rejected. When CBS finally scheduled the premiere for January 12, 1971, executives braced for nationwide outrage by hiring dozens of extra switchboard operators and airing an on-screen disclaimer.",
+      "Instead, callers flooded CBS with support—turning the show into the No. 1 series in America for five straight seasons and earning 22 Primetime Emmy Awards.",
+      "Lear refused canned laugh tracks, warmed up the live studio audience himself before every taping, and taped every episode twice in one evening—rewriting flat jokes onstage between shows. He even battled censors over TV's first flushing toilet and fought back against the 1975 Family Viewing Hour by having Archie and Edith mock censorship right inside their theme song.",
+      "Beat all three All in the Family games (Slots H1, H2 & H3) to unlock your free 10 Wildest Secrets Highlights PDF—or enter the Backstage/VIP Lounge for the complete 8-page Series & Character Archive!"
+    ]
+  },
+  {
     id: "story-huey-lewis",
     category: "Classic Music",
     readTime: "5 Min Read",
@@ -582,20 +706,6 @@ const STORY_ARTICLES = [
       "Soon after, Barney's single .38-caliber bullet started as a safety gag after he kept firing into the courthouse floor and his own holster. Real police officers loved the joke so much they regularly handed Don Knotts loose bullets in person!",
       "Meanwhile, Ford delivered brand-new patrol cars free every season—and prop masters transferred the same JL-327 North Carolina license plate onto each one.",
       "Want the entire Ultimate Mayberry Compendium PDF free? Complete all three Mayberry games (Slots E1, E2 & E3) in the Chrome Jukebox to unlock your free copy!"
-    ]
-  },
-  {
-    id: "story-live-tv",
-    category: "Classic TV",
-    readTime: "5 Min Read",
-    title: "The Live Broadcast Mistake That Rewrote Television History",
-    teaser: "One missed cue in 1969 forced a legendary variety cast to improvise—creating three minutes viewers still talk about today.",
-    relatedGameId: "tv-sitcom-wordfind",
-    body: [
-      "Back in the golden era of live and tape-delayed television, there were no digital fixes in post-production. When a prop broke or a cue card slipped, the cameras kept rolling straight into millions of living rooms.",
-      "During one famous late-1960s variety broadcast, a stagehand accidentally dropped a key prop seconds before the punchline. Instead of freezing, the lead performer leaned straight toward the live studio audience and turned the blunder into a two-minute improvised bit.",
-      "Network mailbags overflowed the following Monday. Viewers didn't want sterile perfection—they loved the raw, unscripted spark of live television.",
-      "Ready to test your classic TV memory? Jump into Slot A1 (Golden Age Sitcom Living Rooms) in the Chrome Jukebox to hunt down the decade's biggest legends."
     ]
   },
   {
