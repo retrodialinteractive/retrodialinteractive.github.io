@@ -655,7 +655,7 @@ const MEMORY_SCRAMBLES = [
     image: "images/record-store-1976.jpg",
     fallbackTheme: "jukebox",
     badgeSeries: "Seventies Gold",
-    badgeCard: "Card #01 of 03",
+    badgeCard: "Card #01 of 04",
     fact: "In the 1970s, a new LP cost about $5 to $7, and listening stations with big padded headphones let you preview an album before you spent your allowance on it."
   },
   {
@@ -665,7 +665,7 @@ const MEMORY_SCRAMBLES = [
     image: "images/kitchen-1974.jpg",
     fallbackTheme: "diner",
     badgeSeries: "Seventies Gold",
-    badgeCard: "Card #02 of 03",
+    badgeCard: "Card #02 of 04",
     fact: "Harvest gold and avocado green ruled 1970s kitchens, and the wall-mounted rotary phone with its long curly cord was the family's social network."
   },
   {
@@ -675,8 +675,188 @@ const MEMORY_SCRAMBLES = [
     image: "images/roller-rink-1978.jpg",
     fallbackTheme: "drivein",
     badgeSeries: "Seventies Gold",
-    badgeCard: "Card #03 of 03",
+    badgeCard: "Card #03 of 04",
     fact: "At the height of the roller disco craze, the DJ would call couples-only and reverse-direction skates, and the mirror ball did the rest."
+  },
+  {
+    id: "soda-fountain-1955",
+    era: "1950s",
+    title: "1955 · Soda Fountain Malt Shop",
+    image: "images/soda-fountain-1955.jpg",
+    fallbackTheme: "diner",
+    badgeSeries: "Fifties Favorites",
+    badgeCard: "Card #01 of 03",
+    fact: "A malt shop milkshake cost about a quarter in the 1950s, and soda jerks mixed them by hand on spindle machines behind the counter."
+  },
+  {
+    id: "drivein-theater-1957",
+    era: "1950s",
+    title: "1957 · Drive-In Movie Night",
+    image: "images/drivein-theater-1957.jpg",
+    fallbackTheme: "drivein",
+    badgeSeries: "Fifties Favorites",
+    badgeCard: "Card #02 of 03",
+    fact: "At the drive-in, you hung a metal speaker on your car window, and the snack bar countdown reel told you exactly how long you had to get popcorn."
+  },
+  {
+    id: "main-street-1954",
+    era: "1950s",
+    title: "1954 · Saturday on Main Street",
+    image: "images/main-street-1954.jpg",
+    fallbackTheme: "diner",
+    badgeSeries: "Fifties Favorites",
+    badgeCard: "Card #03 of 03",
+    fact: "Saturday on Main Street meant the five-and-dime, the barber shop, and window shopping with the whole town out in their best clothes."
+  },
+  {
+    id: "sock-hop-1962",
+    era: "1960s",
+    title: "1962 · School Sock Hop",
+    image: "images/sock-hop-1962.jpg",
+    fallbackTheme: "jukebox",
+    badgeSeries: "Sixties Classics",
+    badgeCard: "Card #01 of 05",
+    fact: "Sock hops got their name because dancers took their shoes off to protect the gym floor, sliding around in their socks to the record player."
+  },
+  {
+    id: "bowling-1964",
+    era: "1960s",
+    title: "1964 · League Night Bowling",
+    image: "images/bowling-1964.jpg",
+    fallbackTheme: "diner",
+    badgeSeries: "Sixties Classics",
+    badgeCard: "Card #02 of 05",
+    fact: "Before automatic scoring, bowlers kept score by hand on paper sheets while an overhead projector beamed the numbers onto a screen."
+  },
+  {
+    id: "living-room-1966",
+    era: "1960s",
+    title: "1966 · Family TV Night",
+    image: "images/living-room-1966.jpg",
+    fallbackTheme: "diner",
+    badgeSeries: "Sixties Classics",
+    badgeCard: "Card #03 of 05",
+    fact: "Color TV was still a luxury in the mid-1960s, and somebody always had to get up and adjust the rabbit ears for a clear picture."
+  },
+  {
+    id: "backyard-bbq-1968",
+    era: "1960s",
+    title: "1968 · Backyard Barbecue",
+    image: "images/backyard-bbq-1968.jpg",
+    fallbackTheme: "diner",
+    badgeSeries: "Sixties Classics",
+    badgeCard: "Card #04 of 05",
+    fact: "The charcoal grill, the picnic table, and the lawn sprinkler were the holy trinity of a 1960s suburban summer evening."
+  },
+  {
+    id: "motel-pool-1969",
+    era: "1960s",
+    title: "1969 · Road Trip Motel Pool",
+    image: "images/motel-pool-1969.jpg",
+    fallbackTheme: "drivein",
+    badgeSeries: "Sixties Classics",
+    badgeCard: "Card #05 of 05",
+    fact: "Family road trips meant a station wagon, a paper map, and a motel with a pool and a neon sign you could see from the highway."
+  },
+  {
+    id: "county-fair-1977",
+    era: "1970s",
+    title: "1977 · County Fair Midway",
+    image: "images/county-fair-1977.jpg",
+    fallbackTheme: "drivein",
+    badgeSeries: "Seventies Gold",
+    badgeCard: "Card #04 of 04",
+    fact: "The county fair midway ran on tickets, ring toss, and cotton candy, and the Ferris wheel lights could be seen from the parking field."
+  },
+  {
+    id: "arcade-1984",
+    era: "1980s",
+    title: "1984 · Token Arcade",
+    image: "images/arcade-1984.jpg",
+    fallbackTheme: "jukebox",
+    badgeSeries: "Eighties Neon",
+    badgeCard: "Card #01 of 04",
+    fact: "Arcade tokens were gold to a 1980s kid, and a high score with your initials on the screen was neighborhood fame."
+  },
+  {
+    id: "block-party-1985",
+    era: "1980s",
+    title: "1985 · Boombox Block Party",
+    image: "images/block-party-1985.jpg",
+    fallbackTheme: "jukebox",
+    badgeSeries: "Eighties Neon",
+    badgeCard: "Card #02 of 04",
+    fact: "A boombox with fresh D batteries was the sound system of the 1980s, and breakdancing on cardboard drew a crowd on any block."
+  },
+  {
+    id: "mall-food-court-1986",
+    era: "1980s",
+    title: "1986 · Mall Food Court",
+    image: "images/mall-food-court-1986.jpg",
+    fallbackTheme: "diner",
+    badgeSeries: "Eighties Neon",
+    badgeCard: "Card #03 of 04",
+    fact: "The mall was the 1980s hangout, and the food court fountain was the meeting spot everyone could find."
+  },
+  {
+    id: "video-store-1987",
+    era: "1980s",
+    title: "1987 · Friday Night Video Rental",
+    image: "images/video-store-1987.jpg",
+    fallbackTheme: "jukebox",
+    badgeSeries: "Eighties Neon",
+    badgeCard: "Card #04 of 04",
+    fact: "Friday night meant browsing the video store aisles, hoping the new release was not already rented, and remembering to rewind."
+  },
+  {
+    id: "saturday-cartoons-1993",
+    era: "1990s",
+    title: "1993 · Saturday Morning Cartoons",
+    image: "images/saturday-cartoons-1993.jpg",
+    fallbackTheme: "diner",
+    badgeSeries: "Nineties Rewind",
+    badgeCard: "Card #01 of 05",
+    fact: "Saturday morning cartoons started early, cereal bowl in hand, and you had to be in front of the TV because there was no pausing."
+  },
+  {
+    id: "cd-store-1994",
+    era: "1990s",
+    title: "1994 · CD Store Listening Station",
+    image: "images/cd-store-1994.jpg",
+    fallbackTheme: "jukebox",
+    badgeSeries: "Nineties Rewind",
+    badgeCard: "Card #02 of 05",
+    fact: "In the 1990s you previewed a CD at the listening station with the big store headphones before spending fifteen dollars on it."
+  },
+  {
+    id: "pizza-party-1995",
+    era: "1990s",
+    title: "1995 · Pizza Arcade Birthday",
+    image: "images/pizza-party-1995.jpg",
+    fallbackTheme: "diner",
+    badgeSeries: "Nineties Rewind",
+    badgeCard: "Card #03 of 05",
+    fact: "A 1990s birthday meant pizza, soda pitchers, a cup of tokens, and trading prize tickets for something plastic and perfect."
+  },
+  {
+    id: "computer-room-1996",
+    era: "1990s",
+    title: "1996 · Dial-Up Computer Room",
+    image: "images/computer-room-1996.jpg",
+    fallbackTheme: "jukebox",
+    badgeSeries: "Nineties Rewind",
+    badgeCard: "Card #04 of 05",
+    fact: "Getting online in the 1990s meant the modem screech, tying up the phone line, and hoping nobody picked up the kitchen phone."
+  },
+  {
+    id: "computer-lab-1998",
+    era: "1990s",
+    title: "1998 · School Computer Lab",
+    image: "images/computer-lab-1998.jpg",
+    fallbackTheme: "jukebox",
+    badgeSeries: "Nineties Rewind",
+    badgeCard: "Card #05 of 05",
+    fact: "School computer lab meant beige monitors, floppy disks with your name on the label, and typing games that taught by racing."
   }
 ];
 
