@@ -173,7 +173,7 @@ const JUKEBOX_GAMES = [
     title: "Huey Lewis & The News Word Find",
     blurb: "Track down 10 iconic band members, albums, and studio secrets from Marin County to stadium arenas.",
     badgeSeries: "Jukebox 45 RPM Gold",
-    badgeCard: "Card #01 of 03",
+    badgeCard: "Card #01 of 04",
     badgeTier: "gold",
     words: ["HUEY", "SPORTS", "FORE", "CLOVER", "LINNDRUM", "EXODISCO", "GIBSON", "COLLA", "HAYES", "HOPPER"],
     factDrops: [
@@ -191,7 +191,7 @@ const JUKEBOX_GAMES = [
     title: "Huey Lewis & The News Crossword",
     blurb: "Ten intersecting clues from Chrysalis Records to Cleveland's Agora Ballroom—100% fresh words not found in G1!",
     badgeSeries: "Jukebox 45 RPM Gold",
-    badgeCard: "Card #02 of 03",
+    badgeCard: "Card #02 of 04",
     badgeTier: "gold",
     fact: "Every word in this crossword comes straight from the Huey Lewis Anthology—from super-producer Mutt Lange to 49ers legend Ronnie Lott!",
     entries: [
@@ -217,7 +217,7 @@ const JUKEBOX_GAMES = [
     title: "The Heart of Rock & Roll Trivia Quiz",
     blurb: "Six true stories from hiding Sports tapes under a bed to Back to the Future and the 49ers choir. Beat G1, G2 & G3 for your free PDF!",
     badgeSeries: "Jukebox 45 RPM Gold",
-    badgeCard: "Card #03 of 03",
+    badgeCard: "Card #03 of 04",
     badgeTier: "gold",
     questions: [
       {
@@ -530,7 +530,7 @@ const JUKEBOX_GAMES = [
     title: "Vinyl Vault: Hitmakers & B-Sides",
     blurb: "Four rapid-fire questions on studio magic, 45 RPM records, and legendary riffs.",
     badgeSeries: "Jukebox 45 RPM Gold",
-    badgeCard: "Card #03 of 08",
+    badgeCard: "Card #04 of 04",
     badgeTier: "gold",
     questions: [
       {
@@ -584,7 +584,7 @@ const JUKEBOX_GAMES = [
     title: "Midnight Drive-In Double Feature",
     blurb: "Hunt down 10 unforgettable big-screen legends before the second reel rolls.",
     badgeSeries: "Silver Screen Marquee",
-    badgeCard: "Card #05 of 08",
+    badgeCard: "Card #01 of 01",
     badgeTier: "chrome",
     words: ["JAWS", "PSYCHO", "ROCKY", "ALIEN", "GOONIES", "GREASE", "FERRIS", "VERTIGO", "GODFATHER", "CASABLANCA"],
     factDrops: [
@@ -601,7 +601,7 @@ const JUKEBOX_GAMES = [
     title: "1981 Quarter-Eater Arcade Challenge",
     blurb: "High-score trivia & cabinet secrets pressing now. Next drop arriving soon in the Jukebox.",
     badgeSeries: "Secret Vault Limited",
-    badgeCard: "Card #07 of 08",
+    badgeCard: "Card #01 of 02",
     badgeTier: "gold"
   }
 ];
@@ -615,7 +615,7 @@ const MEMORY_SCRAMBLES = [
     image: "images/palmsprings-1959.jpg",
     fallbackTheme: "diner",
     badgeSeries: "Route 66 Chrome",
-    badgeCard: "Card #04 of 08",
+    badgeCard: "Card #04 of 04",
     fact: "Postmarked in February 1959, Palm Canyon Drive was already a legendary 1950s desert playground lined with neon storefronts, palm trees, and mid-century Hollywood hideaways."
   },
   {
@@ -625,7 +625,7 @@ const MEMORY_SCRAMBLES = [
     image: "images/diner-1958.jpg",
     fallbackTheme: "diner",
     badgeSeries: "Route 66 Chrome",
-    badgeCard: "Card #01 of 08",
+    badgeCard: "Card #01 of 04",
     fact: "Hand-bent glass neon tubes filled with neon and argon lit up thousands of Route 66 diners and roadside motels throughout the 1950s."
   },
   {
@@ -635,7 +635,7 @@ const MEMORY_SCRAMBLES = [
     image: "images/drivein-1974.jpg",
     fallbackTheme: "drivein",
     badgeSeries: "Route 66 Chrome",
-    badgeCard: "Card #02 of 08",
+    badgeCard: "Card #02 of 04",
     fact: "Intermission reels with dancing hot dogs and glowing marquee clocks were engineered specifically to pull families toward the snack bar before feature two."
   },
   {
@@ -645,7 +645,7 @@ const MEMORY_SCRAMBLES = [
     image: "images/arcade-1983.jpg",
     fallbackTheme: "jukebox",
     badgeSeries: "Route 66 Chrome",
-    badgeCard: "Card #03 of 08",
+    badgeCard: "Card #03 of 04",
     fact: "Classic 1950s–80s jukeboxes used mechanical selector pins and rotating title drums—allowing listeners to browse hundreds of 45 RPM records at a glance."
   }
 ];
@@ -729,7 +729,7 @@ const VIP_COLLECTOR_TEASERS = [
   {
     id: "vip-secret-80s",
     badgeSeries: "Secret Vault Limited",
-    badgeCard: "Card #08 of 08",
+    badgeCard: "Card #02 of 02",
     title: "1984 Midnight Neon Vault Master",
     note: "Unlockable inside VIP Collector's Box"
   }
