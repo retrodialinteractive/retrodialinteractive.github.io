@@ -363,7 +363,6 @@
       card.innerHTML = `
         <div>
           <div class="strip-top">
-            <span class="strip-code">${game.code}</span>
             <span class="strip-cat">${game.category} · ${typeLabel}</span>
           </div>
           <h3 class="strip-title">${game.title}</h3>
@@ -446,7 +445,7 @@
     const game = JUKEBOX_GAMES.find((g) => g.id === gameId);
     if (!game) return;
 
-    document.getElementById("modalGameMeta").textContent = `${game.code} · ${game.category} · ${game.era}`;
+    document.getElementById("modalGameMeta").textContent = `${game.category} · ${game.era}`;
     document.getElementById("modalGameTitle").textContent = game.title;
 
     const body = document.getElementById("modalGameBody");

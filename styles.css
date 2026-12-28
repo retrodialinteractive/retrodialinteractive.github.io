@@ -467,6 +467,22 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  max-height: 640px;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) #161520;
+}
+@media (max-width: 860px) {
+  .scramble-workspace { grid-template-columns: 1fr; }
+  .scramble-selector-list {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: none;
+    padding-bottom: 0.35rem;
+  }
+  .scene-choice { flex: 0 0 240px; }
 }
 .scene-choice {
   display: flex;

@@ -70,7 +70,7 @@ const JUKEBOX_GAMES = [
     category: "Classic TV",
     era: "1970s",
     title: "All in the Family Backstage Crossword",
-    blurb: "Ten intersecting clues from cast surnames to pilot history—100% fresh words not found in H1!",
+    blurb: "Ten intersecting clues from cast surnames to pilot history—100% fresh words, different from the word find!",
     badgeSeries: "704 Hauser Street Series",
     badgeCard: "Card #02 of 03",
     badgeTier: "gold",
@@ -96,7 +96,7 @@ const JUKEBOX_GAMES = [
     category: "Classic TV",
     era: "1970s",
     title: "All in the Family Trivia Quiz",
-    blurb: "Six true behind-the-scenes questions from the 1971 disclaimer to Edith's pink slipper. Beat H1, H2 & H3 for your free PDF!",
+    blurb: "Six true behind-the-scenes questions from the 1971 disclaimer to Edith's pink slipper. Beat all three for your free PDF!",
     badgeSeries: "704 Hauser Street Series",
     badgeCard: "Card #03 of 03",
     badgeTier: "gold",
@@ -189,7 +189,7 @@ const JUKEBOX_GAMES = [
     category: "Classic Music",
     era: "1980s",
     title: "Huey Lewis & The News Crossword",
-    blurb: "Ten intersecting clues from Chrysalis Records to Cleveland's Agora Ballroom—100% fresh words not found in G1!",
+    blurb: "Ten intersecting clues from Chrysalis Records to Cleveland's Agora Ballroom—100% fresh words, different from the word find!",
     badgeSeries: "Jukebox 45 RPM Gold",
     badgeCard: "Card #02 of 04",
     badgeTier: "gold",
@@ -215,7 +215,7 @@ const JUKEBOX_GAMES = [
     category: "Classic Music",
     era: "1980s",
     title: "The Heart of Rock & Roll Trivia Quiz",
-    blurb: "Six true stories from hiding Sports tapes under a bed to Back to the Future and the 49ers choir. Beat G1, G2 & G3 for your free PDF!",
+    blurb: "Six true stories from hiding Sports tapes under a bed to Back to the Future and the 49ers choir. Beat all three for your free PDF!",
     badgeSeries: "Jukebox 45 RPM Gold",
     badgeCard: "Card #03 of 04",
     badgeTier: "gold",
@@ -308,7 +308,7 @@ const JUKEBOX_GAMES = [
     category: "Classic TV",
     era: "1950s",
     title: "I Love Lucy & Desilu Crossword",
-    blurb: "Eleven intersecting clues from RKO Studios to the chocolate factory—100% different words from F1!",
+    blurb: "Eleven intersecting clues from RKO Studios to the chocolate factory—100% different words from the word find!",
     badgeSeries: "Desilu Studio Classics",
     badgeCard: "Card #02 of 03",
     badgeTier: "gold",
@@ -335,7 +335,7 @@ const JUKEBOX_GAMES = [
     category: "Classic TV",
     era: "1950s",
     title: "I Love Lucy & Desilu Trivia Quiz",
-    blurb: "Six true behind-the-scenes questions from the Ricardos' apartment to Lucille Ball running Desilu Studios. Finish F1, F2 & F3 for your free PDF!",
+    blurb: "Six true behind-the-scenes questions from the Ricardos' apartment to Lucille Ball running Desilu Studios. Finish all three for your free PDF!",
     badgeSeries: "Desilu Studio Classics",
     badgeCard: "Card #03 of 03",
     badgeTier: "gold",
@@ -428,7 +428,7 @@ const JUKEBOX_GAMES = [
     category: "Classic TV",
     era: "1960s",
     title: "Mayberry Behind-the-Scenes Crossword",
-    blurb: "Ten intersecting Mayberry clues from Snappy Lunch to Ford squad cars—100% different words from E1!",
+    blurb: "Ten intersecting Mayberry clues from Snappy Lunch to Ford squad cars—100% different words from the word find!",
     badgeSeries: "Mayberry Collector Series",
     badgeCard: "Card #02 of 03",
     badgeTier: "gold",
@@ -454,7 +454,7 @@ const JUKEBOX_GAMES = [
     category: "Classic TV",
     era: "1960s",
     title: "The Ultimate Mayberry Trivia Quiz",
-    blurb: "Six behind-the-scenes questions straight from Mayberry history. Clear E1, E2 & E3 to unlock your free PDF gift!",
+    blurb: "Six behind-the-scenes questions straight from Mayberry history. Clear all three to unlock your free PDF gift!",
     badgeSeries: "Mayberry Collector Series",
     badgeCard: "Card #03 of 03",
     badgeTier: "gold",
@@ -873,7 +873,7 @@ const STORY_ARTICLES = [
       "Before CBS ordered Season 1 of All in the Family, Norman Lear and Bud Yorkin filmed two earlier pilots—Justice for All (1968) and Those Were the Days (1969)—that ABC rejected. When CBS finally scheduled the premiere for January 12, 1971, executives braced for nationwide outrage by hiring dozens of extra switchboard operators and airing an on-screen disclaimer.",
       "Instead, callers flooded CBS with support—turning the show into the No. 1 series in America for five straight seasons and earning 22 Primetime Emmy Awards.",
       "Lear refused canned laugh tracks, warmed up the live studio audience himself before every taping, and taped every episode twice in one evening—rewriting flat jokes onstage between shows. He even battled censors over TV's first flushing toilet and fought back against the 1975 Family Viewing Hour by having Archie and Edith mock censorship right inside their theme song.",
-      "Beat all three All in the Family games (Slots H1, H2 & H3) to unlock your free 10 Wildest Secrets Highlights PDF—or enter the Backstage/VIP Lounge for the complete 8-page Series & Character Archive!"
+      "Beat all three All in the Family games to unlock your free 10 Wildest Secrets Highlights PDF—or enter the Backstage/VIP Lounge for the complete 8-page Series & Character Archive!"
     ]
   },
   {
@@ -887,7 +887,7 @@ const STORY_ARTICLES = [
       "In 1980, Huey Lewis and the News had to change their name from 'Huey Lewis and the American Express' with just 24 hours left before record sleeves went to print—and then spent their first arena tour getting booed by 15,000 Doobie Brothers fans every night.",
       "By 1983, when Chrysalis Records was being sold during the recording of Sports, Huey physically carried the master tapes home and hid them under his bed so the label couldn't seize or shelve the album—bringing engineer Bob Clearmountain one tape at a time.",
       "Even after finishing Sports with live drums, Huey stopped the tour bus stereo mid-listen and marched back into the studio to re-cut four tracks with a LinnDrum machine, bumping 'I Want a New Drug' up by just two beats per minute from 105 to 107 BPM.",
-      "Clear all three Huey Lewis games (Slots G1, G2 & G3) in the Chrome Jukebox to unlock your free 10 Wildest Rock Secrets Highlights PDF—or join Backstage/VIP for the complete uncut 13-page Anthology!"
+      "Clear all three Huey Lewis games in the Chrome Jukebox to unlock your free 10 Wildest Rock Secrets Highlights PDF—or join Backstage/VIP for the complete uncut 13-page Anthology!"
     ]
   },
   {
@@ -901,7 +901,7 @@ const STORY_ARTICLES = [
       "When I Love Lucy launched in 1951, roughly 80% of television aired live from New York, leaving West Coast viewers with blurry 16mm kinescopes filmed off a TV monitor. Lucille Ball and Desi Arnaz insisted on shooting in Los Angeles on crisp 35mm film—adding $10,000 per episode to the budget.",
       "When CBS and sponsor Philip Morris balked at the price, Arnaz offered to cut their joint weekly salary by $1,000 across the first 39 episodes in exchange for 100% ownership of the film negatives. Five years later, CBS paid Desilu $4.3 million to buy back syndication rights to the exact reruns executives once called 'yesterday's newspapers.'",
       "Desilu went on to buy RKO Studios' lots—the very studio that had fired Ball as a $50-a-week contract player in the 1930s—and in 1966 studio president Lucille Ball overruled her own board to greenlight Star Trek and Mission: Impossible.",
-      "Complete all three Lucy & Desilu games (Slots F1, F2 & F3) in the Chrome Jukebox to unlock your free Highlights PDF—or join Backstage/VIP for the full uncut 9-page Archival Dossier!"
+      "Complete all three Lucy & Desilu games in the Chrome Jukebox to unlock your free Highlights PDF—or join Backstage/VIP for the full uncut 9-page Archival Dossier!"
     ]
   },
   {
@@ -915,7 +915,7 @@ const STORY_ARTICLES = [
       "When The Andy Griffith Show debuted as a February 1960 backdoor pilot on The Danny Thomas Show, Aunt Bee didn't exist yet and Don Knotts wasn't even in the cast. Knotts watched the broadcast from home, called his old No Time for Sergeants buddy Andy Griffith, and pitched the idea of a nervous high-strung deputy.",
       "Soon after, Barney's single .38-caliber bullet started as a safety gag after he kept firing into the courthouse floor and his own holster. Real police officers loved the joke so much they regularly handed Don Knotts loose bullets in person!",
       "Meanwhile, Ford delivered brand-new patrol cars free every season—and prop masters transferred the same JL-327 North Carolina license plate onto each one.",
-      "Want the entire Ultimate Mayberry Compendium PDF free? Complete all three Mayberry games (Slots E1, E2 & E3) in the Chrome Jukebox to unlock your free copy!"
+      "Want the entire Ultimate Mayberry Compendium PDF free? Complete all three Mayberry games in the Chrome Jukebox to unlock your free copy!"
     ]
   },
   {
@@ -929,7 +929,7 @@ const STORY_ARTICLES = [
       "In 1951, an amplifier fell off the roof of a car on the way to a Memphis recording session, tearing a jagged split into the paper speaker cone.",
       "With zero spare gear and studio time ticking away, the session engineer stuffed crumpled newspaper into the cone so it wouldn't rattle itself apart—and hit record anyway.",
       "What came back through the monitors wasn't clean jazz tone; it was a warm, snarling distortion that rattled jukebox glass from coast to coast. That happy accident became the blueprint for electric rock and roll.",
-      "Think you know studio history? Play Slot B2 (Vinyl Vault: Hitmakers & B-Sides) and claim your personalized Gold 45 RPM badge."
+      "Think you know studio history? Play Vinyl Vault: Hitmakers & B-Sides and claim your personalized Gold 45 RPM badge."
     ]
   }
 ];
