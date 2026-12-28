@@ -647,6 +647,36 @@ const MEMORY_SCRAMBLES = [
     badgeSeries: "Route 66 Chrome",
     badgeCard: "Card #03 of 04",
     fact: "Classic 1950s–80s jukeboxes used mechanical selector pins and rotating title drums—allowing listeners to browse hundreds of 45 RPM records at a glance."
+  },
+  {
+    id: "record-store-1976",
+    era: "1970s",
+    title: "1976 · Saturday at the Record Store",
+    image: "images/record-store-1976.jpg",
+    fallbackTheme: "jukebox",
+    badgeSeries: "Seventies Gold",
+    badgeCard: "Card #01 of 03",
+    fact: "In the 1970s, a new LP cost about $5 to $7, and listening stations with big padded headphones let you preview an album before you spent your allowance on it."
+  },
+  {
+    id: "kitchen-1974",
+    era: "1970s",
+    title: "1974 · Harvest Gold Kitchen",
+    image: "images/kitchen-1974.jpg",
+    fallbackTheme: "diner",
+    badgeSeries: "Seventies Gold",
+    badgeCard: "Card #02 of 03",
+    fact: "Harvest gold and avocado green ruled 1970s kitchens, and the wall-mounted rotary phone with its long curly cord was the family's social network."
+  },
+  {
+    id: "roller-rink-1978",
+    era: "1970s",
+    title: "1978 · Friday Night Roller Rink",
+    image: "images/roller-rink-1978.jpg",
+    fallbackTheme: "drivein",
+    badgeSeries: "Seventies Gold",
+    badgeCard: "Card #03 of 03",
+    fact: "At the height of the roller disco craze, the DJ would call couples-only and reverse-direction skates, and the mirror ball did the rest."
   }
 ];
 
