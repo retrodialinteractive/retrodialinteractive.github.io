@@ -436,6 +436,18 @@ body {
   padding: 0.35rem 0.55rem;
   border-radius: 4px;
 }
+.strip-about-link {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.strip-about-link a {
+  color: #0b6e68;
+  text-decoration: none;
+}
+.strip-about-link a:hover {
+  text-decoration: underline;
+}
 
 /* 4. LOBBY MEMORY SCRAMBLE (DRIVE-IN NEON FRAME) */
 .section-scramble {

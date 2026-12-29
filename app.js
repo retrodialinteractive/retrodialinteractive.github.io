@@ -403,6 +403,7 @@
         </div>
         <div>
           <div class="strip-badge-note">🏆 Awards: ${game.badgeSeries} (${game.badgeCard})</div>
+          ${game.setId ? `<div class="strip-about-link"><a href="shows/${game.setId}.html">About this show →</a></div>` : ""}
           <div style="margin-top: 0.7rem;">
             ${
               isSoon
@@ -1769,5 +1770,14 @@
   const autoPlayId = params.get("play");
   if (autoPlayId) {
     setTimeout(() => openJukeboxGame(autoPlayId), 150);
+  }
+
+  // Deep link from a show landing page (shows/<set-id>.html):
+  // index.html?show=<set-id> resets filters, scrolls to the set's cards,
+  // and glow-highlights them — same behavior as the Jump dropdown.
+  // An unknown show id is a no-op.
+  const deepLinkShowId = params.get("show");
+  if (deepLinkShowId && THEMED_SETS.some((s) => s.id === deepLinkShowId)) {
+    setTimeout(() => jumpToShow(deepLinkShowId), 150);
   }
 })();

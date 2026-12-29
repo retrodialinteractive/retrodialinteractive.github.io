@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free Collector Gifts &amp; Sets — Retro Dial Interactive</title>
+  <meta name="description" content="Claim free collector PDF gifts for classic TV and music sets at Retro Dial Interactive. Beat each word find, crossword, and trivia quiz to unlock behind-the-scenes secrets." />
+  <link rel="canonical" href="https://retrodialinteractive.com/rewards.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Retro Dial Interactive" />
+  <meta property="og:title" content="Free Collector Gifts &amp; Sets — Retro Dial Interactive" />
+  <meta property="og:description" content="Claim free collector PDF gifts for classic TV and music sets at Retro Dial Interactive. Beat each word find, crossword, and trivia quiz to unlock behind-the-scenes secrets." />
+  <meta property="og:url" content="https://retrodialinteractive.com/rewards.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free Collector Gifts &amp; Sets — Retro Dial Interactive" />
+  <meta name="twitter:description" content="Claim free collector PDF gifts for classic TV and music sets at Retro Dial Interactive. Beat each word find, crossword, and trivia quiz to unlock behind-the-scenes secrets." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -146,7 +156,7 @@
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
               <div>
                 <span class="mono-tag">${complete ? "★ SET COMPLETE · READY TO CLAIM!" : `🎁 SET PROGRESS: ${doneCount} OF ${totalCount} COMPLETE`}</span>
-                <h2 style="font-family:var(--font-marquee);font-size:2rem;margin:0.2rem 0;letter-spacing:0.03em;">${setObj.title}</h2>
+                <h2 style="font-family:var(--font-marquee);font-size:2rem;margin:0.2rem 0;letter-spacing:0.03em;"><a href="shows/${setObj.id}.html" style="color:inherit;text-decoration:none;">${setObj.title}</a></h2>
                 <p style="margin:0;color:var(--text-muted);">${setObj.subtitle}</p>
                 ${setObj.category && setObj.decade ? `<p style="margin:0.35rem 0 0;color:var(--neon-teal);font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.08em;">${setObj.category} · ${setObj.decade}</p>` : ""}
               </div>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /welcome.html
+Disallow: /welcome-backstage.html
+Disallow: /members.html
+
+Sitemap: https://retrodialinteractive.com/sitemap.xml
