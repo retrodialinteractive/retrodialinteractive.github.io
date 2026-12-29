@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "frasier",
+    category: "Classic TV",
+    decade: "1990s",
+    displayName: "Frasier",
+    title: "The Frasier Collection",
+    subtitle: "Classic TV (1993–2004) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["frasier-wordfind", "frasier-crossword", "frasier-quiz"],
+    giftTitle: "Frasier: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/frasier-highlights.pdf",
+    shop: { label: "Frasier — The Complete Series on DVD/Blu-ray", query: "Frasier complete series DVD Blu-ray", url: "" }
+  },
+  {
     id: "friends",
     category: "Classic TV",
     decade: "1990s",
@@ -357,6 +369,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "frasier-wordfind",
+    code: "AG1",
+    setId: "frasier",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Frasier Word Find",
+    blurb: "Seattle is listening — hunt down 10 familiar names, from Grammer to Mahoney.",
+    badgeSeries: "KACL Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["GRAMMER", "MAHONEY", "SEATTLE", "LEEVES", "GILPIN", "DAPHNE", "MARTIN", "DOYLE", "NILES", "MOON"],
+    factDrops: [
+      "Frasier won 37 Primetime Emmys — a record for a scripted series at the time!",
+      "Martin's dog Eddie was played by a Jack Russell named Moose, later succeeded by his son Enzo."
+    ]
+  },
+  {
+    id: "frasier-crossword",
+    code: "AG2",
+    setId: "frasier",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Frasier Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Bulldog to the recliner—100% fresh words, different from the word find!",
+    badgeSeries: "KACL Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Kelsey Grammer himself sang the closing theme, \"Tossed Salads and Scrambled Eggs.\"",
+    entries: [
+      { dir: "D", row: 0, col: 5, answer: "NERVOSA", clue: "Cafe ___, the brothers' coffeehouse" },
+      { dir: "A", row: 1, col: 4, answer: "BEBE", clue: "Frasier's formidable agent, ___ Glazer" },
+      { dir: "A", row: 4, col: 0, answer: "BULLDOG", clue: "KACL shock jock Bob \"___\" Briscoe" },
+      { dir: "D", row: 4, col: 8, answer: "OPERA", clue: "A Crane brothers' night out, often" },
+      { dir: "D", row: 5, col: 13, answer: "RECLINER", clue: "Martin's beloved duct-taped chair" },
+      { dir: "A", row: 6, col: 4, answer: "CALLER", clue: "Who Frasier is listening to on KACL" },
+      { dir: "D", row: 7, col: 10, answer: "LILITH", clue: "Frasier's ex-wife, played by Bebe Neuwirth" },
+      { dir: "A", row: 8, col: 7, answer: "MARIS", clue: "Niles's unseen first wife" },
+      { dir: "A", row: 10, col: 7, answer: "EDDIE", clue: "Martin's Jack Russell terrier" },
+      { dir: "A", row: 12, col: 9, answer: "SHERRY", clue: "A Crane brothers' favorite pour" }
+    ]
+  },
+  {
+    id: "frasier-quiz",
+    code: "AG3",
+    setId: "frasier",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Frasier Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Boston to Seattle and 37 Emmys. Beat all three for your free PDF!",
+    badgeSeries: "KACL Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Frasier Crane first became a regular on which sitcom?",
+        options: ["Cheers", "Wings", "Taxi"],
+        answer: 0,
+        fact: "Kelsey Grammer joined Cheers in 1984; when it ended in 1993, Frasier moved home to Seattle and into his own series that fall."
+      },
+      {
+        q: "Who created Frasier?",
+        options: ["David Crane and Marta Kauffman", "David Angell, Peter Casey, and David Lee", "Larry David and Jerry Seinfeld"],
+        answer: 1,
+        fact: "Angell, Casey, and Lee were Cheers writer-producers who had also created Wings."
+      },
+      {
+        q: "What is Frasier's job in Seattle?",
+        options: ["Radio call-in psychiatrist at KACL", "Newspaper columnist", "University dean"],
+        answer: 0,
+        fact: "With producer Roz Doyle screening the calls, Dr. Frasier Crane dispensed advice on KACL — when he wasn't feuding with his brother Niles."
+      },
+      {
+        q: "Who sang the closing theme, \"Tossed Salads and Scrambled Eggs\"?",
+        options: ["Mel Torme", "Kelsey Grammer", "David Hyde Pierce"],
+        answer: 1,
+        fact: "Composer Bruce Miller first imagined Mel Torme; the producers tried Grammer, and his croon made the song his own."
+      },
+      {
+        q: "How many Primetime Emmys did Frasier win?",
+        options: ["12", "37", "5"],
+        answer: 1,
+        fact: "Thirty-seven, including Outstanding Comedy Series five straight years — a scripted-series record at the time."
+      },
+      {
+        q: "How long did the original Frasier run?",
+        options: ["11 seasons, 264 episodes", "6 seasons, 144 episodes", "9 seasons, 180 episodes"],
+        answer: 0,
+        fact: "NBC, September 16, 1993 to May 13, 2004, peaking at number three in the Nielsen ratings in 1998–99."
+      }
+    ]
+  },
   {
     id: "friends-wordfind",
     code: "AF1",
@@ -3888,6 +3995,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-frasier",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "The Spin-Off That Out-Emmyed Everyone.",
+    teaser: "A Boston barfly psychiatrist goes home to Seattle, gains a brother, a father, a dog — and 37 Emmys.",
+    relatedGameId: "frasier-quiz",
+    body: [
+      "When Cheers closed its doors in May 1993, its resident psychiatrist was the last character anyone expected to carry a series. Frasier Crane had been a pompous foil in a Boston bar. But Cheers writer-producers David Angell, Peter Casey, and David Lee saw a different show: a divorced Frasier returning to his hometown of Seattle, dispensing advice on radio station KACL, and colliding with the family he had spent years avoiding. Frasier premiered on NBC on September 16, 1993, and the gamble paid off immediately.",
+      "The Seattle household was perfectly engineered friction. David Hyde Pierce played younger brother Niles, somehow even more fastidious than Frasier; John Mahoney was their father Martin, a retired police detective whose duct-taped recliner and Jack Russell terrier Eddie — played by a dog named Moose — offended Frasier's taste daily. Jane Leeves was Daphne Moon, Martin's live-in physical therapist, and Peri Gilpin was Roz Doyle, the producer screening KACL's callers. Between Cafe Nervosa, the opera, and a glass of sherry, the Crane brothers turned sibling rivalry into drawing-room farce.",
+      "The industry noticed. Frasier won Outstanding Comedy Series five consecutive years and 37 Primetime Emmys in all, then a record for a scripted series, passing The Mary Tyler Moore Show's 29. In the ratings it peaked at number three in America in 1998–99. Kelsey Grammer even sang the closing theme, \"Tossed Salads and Scrambled Eggs\" — Bruce Miller and Darryl Phinnessee's ode to things mixed up, like Frasier's callers. After eleven seasons and 264 episodes, the original run ended May 13, 2004. A Boston-set revival ran two seasons in 2023–24, but Seattle remains the classic address: Frasier has left the building, and the building is still beloved.",
+      "Beat all three Frasier games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-friends",
     category: "Classic TV",
