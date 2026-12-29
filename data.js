@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "golden-girls",
+    category: "Classic TV",
+    decade: "1980s",
+    displayName: "The Golden Girls",
+    title: "The Golden Girls Collection",
+    subtitle: "Classic TV (1985–1992) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["golden-girls-wordfind", "golden-girls-crossword", "golden-girls-quiz"],
+    giftTitle: "The Golden Girls: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/golden-girls-highlights.pdf",
+    shop: { label: "The Golden Girls — The Complete Series on DVD", query: "The Golden Girls complete series DVD", url: "" }
+  },
+  {
     id: "cheers",
     category: "Classic TV",
     decade: "1980s",
@@ -273,6 +285,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "golden-girls-wordfind",
+    code: "Z1",
+    setId: "golden-girls",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1980s",
+    title: "The Golden Girls Word Find",
+    blurb: "Pull up a kitchen chair and hunt down 10 familiar names, from Devereaux to the lanai.",
+    badgeSeries: "Cheesecake Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["DEVEREAUX", "PETRILLO", "ZBORNAK", "BLANCHE", "DOROTHY", "NYLUND", "SOPHIA", "MIAMI", "LANAI", "ROSE"],
+    factDrops: [
+      "Estelle Getty played Dorothy's eighty-year-old mother Sophia — yet Getty was about a year younger than Bea Arthur, her on-screen daughter!",
+      "The Golden Girls ranked in the Nielsen Top 10 for six of its seven seasons, anchoring NBC's Saturday night."
+    ]
+  },
+  {
+    id: "golden-girls-crossword",
+    code: "Z2",
+    setId: "golden-girls",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1980s",
+    title: "The Golden Girls Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Shady Pines to St. Olaf—100% fresh words, different from the word find!",
+    badgeSeries: "Cheesecake Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "All four Golden Girls won Emmy Awards — Betty White, Rue McClanahan, and Bea Arthur for lead actress in consecutive years, and Estelle Getty for supporting actress.",
+    entries: [
+      { dir: "D", row: 0, col: 1, answer: "EMMY", clue: "Award all four stars won for the show" },
+      { dir: "A", row: 1, col: 1, answer: "MILES", clue: "Rose's steady boyfriend, ___ Webber" },
+      { dir: "D", row: 1, col: 5, answer: "SICILY", clue: "Island where Sophia was born" },
+      { dir: "D", row: 2, col: 7, answer: "HARRIS", clue: "Susan ___, creator of the series" },
+      { dir: "D", row: 2, col: 10, answer: "CHEESECAKE", clue: "Late-night kitchen-table dessert" },
+      { dir: "D", row: 5, col: 3, answer: "PALACE", clue: "The Golden ___, sequel where the girls ran a hotel" },
+      { dir: "A", row: 6, col: 1, answer: "SHADYPINES", clue: "Retirement home Sophia left after it burned down" },
+      { dir: "D", row: 6, col: 1, answer: "STOLAF", clue: "Rose's Minnesota hometown, in two words" },
+      { dir: "A", row: 9, col: 1, answer: "LUCAS", clue: "Blanche's uncle, whom Dorothy married in the finale" },
+      { dir: "A", row: 9, col: 8, answer: "STAN", clue: "Dorothy's ex-husband, forever arriving in a toupee" }
+    ]
+  },
+  {
+    id: "golden-girls-quiz",
+    code: "Z3",
+    setId: "golden-girls",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1980s",
+    title: "The Golden Girls Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the lanai to the last cheesecake. Beat all three for your free PDF!",
+    badgeSeries: "Cheesecake Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did the four women end up sharing Blanche's Miami house?",
+        options: [
+          "They were sisters who inherited it",
+          "Dorothy and Rose answered Blanche's room-for-rent ad, then Sophia moved in after Shady Pines burned down",
+          "They met on a cruise and bought it together"
+        ],
+        answer: 1,
+        fact: "Blanche owned the house. Dorothy and Rose answered her grocery-store bulletin-board ad a year before the series began, and Dorothy's mother Sophia joined them in the pilot after the Shady Pines retirement home burned down."
+      },
+      {
+        q: "What was unusual about Estelle Getty playing Dorothy's mother?",
+        options: [
+          "She was about a year younger than Bea Arthur, who played her daughter",
+          "She had never acted before",
+          "She was actually Bea Arthur's mother"
+        ],
+        answer: 0,
+        fact: "Getty, born in July 1923, was about a year younger than Arthur, born in May 1922. Heavy aging makeup, thick glasses, and a white wig turned the 62-year-old Getty into eighty-year-old Sophia."
+      },
+      {
+        q: "Who wrote and first recorded the theme, 'Thank You for Being a Friend'?",
+        options: [
+          "Cynthia Fee, for the show in 1985",
+          "Andrew Gold, on his 1978 album",
+          "Bette Midler, as a single"
+        ],
+        answer: 1,
+        fact: "Andrew Gold wrote and recorded the song for his 1978 album All This and Heaven Too, reaching No. 25 on the Billboard Hot 100. Cynthia Fee recorded the cover version that opened every episode."
+      },
+      {
+        q: "What happened to Coco, the live-in cook in the pilot?",
+        options: [
+          "He got his own spin-off",
+          "He married Blanche",
+          "He vanished after one episode once Sophia moved in permanently"
+        ],
+        answer: 2,
+        fact: "Charles Levin played Coco in the pilot. When Sophia became a permanent resident instead of an occasional visitor, there was no room left for a fifth housemate, and Coco was never seen again."
+      },
+      {
+        q: "How did the series do in the ratings?",
+        options: [
+          "It was cancelled after one season",
+          "Top 10 for six of its seven seasons, peaking at fourth place",
+          "It never cracked the Top 30"
+        ],
+        answer: 1,
+        fact: "The Golden Girls ranked seventh in season one, fifth in season two with its highest rating of 24.5, and fourth in 1987–88 — six straight seasons in the Nielsen Top 10 anchoring NBC's Saturday night."
+      },
+      {
+        q: "Why did the show end in 1992, and how?",
+        options: [
+          "NBC cancelled it; the house was sold in the finale",
+          "Bea Arthur chose to leave; Dorothy married Blanche's uncle Lucas",
+          "The cast retired together to Shady Pines"
+        ],
+        answer: 1,
+        fact: "Arthur decided seven seasons was enough. In the hour-long finale on May 9, 1992, Dorothy married Lucas Hollingsworth, played by Leslie Nielsen, while Sophia stayed in Miami. About 27.2 million viewers watched."
+      }
+    ]
+  },
   {
     id: "cheers-wordfind",
     code: "Y1",
@@ -2995,6 +3126,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-golden-girls",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Four Friends, One House, a Billion Hours.",
+    teaser: "A bulletin-board ad, a younger mother, a hated cheesecake, and the friendship that never retired.",
+    relatedGameId: "golden-girls-quiz",
+    body: [
+      "On September 14, 1985, NBC put four women past fifty at the center of Saturday night, and television was never quite the same. Creator Susan Harris, with producers Paul Junger Witt and Tony Thomas, built The Golden Girls around Blanche Devereaux's Miami house: Blanche the Southern belle who owned it, Rose Nylund from St. Olaf, Minnesota, and Dorothy Zbornak, a substitute teacher with a stare that could end arguments — the latter two having answered Blanche's room-for-rent ad on a grocery-store bulletin board. In the pilot, Dorothy's mother Sophia arrived after the Shady Pines retirement home burned down, and a fifth housemate, Coco the cook, quietly disappeared after one episode. The quartet was set.",
+      "The casting was the miracle. Bea Arthur's Dorothy, Betty White's Rose, Rue McClanahan's Blanche, and Estelle Getty's Sophia — Getty about a year younger than Arthur, aged by makeup, glasses, and a white wig into an eighty-year-old Sicilian matriarch. The show ranked in the Nielsen Top 10 for six of its seven seasons, peaking at fourth place in 1987–88, and won 11 Emmys from 68 nominations. White, McClanahan, and Arthur won lead actress in consecutive years, Getty won supporting actress, and it remains one of only four live-action sitcoms where every principal cast member won an Emmy.",
+      "Its engine was the kitchen table at one in the morning, where problems were talked out over cheesecake — more than a hundred of them across seven seasons, though Bea Arthur genuinely disliked the stuff and pushed her slice around the plate. When Arthur chose to leave after seven seasons and 180 episodes, Dorothy married Blanche's uncle Lucas in the finale on May 9, 1992, before 27.2 million viewers, while Sophia stayed in Miami. Spin-offs Empty Nest, Nurses, and The Golden Palace followed, and the original kept growing: at its fortieth anniversary in 2025, Disney reported over one billion hours streamed globally. The friendship, it turns out, does not date.",
+      "Beat all three Golden Girls games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-cheers",
     category: "Classic TV",
