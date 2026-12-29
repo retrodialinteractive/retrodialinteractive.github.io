@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "happy-days",
+    category: "Classic TV",
+    decade: "1970s",
+    displayName: "Happy Days",
+    title: "The Happy Days Collection",
+    subtitle: "Classic TV (1974–1984) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["happy-days-wordfind", "happy-days-crossword", "happy-days-quiz"],
+    giftTitle: "Happy Days: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/happy-days-highlights.pdf",
+    shop: { label: "Happy Days — Seasons 1–6 on DVD", query: "Happy Days seasons 1-6 DVD", url: "" }
+  },
+  {
     id: "addams-family",
     category: "Classic TV",
     decade: "1960s",
@@ -201,6 +213,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "happy-days-wordfind",
+    code: "T1",
+    setId: "happy-days",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1970s",
+    title: "Happy Days Word Find",
+    blurb: "Head to Arnold's and hunt down 10 Milwaukee names, from Cunningham to Fonzarelli.",
+    badgeSeries: "Arnold's Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CUNNINGHAM", "FONZARELLI", "MILWAUKEE", "ARNOLDS", "RICHIE", "JOANIE", "POTSIE", "RALPH", "MARION", "HOWARD"],
+    factDrops: [
+      "Happy Days began as an unsold 1971 pilot that aired in 1972 on Love, American Style — ABC only wanted it after American Graffiti made the '50s hot again!",
+      "ABC made Fonzie wear a windbreaker in season one, fearing the leather jacket looked like a hoodlum's. The jacket ended up in the Smithsonian!"
+    ]
+  },
+  {
+    id: "happy-days-crossword",
+    code: "T2",
+    setId: "happy-days",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1970s",
+    title: "Happy Days Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Garry Marshall to the jukebox Fonzie fixed with one fist—100% fresh words, different from the word find!",
+    badgeSeries: "Arnold's Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "On September 20, 1977, Fonzie water-skied over a shark in his leather jacket. The phrase 'jumping the shark' came in 1985 — and the show ran six more seasons after the leap!",
+    entries: [
+      { dir: "D", row: 0, col: 10, answer: "JUKEBOX", clue: "Arnold's machine Fonzie could start with one fist" },
+      { dir: "D", row: 1, col: 2, answer: "JEFFERSON", clue: "___ High, Richie's Milwaukee school" },
+      { dir: "D", row: 1, col: 8, answer: "CHACHI", clue: "Fonzie's cousin, Joanie's eventual husband" },
+      { dir: "A", row: 1, col: 8, answer: "CHUCK", clue: "Older Cunningham brother who vanished without explanation" },
+      { dir: "D", row: 4, col: 5, answer: "LEATHER", clue: "Material of Fonzie's famous jacket, now in the Smithsonian" },
+      { dir: "D", row: 4, col: 9, answer: "PINKY", clue: "___ Tuscadero, Fonzie's demolition-derby rival and flame" },
+      { dir: "A", row: 5, col: 1, answer: "DELVECCHIO", clue: "Al ___, who took over Arnold's in season four" },
+      { dir: "A", row: 6, col: 0, answer: "MARSHALL", clue: "Garry ___, creator of the series" },
+      { dir: "A", row: 8, col: 1, answer: "MORK", clue: "Alien visitor played by Robin Williams in 1978" },
+      { dir: "A", row: 9, col: 0, answer: "WINKLER", clue: "Henry ___, who played Fonzie" }
+    ]
+  },
+  {
+    id: "happy-days-quiz",
+    code: "T3",
+    setId: "happy-days",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1970s",
+    title: "Happy Days Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from an unsold pilot to a shark on water skis. Beat all three for your free PDF!",
+    badgeSeries: "Arnold's Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where did Happy Days first appear on television?",
+        options: [
+          "As a segment of Love, American Style in 1972",
+          "As a spin-off of All in the Family",
+          "As a Saturday-morning cartoon"
+        ],
+        answer: 0,
+        fact: "Garry Marshall's pilot went unsold in 1971 and aired February 25, 1972, as 'Love and the Television Set' on Love, American Style. After Ron Howard starred in American Graffiti (1973), ABC ordered the series, which premiered January 15, 1974."
+      },
+      {
+        q: "What is Fonzie's full name?",
+        options: [
+          "Arthur Herbert Fonzarelli",
+          "Frankie Fonzerelli",
+          "It was never revealed"
+        ],
+        answer: 0,
+        fact: "Arthur Herbert Fonzarelli started as a minor character in a windbreaker — ABC feared the leather jacket made him look like a hoodlum. By season three Henry Winkler shared top billing, and in 1980 the Smithsonian took one of the jackets for its permanent collection."
+      },
+      {
+        q: "When did Happy Days reach number one in the Nielsen ratings?",
+        options: [
+          "Its first season, 1974",
+          "1976–77, ending All in the Family's five-year reign",
+          "It never reached number one"
+        ],
+        answer: 1,
+        fact: "After a gentle start and a ratings slide, Marshall retooled the show with a live studio audience and Fonzie at the center. It climbed to 11th in 1975–76, then number one in 1976–77 with a 31.5 rating, finishing second and third the next two seasons."
+      },
+      {
+        q: "What happened on September 20, 1977?",
+        options: [
+          "Fonzie water-skied over a shark in his leather jacket",
+          "The series was cancelled",
+          "Richie married Lori Beth"
+        ],
+        answer: 0,
+        fact: "In 'Hollywood: Part 3,' Fonzie jumped a confined shark on water skis — a stunt built on Henry Winkler's teenage summers as a water-skiing instructor. Some 30 million watched, the phrase 'jumping the shark' arrived in 1985, and the show ran six more seasons. The leap turns fifty in 2027."
+      },
+      {
+        q: "Who ran Arnold's Drive-In first, and who took over?",
+        options: [
+          "Al Delvecchio, then Arnold Takahashi",
+          "Arnold Takahashi, then Al Delvecchio",
+          "Howard Cunningham, then Fonzie"
+        ],
+        answer: 1,
+        fact: "Pat Morita's Arnold Takahashi presided first. When Arnold married and moved on, Al Molinaro's Al Delvecchio took over in season four — and when Molinaro left for Joanie Loves Chachi, Morita returned as Arnold."
+      },
+      {
+        q: "What song opened the show in its first two seasons?",
+        options: [
+          "'Rock Around the Clock' by Bill Haley and His Comets",
+          "The Pratt & McClain 'Happy Days' theme",
+          "A song sung by Potsie"
+        ],
+        answer: 0,
+        fact: "Seasons one and two opened with a re-recorded 'Rock Around the Clock,' which sent the original 1954 record back up the charts. From season three, Norman Gimbel and Charles Fox's 'Happy Days,' performed by Pratt & McClain, took over — and hit number five as a single in 1976."
+      }
+    ]
+  },
   {
     id: "addams-family-wordfind",
     code: "S1",
@@ -2209,6 +2340,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-happy-days",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "The Pilot Nobody Wanted Became Number One.",
+    teaser: "An unsold pilot, a windbreaker instead of leather, a vanished brother, and a shark that couldn't stop it.",
+    relatedGameId: "happy-days-quiz",
+    body: [
+      "Garry Marshall shot a pilot about a 1950s Milwaukee family in 1971, and nobody would buy it — who cared about the '50s? ABC aired it in 1972 as a segment of Love, American Style and moved on. Then George Lucas cast its young star, Ron Howard, in American Graffiti, the '50s revival exploded, and ABC came back for the pilot it had passed on. Happy Days premiered on January 15, 1974, with Howard, Marion Ross, and Anson Williams already in their roles.",
+      "The show it became was not the show it started as. Fonzie, a minor greaser ABC insisted wear a windbreaker so he would not look like a hoodlum, kept stealing scenes; Marshall retooled around him, added a live studio audience, and by 1976–77 Happy Days was the number-one program in America, ending All in the Family's five-year reign. Older brother Chuck vanished without a word, Arnold handed his drive-in to Al, and the Cunninghams' kitchen became the warmest room on television.",
+      "On September 20, 1977, Fonzie water-skied over a shark in his leather jacket before some 30 million viewers — and the show ran six more seasons, spun off Laverne & Shirley and Mork & Mindy, sent its jacket to the Smithsonian in 1980, and survived Richie and Ralph joining the Army. It ended in 1984 after 11 seasons and 255 episodes, with Joanie marrying Chachi and Howard and Marion thanking the audience for being part of their family. A '70s show nostalgic for the '50s had become nostalgia itself.",
+      "Beat all three Happy Days games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-addams-family",
     category: "Classic TV",
