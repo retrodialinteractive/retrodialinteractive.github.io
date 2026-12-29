@@ -12,6 +12,17 @@ const STRIPE_CONFIG = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "addams-family",
+    category: "Classic TV",
+    decade: "1960s",
+    displayName: "The Addams Family",
+    title: "The Addams Family Collection",
+    subtitle: "Classic TV (1964–1966) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["addams-family-wordfind", "addams-family-crossword", "addams-family-quiz"],
+    giftTitle: "The Addams Family: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/addams-family-highlights.pdf"
+  },
+  {
     id: "gilligans-island",
     category: "Classic TV",
     decade: "1960s",
@@ -158,6 +169,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "addams-family-wordfind",
+    code: "S1",
+    setId: "addams-family",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1960s",
+    title: "The Addams Family Word Find",
+    blurb: "Snap twice and hunt down 10 residents of 0001 Cemetery Lane, from Wednesday to Kitty the lion.",
+    badgeSeries: "Cemetery Lane Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["WEDNESDAY", "GRANDMAMA", "COUSINITT", "MORTICIA", "PUGSLEY", "FESTER", "GOMEZ", "LURCH", "THING", "KITTY"],
+    factDrops: [
+      "Charles Addams drew the family for The New Yorker from 1938 without names — he only named them when television came calling!",
+      "Thing, the hand in the box, usually belonged to Ted Cassidy — the same actor who played Lurch!"
+    ]
+  },
+  {
+    id: "addams-family-crossword",
+    code: "S2",
+    setId: "addams-family",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1960s",
+    title: "The Addams Family Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Cleopatra the plant to the rival Munsters—100% fresh words, different from the word find!",
+    badgeSeries: "Cemetery Lane Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Composer Vic Mizzy improvised the famous finger snaps while presenting his theme for approval — ABC had wanted cheap library music instead!",
+    entries: [
+      { dir: "D", row: 0, col: 0, answer: "CHARLES", clue: "___ Addams, the New Yorker cartoonist who created the family" },
+      { dir: "D", row: 0, col: 8, answer: "LORING", clue: "Lisa ___, who played Wednesday" },
+      { dir: "A", row: 1, col: 0, answer: "HARPSICHORD", clue: "Instrument Lurch played in the mansion" },
+      { dir: "D", row: 1, col: 6, answer: "CLEOPATRA", clue: "Morticia's man-eating plant" },
+      { dir: "A", row: 3, col: 3, answer: "OPHELIA", clue: "Morticia's blonde sister, also played by Carolyn Jones" },
+      { dir: "D", row: 4, col: 2, answer: "FILMWAYS", clue: "Production company behind the series (and The Beverly Hillbillies)" },
+      { dir: "D", row: 6, col: 9, answer: "ASTIN", clue: "John ___, who played Gomez" },
+      { dir: "A", row: 7, col: 2, answer: "MUNSTERS", clue: "Rival monster family on CBS that slightly outdrew the Addamses" },
+      { dir: "A", row: 9, col: 5, answer: "CASSIDY", clue: "Ted ___, who played Lurch — and usually Thing" },
+      { dir: "A", row: 11, col: 2, answer: "SILLA", clue: "Felix ___, inside Cousin Itt's hair" }
+    ]
+  },
+  {
+    id: "addams-family-quiz",
+    code: "S3",
+    setId: "addams-family",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1960s",
+    title: "The Addams Family Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from unnamed cartoons to improvised finger snaps. Beat all three for your free PDF!",
+    badgeSeries: "Cemetery Lane Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where did Charles Addams's family first appear?",
+        options: [
+          "In The New Yorker cartoons, starting in 1938",
+          "In a 1950s comic book",
+          "On a radio show"
+        ],
+        answer: 0,
+        fact: "Addams drew the clan for The New Yorker for over two decades without naming them. He supplied the names — Gomez, Morticia, Wednesday, and the rest — when the TV series was developed."
+      },
+      {
+        q: "What is the family's address?",
+        options: [
+          "1313 Mockingbird Lane",
+          "0001 Cemetery Lane",
+          "1164 Morning Glory Circle"
+        ],
+        answer: 1,
+        fact: "The Addamses live at 0001 Cemetery Lane in a gloomy Second Empire mansion. Mockingbird Lane belonged to the rival Munsters; Morning Glory Circle was Bewitched's street."
+      },
+      {
+        q: "Who composed and sang the finger-snapping theme?",
+        options: [
+          "Vic Mizzy",
+          "Henry Mancini",
+          "The Wellingtons"
+        ],
+        answer: 0,
+        fact: "ABC wanted cheap library music, but producer David Levy insisted on Vic Mizzy — who improvised the finger snaps while presenting the theme, sang it himself, and let Ted Cassidy add 'neat, sweet, petite' in his Lurch voice."
+      },
+      {
+        q: "Whose hand usually played Thing?",
+        options: [
+          "Jackie Coogan's",
+          "John Astin's",
+          "Ted Cassidy's — Lurch himself"
+        ],
+        answer: 2,
+        fact: "Thing popped out of wooden boxes all over the mansion to fetch mail and light cigars, and the hand usually belonged to Ted Cassidy, the towering butler Lurch."
+      },
+      {
+        q: "How did the original series do in the ratings?",
+        options: [
+          "Number 1 both seasons",
+          "23rd in season one, out of the top 30 in season two, then cancelled",
+          "It ran eight seasons like Bewitched"
+        ],
+        answer: 1,
+        fact: "The Addams Family finished its first season 23rd with a 23.9 rating, slipped out of the top thirty in its second, and ABC cancelled it after 64 episodes — all in black-and-white. The Munsters slightly outdrew it both years."
+      },
+      {
+        q: "Which later hit put Wednesday at the center of pop culture again?",
+        options: [
+          "Netflix's Wednesday (2022), starring Jenna Ortega",
+          "A 1970s Saturday-morning cartoon only",
+          "Nothing — the family vanished after 1966"
+        ],
+        answer: 0,
+        fact: "After the 1991 and 1993 feature films and animated versions, Netflix's Wednesday (2022) made Lisa Loring's little girl a phenomenon all over again — sixty years after two cancelled seasons."
+      }
+    ]
+  },
   {
     id: "gilligans-island-wordfind",
     code: "R1",
@@ -2047,6 +2177,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-addams-family",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Cancelled in Two Seasons. Immortal Ever Since.",
+    teaser: "Unnamed cartoons, a bookstore window, improvised finger snaps, and the happiest marriage on television.",
+    relatedGameId: "addams-family-quiz",
+    body: [
+      "Charles Addams drew his macabre family for The New Yorker starting in 1938, and for more than twenty years they had no names at all. Then producer David Levy walked past a Fifth Avenue bookstore display of Addams's books, saw a television series in the window, and secured the rights in 1962. Addams supplied the names himself — Gomez, Morticia, Wednesday, Pugsley — and the clan moved into 0001 Cemetery Lane on ABC on September 18, 1964.",
+      "The joke was never that the Addamses were monsters. It was that they were happy. Gomez crashed model trains with dynamite and melted when Morticia spoke French; she clipped the buds off her roses to keep the thorns. Uncle Fester lit bulbs in his mouth, Lurch answered the noose-shaped bell pull with 'You rang?', Thing fetched the mail from his box, and Vic Mizzy's theme — finger snaps improvised at the audition — turned every viewer into part of the band.",
+      "America was only partly ready. The show finished its first season 23rd in the ratings, slipped out of the top thirty in its second, and was cancelled after 64 black-and-white episodes, slightly outdrawn both years by CBS's rival Munsters. The finale, 'Ophelia's Career,' aired April 8, 1966, with no goodbye built in. Then came reruns, a 1977 Halloween reunion, the 1991 and 1993 films, and Netflix's Wednesday in 2022. Two seasons, cancelled — and every Halloween since, somebody somewhere snaps twice.",
+      "Beat all three Addams Family games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-gilligans-island",
     category: "Classic TV",
