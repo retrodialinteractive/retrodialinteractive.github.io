@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "seinfeld",
+    category: "Classic TV",
+    decade: "1990s",
+    displayName: "Seinfeld",
+    title: "The Seinfeld Collection",
+    subtitle: "Classic TV (1989–1998) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["seinfeld-wordfind", "seinfeld-crossword", "seinfeld-quiz"],
+    giftTitle: "Seinfeld: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/seinfeld-highlights.pdf",
+    shop: { label: "Seinfeld — The Complete Series on DVD/Blu-ray/4K", query: "Seinfeld complete series DVD Blu-ray 4K", url: "" }
+  },
+  {
     id: "alf",
     category: "Classic TV",
     decade: "1980s",
@@ -333,6 +345,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "seinfeld-wordfind",
+    code: "AE1",
+    setId: "seinfeld",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Seinfeld Word Find",
+    blurb: "A booth at Monk's is hiding in the grid — hunt down 10 familiar names, from Costanza to Vandelay.",
+    badgeSeries: "Monk's Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["COSTANZA", "VANDELAY", "FESTIVUS", "SEINFELD", "KRAMER", "ELAINE", "GEORGE", "NEWMAN", "JERRY", "BENES"],
+    factDrops: [
+      "Seinfeld led the Nielsen ratings in seasons six and nine, and quit while it was number one!",
+      "Elaine was not in the pilot, and Kramer was called Kessler — the booth took a season to fill."
+    ]
+  },
+  {
+    id: "seinfeld-crossword",
+    code: "AE2",
+    setId: "seinfeld",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Seinfeld Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from shrinkage to sponge-worthy—100% fresh words, different from the word find!",
+    badgeSeries: "Monk's Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "\"The Contest\" built a whole episode around a bet it never named — and won Larry David a writing Emmy.",
+    entries: [
+      { dir: "D", row: 0, col: 3, answer: "SERENITY", clue: "Frank Costanza's blood-pressure mantra word" },
+      { dir: "A", row: 1, col: 2, answer: "PEZ", clue: "Candy dispenser that ruins a piano recital" },
+      { dir: "D", row: 1, col: 8, answer: "CHRONICLES", clue: "The Seinfeld ___, the pilot's original title" },
+      { dir: "A", row: 3, col: 2, answer: "KESSLER", clue: "Kramer's name in the pilot" },
+      { dir: "D", row: 3, col: 5, answer: "SHRINKAGE", clue: "Cold-water excuse George offers" },
+      { dir: "D", row: 4, col: 1, answer: "MULVA", clue: "Name Jerry cannot remember, rhymes with a body part" },
+      { dir: "A", row: 4, col: 7, answer: "WOLFF", clue: "Jonathan ___, slap-bass theme composer" },
+      { dir: "A", row: 5, col: 0, answer: "JUNIORMINT", clue: "Candy that lands in a patient's incision" },
+      { dir: "A", row: 9, col: 0, answer: "YADAYADA", clue: "Elaine's verbal shortcut, doubled" },
+      { dir: "A", row: 11, col: 0, answer: "SPONGEWORTHY", clue: "Elaine's standard for a worthy boyfriend" }
+    ]
+  },
+  {
+    id: "seinfeld-quiz",
+    code: "AE3",
+    setId: "seinfeld",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Seinfeld Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the rejected pilot to the 76-million-viewer finale. Beat all three for your free PDF!",
+    badgeSeries: "Monk's Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who created Seinfeld with Jerry Seinfeld?",
+        options: [
+          "Larry David",
+          "Gary David Goldberg",
+          "Reinhold Weege"
+        ],
+        answer: 0,
+        fact: "Larry David ran the writers' room for seven seasons, left, and returned to write the 1998 finale. George Costanza was modeled largely on him."
+      },
+      {
+        q: "Which of the four friends was not in the 1989 pilot?",
+        options: [
+          "George",
+          "Elaine",
+          "Kramer"
+        ],
+        answer: 1,
+        fact: "The pilot, The Seinfeld Chronicles, had Jerry, George, and Kramer — called Kessler. Julia Louis-Dreyfus joined as Elaine Benes for the first season proper."
+      },
+      {
+        q: "What real Manhattan diner supplied Monk's Cafe's exterior?",
+        options: [
+          "Tom's Restaurant",
+          "Reggie's",
+          "The Royal"
+        ],
+        answer: 0,
+        fact: "Tom's Restaurant at Broadway and West 112th Street was the exterior; the booth itself was a Los Angeles soundstage."
+      },
+      {
+        q: "How did Seinfeld do in the Nielsen ratings?",
+        options: [
+          "It was cancelled after one season",
+          "It led the ratings in seasons six and nine",
+          "It never cracked the Top 30"
+        ],
+        answer: 1,
+        fact: "A slow climb: no Top 30 until season four, then first or second every year from 1994 to 1998, quitting at number one."
+      },
+      {
+        q: "What December 23 holiday did Frank Costanza invent?",
+        options: [
+          "Festivus",
+          "Frankmas",
+          "Grievance Day"
+        ],
+        answer: 0,
+        fact: "Festivus — an unadorned aluminum pole, the Airing of Grievances, and the Feats of Strength — came from writer Dan O'Keefe's father's real holiday."
+      },
+      {
+        q: "How many people watched the May 14, 1998 finale?",
+        options: [
+          "About 12 million",
+          "About 76 million",
+          "About 200 million"
+        ],
+        answer: 1,
+        fact: "About 76.3 million viewers — one of the largest finale audiences in sitcom history, behind only a handful like M*A*S*H and Cheers."
+      }
+    ]
+  },
   {
     id: "alf-wordfind",
     code: "AD1",
@@ -3650,6 +3781,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-seinfeld",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "The Show About Nothing Quit at Number One.",
+    teaser: "A rejected pilot, a five-episode lifeline, a booth at Monk's, and 76 million people at the finale.",
+    relatedGameId: "seinfeld-quiz",
+    body: [
+      "On July 5, 1989, NBC aired The Seinfeld Chronicles and nearly walked away. Jerry Seinfeld and Larry David had pitched a show about how a stand-up comic gets his material; test audiences were lukewarm, and only the network's late-night division kept it alive, funding a first season of just five episodes. Elaine was not in the pilot, Kramer was called Kessler, and nobody — least of all NBC — knew the booth at Monk's Cafe would define a decade.",
+      "The climb was slow, then total. Seinfeld did not crack the Nielsen Top 30 until season four, the year it won its only Emmy for Outstanding Comedy Series. By season five it was third in America, and from 1994 to 1998 it finished first or second every year, leading the ratings in seasons six and nine. Julia Louis-Dreyfus, Jason Alexander, and Michael Richards turned Elaine, George, and Kramer into archetypes, and the language followed: yada yada, shrinkage, sponge-worthy, Festivus.",
+      "Then Jerry quit while he was ahead. After nine seasons and 180 episodes, the finale aired May 14, 1998, to about 76.3 million viewers — one of the largest audiences in sitcom history. Only I Love Lucy and The Andy Griffith Show had ever finished at number one before; Seinfeld joined them on purpose. 'The Contest' turns thirty-five in November 2027, and the show about nothing is still, somehow, about everything.",
+      "Beat all three Seinfeld games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-alf",
     category: "Classic TV",
