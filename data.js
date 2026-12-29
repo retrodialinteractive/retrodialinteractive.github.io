@@ -9,6 +9,14 @@ const STRIPE_CONFIG = {
 // 2. THEMED COLLECTOR SETS (1 WORD FIND + 1 CROSSWORD + 1 TRIVIA QUIZ = FREE PDF GIFT!)
 const THEMED_SETS = [
   {
+    id: "leave-it-to-beaver",
+    title: "The Leave It to Beaver Collection",
+    subtitle: "Classic TV (1957–1963) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["beaver-wordfind", "beaver-crossword", "beaver-quiz"],
+    giftTitle: "Leave It to Beaver: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/beaver-highlights.pdf"
+  },
+  {
     id: "all-in-the-family",
     title: "The All in the Family Collection",
     subtitle: "Classic TV (1971–1979) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
@@ -44,6 +52,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "beaver-wordfind",
+    code: "J1",
+    setId: "leave-it-to-beaver",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1950s",
+    title: "Leave It to Beaver Word Find",
+    blurb: "Track down 10 Mayfield names from the Cleaver household to Eddie Haskell—unlocking real behind-the-scenes secrets along the way.",
+    badgeSeries: "Mayfield Collector Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["BEAVER", "WALLY", "WARD", "JUNE", "CLEAVER", "MAYFIELD", "EDDIE", "LUMPY", "LARRY", "PEARLS"],
+    factDrops: [
+      "CBS dropped Leave It to Beaver after its first season in 1958—but ABC picked it up for five more, and reruns turned the Cleavers into America's permanent TV family!",
+      "June Cleaver's famous pearls weren't a fashion statement: Barbara Billingsley wore them to cover a hollow in her neck that studio lighting turned into a shadow!"
+    ]
+  },
+  {
+    id: "beaver-crossword",
+    code: "J2",
+    setId: "leave-it-to-beaver",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1950s",
+    title: "Leave It to Beaver Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting Mayfield clues from Captain Jack the alligator to the Family Scrapbook finale—100% fresh words, different from the word find!",
+    badgeSeries: "Mayfield Collector Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The intended premiere episode hid a baby alligator in a toilet tank—and CBS censors made the show the first in America to display one!",
+    entries: [
+      { dir: "A", row: 5, col: 0, answer: "BILLINGSLEY", clue: "Barbara ___, who played June Cleaver" },
+      { dir: "D", row: 0, col: 4, answer: "CAPTAINJACK", clue: "Baby alligator the boys hid in the toilet tank (2 words)" },
+      { dir: "A", row: 3, col: 2, answer: "RUTHERFORD", clue: "Last name of Lumpy and his blustery father Fred" },
+      { dir: "D", row: 0, col: 7, answer: "PEARLS", clue: "June Cleaver's famous necklace" },
+      { dir: "A", row: 1, col: 3, answer: "MATHERS", clue: "Jerry ___, who played Beaver in all 234 episodes" },
+      { dir: "D", row: 0, col: 0, answer: "SCRAPBOOK", clue: "'Family ___': the 1963 series finale" },
+      { dir: "A", row: 9, col: 4, answer: "CONNELLY", clue: "Co-creator Joe ___ whose sons inspired Wally and Beaver" },
+      { dir: "D", row: 5, col: 8, answer: "LANDERS", clue: "Miss Alice ___, Beaver's beloved teacher" },
+      { dir: "D", row: 1, col: 11, answer: "JUDY", clue: "___ Hensler, Beaver's classroom nemesis" },
+      { dir: "A", row: 11, col: 6, answer: "MOSHER", clue: "Co-creator Bob ___ who built Mayfield with Joe Connelly" }
+    ]
+  },
+  {
+    id: "beaver-quiz",
+    code: "J3",
+    setId: "leave-it-to-beaver",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1950s",
+    title: "Leave It to Beaver Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a toilet-tank alligator to Eddie Haskell's real-life badge. Beat all three for your free PDF!",
+    badgeSeries: "Mayfield Collector Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "In 'Captain Jack,' where did Wally and Beaver hide their baby alligator?",
+        options: [
+          "In the bathroom toilet tank",
+          "Under Beaver's bed",
+          "In the garage tool chest"
+        ],
+        answer: 0,
+        fact: "CBS censors fought the scene for a week before allowing the tank—but not the bowl—on screen, delaying the intended premiere episode."
+      },
+      {
+        q: "Why did Barbara Billingsley wear June Cleaver's famous pearl necklace?",
+        options: [
+          "The sponsor required it in her contract",
+          "It covered a hollow in her neck that studio lighting shadowed",
+          "It was a family heirloom she refused to take off"
+        ],
+        answer: 1,
+        fact: "The pearls were Billingsley's own idea. In later seasons she added high heels, too—so June could stay eye-level with her fast-growing TV sons."
+      },
+      {
+        q: "What happened to the show after CBS dropped it following its first season?",
+        options: [
+          "It ended after 39 episodes",
+          "ABC picked it up and ran it for five more seasons",
+          "It moved to Saturday morning cartoons"
+        ],
+        answer: 1,
+        fact: "The Cleavers ran six seasons and 234 episodes in all—yet never broke into the Nielsen top 30. Reruns made them immortal."
+      },
+      {
+        q: "How did eight-year-old Jerry Mathers win the role of Beaver?",
+        options: [
+          "He won a national talent contest",
+          "He told casting directors he'd rather be at his Cub Scout meeting",
+          "He was the producers' nephew"
+        ],
+        answer: 1,
+        fact: "Mathers arrived in his Cub Scout uniform, honestly said he'd rather be at his den meeting, and the producers loved his candor."
+      },
+      {
+        q: "What did Ken Osmond, who played Eddie Haskell, do after acting work dried up?",
+        options: [
+          "Became a Los Angeles police motorcycle officer",
+          "Opened a chain of diners",
+          "Became a professional wrestler"
+        ],
+        answer: 0,
+        fact: "Osmond joined the LAPD in 1970. In 1980 he was shot three times in a foot pursuit—his vest stopped two bullets and his belt buckle deflected the third."
+      },
+      {
+        q: "Who directed the series finale, 'Family Scrapbook'?",
+        options: [
+          "Alfred Hitchcock",
+          "Tony Dow, who played Wally",
+          "Hugh Beaumont, who played Ward Cleaver"
+        ],
+        answer: 2,
+        fact: "Beaumont directed more than twenty episodes, including the 1963 finale—one of the first true series finales, built around the family reminiscing over a scrapbook."
+      }
+    ]
+  },
   {
     id: "all-in-the-family-wordfind",
     code: "H1",
@@ -862,6 +989,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-leave-it-to-beaver",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "The Show CBS Dropped After One Season Became America's Rerun Family",
+    teaser: "A toilet-tank alligator, a Cub Scout audition, and how the Cleavers conquered television without ever cracking the Nielsen top 30.",
+    relatedGameId: "beaver-quiz",
+    body: [
+      "When Leave It to Beaver premiered on CBS on October 4, 1957—the same day the Soviet Union launched Sputnik—nobody predicted a phenomenon. The episode meant to launch the series, 'Captain Jack,' was held back a week because censors objected to Wally and Beaver hiding a baby alligator in a toilet tank. The compromise, showing the tank but not the bowl, made it the first American series to display one.",
+      "CBS cancelled the show after that first season. ABC picked it up for five more, and the Cleavers finished with six seasons and 234 episodes—without ever breaking into the Nielsen top 30. Eight-year-old Jerry Mathers had won the title role by honestly telling casting directors he'd rather be at his Cub Scout meeting, and he appeared in every single episode.",
+      "The details fans remember were often practical fixes: June Cleaver's pearls covered a hollow in Barbara Billingsley's neck that studio lights shadowed, and her later high heels kept her eye-level with her growing TV sons. Eddie Haskell actor Ken Osmond grew up to become a real Los Angeles police motorcycle officer, surviving being shot three times in 1980 thanks to his vest and belt buckle.",
+      "Beat all three Leave It to Beaver games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-all-in-the-family",
     category: "Classic TV",
