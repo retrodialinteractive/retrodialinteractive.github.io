@@ -380,6 +380,8 @@
     items.forEach((game) => {
       const card = document.createElement("article");
       card.className = "jukebox-strip";
+      card.dataset.setId = game.setId || "";
+      card.dataset.gameId = game.id || "";
 
       const isSoon = game.type === "coming-soon";
       const typeLabel =
@@ -449,6 +451,137 @@
       setJukeboxEra(btn.dataset.railEra);
       document.getElementById("jukebox").scrollIntoView({ behavior: "smooth" });
     });
+  });
+
+  // ---------- JUMP TO A SHOW ----------
+  // The dropdown builds itself from THEMED_SETS + JUKEBOX_GAMES, so every
+  // future set appears automatically in the right decade group.
+  const JUMP_SHOW_NAMES = {
+    "mayberry": "The Andy Griffith Show (Mayberry)",
+    "lucy-desilu": "I Love Lucy & Desilu",
+    "donna-reed": "The Donna Reed Show",
+    "danny-thomas": "The Danny Thomas Show",
+    "burns-and-allen": "Burns and Allen",
+    "leave-it-to-beaver": "Leave It to Beaver",
+    "all-in-the-family": "All in the Family",
+    "huey-lewis": "Huey Lewis & The News"
+  };
+
+  function jumpShowDisplayName(setObj) {
+    if (JUMP_SHOW_NAMES[setObj.id]) return JUMP_SHOW_NAMES[setObj.id];
+    return String(setObj.title || setObj.id)
+      .replace(/\s+Collection$/i, "")
+      .trim();
+  }
+
+  function jumpShowGroup(setObj, games) {
+    const categories = games.map((g) => g.category || "");
+    if (categories.some((c) => /music/i.test(c))) return "Music";
+    if (categories.some((c) => /gaming/i.test(c))) return "Gaming";
+    // Classic TV and Classic Movies group by decade, derived from era.
+    for (const game of games) {
+      const era = String(game.era || "");
+      const decadeMatch = era.match(/(1950s|1960s|1970s|1980s|1990s)/);
+      if (decadeMatch) return decadeMatch[1];
+      const yearMatch = era.match(/(19[5-9]\d)/);
+      if (yearMatch) return `${Math.floor(parseInt(yearMatch[1], 10) / 10) * 10}s`;
+      const shortMatch = era.match(/\b([5-9]0)s\b/);
+      if (shortMatch) return `19${shortMatch[1]}s`;
+    }
+    return "More Shows";
+  }
+
+  function buildJumpToShowOptions() {
+    const groupOrder = ["1950s", "1960s", "1970s", "1980s", "1990s", "Music", "Gaming", "More Shows"];
+    const groups = new Map();
+
+    THEMED_SETS.forEach((setObj) => {
+      const games = JUKEBOX_GAMES.filter(
+        (g) => g.setId === setObj.id || (setObj.requiredGameIds || []).includes(g.id)
+      );
+      if (!games.length) return;
+      const group = jumpShowGroup(setObj, games);
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group).push({ id: setObj.id, name: jumpShowDisplayName(setObj) });
+    });
+
+    const sortKey = (name) => name.replace(/^The\s+/i, "").toLowerCase();
+    const orderedGroups = [...groups.keys()].sort((a, b) => {
+      const ai = groupOrder.indexOf(a);
+      const bi = groupOrder.indexOf(b);
+      return (ai === -1 ? groupOrder.length : ai) - (bi === -1 ? groupOrder.length : bi);
+    });
+
+    document.querySelectorAll(".jump-show-select").forEach((select) => {
+      select.innerHTML = "";
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Pick a show…";
+      select.appendChild(placeholder);
+
+      orderedGroups.forEach((group) => {
+        const optgroup = document.createElement("optgroup");
+        optgroup.label = group;
+        groups
+          .get(group)
+          .slice()
+          .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name)))
+          .forEach((show) => {
+            const option = document.createElement("option");
+            option.value = show.id;
+            option.textContent = show.name;
+            optgroup.appendChild(option);
+          });
+        select.appendChild(optgroup);
+      });
+    });
+  }
+
+  let jumpHighlightTimer = null;
+
+  function jumpToShow(setId) {
+    if (!setId) return;
+
+    // Keep both selects in sync, then reset to the placeholder so the
+    // same show can be picked again right away.
+    document.querySelectorAll(".jump-show-select").forEach((select) => {
+      select.value = setId;
+    });
+
+    // Reset filters so the show's cards can never be hidden by a filter.
+    jukeboxCategoryFilter = "all";
+    document.querySelectorAll("#jukeboxFilters .filter-btn").forEach((b) =>
+      b.classList.toggle("active", b.dataset.filter === "all")
+    );
+    setJukeboxEra("all");
+
+    document.querySelectorAll(".jump-show-select").forEach((select) => {
+      select.value = "";
+    });
+
+    window.requestAnimationFrame(() => {
+      const cards = document.querySelectorAll(
+        `.jukebox-strip[data-set-id="${String(setId).replace(/["\\]/g, "\\$&")}"]`
+      );
+      if (!cards.length) return;
+
+      document
+        .querySelectorAll(".jukebox-strip.jump-highlight")
+        .forEach((card) => card.classList.remove("jump-highlight"));
+      if (jumpHighlightTimer) window.clearTimeout(jumpHighlightTimer);
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      cards[0].scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      cards.forEach((card) => card.classList.add("jump-highlight"));
+      jumpHighlightTimer = window.setTimeout(() => {
+        cards.forEach((card) => card.classList.remove("jump-highlight"));
+      }, 2800);
+    });
+  }
+
+  buildJumpToShowOptions();
+  document.querySelectorAll(".jump-show-select").forEach((select) => {
+    select.addEventListener("change", () => jumpToShow(select.value));
   });
 
   // Side channel-guide rail: highlight the section currently on screen

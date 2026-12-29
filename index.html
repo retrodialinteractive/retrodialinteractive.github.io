@@ -78,6 +78,11 @@
       <button type="button" data-rail-era="1980s">1980s</button>
       <button type="button" data-rail-era="1990s">1990s</button>
     </nav>
+    <p class="guide-subtitle">JUMP TO A SHOW</p>
+    <label class="jump-show-label" for="jumpToShowRail">Jump to a show</label>
+    <select id="jumpToShowRail" class="jump-show-select" aria-label="Jump to a show">
+      <option value="">Pick a show…</option>
+    </select>
     <p class="guide-subtitle">MORE CHANNELS</p>
     <nav class="guide-nav">
       <a href="badges.html">🏅 My Badge Case</a>
@@ -132,6 +137,13 @@
           <input id="collectorNameInput" type="text" maxlength="24" placeholder="Enter your name or retro handle..." />
           <button id="saveCollectorNameBtn" class="btn btn-gold btn-sm">Save Name</button>
           <span id="collectorNameSavedMsg" class="saved-msg" aria-live="polite"></span>
+        </div>
+
+        <div class="jump-show-mobile">
+          <label for="jumpToShowMobile">📺 Jump to a Show</label>
+          <select id="jumpToShowMobile" class="jump-show-select" aria-label="Jump to a show">
+            <option value="">Pick a show…</option>
+          </select>
         </div>
 
         <div id="jukeboxFilters" class="filter-bar" role="tablist" aria-label="Game categories">
