@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "full-house",
+    category: "Classic TV",
+    decade: "1990s",
+    displayName: "Full House",
+    title: "The Full House Collection",
+    subtitle: "Classic TV (1987–1995) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["full-house-wordfind", "full-house-crossword", "full-house-quiz"],
+    giftTitle: "Full House: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/full-house-highlights.pdf",
+    shop: { label: "Full House — The Complete Series on DVD", query: "Full House complete series DVD", url: "" }
+  },
+  {
     id: "fresh-prince",
     category: "Classic TV",
     decade: "1990s",
@@ -381,6 +393,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "full-house-wordfind",
+    code: "AI1",
+    setId: "full-house",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Full House Word Find",
+    blurb: "The Tanner house is hiding in the grid — hunt down 10 familiar names, from Katsopolis to Kimmy.",
+    badgeSeries: "Tanner Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["KATSOPOLIS", "GLADSTONE", "STEPHANIE", "MICHELLE", "CAMERON", "SWEETIN", "STAMOS", "TANNER", "KIMMY", "BECKY"],
+    factDrops: [
+      "Full House finished 71st in its first season — then climbed all the way to number eight in America!",
+      "Michelle was played by twins Mary-Kate and Ashley Olsen, alternating in the role."
+    ]
+  },
+  {
+    id: "full-house-crossword",
+    code: "AI2",
+    setId: "full-house",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Full House Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Comet to Mr. Woodchuck—100% fresh words, different from the word find!",
+    badgeSeries: "Tanner Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Jesse Frederick performed the theme song, \"Everywhere You Look,\" co-written with Bennett Salvay and creator Jeff Franklin.",
+    entries: [
+      { dir: "D", row: 1, col: 4, answer: "WOODCHUCK", clue: "Mr. ___, Joey's ventriloquist dummy" },
+      { dir: "D", row: 1, col: 10, answer: "DUDE", clue: "\"You got it, ___!\" — Michelle" },
+      { dir: "D", row: 2, col: 8, answer: "FRANKLIN", clue: "Creator Jeff ___" },
+      { dir: "A", row: 3, col: 8, answer: "RUDE", clue: "\"How ___!\" — Stephanie" },
+      { dir: "A", row: 5, col: 2, answer: "COCHRAN", clue: "Jesse's surname in season one, before Katsopolis" },
+      { dir: "D", row: 5, col: 2, answer: "COMET", clue: "The Tanner family dog" },
+      { dir: "A", row: 7, col: 7, answer: "ELVIS", clue: "Jesse's musical idol, the King" },
+      { dir: "D", row: 7, col: 11, answer: "STEVE", clue: "D.J.'s boyfriend ___ Hale" },
+      { dir: "A", row: 8, col: 1, answer: "MERCY", clue: "\"Have ___!\" — Jesse" },
+      { dir: "A", row: 11, col: 7, answer: "RIPPERS", clue: "Jesse and the ___, his band" }
+    ]
+  },
+  {
+    id: "full-house-quiz",
+    code: "AI3",
+    setId: "full-house",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Full House Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from 71st place to the TGIF flagship. Beat all three for your free PDF!",
+    badgeSeries: "Tanner Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who created Full House?",
+        options: ["Jeff Franklin", "Gary David Goldberg", "David Crane and Marta Kauffman"],
+        answer: 0,
+        fact: "Jeff Franklin created the series for ABC; it premiered September 22, 1987."
+      },
+      {
+        q: "Who played Danny Tanner?",
+        options: ["John Stamos", "Bob Saget", "Dave Coulier"],
+        answer: 1,
+        fact: "Saget was the producers' first choice for widowed dad Danny. Stamos played Jesse and Coulier played Joey. Saget died in 2022 at 65."
+      },
+      {
+        q: "Who played Michelle Tanner?",
+        options: ["Jodie Sweetin", "Candace Cameron", "Mary-Kate and Ashley Olsen"],
+        answer: 2,
+        fact: "The Olsen twins alternated as Michelle. Cameron played D.J. and Sweetin played Stephanie."
+      },
+      {
+        q: "What was the show's best Nielsen season ranking?",
+        options: ["Number one", "Number eight", "Number twenty-four"],
+        answer: 1,
+        fact: "After finishing 71st in season one, it climbed as ABC's TGIF flagship to number eight in 1991–92."
+      },
+      {
+        q: "What morning show did Danny co-host with Becky?",
+        options: ["Wake Up, San Francisco", "Good Morning, Tanner House", "The Gab"],
+        answer: 0,
+        fact: "Danny and Rebecca Donaldson, played by Lori Loughlin, co-hosted Wake Up, San Francisco; Becky later married Jesse."
+      },
+      {
+        q: "How long did the original series run?",
+        options: ["8 seasons, 192 episodes", "6 seasons, 148 episodes", "10 seasons, 236 episodes"],
+        answer: 0,
+        fact: "ABC, September 22, 1987 to May 23, 1995. The sequel Fuller House ran five seasons on Netflix from 2016 to 2020."
+      }
+    ]
+  },
   {
     id: "fresh-prince-wordfind",
     code: "AH1",
@@ -4102,6 +4209,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-full-house",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "71st in America, Then TGIF Made It Family.",
+    teaser: "Three men, three girls, two Michelles, and the Friday-night flagship that climbed from 71st to eighth.",
+    relatedGameId: "full-house-quiz",
+    body: [
+      "On September 22, 1987, ABC opened the Tanner house. Creator Jeff Franklin built Full House around a loss: widowed San Francisco sportscaster Danny Tanner, played by Bob Saget, recruits his brother-in-law Jesse and his childhood best friend Joey to help raise D.J., Stephanie, and baby Michelle. John Stamos played Jesse — Cochran in season one, Katsopolis from season two at Stamos's request, reflecting his Greek heritage — and Dave Coulier played Joey, whose voices and \"Cut it out!\" became household sounds.",
+      "The girls grew up on camera. Candace Cameron played responsible eldest D.J., Jodie Sweetin played Stephanie of \"How rude!,\" and Michelle was played by twins Mary-Kate and Ashley Olsen alternating in the role, thumbs up: \"You got it, dude!\" Lori Loughlin joined as Becky, Danny's Wake Up, San Francisco co-host, married Jesse in season four, and added twin boys Nicky and Alex to a house that kept getting fuller. Andrea Barber's Kimmy Gibbler completed the picture from next door.",
+      "The ratings climb is the real story. Season one finished 71st in America. Then ABC built its Friday TGIF block around the show in 1989, and the ranks marched upward — 28th, 21st, 14th, and number eight in 1991–92. Critics shrugged; families, especially kids, made it appointment television. After eight seasons and 192 episodes it ended May 23, 1995, still in the Top 25, closed by rising costs rather than empty seats. Fuller House brought the family back for five Netflix seasons, and when Bob Saget died in 2022, a generation mourned television's favorite dad. The premiere turns forty on September 22, 2027.",
+      "Beat all three Full House games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-fresh-prince",
     category: "Classic TV",
