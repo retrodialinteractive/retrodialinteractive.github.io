@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "fresh-prince",
+    category: "Classic TV",
+    decade: "1990s",
+    displayName: "The Fresh Prince of Bel-Air",
+    title: "The Fresh Prince of Bel-Air Collection",
+    subtitle: "Classic TV (1990–1996) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["fresh-prince-wordfind", "fresh-prince-crossword", "fresh-prince-quiz"],
+    giftTitle: "The Fresh Prince of Bel-Air: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/fresh-prince-highlights.pdf",
+    shop: { label: "The Fresh Prince of Bel-Air — The Complete Series on DVD", query: "Fresh Prince of Bel-Air complete series DVD", url: "" }
+  },
+  {
     id: "frasier",
     category: "Classic TV",
     decade: "1990s",
@@ -369,6 +381,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "fresh-prince-wordfind",
+    code: "AH1",
+    setId: "fresh-prince",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1990s",
+    title: "The Fresh Prince of Bel-Air Word Find",
+    blurb: "The mansion is hiding in the grid — hunt down 10 familiar names, from Ribeiro to Geoffrey.",
+    badgeSeries: "Bel-Air Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["RIBEIRO", "PARSONS", "CARLTON", "HILARY", "ASHLEY", "GEOFFREY", "PHILIP", "VIVIAN", "JAZZ", "BANKS"],
+    factDrops: [
+      "The show never cracked the Nielsen Top 10 — it peaked at number sixteen, then outlived almost everything above it!",
+      "James Avery's Uncle Phil became one of television's most beloved father figures."
+    ]
+  },
+  {
+    id: "fresh-prince-crossword",
+    code: "AH2",
+    setId: "fresh-prince",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1990s",
+    title: "The Fresh Prince of Bel-Air Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from the Borowitzes to the butler—100% fresh words, different from the word find!",
+    badgeSeries: "Bel-Air Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Will Smith performed the opening theme, \"Yo Home to Bel-Air,\" telling the whole story before the first scene.",
+    entries: [
+      { dir: "D", row: 3, col: 6, answer: "ACADEMY", clue: "Bel-Air ___, Will and Carlton's prep school" },
+      { dir: "A", row: 5, col: 5, answer: "DANCE", clue: "Carlton's famous move, to Tom Jones" },
+      { dir: "D", row: 5, col: 10, answer: "TAXI", clue: "The cab in the opening theme's story" },
+      { dir: "D", row: 5, col: 11, answer: "BOROWITZ", clue: "Creators Andy and Susan ___" },
+      { dir: "A", row: 6, col: 4, answer: "JUDGE", clue: "Uncle Phil's later job on the bench" },
+      { dir: "A", row: 7, col: 4, answer: "FRESH", clue: "Smith's rap name: The ___ Prince" },
+      { dir: "A", row: 8, col: 6, answer: "MANSION", clue: "The Banks family home in Bel-Air" },
+      { dir: "D", row: 8, col: 8, answer: "NICKY", clue: "The youngest Banks child, born in season three" },
+      { dir: "A", row: 9, col: 1, answer: "QUINCY", clue: "Executive producer ___ Jones, who championed Smith" },
+      { dir: "A", row: 11, col: 9, answer: "BUTLER", clue: "Geoffrey's job in the Banks household" }
+    ]
+  },
+  {
+    id: "fresh-prince-quiz",
+    code: "AH3",
+    setId: "fresh-prince",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1990s",
+    title: "The Fresh Prince of Bel-Air Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from West Philadelphia to the mansion. Beat all three for your free PDF!",
+    badgeSeries: "Bel-Air Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who created The Fresh Prince of Bel-Air?",
+        options: ["Andy and Susan Borowitz", "David Crane and Marta Kauffman", "Larry David and Jerry Seinfeld"],
+        answer: 0,
+        fact: "Andy and Susan Borowitz created the series from a format by Benny Medina and Jeff Pollack, with Quincy Jones executive-producing."
+      },
+      {
+        q: "Who played Uncle Phil?",
+        options: ["Alfonso Ribeiro", "James Avery", "Joseph Marcell"],
+        answer: 1,
+        fact: "James Avery's Philip Banks — lawyer, later judge — was the show's anchor and one of TV's beloved father figures. He died in 2013."
+      },
+      {
+        q: "How many actresses played Aunt Vivian?",
+        options: ["One", "Two", "Three"],
+        answer: 1,
+        fact: "Janet Hubert played Vivian for seasons one through three; Daphne Maxwell Reid took over for seasons four through six."
+      },
+      {
+        q: "What was the show's best Nielsen season ranking?",
+        options: ["Number one", "Number five", "Number sixteen"],
+        answer: 2,
+        fact: "It never cracked the Top 10, peaking at number sixteen in 1992–93 — then became a generational landmark in reruns and streaming."
+      },
+      {
+        q: "Who played Carlton Banks?",
+        options: ["Alfonso Ribeiro", "DJ Jazzy Jeff", "Ross Bagley"],
+        answer: 0,
+        fact: "Ribeiro's preppy Carlton — and his dance to Tom Jones — became a pop-culture signature. DJ Jazzy Jeff played Jazz; Bagley played young Nicky."
+      },
+      {
+        q: "How long did the original series run?",
+        options: ["6 seasons, 148 episodes", "10 seasons, 236 episodes", "4 seasons, 97 episodes"],
+        answer: 0,
+        fact: "NBC, September 10, 1990 to May 20, 1996. A dramatic reimagining, Bel-Air, ran four seasons on Peacock from 2022 to 2025."
+      }
+    ]
+  },
   {
     id: "frasier-wordfind",
     code: "AG1",
@@ -3995,6 +4102,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-fresh-prince",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Sixteenth in America, First with a Generation.",
+    teaser: "A rapper who had never acted, a mansion in Bel-Air, and the number-sixteen sitcom that outlived the Top 10.",
+    relatedGameId: "fresh-prince-quiz",
+    body: [
+      "In 1990, Will Smith was a Grammy-winning rapper with no acting résumé, and Quincy Jones decided to build him a sitcom. Andy and Susan Borowitz created The Fresh Prince of Bel-Air from a format by Benny Medina and Jeff Pollack, and NBC premiered it on September 10, 1990. The premise fit in the theme song Smith performed himself: a West Philadelphia teenager sent to live with wealthy relatives in a Bel-Air mansion, where his ease collided with their formality every single week.",
+      "The mansion was perfectly cast. James Avery's Uncle Phil — lawyer, later judge — was the anchor, a father figure whose final embrace could land an episode's whole heart. Janet Hubert played Aunt Vivian for three seasons before Daphne Maxwell Reid took over, Alfonso Ribeiro's Carlton danced into pop-culture history, Karyn Parsons and Tatyana Ali played Hilary and Ashley, and Joseph Marcell's butler Geoffrey stole scenes with a raised eyebrow. The show could turn serious, too: the 1994 episode where Will's father leaves again still stops viewers cold.",
+      "Here is the ratings twist: the series never cracked the Nielsen Top 10, peaking at number sixteen in its third season. Yet its young audience carried it into reruns and streaming until it became one of the defining shows of the decade — the 1990s shelf's biggest riser. After six seasons and 148 episodes it ended May 20, 1996, with Will alone in the empty living room. A 2020 reunion and the dramatic Bel-Air reimagining, which ran four seasons through 2025, only proved the address still matters.",
+      "Beat all three Fresh Prince games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-frasier",
     category: "Classic TV",
