@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "cheers",
+    category: "Classic TV",
+    decade: "1980s",
+    displayName: "Cheers",
+    title: "The Cheers Collection",
+    subtitle: "Classic TV (1982–1993) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["cheers-wordfind", "cheers-crossword", "cheers-quiz"],
+    giftTitle: "Cheers: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/cheers-highlights.pdf",
+    shop: { label: "Cheers — The Complete Series on DVD/Blu-ray", query: "Cheers complete series DVD Blu-ray", url: "" }
+  },
+  {
     id: "threes-company",
     category: "Classic TV",
     decade: "1970s",
@@ -261,6 +273,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "cheers-wordfind",
+    code: "Y1",
+    setId: "cheers",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1980s",
+    title: "Cheers Word Find",
+    blurb: "Pull up a stool and hunt down 10 familiar names, from Chambers to Norm.",
+    badgeSeries: "Beacon Hill Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CHAMBERS", "REBECCA", "FRASIER", "MALONE", "LILITH", "CARLA", "WOODY", "CLIFF", "COACH", "NORM"],
+    factDrops: [
+      "Cheers finished its first season 74th in the ratings — near last place. NBC renewed it anyway, and it reached number one in 1990–91!",
+      "The bar exterior is Boston's real Bull & Finch Pub on Beacon Hill. Its owner let the producers use it for a fee reported as one dollar!"
+    ]
+  },
+  {
+    id: "cheers-crossword",
+    code: "Y2",
+    setId: "cheers",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1980s",
+    title: "Cheers Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Beacon Hill to Seattle—100% fresh words, different from the word find!",
+    badgeSeries: "Beacon Hill Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Cheers earned 117 Emmy nominations and won 28 awards, including Outstanding Comedy Series four times — after nearly being cancelled in last place.",
+    entries: [
+      { dir: "D", row: 0, col: 4, answer: "BURROWS", clue: "James ___, co-creator who directed most episodes" },
+      { dir: "D", row: 1, col: 1, answer: "BASEBALL", clue: "Sam Malone's former profession, on the pitcher's mound" },
+      { dir: "A", row: 2, col: 0, answer: "WAITRESS", clue: "Diane's and Carla's job at the bar" },
+      { dir: "D", row: 3, col: 8, answer: "PORTNOY", clue: "Gary ___, who wrote and sang the theme" },
+      { dir: "A", row: 4, col: 0, answer: "BEACON", clue: "___ Hill, the Boston neighborhood of the real pub" },
+      { dir: "A", row: 4, col: 7, answer: "BOSTON", clue: "City where everybody knows your name" },
+      { dir: "D", row: 5, col: 6, answer: "MAILMAN", clue: "Cliff Clavin's job with the Postal Service" },
+      { dir: "A", row: 6, col: 4, answer: "SEATTLE", clue: "City Frasier moved to for his spin-off" },
+      { dir: "A", row: 9, col: 5, answer: "EMMY", clue: "Award the show won 28 times" },
+      { dir: "A", row: 11, col: 4, answer: "FINCH", clue: "Bull & ___ Pub, the real bar in the opening credits" }
+    ]
+  },
+  {
+    id: "cheers-quiz",
+    code: "Y3",
+    setId: "cheers",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1980s",
+    title: "Cheers Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from last place to last call. Beat all three for your free PDF!",
+    badgeSeries: "Beacon Hill Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did Cheers finish in the ratings in its first season?",
+        options: [
+          "Number one",
+          "74th, near last place",
+          "Just outside the Top 10"
+        ],
+        answer: 1,
+        fact: "The 1982–83 season finished 74th, and one fall week Cheers ranked last among measured shows. Critics loved it, NBC renewed it, and by 1990–91 it was the number-one show in America."
+      },
+      {
+        q: "What real Boston pub appears in the opening credits?",
+        options: [
+          "The Bull & Finch Pub",
+          "The Regal Beagle",
+          "Arnold's Drive-In"
+        ],
+        answer: 0,
+        fact: "The Bull & Finch, in the basement of the Hampshire House at 84 Beacon Street on Beacon Hill, lent its exterior for a fee reported as one dollar. The interior was a Hollywood soundstage set. In 2002 the pub officially became Cheers Beacon Hill."
+      },
+      {
+        q: "Who wrote and sang the Cheers theme, 'Where Everybody Knows Your Name'?",
+        options: [
+          "Joe Raposo",
+          "Gary Portnoy, with Judy Hart-Angelo",
+          "Sonny Curtis"
+        ],
+        answer: 1,
+        fact: "Gary Portnoy and Judy Hart-Angelo wrote the theme after several rejected attempts, and Portnoy recorded the vocal himself on August 13, 1982. It earned an Emmy nomination and topped theme-song lists for decades."
+      },
+      {
+        q: "Why did Coach leave the show, and who took his place behind the bar?",
+        options: [
+          "Coach retired; Frasier became bartender",
+          "Nicholas Colasanto died in 1985; Woody Harrelson joined as Woody Boyd",
+          "Coach moved away; Rebecca took over the bar"
+        ],
+        answer: 1,
+        fact: "Nicholas Colasanto, who played Coach Ernie Pantusso, died in February 1985. Woody Harrelson joined in season four as Woody Boyd, the naive Indiana bartender Coach had recommended."
+      },
+      {
+        q: "What happened when Shelley Long left after season five?",
+        options: [
+          "The show was cancelled",
+          "Diane was recast with a new actress",
+          "Kirstie Alley arrived as manager Rebecca Howe, and the show later hit number one"
+        ],
+        answer: 2,
+        fact: "Long left in 1987. Rather than recast Diane, the producers changed the chemistry: Kirstie Alley's ambitious Rebecca Howe resisted Sam, and Cheers reached number one in 1990–91."
+      },
+      {
+        q: "Which regular got his own eleven-season spin-off when Cheers ended?",
+        options: [
+          "Norm Peterson",
+          "Dr. Frasier Crane, who moved to Seattle",
+          "Cliff Clavin"
+        ],
+        answer: 1,
+        fact: "Kelsey Grammer's Frasier Crane, introduced in 1984 as a temporary annoyance, moved to Seattle for Frasier in 1993. It ran another eleven seasons, and Grammer played the role for twenty years in all."
+      }
+    ]
+  },
   {
     id: "threes-company-wordfind",
     code: "X1",
@@ -2864,6 +2995,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-cheers",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "74th Place. Then Everybody Knew Its Name.",
+    teaser: "A one-dollar Boston pub, a sober bartender, two great romances, and the biggest last call in television.",
+    relatedGameId: "cheers-quiz",
+    body: [
+      "On September 30, 1982, NBC opened a Boston bar almost nobody visited. Glen Charles, Les Charles, and James Burrows — veterans of Taxi — had built Cheers around Sam Malone, a former Red Sox pitcher and recovering alcoholic who owned the bar where he used to drink, and Diane Chambers, the graduate student stranded there by her fiancé who took a waitress job she considered beneath her. The exterior was real: the Bull & Finch Pub on Beacon Hill, lent by owner Thomas Kershaw for a fee reported as one dollar. The first season finished 74th in the ratings, near last place, and one fall week the show ranked last in America.",
+      "NBC renewed it anyway. Critics adored the writing, the network had little to lose, and summer reruns let America find the bar. Around Sam and Diane gathered Carla the waitress, Coach behind the bar, and Norm and Cliff on the stools, greeted like family every time the door opened. Cheers climbed into the Top 10, stayed there eight straight seasons, and finished number one in 1990–91. It won 28 Emmys from 117 nominations, including Outstanding Comedy Series four times — the last-place show had become the standard every sitcom was measured against.",
+      "It survived losing its heart twice: Nicholas Colasanto's death in 1985, answered by Woody Harrelson's arrival as Woody Boyd, and Shelley Long's departure in 1987, answered by Kirstie Alley's Rebecca Howe and a whole new chemistry. Frasier Crane, meant to be a temporary annoyance, stayed nine seasons and then carried his own eleven-season spin-off in Seattle. When Diane returned for the finale on May 20, 1993, about 80 million people watched on average — NBC estimated 93 million in all — and Sam chose the bar, straightened a picture on the wall, and walked down the hall. The premiere turns forty-five on September 30, 2027.",
+      "Beat all three Cheers games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-threes-company",
     category: "Classic TV",
