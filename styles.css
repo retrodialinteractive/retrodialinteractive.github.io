@@ -1198,3 +1198,7 @@ body {
     box-shadow: 0 0 12px rgba(255, 46, 84, 0.45);
   }
 }
+@media (min-width: 1280px) {
+  /* Rail carries navigation on wide screens; keep top bar uncluttered */
+  .main-nav { display: none; }
+}
