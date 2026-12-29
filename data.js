@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "night-court",
+    category: "Classic TV",
+    decade: "1980s",
+    displayName: "Night Court",
+    title: "The Night Court Collection",
+    subtitle: "Classic TV (1984–1992) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["night-court-wordfind", "night-court-crossword", "night-court-quiz"],
+    giftTitle: "Night Court: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/night-court-highlights.pdf",
+    shop: { label: "Night Court — The Complete Series on DVD", query: "Night Court complete series DVD", url: "" }
+  },
+  {
     id: "family-ties",
     category: "Classic TV",
     decade: "1980s",
@@ -297,6 +309,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "night-court-wordfind",
+    code: "AB1",
+    setId: "night-court",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1980s",
+    title: "Night Court Word Find",
+    blurb: "Court is in session after dark — hunt down 10 familiar names, from Manhattan to Halop.",
+    badgeSeries: "Night Shift Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["MANHATTAN", "CHRISTINE", "ANDERSON", "FIELDING", "SULLIVAN", "ROBINSON", "WARFIELD", "SHANNON", "DIAMOND", "HALOP"],
+    factDrops: [
+      "Night Court finished its first season 47th in the ratings — then joined NBC's Thursday lineup and climbed to seventh in America two seasons running!",
+      "John Larroquette won four straight Emmys for playing Dan Fielding, from 1985 to 1988 — then withdrew his name from the ballot."
+    ]
+  },
+  {
+    id: "night-court-crossword",
+    code: "AB2",
+    setId: "night-court",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1980s",
+    title: "Night Court Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from that bass line to the revival—100% fresh words, different from the word find!",
+    badgeSeries: "Night Shift Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Jack Elliott composed the bass-heavy Night Court theme, with Ernie Watts on saxophone, over night shots of New York landmarks.",
+    entries: [
+      { dir: "A", row: 0, col: 0, answer: "WEEGE", clue: "Reinhold ___, creator of the series" },
+      { dir: "D", row: 0, col: 0, answer: "WATTS", clue: "Ernie ___, saxophonist on the theme" },
+      { dir: "D", row: 0, col: 3, answer: "GAVEL", clue: "The judge's hammer" },
+      { dir: "D", row: 2, col: 5, answer: "BAILIFF", clue: "Bull and Roz's job in the courtroom" },
+      { dir: "A", row: 4, col: 2, answer: "ELLIOTT", clue: "Jack ___, composer of the theme" },
+      { dir: "D", row: 4, col: 2, answer: "EMMY", clue: "Award John Larroquette won four straight years" },
+      { dir: "D", row: 4, col: 8, answer: "TORME", clue: "Mel ___, Judge Stone's musical idol" },
+      { dir: "D", row: 4, col: 11, answer: "RAUCH", clue: "Melissa ___, Judge Abby Stone in the revival" },
+      { dir: "A", row: 6, col: 2, answer: "MAGIC", clue: "Harry's bench-side hobby, tricks included" },
+      { dir: "A", row: 8, col: 7, answer: "BENCH", clue: "Where the judge sits" }
+    ]
+  },
+  {
+    id: "night-court-quiz",
+    code: "AB3",
+    setId: "night-court",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1980s",
+    title: "Night Court Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the first docket to the revival. Beat all three for your free PDF!",
+    badgeSeries: "Night Shift Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where and when did the series take place?",
+        options: [
+          "A Manhattan arraignment court working the night shift",
+          "A small-town courthouse on weekends",
+          "A federal court in Washington, D.C."
+        ],
+        answer: 0,
+        fact: "Judge Harry T. Stone presided over Manhattan Criminal Court's overnight arraignment session, where the defendants were as eccentric as the staff. Creator Reinhold Weege had previously written for Barney Miller."
+      },
+      {
+        q: "How did the show climb in the ratings?",
+        options: [
+          "It was number one from the pilot",
+          "From 47th place to seventh in America two seasons running, after joining NBC's Thursday lineup",
+          "It never cracked the Top 40"
+        ],
+        answer: 1,
+        fact: "After a 47th-place first season, the move to Thursdays alongside The Cosby Show, Family Ties, and Cheers lifted Night Court to 20th, then 11th, then seventh in both 1986–87 and 1987–88."
+      },
+      {
+        q: "What Emmy streak did John Larroquette achieve as Dan Fielding?",
+        options: [
+          "Four consecutive wins, 1985 to 1988 — then he withdrew his name",
+          "One win in the final season",
+          "He was never nominated"
+        ],
+        answer: 0,
+        fact: "Larroquette won Outstanding Supporting Actor in a Comedy Series four straight years and then asked not to be considered in 1989. The series won seven Emmys from 31 nominations."
+      },
+      {
+        q: "Who composed the bass-heavy theme, and who played saxophone on it?",
+        options: [
+          "Jack Elliott, with Ernie Watts on saxophone",
+          "Mel Tormé, with Harry Anderson on saxophone",
+          "John Williams, with a full orchestra"
+        ],
+        answer: 0,
+        fact: "Elliott's jazz-influenced theme played over night footage of New York landmarks like the Brooklyn Bridge and the county courthouse — no lyrics needed."
+      },
+      {
+        q: "What sorrow struck the second bailiff seat twice?",
+        options: [
+          "Both actresses quit over pay",
+          "Selma Diamond and then Florence Halop both died of lung cancer during the run",
+          "The role was written out after season one"
+        ],
+        answer: 1,
+        fact: "Diamond played Selma Hacker for two seasons and died in 1985; Halop replaced her as Florence Kleiner and died in 1986. Marsha Warfield then played Roz Russell from season four to the end."
+      },
+      {
+        q: "How did the story continue three decades later?",
+        options: [
+          "A movie sequel in 2005",
+          "An NBC revival with Melissa Rauch as Harry's daughter Abby and Larroquette back as Dan, running 2023 to 2025",
+          "It never returned in any form"
+        ],
+        answer: 1,
+        fact: "The revival premiered January 17, 2023, with Abby Stone taking her late father's bench and Dan Fielding returning as public defender. It ran three seasons before cancellation in May 2025."
+      }
+    ]
+  },
   {
     id: "family-ties-wordfind",
     code: "AA1",
@@ -3257,6 +3388,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-night-court",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Justice After Dark, Seventh in America.",
+    teaser: "A magician judge, a bass line at midnight, four straight Emmys, and a courtroom that reconvened thirty years later.",
+    relatedGameId: "night-court-quiz",
+    body: [
+      "On January 4, 1984, NBC opened a Manhattan courtroom that only worked nights. Creator Reinhold Weege, a veteran of Barney Miller, built Night Court around Judge Harold T. Stone — young, unorthodox, and played by Harry Anderson, a former street magician who brought his real card tricks to the bench. Around him stood prosecutor Dan Fielding, clerk Mac Robinson, towering bailiff Bull Shannon, and a rotating cast of defendants stranger than any of them. The first season finished 47th in the ratings, and the night shift looked like a short shift.",
+      "Then NBC moved the show to Thursdays, into the most famous comedy lineup in television history, and the court climbed with the tide: 20th, 11th, then seventh in America two seasons running. John Larroquette's Dan — vain, scheming, impossible to hate — won four consecutive Emmys from 1985 to 1988, after which Larroquette withdrew his name from the ballot. Markie Post settled in as public defender Christine Sullivan in season three, Marsha Warfield took the bailiff seat as Roz Russell in season four, and Jack Elliott's bass-heavy theme, with Ernie Watts on saxophone, became the sound of midnight in Manhattan.",
+      "The run carried real sorrow: Selma Diamond, the first second-bailiff, died in 1985, and her replacement Florence Halop died in 1986, both of lung cancer. The show endured, running nine seasons and 193 episodes before ending in May 1992. Thirty years later it reconvened: Melissa Rauch took the bench as Harry's daughter Abby, Larroquette returned as Dan, and the revival ran three seasons from 2023 to 2025. The premiere turns forty-five on January 4, 2029.",
+      "Beat all three Night Court games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-family-ties",
     category: "Classic TV",
