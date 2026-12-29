@@ -1123,3 +1123,78 @@ body {
   }
   .marquee-board { padding: 1.8rem 1.1rem; }
 }
+/* SIDE CHANNEL GUIDE RAIL + DECADE FILTERS */
+.channel-guide { display: none; }
+.filter-bar-era { margin-top: -0.9rem; }
+.filter-bar-era .filter-btn.active {
+  background: rgba(24, 230, 220, 0.16);
+  border-color: var(--neon-teal);
+  box-shadow: 0 0 14px rgba(24, 230, 220, 0.5);
+}
+.jukebox-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  padding: 2rem 1rem;
+}
+@media (min-width: 1280px) {
+  .channel-guide {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 196px;
+    z-index: 55;
+    overflow-y: auto;
+    padding: 24px 14px 24px;
+    background: linear-gradient(180deg, #14101f 0%, #0d0b16 100%);
+    border-right: 2px solid var(--neon-red);
+    box-shadow: 4px 0 22px rgba(255, 46, 84, 0.28);
+  }
+  .channel-bar, main, .site-footer { margin-left: 196px; }
+  .guide-title {
+    font-family: var(--font-neon);
+    letter-spacing: 0.12em;
+    color: #fff2cc;
+    text-shadow: 0 0 10px var(--gold);
+    margin: 0 0 0.8rem;
+    font-size: 0.95rem;
+  }
+  .guide-subtitle {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    margin: 1.4rem 0 0.55rem;
+  }
+  .guide-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+  .guide-nav a, .guide-nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.45rem 0.6rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .guide-nav a:hover, .guide-nav button:hover {
+    color: #fff;
+    border-color: rgba(24, 230, 220, 0.6);
+    box-shadow: 0 0 10px rgba(24, 230, 220, 0.25);
+  }
+  .guide-nav a.active, .guide-nav button.active {
+    color: #fff;
+    background: rgba(255, 46, 84, 0.16);
+    border-color: var(--neon-red);
+    box-shadow: 0 0 12px rgba(255, 46, 84, 0.45);
+  }
+}

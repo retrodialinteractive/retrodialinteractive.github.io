@@ -337,14 +337,45 @@
   }
 
   // ---------- CHROME JUKEBOX RENDERER ----------
-  function renderJukebox(filter = "all") {
+  let jukeboxCategoryFilter = "all";
+  let jukeboxEraFilter = "all";
+
+  function eraMatchesDecade(era, decade) {
+    if (decade === "all") return true;
+    const start = parseInt(decade, 10);
+    const end = start + 9;
+    const years = String(era).match(/\d{4}|\d{2}s/g) || [];
+    if (years.length === 1) {
+      const y = years[0].length === 4 ? parseInt(years[0], 10) : 1900 + parseInt(years[0], 10);
+      return y >= start && y <= end;
+    }
+    if (years.length >= 2) {
+      const normStart = (v) => (v.length === 4 ? parseInt(v, 10) : 1900 + parseInt(v, 10));
+      const normEnd = (v) => (v.length === 4 ? parseInt(v, 10) : 1900 + parseInt(v, 10) + 9);
+      const lo = normStart(years[0]);
+      const hi = normEnd(years[years.length - 1]);
+      return lo <= end && hi >= start;
+    }
+    return String(era) === decade;
+  }
+
+  function renderJukebox(filter) {
+    if (filter) jukeboxCategoryFilter = filter;
     const grid = document.getElementById("jukeboxGrid");
     grid.innerHTML = "";
 
     const items = JUKEBOX_GAMES.filter((g) => {
-      if (filter === "all") return true;
-      return g.category === filter || g.type === filter;
+      const categoryOk =
+        jukeboxCategoryFilter === "all" ||
+        g.category === jukeboxCategoryFilter ||
+        g.type === jukeboxCategoryFilter;
+      return categoryOk && eraMatchesDecade(g.era, jukeboxEraFilter);
     });
+
+    if (!items.length) {
+      grid.innerHTML = `<p class="jukebox-empty">📺 No games on this channel yet — new drops are coming. Try another decade!</p>`;
+      return;
+    }
 
     items.forEach((game) => {
       const card = document.createElement("article");
@@ -363,7 +394,7 @@
       card.innerHTML = `
         <div>
           <div class="strip-top">
-            <span class="strip-cat">${game.category} · ${typeLabel}</span>
+            <span class="strip-cat">${game.era} · ${game.category} · ${typeLabel}</span>
           </div>
           <h3 class="strip-title">${game.title}</h3>
           <p class="strip-blurb">${game.blurb}</p>
@@ -394,6 +425,52 @@
     btn.classList.add("active");
     renderJukebox(btn.dataset.filter);
   });
+
+  function setJukeboxEra(era) {
+    jukeboxEraFilter = era;
+    document.querySelectorAll("#jukeboxEraFilters .filter-btn").forEach((b) =>
+      b.classList.toggle("active", b.dataset.era === era)
+    );
+    document.querySelectorAll("[data-rail-era]").forEach((b) =>
+      b.classList.toggle("active", b.dataset.railEra === era)
+    );
+    renderJukebox();
+  }
+
+  document.getElementById("jukeboxEraFilters").addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    setJukeboxEra(btn.dataset.era);
+  });
+
+  // Side channel-guide rail: decade buttons tune the Jukebox and jump to it
+  document.querySelectorAll("[data-rail-era]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setJukeboxEra(btn.dataset.railEra);
+      document.getElementById("jukebox").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  // Side channel-guide rail: highlight the section currently on screen
+  const guideLinks = document.querySelectorAll("[data-guide-section]");
+  if (guideLinks.length && "IntersectionObserver" in window) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            guideLinks.forEach((a) =>
+              a.classList.toggle("active", a.dataset.guideSection === entry.target.id)
+            );
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    guideLinks.forEach((a) => {
+      const section = document.getElementById(a.dataset.guideSection);
+      if (section) spy.observe(section);
+    });
+  }
 
   // ---------- WORD FIND ENGINE ----------
   function generateWordFindGrid(words) {

@@ -59,6 +59,34 @@
     </div>
   </header>
 
+  <!-- SIDE CHANNEL GUIDE (desktop rail) -->
+  <aside class="channel-guide" aria-label="Channel Guide">
+    <p class="guide-title">📺 CHANNEL GUIDE</p>
+    <nav class="guide-nav">
+      <a href="#jukebox" data-guide-section="jukebox">♫ Jukebox Games</a>
+      <a href="#scramble" data-guide-section="scramble">🧩 Memory Scramble</a>
+      <a href="#collector-case" data-guide-section="collector-case">🏆 Collector's Case</a>
+      <a href="#stories" data-guide-section="stories">🎬 Story Vault</a>
+      <a href="#box-office" data-guide-section="box-office">🎟️ Box Office</a>
+    </nav>
+    <p class="guide-subtitle">TUNE BY DECADE</p>
+    <nav class="guide-nav guide-decades">
+      <button type="button" data-rail-era="all">All Decades</button>
+      <button type="button" data-rail-era="1950s">1950s</button>
+      <button type="button" data-rail-era="1960s">1960s</button>
+      <button type="button" data-rail-era="1970s">1970s</button>
+      <button type="button" data-rail-era="1980s">1980s</button>
+      <button type="button" data-rail-era="1990s">1990s</button>
+    </nav>
+    <p class="guide-subtitle">MORE CHANNELS</p>
+    <nav class="guide-nav">
+      <a href="badges.html">🏅 My Badge Case</a>
+      <a href="rewards.html">🎁 Free Gifts</a>
+      <a href="box-office.html">★ Passes &amp; Pricing</a>
+      <a href="members.html">🔑 Member Login</a>
+    </nav>
+  </aside>
+
   <main id="top">
     <!-- 2. THE DRIVE-IN MARQUEE HERO -->
     <section class="hero-drivein">
@@ -115,6 +143,15 @@
           <button class="filter-btn" data-filter="wordfind">Word Finds</button>
           <button class="filter-btn" data-filter="crossword">Crosswords</button>
           <button class="filter-btn" data-filter="quiz">Trivia Quizzes</button>
+        </div>
+
+        <div id="jukeboxEraFilters" class="filter-bar filter-bar-era" role="tablist" aria-label="Game decades">
+          <button class="filter-btn active" data-era="all">All Decades</button>
+          <button class="filter-btn" data-era="1950s">1950s</button>
+          <button class="filter-btn" data-era="1960s">1960s</button>
+          <button class="filter-btn" data-era="1970s">1970s</button>
+          <button class="filter-btn" data-era="1980s">1980s</button>
+          <button class="filter-btn" data-era="1990s">1990s</button>
         </div>
 
         <div class="jukebox-cabinet">
