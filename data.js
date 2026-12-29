@@ -9,6 +9,14 @@ const STRIPE_CONFIG = {
 // 2. THEMED COLLECTOR SETS (1 WORD FIND + 1 CROSSWORD + 1 TRIVIA QUIZ = FREE PDF GIFT!)
 const THEMED_SETS = [
   {
+    id: "honeymooners",
+    title: "The Honeymooners Collection",
+    subtitle: "Classic TV (1955–1956) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["honeymooners-wordfind", "honeymooners-crossword", "honeymooners-quiz"],
+    giftTitle: "The Honeymooners: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/honeymooners-highlights.pdf"
+  },
+  {
     id: "leave-it-to-beaver",
     title: "The Leave It to Beaver Collection",
     subtitle: "Classic TV (1957–1963) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
@@ -52,6 +60,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "honeymooners-wordfind",
+    code: "K1",
+    setId: "honeymooners",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1950s",
+    title: "The Honeymooners Word Find",
+    blurb: "Track down 10 Chauncey Street names from the Kramdens to the Raccoon Lodge—unlocking real Classic 39 secrets along the way.",
+    badgeSeries: "Chauncey Street Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["RALPH", "ALICE", "KRAMDEN", "NORTON", "TRIXIE", "BROOKLYN", "GLEASON", "CARNEY", "RACCOON", "CHAUNCEY"],
+    factDrops: [
+      "The Honeymooners ran just one season—39 episodes in 1955–56—because Jackie Gleason believed the quality couldn't be sustained and refused to cheapen it!",
+      "Audrey Meadows won the role of Alice by sending Gleason photos of herself in a frumpy housedress with no makeup—he picked the woman in the photo without recognizing her!"
+    ]
+  },
+  {
+    id: "honeymooners-crossword",
+    code: "K2",
+    setId: "honeymooners",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1950s",
+    title: "The Honeymooners Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from DuMont's Electronicam to the Flintstones connection—100% fresh words, different from the word find!",
+    badgeSeries: "Chauncey Street Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "All 39 episodes were filmed at Manhattan's Adelphi Theatre before an audience of about 1,000, using DuMont's Electronicam system that captured live TV directly on film!",
+    entries: [
+      { dir: "A", row: 9, col: 0, answer: "ELECTRONICAM", clue: "DuMont camera system that filmed the live show directly on film" },
+      { dir: "D", row: 1, col: 7, answer: "FLINTSTONES", clue: "Cartoon family modeled on the Kramdens and Nortons" },
+      { dir: "D", row: 3, col: 10, answer: "CAVALCADE", clue: "'___ of Stars': DuMont variety show where the sketches began" },
+      { dir: "A", row: 11, col: 7, answer: "SEWER", clue: "Ed Norton's workplace, the 'subterranean' beat" },
+      { dir: "D", row: 4, col: 3, answer: "CHAUNCEY", clue: "328 ___ Street, the Kramdens' Brooklyn address" },
+      { dir: "A", row: 7, col: 2, answer: "DUMONT", clue: "Network where Gleason hosted Cavalcade of Stars" },
+      { dir: "A", row: 4, col: 1, answer: "RACCOON", clue: "The ___ Lodge, Ralph and Ed's fraternal order" },
+      { dir: "D", row: 0, col: 5, answer: "KELTON", clue: "Pert ___, the original Alice in the DuMont sketches" },
+      { dir: "D", row: 5, col: 0, answer: "CARNEY", clue: "Art ___, who played Ed Norton" },
+      { dir: "A", row: 0, col: 1, answer: "BUICK", clue: "Sponsor behind Gleason's reported $11 million contract" }
+    ]
+  },
+  {
+    id: "honeymooners-quiz",
+    code: "K3",
+    setId: "honeymooners",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1950s",
+    title: "The Honeymooners Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a frumpy audition photo to the lost-episodes vault. Beat all three for your free PDF!",
+    badgeSeries: "Chauncey Street Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How many episodes make up the famous 'Classic 39'?",
+        options: [
+          "39 episodes in a single season",
+          "78 episodes over two seasons",
+          "117 episodes over three seasons"
+        ],
+        answer: 0,
+        fact: "Gleason's contract called for 78 episodes with an option for more, but he stopped after one season of 39 rather than let the quality slip."
+      },
+      {
+        q: "How did Audrey Meadows win the role of Alice after Gleason rejected her as too pretty?",
+        options: [
+          "She dyed her hair and wore a wig to a second audition",
+          "She sent him photos of herself in a frumpy housedress with no makeup",
+          "Her sister Jayne talked Gleason into it"
+        ],
+        answer: 1,
+        fact: "Gleason picked the woman in the photo as Alice without recognizing her. When he found out it was Meadows, he hired her on the spot."
+      },
+      {
+        q: "Why did Gleason end the sitcom after just one season?",
+        options: [
+          "CBS cancelled it for low ratings",
+          "He believed the material's excellence couldn't be maintained",
+          "Art Carney left for Broadway"
+        ],
+        answer: 1,
+        fact: "Ratings had slid from No. 2 to No. 19 against Perry Como, writers felt confined by the half-hour format, and Gleason refused to cheapen the show."
+      },
+      {
+        q: "Which cast member was the only one paid residuals for Classic 39 reruns?",
+        options: [
+          "Jackie Gleason",
+          "Art Carney",
+          "Audrey Meadows"
+        ],
+        answer: 2,
+        fact: "Meadows' brother Edward, a lawyer, insisted on a rebroadcast clause in her contract—eventually earning her millions from syndication."
+      },
+      {
+        q: "Where did the 'Lost Episodes' turn up in 1985?",
+        options: [
+          "In Jackie Gleason's private vault of kinescopes",
+          "In a DuMont warehouse in New Jersey",
+          "In Art Carney's attic"
+        ],
+        answer: 0,
+        fact: "Gleason had preserved kinescopes of the variety-show sketches for decades. Their 1985 release brought back dozens of routines thought lost, including Pert Kelton's original Alice."
+      },
+      {
+        q: "Which cartoon family was modeled on the Kramdens and Nortons?",
+        options: [
+          "The Jetsons",
+          "The Flintstones",
+          "The Simpsons"
+        ],
+        answer: 1,
+        fact: "Fred and Barney echo Ralph and Ed, with Wilma and Betty echoing Alice and Trixie. Gleason considered suing, then decided he didn't want to take Fred Flintstone off the air."
+      }
+    ]
+  },
   {
     id: "beaver-wordfind",
     code: "J1",
@@ -989,6 +1116,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-honeymooners",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "39 Episodes, One Kitchen, Forever: How The Honeymooners Became Immortal",
+    teaser: "A six-minute DuMont sketch, a frumpy audition photo, and the star who walked away from an $11 million contract to protect the quality.",
+    relatedGameId: "honeymooners-quiz",
+    body: [
+      "Ralph and Alice Kramden started as a short sketch on October 5, 1951, on Jackie Gleason's DuMont variety show Cavalcade of Stars. The sketches followed Gleason to CBS, grew longer and more beloved, and in 1955 CBS and sponsor Buick handed him a reported $11 million contract to turn them into a half-hour sitcom. Audrey Meadows, rejected as too pretty for Alice, had won the role years earlier by sending Gleason photos of herself in a frumpy housedress with no makeup—he chose the woman in the photo without recognizing her.",
+      "The sitcom premiered October 1, 1955, filmed with DuMont's Electronicam system at Manhattan's Adelphi Theatre before an audience of about 1,000, two shows a week, with Gleason refusing full rehearsals because 'comedy's not funny if it's rehearsed.' It started as the No. 2 show in America, slid to No. 19 against Perry Como, and Gleason ended it after one season rather than cheapen it—leaving exactly 39 episodes.",
+      "Those Classic 39 went into syndication and never left. Meadows, thanks to a residual clause her lawyer brother insisted on, was the only cast member paid for the reruns. In 1985 Gleason opened his private vault of kinescopes and released the 'Lost Episodes' from the variety years. And in 1960, Fred Flintstone and Barney Rubble carried Ralph and Ed into the Stone Age.",
+      "Beat all three Honeymooners games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-leave-it-to-beaver",
     category: "Classic TV",
