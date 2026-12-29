@@ -1202,3 +1202,10 @@ body {
   /* Rail carries navigation on wide screens; keep top bar uncluttered */
   .main-nav { display: none; }
 }
+/* Keep top bar on one line at medium widths */
+.brand-main, .main-nav a, .nav-actions .btn { white-space: nowrap; }
+@media (max-width: 1279px) {
+  .main-nav { gap: 0.85rem; }
+  .main-nav a { font-size: 0.82rem; }
+  .brand-main { font-size: 1.3rem; }
+}
