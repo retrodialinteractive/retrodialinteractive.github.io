@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "back-to-the-future",
+    category: "Classic Movies",
+    decade: "1980s",
+    displayName: "Back to the Future",
+    title: "The Back to the Future Collection",
+    subtitle: "Classic Movies (1985) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["back-to-the-future-wordfind", "back-to-the-future-crossword", "back-to-the-future-quiz"],
+    giftTitle: "Back to the Future: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/back-to-the-future-highlights.pdf",
+    shop: { label: "Back to the Future — The Ultimate Trilogy on 4K Ultra HD/Blu-ray (all three films; original soundtrack album sold separately)", query: "Back to the Future ultimate trilogy 4K Ultra HD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "huey-lewis", note: "Huey Lewis and the News wrote two songs for this film — \"The Power of Love,\" their first number one, and \"Back in Time\" — and Lewis himself plays the audition judge who tells Marty's band they are just too darn loud." }
+    ]
+  },
+  {
     id: "star-wars",
     category: "Classic Movies",
     decade: "1970s",
@@ -469,7 +484,10 @@ const THEMED_SETS = [
     requiredGameIds: ["huey-wordfind", "huey-crossword", "huey-quiz"],
     giftTitle: "Huey Lewis & The News: 10 Wildest Rock Secrets (Free Highlights PDF)",
     giftFile: "guides/huey-lewis-highlights.pdf",
-    shop: { label: "Huey Lewis & The News — Greatest Hits on Vinyl", query: "Huey Lewis and the News greatest hits vinyl", url: "" }
+    shop: { label: "Huey Lewis & The News — Greatest Hits on Vinyl", query: "Huey Lewis and the News greatest hits vinyl", url: "" },
+    crossovers: [
+      { setId: "back-to-the-future", note: "The band wrote \"The Power of Love\" and \"Back in Time\" for Back to the Future — and Huey Lewis cameos as the judge who rejects Marty's band for playing his own song too darn loud." }
+    ]
   },
   {
     id: "mayberry",
@@ -499,6 +517,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "back-to-the-future-wordfind",
+    code: "AQ1",
+    setId: "back-to-the-future",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Back to the Future Word Find",
+    blurb: "Hill Valley is hiding in the grid — hunt down 10 names from the DeLorean to the clock tower.",
+    badgeSeries: "Hill Valley Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CLOCKTOWER", "SKATEBOARD", "DELOREAN", "LORRAINE", "EINSTEIN", "PLUTONIUM", "MCFLY", "TANNEN", "GEORGE", "BROWN"],
+    factDrops: [
+      "Back to the Future opened July 3, 1985, and became the highest-grossing film of the year — about $381 million worldwide on a $19 million budget.",
+      "Huey Lewis and the News wrote two songs for the film, and Lewis cameos as the judge who rejects Marty's band: find their set on our Classic Music · 1980s shelf."
+    ]
+  },
+  {
+    id: "back-to-the-future-crossword",
+    code: "AQ2",
+    setId: "back-to-the-future",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Back to the Future Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Eric Stoltz to Chuck Berry—100% fresh words, different from the word find!",
+    badgeSeries: "Hill Valley Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Huey Lewis first declined to write for the film, then submitted the next song he wrote — \"The Power of Love,\" the band's first number one.",
+    entries: [
+      { dir: "D", row: 0, col: 6, answer: "STOLTZ", clue: "Eric ___, the first Marty, replaced after five weeks" },
+      { dir: "A", row: 1, col: 2, answer: "LIGHTNING", clue: "What strikes the clock tower at 10:04 p.m. in 1955" },
+      { dir: "D", row: 1, col: 4, answer: "GALE", clue: "Bob ___, co-writer who found the idea in his father's yearbook" },
+      { dir: "D", row: 2, col: 11, answer: "BERRY", clue: "Chuck ___, who hears his future song by telephone in 1955" },
+      { dir: "D", row: 3, col: 8, answer: "PINHEADS", clue: "Marty's band, rejected as just too darn loud" },
+      { dir: "D", row: 3, col: 2, answer: "FLUX", clue: "The ___ capacitor, which makes time travel possible" },
+      { dir: "A", row: 4, col: 0, answer: "SILVESTRI", clue: "Alan ___, whose fanfare gave a teen comedy an epic's brass" },
+      { dir: "A", row: 8, col: 4, answer: "LIBYANS", clue: "The terrorists Doc swindled out of plutonium" },
+      { dir: "D", row: 8, col: 2, answer: "HUEY", clue: "___ Lewis, who wrote two songs and played the audition judge" },
+      { dir: "A", row: 10, col: 1, answer: "ZEMECKIS", clue: "Robert ___, director who recast his lead mid-production" }
+    ]
+  },
+  {
+    id: "back-to-the-future-quiz",
+    code: "AQ3",
+    setId: "back-to-the-future",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Back to the Future Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Eric Stoltz to the number-one song. Beat all three for your free PDF!",
+    badgeSeries: "Hill Valley Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who filmed for about five weeks as Marty before Michael J. Fox replaced him?",
+        options: ["Eric Stoltz", "C. Thomas Howell", "Johnny Depp"],
+        answer: 0,
+        fact: "Fox was first choice but tied to Family Ties. After five weeks Zemeckis recast, reshot Stoltz's scenes, and Fox worked the sitcom by day and the film by night."
+      },
+      {
+        q: "How fast must the DeLorean go to travel through time?",
+        options: ["85 mph", "88 mph", "100 mph"],
+        answer: 1,
+        fact: "88 was chosen to stick in the memory and look right on a speedometer — the production built a custom one, since American speedometers then capped at 85."
+      },
+      {
+        q: "What was the time machine in early drafts?",
+        options: ["A refrigerator", "A phone booth", "A train"],
+        answer: 0,
+        fact: "The fridge was dropped partly for fear children would climb into refrigerators. The stainless DeLorean, a commercial flop, became the most famous car in movies."
+      },
+      {
+        q: "Which Huey Lewis song from the film reached number one?",
+        options: ["Back in Time", "The Power of Love", "Hip to Be Square"],
+        answer: 1,
+        fact: "\"The Power of Love\" — written without mentioning the plot — became the band's first Hot 100 number one and earned an Oscar nomination. \"Back in Time\" plays over the end credits."
+      },
+      {
+        q: "Who plays the judge who rejects Marty's band at the audition?",
+        options: ["Alan Silvestri", "Bob Gale", "Huey Lewis"],
+        answer: 2,
+        fact: "Lewis himself, with a megaphone, tells the Pinheads they are just too darn loud — for playing his own song."
+      },
+      {
+        q: "What song does Marty perform at the 1955 school dance?",
+        options: ["Earth Angel", "Johnny B. Goode", "Night Train"],
+        answer: 1,
+        fact: "Marty plays Chuck Berry's future hit three years early, while Marvin Berry phones his cousin Chuck to hear that new sound."
+      }
+    ]
+  },
   {
     id: "star-wars-wordfind",
     code: "AP1",
@@ -4980,6 +5093,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-back-to-the-future",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "The Judge Rejected His Own Song.",
+    teaser: "A rejected script, a recast Marty, a flop of a car — and Huey Lewis at number one, telling the Pinheads they are too darn loud.",
+    relatedGameId: "back-to-the-future-quiz",
+    body: [
+      "Bob Gale found the idea in his father's high school yearbook: his dad had been class president, and Gale wondered whether they would have been friends as teenagers. He and Robert Zemeckis wrote the script in 1980 and watched Hollywood reject it for years — too gentle for the raunchy teen-comedy market, too strange in its mother-son storyline for Disney. Only after Zemeckis directed Romancing the Stone did Steven Spielberg's Amblin and Universal say yes. Then casting nearly sank it anyway: Michael J. Fox, the first choice for Marty McFly, was locked into the sitcom Family Ties, so Eric Stoltz filmed for about five weeks before Zemeckis concluded his intense approach was wrong for the comedy. The production fired its lead, reshot his scenes, added roughly $4 million to the budget, and Fox worked both jobs at once — sitcom by day, film by night, a few hours of sleep between.",
+      "The machine itself was a rescue. Early drafts put the time machine in a refrigerator; fearing children would climb into fridges, Zemeckis and Gale chose a car — the stainless-steel, gull-winged DeLorean DMC-12, a commercial failure of which only about 9,000 were built, strange enough that a 1955 farm boy could mistake it for a flying saucer. The rules were built to be remembered: 88 miles per hour, chosen to look right on a speedometer the production had to custom-build because American ones capped at 85, and 1.21 gigawatts — pronounced jigowatts after a physicist consultant — roughly the output of the lightning bolt that strikes Hill Valley's clock tower at 10:04 p.m. on November 12, 1955. Around the car: Christopher Lloyd's Doc Brown, Lea Thompson as Lorraine at two ages, Crispin Glover's George, Thomas F. Wilson's Biff, and a backlot town square dressed for two decades.",
+      "Then came the second career, the one this site exists to trace. The filmmakers wanted Huey Lewis and the News to be Marty's favorite band and asked Lewis for a theme song; he declined, saying he did not know how to write for a film and would not write about the plot. Told he could write anything, he submitted the next song he wrote — \"The Power of Love,\" which never mentions the movie and became the band's first number one in August 1985, with an Academy Award nomination. Zemeckis asked for one more for the end credits, and Lewis, Sean Hopper, and Chris Hayes built \"Back in Time,\" the one that is about the film. And Lewis appears in the picture himself, as the audition judge who cuts off Marty's band the Pinheads — playing a hard-rock \"Power of Love\" — with a megaphone: just too darn loud. Huey Lewis & The News hold their own set on our Classic Music · 1980s shelf; this film is the other door into their story, and the crossover link on this page walks you through it.",
+      "The music reaches further back, too. At the Enchantment Under the Sea dance, Marty performs \"Johnny B. Goode\" in 1955, three years before Chuck Berry released it, while Marvin Berry phones his cousin Chuck to hear that new sound he has been looking for — rock and roll handed to its inventor by telephone. Alan Silvestri's score gave the whole thing an adventure epic's brass, his first blockbuster. Released July 3, 1985, the film became the highest-grossing movie of the year, about $381 million worldwide on a $19 million budget, and won the Academy Award for sound effects editing. Sequels took Marty to 2015 and 1885; a stage musical with Silvestri and Glen Ballard songs won the Olivier Award in London and reached Broadway in 2023; the film entered the National Film Registry in 2007 and turned forty in 2025. A rejected script, a recast hero, a flop of a car, and a judge rejecting his own number-one song — heavy, and still accelerating.",
+      "Beat all three Back to the Future games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium, with the full film, Huey Lewis crossover, and trilogy story!"
+    ]
+  },
   {
     id: "story-star-wars",
     category: "Classic Movies",
