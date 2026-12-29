@@ -9,6 +9,14 @@ const STRIPE_CONFIG = {
 // 2. THEMED COLLECTOR SETS (1 WORD FIND + 1 CROSSWORD + 1 TRIVIA QUIZ = FREE PDF GIFT!)
 const THEMED_SETS = [
   {
+    id: "danny-thomas",
+    title: "The Danny Thomas Collection",
+    subtitle: "Classic TV (1953–1964) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["danny-thomas-wordfind", "danny-thomas-crossword", "danny-thomas-quiz"],
+    giftTitle: "The Danny Thomas Show: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/danny-thomas-highlights.pdf"
+  },
+  {
     id: "burns-and-allen",
     title: "The Burns and Allen Collection",
     subtitle: "Classic TV (1950–1958) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
@@ -68,6 +76,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "danny-thomas-wordfind",
+    code: "M1",
+    setId: "danny-thomas",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1950s",
+    title: "The Danny Thomas Show Word Find",
+    blurb: "Track down 10 names from Danny and Kathy Williams to Toledo and Memphis—unlocking real backstage secrets along the way.",
+    badgeSeries: "Copa Club Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["DANNY", "KATHY", "RUSTY", "TERRY", "LINDA", "MARGARET", "WILLIAMS", "COPA", "TOLEDO", "MEMPHIS"],
+    factDrops: [
+      "Mayberry was born inside this show: in 1960 Danny Williams got arrested by Sheriff Andy Taylor, and The Andy Griffith Show spun off that fall!",
+      "Danny Thomas's vow to St. Jude Thaddeus—'show me my way in life and I will build you a shrine'—became St. Jude Children's Research Hospital in Memphis!"
+    ]
+  },
+  {
+    id: "danny-thomas-crossword",
+    code: "M2",
+    setId: "danny-thomas",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1950s",
+    title: "The Danny Thomas Show Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Mayberry to St. Jude Thaddeus—100% fresh words, different from the word find!",
+    badgeSeries: "Copa Club Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "When Jean Hagen left in 1956, Margaret Williams died off-screen—the first character death in a television sitcom. The show ran eight more seasons!",
+    entries: [
+      { dir: "D", row: 2, col: 0, answer: "CARTWRIGHT", clue: "Angela ___, who played Linda" },
+      { dir: "A", row: 5, col: 0, answer: "THADDEUS", clue: "St. Jude ___, patron saint of hopeless causes" },
+      { dir: "D", row: 2, col: 3, answer: "RANDOLPH", clue: "Amanda ___, the second Louise" },
+      { dir: "A", row: 2, col: 0, answer: "CONRIED", clue: "Hans ___, who played Uncle Tonoose" },
+      { dir: "D", row: 1, col: 5, answer: "BEAVERS", clue: "Louise ___, the original maid Louise" },
+      { dir: "A", row: 7, col: 5, answer: "SHERIFF", clue: "Andy Taylor's job in Mayberry" },
+      { dir: "D", row: 1, col: 9, answer: "MARJORIE", clue: "___ Lord, who played Kathy" },
+      { dir: "D", row: 4, col: 11, answer: "GRIFFITH", clue: "Andy ___, arrested Danny in Mayberry" },
+      { dir: "A", row: 10, col: 6, answer: "WALNUT", clue: "'It May Look Like a ___,' Danny's Dick Van Dyke cameo" },
+      { dir: "A", row: 1, col: 7, answer: "HAMER", clue: "Rusty ___, who played Rusty Williams" }
+    ]
+  },
+  {
+    id: "danny-thomas-quiz",
+    code: "M3",
+    setId: "danny-thomas",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1950s",
+    title: "The Danny Thomas Show Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a Mayberry arrest to a seven-dollar vow. Beat all three for your free PDF!",
+    badgeSeries: "Copa Club Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What was the show's original title for its first three seasons?",
+        options: [
+          "Make Room for Daddy",
+          "Father Knows Best",
+          "The Danny Williams Show"
+        ],
+        answer: 0,
+        fact: "It premiered on ABC in 1953 as Make Room for Daddy and became The Danny Thomas Show from season four."
+      },
+      {
+        q: "How was Margaret Williams's absence explained when Jean Hagen left in 1956?",
+        options: [
+          "She moved to Paris",
+          "She had died suddenly off-screen",
+          "She was recast with a new actress"
+        ],
+        answer: 1,
+        fact: "Divorce was unthinkable for 1956 TV, so Margaret became the first character to die on a sitcom—and the show ran eight more seasons."
+      },
+      {
+        q: "What was Danny Williams's job on the show?",
+        options: [
+          "A traveling salesman",
+          "A nightclub entertainer at the Copa Club",
+          "A radio announcer"
+        ],
+        answer: 1,
+        fact: "The Copa Club was modeled on New York's Copacabana, and the premise mirrored Thomas's own touring life."
+      },
+      {
+        q: "In the 1960 episode that launched Mayberry, why did Sheriff Andy Taylor arrest Danny?",
+        options: [
+          "Running a stop sign",
+          "Singing too loud",
+          "Parking on the courthouse lawn"
+        ],
+        answer: 0,
+        fact: "'Danny Meets Andy Griffith' aired February 15, 1960—The Andy Griffith Show debuted that October."
+      },
+      {
+        q: "Danny Thomas's vow to St. Jude Thaddeus became what?",
+        options: [
+          "A statue in Toledo",
+          "St. Jude Children's Research Hospital in Memphis",
+          "A scholarship fund"
+        ],
+        answer: 1,
+        fact: "Opened February 4, 1962, on his belief that 'no child should die in the dawn of life'—families never receive a bill."
+      },
+      {
+        q: "Which hit shows did Thomas produce with Sheldon Leonard?",
+        options: [
+          "I Love Lucy and The Honeymooners",
+          "The Andy Griffith Show and The Dick Van Dyke Show",
+          "Leave It to Beaver and Father Knows Best"
+        ],
+        answer: 1,
+        fact: "T&L Productions also made Gomer Pyle, That Girl—starring daughter Marlo—and The Mod Squad."
+      }
+    ]
+  },
   {
     id: "burns-allen-wordfind",
     code: "L1",
@@ -1243,6 +1370,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-danny-thomas",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "The Man Who Made Room for Mayberry—and St. Jude",
+    teaser: "An eleven-season sitcom, a stop-sign arrest that launched Andy Griffith, and a seven-dollar vow that built a hospital.",
+    relatedGameId: "danny-thomas-quiz",
+    body: [
+      "Danny Thomas was born Amos Muzyad Yakhoob Kairouz, one of ten children of Lebanese immigrants, and raised in Toledo, Ohio. His sitcom — first Make Room for Daddy, then The Danny Thomas Show — ran eleven seasons from 1953 to 1964, surviving the first character death in sitcom history when Jean Hagen left and Margaret Williams died off-screen. Marjorie Lord's Kathy proposed to Danny herself, the show moved to CBS, and ratings hit number two.",
+      "On February 15, 1960, Danny Williams ran a stop sign in Mayberry and got arrested by Sheriff Andy Taylor. That single episode launched The Andy Griffith Show, and Thomas's production company went on to make The Dick Van Dyke Show, Gomer Pyle, and That Girl. Few sitcom stars built an empire like Danny's.",
+      "But his greatest production wasn't television. As a struggling entertainer he had vowed to St. Jude Thaddeus: 'Show me my way in life, and I will build you a shrine.' In 1962 that shrine opened in Memphis as St. Jude Children's Research Hospital, where no family ever receives a bill. 'Success in life,' Thomas said, 'is what you do for others.'",
+      "Beat all three Danny Thomas games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-burns-and-allen",
     category: "Classic TV",
