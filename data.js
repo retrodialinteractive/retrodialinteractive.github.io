@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "family-ties",
+    category: "Classic TV",
+    decade: "1980s",
+    displayName: "Family Ties",
+    title: "The Family Ties Collection",
+    subtitle: "Classic TV (1982–1989) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["family-ties-wordfind", "family-ties-crossword", "family-ties-quiz"],
+    giftTitle: "Family Ties: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/family-ties-highlights.pdf",
+    shop: { label: "Family Ties — The Complete Series on DVD", query: "Family Ties complete series DVD", url: "" }
+  },
+  {
     id: "golden-girls",
     category: "Classic TV",
     decade: "1980s",
@@ -285,6 +297,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "family-ties-wordfind",
+    code: "AA1",
+    setId: "family-ties",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1980s",
+    title: "Family Ties Word Find",
+    blurb: "Pull up a Columbus kitchen chair and hunt down 10 familiar names, from Columbus to Elyse.",
+    badgeSeries: "Keaton Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["COLUMBUS", "JENNIFER", "MALLORY", "BATEMAN", "YOTHERS", "BONSALL", "KEATON", "STEVEN", "ANDREW", "ELYSE"],
+    factDrops: [
+      "Family Ties finished its first season 56th in the ratings — then moved behind The Cosby Show on Thursdays and finished second in America two seasons running!",
+      "Michael J. Fox won three straight Emmys for playing Alex P. Keaton, in 1986, 1987, and 1988."
+    ]
+  },
+  {
+    id: "family-ties-crossword",
+    code: "AA2",
+    setId: "family-ties",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1980s",
+    title: "Family Ties Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Princeton dreams to a good dog named Ubu—100% fresh words, different from the word find!",
+    badgeSeries: "Keaton Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "For about three and a half months in 1985, Michael J. Fox filmed Family Ties by day and Back to the Future at night, sleeping only a few hours between.",
+    entries: [
+      { dir: "D", row: 0, col: 0, answer: "EMMY", clue: "Award Michael J. Fox won three straight years for Alex" },
+      { dir: "D", row: 0, col: 4, answer: "WILLIAMS", clue: "Deniece ___, who sang the theme with Johnny Mathis" },
+      { dir: "A", row: 1, col: 0, answer: "MATHIS", clue: "Johnny ___, the theme's male singer" },
+      { dir: "D", row: 2, col: 6, answer: "UBU", clue: "Gary David Goldberg's dog: 'Sit, ___, sit. Good dog.'" },
+      { dir: "D", row: 2, col: 8, answer: "PRINCETON", clue: "University that rejected Alex, to his devastation" },
+      { dir: "A", row: 3, col: 2, answer: "GOLDBERG", clue: "Gary David ___, creator of the series" },
+      { dir: "A", row: 5, col: 0, answer: "POLLAN", clue: "Tracy ___, Ellen on screen and Fox's wife off screen" },
+      { dir: "A", row: 7, col: 0, answer: "HANKS", clue: "Tom ___, who played Uncle Ned in early episodes" },
+      { dir: "A", row: 7, col: 7, answer: "REAGAN", clue: "President whose era Alex admired" },
+      { dir: "A", row: 9, col: 4, answer: "WITHOUTUS", clue: "Theme song title, in two words" }
+    ]
+  },
+  {
+    id: "family-ties-quiz",
+    code: "AA3",
+    setId: "family-ties",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1980s",
+    title: "Family Ties Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Columbus to the New York goodbye. Beat all three for your free PDF!",
+    badgeSeries: "Keaton Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What was the show's central generational flip?",
+        options: [
+          "Conservative parents raising liberal children",
+          "Ex-hippie liberal parents raising a young Republican son",
+          "Grandparents raising their grandchildren"
+        ],
+        answer: 1,
+        fact: "Steven and Elyse Keaton were former 1960s hippies; their son Alex P. Keaton was an earnest young Republican who idolized business success. Creator Gary David Goldberg played both sides with affection."
+      },
+      {
+        q: "How did the series do in the ratings at its peak?",
+        options: [
+          "It was cancelled after one season",
+          "Second in America two seasons running, behind only The Cosby Show",
+          "It never cracked the Top 30"
+        ],
+        answer: 1,
+        fact: "After finishing 56th and 42nd in its first two seasons, the show moved to Thursdays behind Cosby and finished second in 1985–86 (30.0) and 1986–87 (32.7)."
+      },
+      {
+        q: "Who sang the theme, 'Without Us,' for most of the run?",
+        options: [
+          "Johnny Mathis and Deniece Williams",
+          "Michael J. Fox and Justine Bateman",
+          "Dennis Tufano and Mindy Sterling, all seven seasons"
+        ],
+        answer: 0,
+        fact: "Jeff Barry and Tom Scott wrote the theme. Tufano and Sterling sang the first ten episodes; Mathis and Williams took over from episode eleven and sang it for the rest of the series."
+      },
+      {
+        q: "What punishing schedule did Michael J. Fox keep in early 1985?",
+        options: [
+          "Two sitcoms at once",
+          "Family Ties by day and Back to the Future at night",
+          "A Broadway play between tapings"
+        ],
+        answer: 1,
+        fact: "Cast as Marty McFly after filming had begun, Fox shot the sitcom by day and the movie at night for about three and a half months, sleeping only a few hours between."
+      },
+      {
+        q: "Who played Alex's girlfriend Ellen — and what happened off screen?",
+        options: [
+          "Courteney Cox, who became his sister-in-law",
+          "Tracy Pollan, who married Fox in 1988",
+          "Geena Davis, who directed the finale"
+        ],
+        answer: 1,
+        fact: "Pollan played Ellen Reed in the 1985–86 season, fell in love with Fox on the set, and married him in 1988. Courteney Cox played a later girlfriend, Lauren."
+      },
+      {
+        q: "How did the series end in 1989?",
+        options: [
+          "The Keatons moved to California",
+          "Alex took a job in New York and left the Columbus house",
+          "Steven and Elyse retired to a commune"
+        ],
+        answer: 1,
+        fact: "In the hour-long finale on May 14, 1989, Alex accepted a job with a New York bank. The cast reportedly started taping late because everyone kept crying through their makeup."
+      }
+    ]
+  },
   {
     id: "golden-girls-wordfind",
     code: "Z1",
@@ -3126,6 +3257,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-family-ties",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "The Parents Were Hippies. The Son Wore a Tie.",
+    teaser: "A 56th-place start, a Thursday-night explosion, three straight Emmys, and a goodbye that made the cast cry.",
+    relatedGameId: "family-ties-quiz",
+    body: [
+      "On September 22, 1982, NBC introduced the Keatons of Columbus, Ohio. Creator Gary David Goldberg, drawing on his own life, flipped the generation gap: Steven and Elyse Keaton were former 1960s hippies — he ran a public television station, she worked as an architect — raising children in the Reagan era. Their eldest, Alex P. Keaton, played by Michael J. Fox, was an earnest young Republican with a briefcase, a tie, and absolute faith in success. Mallory cared about fashion, Jennifer watched everything dryly, and the argument at the kitchen table was the argument America was having with itself, played with love on both sides.",
+      "America did not show up at first: 56th place in season one, 42nd in season two. Then NBC put the show on Thursdays behind The Cosby Show, and Family Ties finished fifth, then second in the entire country two seasons running, at ratings of 30.0 and 32.7. Fox won the Emmy for Outstanding Lead Actor in a Comedy three straight years, 1986 to 1988. In early 1985 he also filmed Back to the Future at night while shooting the sitcom by day, for about three and a half months — and in 1988 he married Tracy Pollan, who had played Alex's girlfriend Ellen.",
+      "Andrew, born mid-series and played from 1986 by Brian Bonsall, grew up on camera; Tom Hanks and Courteney Cox passed through the Columbus house on their way to stardom; and every episode ended with Goldberg's black Labrador and the words 'Sit, Ubu, sit. Good dog.' After seven seasons and 176 episodes, the producers chose to end it: in the hour-long finale on May 14, 1989, Alex took a job in New York and left home, in a taping that reportedly started late because the cast kept crying. The premiere turns forty-five on September 22, 2027.",
+      "Beat all three Family Ties games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-golden-girls",
     category: "Classic TV",
