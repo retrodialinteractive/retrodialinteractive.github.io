@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "top-gun",
+    category: "Classic Movies",
+    decade: "1980s",
+    displayName: "Top Gun",
+    title: "The Top Gun Collection",
+    subtitle: "Classic Movies (1986) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["top-gun-wordfind", "top-gun-crossword", "top-gun-quiz"],
+    giftTitle: "Top Gun: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/top-gun-highlights.pdf",
+    shop: { label: "Top Gun \u2014 on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "Top Gun 1986 4K Ultra HD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "kenny-loggins", note: "Kenny Loggins sings two songs in this film \u2014 \"Danger Zone\" over the carrier launches and \"Playing with the Boys\" over the volleyball game \u2014 the same voice that carried Footloose. One singer, two shelves." }
+    ]
+  },
+  {
     id: "back-to-the-future",
     category: "Classic Movies",
     decade: "1980s",
@@ -517,6 +532,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "top-gun-wordfind",
+    code: "AR1",
+    setId: "top-gun",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Top Gun Word Find",
+    blurb: "Miramar is hiding in the grid \u2014 hunt down 10 call signs and names from the carrier deck to the classroom.",
+    badgeSeries: "Miramar Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["MAVERICK", "CHARLIE", "CARRIER", "MIRAMAR", "ICEMAN", "TOMCAT", "SLIDER", "COUGAR", "GOOSE", "VIPER"],
+    factDrops: [
+      "Top Gun opened May 16, 1986, and became the highest-grossing film of the year \u2014 about $360 million worldwide on a budget of roughly $15 million.",
+      "Kenny Loggins sings two songs in the film, \"Danger Zone\" and \"Playing with the Boys\" \u2014 his own set is coming to our Classic Music \u00b7 1980s shelf."
+    ]
+  },
+  {
+    id: "top-gun-crossword",
+    code: "AR2",
+    setId: "top-gun",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Top Gun Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a magazine article to the Oscar-winning love theme\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Miramar Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The soundtrack album spent five weeks at number one and reached nine-times Platinum \u2014 one of the best-selling film albums ever made.",
+    entries: [
+      { dir: "D", row: 1, col: 4, answer: "FALTERMEYER", clue: "Harold ___, composer of the synth Top Gun Anthem" },
+      { dir: "A", row: 7, col: 4, answer: "MCGILLIS", clue: "Kelly ___, who played instructor Charlie Blackwood" },
+      { dir: "D", row: 2, col: 7, answer: "SKERRITT", clue: "Tom ___, who played Viper, the school's commanding officer" },
+      { dir: "A", row: 2, col: 1, answer: "EDWARDS", clue: "Anthony ___, who played Goose, Maverick's radar intercept officer" },
+      { dir: "D", row: 1, col: 11, answer: "LOGGINS", clue: "Kenny ___, who sang Danger Zone and Playing with the Boys" },
+      { dir: "A", row: 5, col: 0, answer: "KILMER", clue: "Val ___, who played Iceman, Maverick's rival" },
+      { dir: "A", row: 11, col: 2, answer: "MORODER", clue: "Giorgio ___, co-writer of Danger Zone and Take My Breath Away" },
+      { dir: "D", row: 1, col: 1, answer: "BERLIN", clue: "Band that performed the Oscar-winning Take My Breath Away" },
+      { dir: "D", row: 3, col: 9, answer: "SCHOLL", clue: "Art ___, the camera pilot killed filming aerial footage" },
+      { dir: "A", row: 9, col: 0, answer: "YONAY", clue: "Ehud ___, whose magazine article Top Guns inspired the film" }
+    ]
+  },
+  {
+    id: "top-gun-quiz",
+    code: "AR3",
+    setId: "top-gun",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Top Gun Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a Saab commercial to the Oscar. Beat all three for your free PDF!",
+    badgeSeries: "Miramar Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What inspired the film?",
+        options: ["A magazine article about the Navy's fighter school", "A Tom Clancy novel", "A true story about one pilot"],
+        answer: 0,
+        fact: "Ehud Yonay's 1983 California magazine article \"Top Guns\" profiled the Fighter Weapons School at Miramar. Producers Simpson and Bruckheimer read it and saw a movie."
+      },
+      {
+        q: "Why was director Tony Scott hired?",
+        options: ["He had directed a Navy documentary", "A car commercial in which a Saab raced a fighter jet", "He was Ridley Scott's brother"],
+        answer: 1,
+        fact: "Scott's Swedish Saab commercial \u2014 a car racing a Viggen jet \u2014 convinced Simpson and Bruckheimer he could shoot machines like faces."
+      },
+      {
+        q: "Who sang \"Danger Zone\"?",
+        options: ["Bryan Adams", "Kenny Loggins", "Huey Lewis"],
+        answer: 1,
+        fact: "Loggins, already the voice of Caddyshack and Footloose, sang two songs on the album \u2014 \"Danger Zone\" and \"Playing with the Boys.\""
+      },
+      {
+        q: "Which song from the film won the Academy Award?",
+        options: ["Danger Zone", "Playing with the Boys", "Take My Breath Away"],
+        answer: 2,
+        fact: "Berlin's \"Take My Breath Away,\" written by Giorgio Moroder and Tom Whitlock, reached number one and won the Oscar and Golden Globe."
+      },
+      {
+        q: "What did Tony Scott do when a carrier captain changed course and ruined his sunset light?",
+        options: ["Waited until the next day", "Wrote a $25,000 check to turn the ship back", "Shot the scene at sunrise instead"],
+        answer: 1,
+        fact: "Told turning the carrier would cost $25,000, Scott wrote a personal check and got five more minutes of backlight."
+      },
+      {
+        q: "How long after the original did Top Gun: Maverick arrive?",
+        options: ["16 years", "26 years", "36 years"],
+        answer: 2,
+        fact: "Maverick opened in 2022, thirty-six years later, dedicated to Tony Scott \u2014 and grossed about $1.5 billion, the biggest film of Cruise's career."
+      }
+    ]
+  },
   {
     id: "back-to-the-future-wordfind",
     code: "AQ1",
@@ -5093,6 +5203,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-top-gun",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "A Saab Commercial, a Borrowed Navy, Nine Million Records.",
+    teaser: "A magazine article, real Tomcats at sunset, Kenny Loggins on the catapult \u2014 and Berlin taking the Oscar.",
+    relatedGameId: "top-gun-quiz",
+    body: [
+      "In May 1983, California magazine published Ehud Yonay's \"Top Guns,\" a profile of the Navy's Fighter Weapons School at Miramar in San Diego \u2014 the graduate school, founded March 3, 1969, where the top one percent of naval aviators learned air combat from instructors flying as the enemy. Producers Don Simpson and Jerry Bruckheimer read it and saw a movie. Screenwriters Jim Cash and Jack Epps Jr. researched in person; Epps attended declassified classes and was flown in an F-14 Tomcat. For a director they chose Tony Scott, largely on the strength of a Swedish Saab commercial in which a car raced a fighter jet. Scott shot machines the way other directors shot faces \u2014 backlight, smoke, silhouettes, sunset on chrome \u2014 and that music-video grammar became the look of the decade's blockbusters.",
+      "The production's greatest special effect was a negotiation. In exchange for script approval, the Navy opened Miramar, lent F-14 Tomcats flown by real aviators \u2014 some of them Top Gun instructors \u2014 and allowed filming aboard the carriers Enterprise and Ranger, with black-painted F-5s playing the enemy MiGs. The hardware was not free: flight time ran about $7,800 an hour, and when a carrier captain changed course and spoiled Scott's sunset, the director wrote a personal check for $25,000 to turn the ship back for five more minutes of light. The Navy's notes shaped the story, too: Kelly McGillis's Charlie became a civilian astrophysicist rather than an officer, to avoid any suggestion of fraternization. And the exuberance had a shadow: camera pilot Art Scholl, a legend of aerobatic flight, was killed in September 1985 when his biplane failed to recover from a flat spin off the California coast. The film is dedicated to his memory.",
+      "Then came the second career, the one this site exists to trace. Giorgio Moroder and Tom Whitlock wrote \"Danger Zone,\" and Kenny Loggins \u2014 already the voice of Caddyshack and Footloose \u2014 sang it onto the catapult, then sang \"Playing with the Boys\" over the beach volleyball game: two songs, two defining images, one album. Berlin's \"Take My Breath Away,\" also by Moroder and Whitlock, reached number one and won the Academy Award. Harold Faltermeyer's synth \"Top Gun Anthem\" opened the film over a dawn carrier deck. Cheap Trick, Loverboy, Miami Sound Machine, and Otis Redding filled out a soundtrack that spent five weeks at number one and reached nine-times Platinum \u2014 one of the best-selling film albums ever made. Loggins is a keystone of our Classic Music \u00b7 1980s shelf, welding this film to Footloose; when his set lands, the crossover link on this page will walk you through it.",
+      "Released May 16, 1986, Top Gun drew mixed reviews \u2014 style over substance, said the critics \u2014 and then refused to leave theaters, its screen count rising 45 percent four weeks in. It finished as the highest-grossing film of 1986, about $360 million worldwide on a budget of roughly $15 million, made Cruise a superstar, put recruiting booths in theater lobbies, and sold a great many pairs of Ray-Ban Aviators. The Library of Congress added it to the National Film Registry in 2015. Thirty-six years later, Top Gun: Maverick brought Cruise and Val Kilmer back, dedicated to Tony Scott, and grossed about $1.5 billion. The original turned forty in May 2026 \u2014 its jets museum pieces, its school moved to the Nevada desert, its soundtrack still on the catapult.",
+      "Beat all three Top Gun games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete Compendium, with the full film, Loggins and Berlin crossover, and Maverick sequel story!"
+    ]
+  },
   {
     id: "story-back-to-the-future",
     category: "Classic Movies",
