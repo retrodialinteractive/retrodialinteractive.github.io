@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "ghostbusters",
+    category: "Classic Movies",
+    decade: "1980s",
+    displayName: "Ghostbusters",
+    title: "The Ghostbusters Collection",
+    subtitle: "Classic Movies (1984) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["ghostbusters-wordfind", "ghostbusters-crossword", "ghostbusters-quiz"],
+    giftTitle: "Ghostbusters: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/ghostbusters-highlights.pdf",
+    shop: { label: "Ghostbusters \u2014 on 4K Ultra HD/Blu-ray (song soundtrack album and Elmer Bernstein score sold separately)", query: "Ghostbusters 1984 4K Ultra HD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "huey-lewis", note: "Huey Lewis was asked to write this film's theme but was committed to Back to the Future; his \"I Want a New Drug\" was the temp track in the edit, and Ray Parker Jr.'s number-one theme led to a lawsuit settled out of court in 1985. The other door into the Huey Lewis story." }
+    ]
+  },
+  {
     id: "top-gun",
     category: "Classic Movies",
     decade: "1980s",
@@ -501,7 +516,8 @@ const THEMED_SETS = [
     giftFile: "guides/huey-lewis-highlights.pdf",
     shop: { label: "Huey Lewis & The News — Greatest Hits on Vinyl", query: "Huey Lewis and the News greatest hits vinyl", url: "" },
     crossovers: [
-      { setId: "back-to-the-future", note: "The band wrote \"The Power of Love\" and \"Back in Time\" for Back to the Future — and Huey Lewis cameos as the judge who rejects Marty's band for playing his own song too darn loud." }
+      { setId: "back-to-the-future", note: "The band wrote \"The Power of Love\" and \"Back in Time\" for Back to the Future — and Huey Lewis cameos as the judge who rejects Marty's band for playing his own song too darn loud." },
+      { setId: "ghostbusters", note: "The theme Huey Lewis didn't write: committed to Back to the Future, he passed on Ghostbusters, his \"I Want a New Drug\" became the temp track, and Ray Parker Jr.'s number-one theme led to a lawsuit settled out of court in 1985." }
     ]
   },
   {
@@ -532,6 +548,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "ghostbusters-wordfind",
+    code: "AS1",
+    setId: "ghostbusters",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Ghostbusters Word Find",
+    blurb: "The firehouse is hiding in the grid \u2014 hunt down 10 names from the Sedgewick Hotel to the rooftop temple.",
+    badgeSeries: "Proton Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["ZEDDEMORE", "SPENGLER", "VENKMAN", "STANTZ", "SLIMER", "GOZER", "ZUUL", "JANINE", "DANA", "LOUIS"],
+    factDrops: [
+      "Ghostbusters opened June 8, 1984, spent seven consecutive weeks at number one, and became the highest-grossing comedy of all time to that point.",
+      "Huey Lewis was asked to write the theme but was busy with Back to the Future \u2014 find Huey Lewis & The News on our Classic Music \u00b7 1980s shelf."
+    ]
+  },
+  {
+    id: "ghostbusters-crossword",
+    code: "AS2",
+    setId: "ghostbusters",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Ghostbusters Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from John Belushi to the number-one theme\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Proton Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Ray Parker Jr. wrote the theme in a matter of days as an advertising jingle for the Ghostbusters' business \u2014 it spent three weeks at number one.",
+    entries: [
+      { dir: "D", row: 2, col: 4, answer: "BERNSTEIN", clue: "Elmer ___, who scored the film like a drama, ondes Martenot and all" },
+      { dir: "D", row: 4, col: 5, answer: "ATHERTON", clue: "William ___, who played EPA inspector Walter Peck" },
+      { dir: "A", row: 9, col: 2, answer: "REITMAN", clue: "Ivan ___, the director who pitched ghost janitors in New York" },
+      { dir: "A", row: 6, col: 0, answer: "BELUSHI", clue: "John ___, for whom Aykroyd originally wrote Venkman" },
+      { dir: "D", row: 3, col: 9, answer: "MORANIS", clue: "Rick ___, who played neighbor Louis Tully" },
+      { dir: "A", row: 4, col: 5, answer: "AYKROYD", clue: "Dan ___, co-writer and Ray Stantz, from a family of spiritualists" },
+      { dir: "A", row: 4, col: 1, answer: "MURRAY", clue: "Bill ___, who stepped into Peter Venkman's shoes" },
+      { dir: "A", row: 8, col: 0, answer: "WEAVER", clue: "Sigourney ___, who played cellist Dana Barrett" },
+      { dir: "D", row: 2, col: 11, answer: "HUDSON", clue: "Ernie ___, who played Winston Zeddemore, the fourth Ghostbuster" },
+      { dir: "D", row: 2, col: 8, answer: "PARKER", clue: "Ray ___ Jr., who wrote and sang the number-one theme" }
+    ]
+  },
+  {
+    id: "ghostbusters-quiz",
+    code: "AS3",
+    setId: "ghostbusters",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Ghostbusters Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a guessed budget to the Huey Lewis lawsuit. Beat all three for your free PDF!",
+    badgeSeries: "Proton Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did Ivan Reitman pitch the film to Columbia?",
+        options: ["A horror film with jokes", "Ghost janitors in New York", "Saturday Night Live meets The Exorcist"],
+        answer: 1,
+        fact: "One sentence sold it. Columbia chief Frank Price agreed to roughly $30 million \u2014 a figure Reitman pulled from the air \u2014 if the film opened in June 1984."
+      },
+      {
+        q: "Who was originally meant to play Peter Venkman?",
+        options: ["John Belushi", "Chevy Chase", "Eddie Murphy"],
+        answer: 0,
+        fact: "Aykroyd wrote it for Belushi, who died in March 1982 while Aykroyd was writing his lines. Slimer was conceived as a Belushi-like party animal in his honor."
+      },
+      {
+        q: "Why was Boss Film Studios founded?",
+        options: ["To make the sequel cheaper", "Every effects house was booked, so Edlund built one", "Columbia wanted its own effects division"],
+        answer: 1,
+        fact: "Richard Edlund used part of the budget to create an effects company from scratch. The work earned an Oscar nomination for Best Visual Effects."
+      },
+      {
+        q: "How long did Ray Parker Jr.'s theme spend at number one?",
+        options: ["One week", "Three weeks", "Seven weeks"],
+        answer: 1,
+        fact: "Written in days as an advertising jingle, it topped the Hot 100 for three weeks from August 11, 1984, and earned an Oscar nomination."
+      },
+      {
+        q: "Why didn't Huey Lewis write the theme?",
+        options: ["He disliked the script", "He was committed to Back to the Future", "Columbia could not afford him"],
+        answer: 1,
+        fact: "Lewis was busy with the film that gave him \"The Power of Love.\" His \"I Want a New Drug\" was the temp track, and Parker's theme led to a lawsuit settled out of court in 1985."
+      },
+      {
+        q: "What was the Ecto-1 before it was the Ecto-1?",
+        options: ["A 1959 Cadillac ambulance conversion", "A New York taxi", "A converted fire truck"],
+        answer: 0,
+        fact: "A 1959 Cadillac Miller-Meteor hearse-ambulance hybrid, with a siren built from a leopard's snarl played backward."
+      }
+    ]
+  },
   {
     id: "top-gun-wordfind",
     code: "AR1",
@@ -5203,6 +5314,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-ghostbusters",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Ghost Janitors, a Guessed Budget, and a Lawsuit.",
+    teaser: "A $200 million fever dream, a theme written in days \u2014 and Huey Lewis on the other side of the courtroom.",
+    relatedGameId: "ghostbusters-quiz",
+    body: [
+      "Dan Aykroyd inherited the paranormal. His great-grandfather held seances, his grandfather corresponded with Arthur Conan Doyle about spiritualism, and his father wrote a history of ghosts. So when Aykroyd sat down in late 1981 to write a comedy for himself and John Belushi, he dreamed big: teams of Ghostbusters traveling through time and other dimensions, fighting dozens of giant monsters with wands. Director Ivan Reitman estimated the script would cost hundreds of millions of dollars and set it aside. Then, on March 5, 1982, while Aykroyd was writing one of Belushi's lines, word came that Belushi had died. Bill Murray stepped into Peter Venkman's shoes, Harold Ramis came aboard to rewrite, and the green glutton at the Sedgewick Hotel was conceived as a Belushi-like party animal in his honor \u2014 the creature the world would call Slimer.",
+      "Reitman sold the rescued idea to Columbia chief Frank Price in one sentence: ghost janitors in New York. Asked the cost, he guessed about $30 million \u2014 triple his hit Stripes, and the most ever spent on a comedy. Price agreed, provided the film opened in June 1984. That deadline forced a three-week rewrite at Martha's Vineyard, where Winston Zeddemore was added as the grounded working man who answers the help-wanted ad, and it forced something bolder: with every effects house in Hollywood booked, Richard Edlund used part of the budget to found Boss Film Studios from scratch. In months, his team delivered hundreds of effects shots \u2014 Slimer, the terror dogs, the Stay Puft Marshmallow Man stomping through Manhattan \u2014 and earned an Academy Award nomination for Best Visual Effects. The Ecto-1 was a 1959 Cadillac ambulance conversion with a siren built from a leopard's snarl played backward; headquarters was a real Tribeca firehouse, Hook & Ladder 8.",
+      "Then came the second career, the one this site exists to trace. Elmer Bernstein, composer of The Magnificent Seven, scored the film like a drama, threading the eerie ondes Martenot through a full orchestra \u2014 and watched his main theme replaced by pop songs. The filmmakers auditioned dozens of themes. Huey Lewis was asked and declined, committed to the film that became Back to the Future, while his \"I Want a New Drug\" sat in the edit as temporary music. Ray Parker Jr., given a few days, wrote his theme as an advertising jingle for the business itself, and it spent three weeks at number one, earned an Oscar nomination, and is estimated to have added some $20 million to the box office. Lewis sued, alleging the melody plagiarized his song; the case settled out of court in 1985, with no court finding \u2014 and years later Parker sued Lewis for discussing the settlement. Huey Lewis & The News hold their own set on our Classic Music \u00b7 1980s shelf, and the crossover link on this page walks you through the triangle: Ghostbusters, Huey Lewis, Back to the Future.",
+      "Columbia had doubted the whole enterprise. Ghostbusters opened June 8, 1984, against Indiana Jones and the Temple of Doom and Gremlins, and owned the summer anyway: seven consecutive weeks at number one, a return to the top later in the season, at least $282 million worldwide in its initial run, and the title of highest-grossing comedy of all time to that point. The soundtrack album peaked at number six and went Platinum. Sequels arrived in 1989, 2016, 2021, and 2024; an animated series made Slimer a Saturday-morning star; and in 2015 the Library of Congress placed the film in the National Film Registry. A guessed budget, a founded effects company, a jingle written in days \u2014 and forty years later, everybody still knows who to call.",
+      "Beat all three Ghostbusters games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete Compendium, with the full film, Parker theme, and Huey Lewis crossover story!"
+    ]
+  },
   {
     id: "story-top-gun",
     category: "Classic Movies",
