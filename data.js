@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "brady-bunch",
+    category: "Classic TV",
+    decade: "1970s",
+    displayName: "The Brady Bunch",
+    title: "The Brady Bunch Collection",
+    subtitle: "Classic TV (1969–1974) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["brady-bunch-wordfind", "brady-bunch-crossword", "brady-bunch-quiz"],
+    giftTitle: "The Brady Bunch: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/brady-bunch-highlights.pdf",
+    shop: { label: "The Brady Bunch — The Complete Series on DVD", query: "The Brady Bunch complete series DVD", url: "" }
+  },
+  {
     id: "mary-tyler-moore",
     category: "Classic TV",
     decade: "1970s",
@@ -237,6 +249,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "brady-bunch-wordfind",
+    code: "W1",
+    setId: "brady-bunch",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1970s",
+    title: "The Brady Bunch Word Find",
+    blurb: "Step into the nine-box grid and hunt down 10 familiar names, from Lookinland to Reed.",
+    badgeSeries: "Bunch Grid Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["LOOKINLAND", "MCCORMICK", "HENDERSON", "WILLIAMS", "KNIGHT", "MARCIA", "PLUMB", "OLSEN", "DAVIS", "REED"],
+    factDrops: [
+      "The Brady house exterior was a real home in Studio City — the famous staircase and kitchen were Paramount soundstage sets!",
+      "The Brady Bunch never cracked the Nielsen Top 30, peaking at 31st in 1971–72. Reruns made it immortal!"
+    ]
+  },
+  {
+    id: "brady-bunch-crossword",
+    code: "W2",
+    setId: "brady-bunch",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1970s",
+    title: "The Brady Bunch Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Sherwood Schwartz to syndication—100% fresh words, different from the word find!",
+    badgeSeries: "Bunch Grid Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The series entered syndication in September 1975, and after-school reruns made the Bradys far more famous than prime time ever had.",
+    entries: [
+      { dir: "D", row: 0, col: 10, answer: "PARAMOUNT", clue: "Studio whose Stage 5 held the Brady interiors" },
+      { dir: "D", row: 0, col: 12, answer: "STAIRCASE", clue: "Open ___ in the Brady living room, recreated by HGTV" },
+      { dir: "D", row: 1, col: 3, answer: "BLENDED", clue: "Kind of family Mike and Carol formed, new to 1969 TV" },
+      { dir: "A", row: 1, col: 6, answer: "SCHWARTZ", clue: "Sherwood ___, creator of the Bradys and Gilligan's Island" },
+      { dir: "A", row: 3, col: 7, answer: "HAWAII", clue: "Where a cursed tiki idol awaited the boys in 1972" },
+      { dir: "D", row: 3, col: 8, answer: "ARCHITECT", clue: "Mike Brady's profession — he designed the house" },
+      { dir: "A", row: 7, col: 0, answer: "SYNDICATION", clue: "Rerun afterlife that made the Bradys famous after 1975" },
+      { dir: "D", row: 7, col: 6, answer: "ALICE", clue: "Housekeeper Nelson, played by Ann B. Davis" },
+      { dir: "A", row: 9, col: 4, answer: "OLIVER", clue: "Young cousin added late in season five" },
+      { dir: "A", row: 11, col: 8, answer: "TIGER", clue: "The Brady family dog" }
+    ]
+  },
+  {
+    id: "brady-bunch-quiz",
+    code: "W3",
+    setId: "brady-bunch",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1970s",
+    title: "The Brady Bunch Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a newspaper statistic to a renovated house. Beat all three for your free PDF!",
+    badgeSeries: "Bunch Grid Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Creator Sherwood Schwartz had already created which other Retro Dial favorite?",
+        options: [
+          "Gilligan's Island",
+          "Bewitched",
+          "The Beverly Hillbillies"
+        ],
+        answer: 0,
+        fact: "Schwartz created Gilligan's Island before reading a Los Angeles Times statistic in 1966 — about 30 percent of marriages included children from a previous marriage — and building The Brady Bunch around a blended family."
+      },
+      {
+        q: "What did Schwartz originally want Carol Brady to be?",
+        options: [
+          "A widow",
+          "A divorcée",
+          "Never married"
+        ],
+        answer: 1,
+        fact: "Schwartz wanted Carol divorced; ABC objected and preferred a widow. The compromise was silence — the series never reveals what happened to Carol's first husband."
+      },
+      {
+        q: "Who composed the music for the Brady Bunch theme?",
+        options: [
+          "Sonny Curtis",
+          "Frank De Vol",
+          "Vic Mizzy"
+        ],
+        answer: 1,
+        fact: "Schwartz wrote the lyrics and Frank De Vol composed the music. Session singers performed the theme in season one; the six Brady kids sang it themselves from season two onward."
+      },
+      {
+        q: "In 'The Subject Was Noses,' what hits Marcia in the face?",
+        options: [
+          "A football",
+          "A tiki idol",
+          "A wedding cake"
+        ],
+        answer: 0,
+        fact: "Marcia breaks a date with kind Charlie to go out with Doug Simpson, takes a football to the nose from her brothers, and Doug promptly breaks their date. The episode aired February 9, 1973."
+      },
+      {
+        q: "Why was Cousin Oliver added late in season five?",
+        options: [
+          "To replace Greg",
+          "To win back younger viewers as the Brady kids grew up",
+          "Because Alice left"
+        ],
+        answer: 1,
+        fact: "Schwartz hoped a young child, played by Robbie Rist, would refresh the show for younger audiences. It did not save the series — ABC cancelled it in 1974 after five seasons and 117 episodes."
+      },
+      {
+        q: "What did HGTV do with the Brady house in 2019?",
+        options: [
+          "Demolished it",
+          "Turned it into a hotel",
+          "Recreated the TV set interiors inside the real exterior house, with all six Brady kids helping"
+        ],
+        answer: 2,
+        fact: "HGTV bought the Studio City house used for exterior shots, then A Very Brady Renovation reunited all six actors who played the Brady kids to rebuild the Paramount set interiors — staircase, kitchen, and Jack-and-Jill bathroom — inside it."
+      }
+    ]
+  },
   {
     id: "mary-tyler-moore-wordfind",
     code: "V1",
@@ -2602,6 +2733,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-brady-bunch",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Never Top 30. Forever in Reruns.",
+    teaser: "A newspaper statistic, a silent backstory, nine boxes, Cousin Oliver, and a house rebuilt fifty years later.",
+    relatedGameId: "brady-bunch-quiz",
+    body: [
+      "In 1966, Sherwood Schwartz — fresh from Gilligan's Island — read in the Los Angeles Times that about 30 percent of American marriages included children from a previous marriage, and noticed television had almost none of them. He wrote a blended-family pilot, shelved it when every network wanted changes, and finally brought it to ABC on September 26, 1969: widowed architect Mike Brady, Carol and her three daughters, his three sons, housekeeper Alice, and Tiger the dog. Schwartz wanted Carol to be divorced; ABC objected, so the show never says what happened to her first husband at all.",
+      "The opening told the whole story in thirty seconds — nine faces in a three-by-three grid, glancing at their new relatives, while a theme Schwartz wrote with Frank De Vol explained the premise. But the network run was modest: mostly negative early reviews, a peak of 31st place in 1971–72, and cancellation in 1974 after five seasons and 117 episodes, despite the late addition of young Cousin Oliver to win back younger viewers. By every prime-time measure, the Bradys were finished.",
+      "Then syndication began in September 1975, and after-school reruns made them immortal — the Hawaii tiki trilogy, Marcia's nose, Jan's frustration, Peter's changing voice, learned by heart by generations who never saw an original broadcast. A hit movie followed in 1995, a sequel in 1996, and in 2019 HGTV reunited all six Brady kids to rebuild the set interiors inside the real Studio City house. A show that never cracked the Top 30 became the family America grew up next door to.",
+      "Beat all three Brady Bunch games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-mary-tyler-moore",
     category: "Classic TV",
