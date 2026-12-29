@@ -55,7 +55,7 @@
         <div class="marquee-strip">🎟️ THE BOX OFFICE · RETRODIALINTERACTIVE.COM 🎟️</div>
         <h1 class="hero-title" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">Step Up to the Ticket Window</h1>
         <p class="hero-sub">
-          Play the <strong>Vintage Memory Scramble</strong> and starter sets free forever—or claim a pass to unlock full uncut collector anthologies, member-only games, and Secret Vault Gold Badges.
+          Every game on the site is free to play—forever. Claim a pass when you want the full uncut collector compendiums, member-only games, and Secret Vault Gold Badges that sit behind the free highlights.
         </p>
         <div class="marquee-bulbs-bottom" aria-hidden="true"></div>
       </div>
@@ -68,7 +68,8 @@
           <p class="ticket-tagline">Best for casual nostalgia seekers.</p>
           <ul class="ticket-perks">
             <li>100% Free Vintage Memory Scramble puzzles</li>
-            <li>All public Jukebox Word Finds &amp; Trivia Quizzes</li>
+            <li>Every Jukebox game — Word Finds, Crosswords &amp; Trivia Quizzes</li>
+            <li>Story Vault articles &amp; numbered badge cards</li>
             <li>Free Highlights PDFs (ALF, A Different World, Night Court, Family Ties, The Golden Girls, Cheers, Three's Company, The Brady Bunch, The Mary Tyler Moore Show, M*A*S*H, Happy Days, The Addams Family, Gilligan's Island, Bewitched, The Dick Van Dyke Show, The Beverly Hillbillies, The Donna Reed Show, The Danny Thomas Show, Burns and Allen, The Honeymooners, Leave It to Beaver, Mayberry, Lucy &amp; Huey Lewis)</li>
             <li>Personalized Route 66 Chrome &amp; Set Badges</li>
           </ul>
@@ -132,6 +133,34 @@
         </article>
       </div>
 
+      <section class="compare-wrap" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Free Forever vs. All-Access</h2>
+        <p>No tricks: the games are the free sample, and they stay free. A pass buys the deep cuts — the complete compendium for every one of our <strong><span class="compendium-count">25</span> collector sets</strong> and counting.</p>
+        <table class="compare-table">
+          <thead><tr><th scope="col">What's included</th><th scope="col">Free Entry · $0</th><th scope="col">Backstage · $7/mo</th><th scope="col">VIP Box · $49/yr</th></tr></thead>
+          <tbody>
+            <tr><td>Every Jukebox game &amp; Memory Scramble</td><td class="yes">✓ Included</td><td class="yes">✓ Included</td><td class="yes">✓ Included</td></tr>
+            <tr><td>Free highlights PDF for every set</td><td class="yes">✓ Beat the set</td><td class="yes">✓ Included</td><td class="yes">✓ Included</td></tr>
+            <tr><td>Numbered badge cards &amp; Badge Case</td><td class="yes">✓ Included</td><td class="yes">✓ Included</td><td class="yes">✓ Included</td></tr>
+            <tr><td>Complete uncut compendium for all <span class="compendium-count">25</span> sets</td><td class="no">🔒 Members</td><td class="yes">✓ Included</td><td class="yes">✓ Included</td></tr>
+            <tr><td>Member-only games &amp; Gold/Silver badges</td><td class="no">🔒 Members</td><td class="yes">✓ Included</td><td class="yes">✓ Included</td></tr>
+            <tr><td>Secret Vault quiz &amp; rare Gold Badge</td><td class="no">🔒 VIP</td><td class="no">🔒 VIP</td><td class="yes">✓ Included</td></tr>
+            <tr><td>Early access to new sets &amp; printable kits</td><td class="no">🔒 VIP</td><td class="no">—</td><td class="yes">✓ Included</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="broadcast-capture" aria-labelledby="broadcast-heading">
+        <p class="mono-tag">📻 FRIDAY MIDNIGHT BROADCAST · FREE</p>
+        <h2 id="broadcast-heading">Not Ready for a Pass? Start Free.</h2>
+        <p>Get one free retro puzzle and one wild story every Friday, plus first word when a new collector set drops. One email a week, zero spam, unsubscribe anytime.</p>
+        <form id="boxBroadcastForm">
+          <input id="boxBroadcastEmail" type="email" required placeholder="Enter your email address..." aria-label="Email address" />
+          <button type="submit" class="btn btn-neon-teal">📻 Tune Me In Free</button>
+        </form>
+        <p id="boxBroadcastMsg" class="saved-msg" aria-live="polite"></p>
+      </section>
+
       <!-- Clean Checkout Bonus Banner (No Confusing Checkboxes) -->
       <div class="order-bump-panel" style="margin-top: 2.25rem; text-align:center;">
         <div class="bump-header">★ Optional Bonus Add-Ons Available Inside Stripe Checkout</div>
@@ -183,6 +212,32 @@
       const navCta = document.getElementById("boxNavCta");
       if (navCta && (memberTier === "vip" || memberTier === "backstage")) {
         navCta.textContent = memberTier === "vip" ? "★ VIP Lounge" : "🎟️ Backstage Lounge";
+      }
+
+      if (typeof THEMED_SETS !== "undefined") {
+        document.querySelectorAll(".compendium-count").forEach((el) => { el.textContent = THEMED_SETS.length; });
+      }
+
+      const broadcastForm = document.getElementById("boxBroadcastForm");
+      if (broadcastForm) {
+        broadcastForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = document.getElementById("boxBroadcastEmail").value.trim();
+          const msgEl = document.getElementById("boxBroadcastMsg");
+          if (!email) return;
+          try {
+            const res = await fetch("https://script.google.com/macros/s/AKfycbzKd-vCh79BZiqMVGaKKgd3O5sXablljgA96IL3yf3kgKlwaVH4T5Mtb3QrqK1hh9_t/exec", {
+              method: "POST",
+              body: new URLSearchParams({ email })
+            });
+            msgEl.textContent = res.ok
+              ? "You're tuned in! Watch for the Friday Midnight Broadcast."
+              : "Signal static—please try again in a moment!";
+            if (res.ok) broadcastForm.reset();
+          } catch {
+            msgEl.textContent = "Signal static—please check your connection and try again.";
+          }
+        });
       }
 
       document.querySelectorAll(".stripe-checkout-btn").forEach((btn) => {

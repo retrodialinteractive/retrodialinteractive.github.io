@@ -251,12 +251,15 @@
             <button type="submit" class="btn btn-gold">🔓 Unlock Free PDF</button>
           </form>
 
+          <p style="margin:0 0 0.85rem;color:var(--text-muted);font-size:0.88rem;">One email a week, zero spam — and your PDF unlocks right here, no waiting on an inbox.</p>
           <p id="giftFormMsg" class="saved-msg" aria-live="polite"></p>
 
           <div id="giftDownloadReady" class="hidden" style="background:var(--marquee-ivory);color:var(--ink-dark);padding:1.15rem;border-radius:8px;border:2.5px solid var(--neon-teal);margin-top:0.85rem;">
             <strong style="display:block;font-size:1rem;margin-bottom:0.45rem;">★ Your Collector's Guide Is Ready!</strong>
             <a id="giftDownloadLink" href="#" target="_blank" rel="noopener" download class="btn btn-neon-red">⬇ Download Your Free PDF Guide</a>
           </div>
+
+          <div id="giftCompendiumTeaser" class="locked-teaser"></div>
         </div>
       `;
       document.body.appendChild(modal);
@@ -269,6 +272,35 @@
 
   function isSetComplete(setObj) {
     return setObj.requiredGameIds.every((id) => Boolean(earnedBadges[id]));
+  }
+
+  function isMember() {
+    const tier = localStorage.getItem("rdi_member_tier");
+    return tier === "vip" || tier === "backstage";
+  }
+
+  // Traffic-phase funnel: games stay free; the pass sells the compendiums.
+  // Dismissing hides the nudge for the rest of the browsing session only.
+  function funnelNudgeHtml(headline, body) {
+    if (isMember() || sessionStorage.getItem("rdi_funnel_dismissed")) return "";
+    return `
+      <div class="funnel-nudge" role="note">
+        <div>
+          <span class="mono-tag">🎟️ ALL-ACCESS PASS</span>
+          <strong>${headline}</strong>
+          <p>${body}</p>
+        </div>
+        <a href="box-office.html" class="btn btn-neon-red btn-sm">🎟️ See the Passes →</a>
+        <button type="button" class="funnel-dismiss" aria-label="Dismiss pass offer">✕</button>
+      </div>`;
+  }
+
+  function wireFunnelDismiss(root) {
+    const btn = root && root.querySelector(".funnel-dismiss");
+    if (btn) btn.addEventListener("click", () => {
+      sessionStorage.setItem("rdi_funnel_dismissed", "1");
+      btn.closest(".funnel-nudge").remove();
+    });
   }
 
   function renderThemedSets() {
@@ -292,6 +324,16 @@
 
     dlLink.href = setObj.giftFile;
     msgEl.textContent = "";
+
+    const teaser = document.getElementById("giftCompendiumTeaser");
+    if (teaser) {
+      const totalSets = (typeof THEMED_SETS !== "undefined" ? THEMED_SETS.length : 0);
+      teaser.innerHTML = isMember()
+        ? `<div><strong>🔓 Member bonus:</strong><p>The complete ${setObj.title} compendium is waiting in your lounge.</p></div>
+           <a href="members.html" class="btn btn-gold btn-sm">Enter the Lounge →</a>`
+        : `<div><strong>🔒 Members go deeper:</strong><p>The complete ${setObj.title} compendium — plus all ${totalSets} set compendiums — comes with an All-Access pass from $7/month. The games and this highlights PDF stay free.</p></div>
+           <a href="box-office.html" class="btn btn-neon-red btn-sm">🎟️ See the Passes →</a>`;
+    }
 
     if (unlockedGifts[setObj.id]) {
       form.classList.add("hidden");
@@ -1453,6 +1495,15 @@
         </div>
         <a href="rewards.html" class="btn btn-neon-teal btn-sm">🎁 Open Free Gifts Page →</a>
       </article>
+      ${isMember() ? "" : `
+      <article class="collector-slot" style="border-color:var(--gold);border-style:dashed;box-shadow:0 0 18px rgba(255,179,44,0.16);">
+        <div>
+          <span class="slot-series" style="color:var(--gold-core,#ffb32c);">🔒 ALL-ACCESS PASS</span>
+          <h3 class="slot-title">${totalSets} Complete Compendiums</h3>
+          <p class="slot-meta">Every game and highlights PDF is free. Members also get the full uncut compendium for every set, member-only games, and Secret Vault badges — from $7/month.</p>
+        </div>
+        <a href="box-office.html" class="btn btn-neon-red btn-sm">🎟️ Visit the Box Office →</a>
+      </article>`}
     `;
     grid.querySelector(".summary-player-name").textContent = collectorName;
   }
@@ -1497,6 +1548,24 @@
       giftBanner.className = "hidden";
       giftBanner.innerHTML = "";
     }
+
+    let funnelBanner = document.getElementById("badgeModalFunnelBanner");
+    if (!funnelBanner) {
+      funnelBanner = document.createElement("div");
+      funnelBanner.id = "badgeModalFunnelBanner";
+      document.querySelector("#badgeModal .modal-badge").appendChild(funnelBanner);
+    }
+    const totalSets = (typeof THEMED_SETS !== "undefined" ? THEMED_SETS.length : 0);
+    funnelBanner.innerHTML = completedSet
+      ? funnelNudgeHtml(
+          `Set complete! The full ${completedSet.title} compendium is members-only.`,
+          `Your free highlights PDF is unlocked above. An All-Access pass adds the complete compendium for this set — and all ${totalSets} sets — from $7/month.`
+        )
+      : funnelNudgeHtml(
+          "Nice win! Members collect the whole vault.",
+          `Games stay free for everyone. An All-Access pass adds all ${totalSets} complete set compendiums, member-only games, and Secret Vault badges — from $7/month.`
+        );
+    wireFunnelDismiss(funnelBanner);
 
     openModal("badgeModal");
   }

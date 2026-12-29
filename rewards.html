@@ -55,7 +55,7 @@
         <div class="marquee-strip">🎁 FREE COLLECTOR REWARDS · RETRODIALINTERACTIVE.COM 🎁</div>
         <h1 class="hero-title" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">Complete a Set. Claim Your Free Guide.</h1>
         <p class="hero-sub">
-          Beat every game inside any themed set below to unlock its matching behind-the-scenes Collector's PDF—100% free. Click any game button below to jump straight into play!
+          Beat every game inside any themed set below to unlock its matching behind-the-scenes Collector's PDF—100% free. Members also get the complete uncut compendium for every set. Click any game button below to jump straight into play!
         </p>
         <div class="hero-ctas">
           <a href="index.html#jukebox" class="btn btn-neon-red">▶ Back to Jukebox Games</a>
@@ -169,6 +169,11 @@
               </div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.1rem;">${pillsHtml}</div>
+            <div class="locked-teaser">
+              <div><strong>${memberTier === "vip" || memberTier === "backstage" ? "🔓 Member bonus:" : "🔒 Members go deeper:"}</strong>
+              <p>The complete ${setObj.title} compendium ${memberTier === "vip" || memberTier === "backstage" ? "is waiting in your lounge." : "comes with an All-Access pass from $7/month — the games and highlights PDF above stay free."}</p></div>
+              <a href="${memberTier === "vip" || memberTier === "backstage" ? "members.html" : "box-office.html"}" class="btn ${memberTier === "vip" || memberTier === "backstage" ? "btn-gold" : "btn-neon-red"} btn-sm">${memberTier === "vip" || memberTier === "backstage" ? "Enter the Lounge →" : "🎟️ See the Passes →"}</a>
+            </div>
           `;
           grid.appendChild(card);
         });

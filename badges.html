@@ -77,6 +77,15 @@
         <button class="filter-btn" data-bfilter="locked">Locked (<span id="countLocked">0</span>)</button>
       </div>
 
+      <div id="saveBadgesBanner" class="save-badges-banner hidden" role="note">
+        <div>
+          <strong>💾 Your badges live in this browser.</strong>
+          <p>Download any earned plaque as a PNG so it's yours for good — clearing browser data can wipe the case. Want the full vault? Members get Secret Vault badges, member-only games, and every complete set compendium from $7/month.</p>
+        </div>
+        <a href="box-office.html" class="btn btn-neon-red btn-sm">🎟️ See the Passes →</a>
+        <button type="button" id="saveBadgesDismiss" class="funnel-dismiss" aria-label="Dismiss badge-saving tip">✕</button>
+      </div>
+
       <div id="collectorGrid" class="collector-grid"></div>
     </div>
   </main>
@@ -144,6 +153,16 @@
       document.getElementById("bYear").textContent = new Date().getFullYear();
       document.getElementById("collectorNameInput").value = collectorName;
       document.getElementById("modalPlayerNameInput").value = collectorName;
+
+      const saveBanner = document.getElementById("saveBadgesBanner");
+      const saveBannerTier = localStorage.getItem("rdi_member_tier");
+      if (saveBanner && saveBannerTier !== "vip" && saveBannerTier !== "backstage" && !localStorage.getItem("rdi_save_banner_dismissed")) {
+        saveBanner.classList.remove("hidden");
+        document.getElementById("saveBadgesDismiss").addEventListener("click", () => {
+          localStorage.setItem("rdi_save_banner_dismissed", "1");
+          saveBanner.classList.add("hidden");
+        });
+      }
 
       document.getElementById("badgesMobileBtn").addEventListener("click", () => {
         document.querySelector(".main-nav").classList.toggle("open");
