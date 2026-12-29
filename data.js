@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "alf",
+    category: "Classic TV",
+    decade: "1980s",
+    displayName: "ALF",
+    title: "The ALF Collection",
+    subtitle: "Classic TV (1986–1990) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["alf-wordfind", "alf-crossword", "alf-quiz"],
+    giftTitle: "ALF: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/alf-highlights.pdf",
+    shop: { label: "ALF — The Complete Series Deluxe Edition on DVD", query: "ALF complete series deluxe edition DVD", url: "" }
+  },
+  {
     id: "different-world",
     category: "Classic TV",
     decade: "1980s",
@@ -321,6 +333,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "alf-wordfind",
+    code: "AD1",
+    setId: "alf",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1980s",
+    title: "ALF Word Find",
+    blurb: "A houseguest from Melmac is hiding in the grid — hunt down 10 familiar names, from Shumway to Ochmonek.",
+    badgeSeries: "Melmac Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["SHUMWAY", "MELMAC", "TANNER", "WILLIE", "GORDON", "OCHMONEK", "LUCKY", "BRIAN", "LYNN", "KATE"],
+    factDrops: [
+      "ALF reached tenth place in the Nielsen ratings in its second season, and the alien became a merchandising phenomenon!",
+      "Three puppeteers played ALF in a typical scene — Paul Fusco, Lisa Buckley, and Bob Fappiano on radio-controlled facial movements."
+    ]
+  },
+  {
+    id: "alf-crossword",
+    code: "AD2",
+    setId: "alf",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1980s",
+    title: "ALF Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from trap doors to the cliffhanger—100% fresh words, different from the word find!",
+    badgeSeries: "Melmac Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The Tanner living room was built on a platform four feet high, honeycombed with trap doors so ALF could pop up anywhere.",
+    entries: [
+      { dir: "D", row: 0, col: 9, answer: "GARAGE", clue: "Where the spacecraft crash-landed" },
+      { dir: "A", row: 1, col: 4, answer: "RHONDA", clue: "ALF's girlfriend in the animated prequel" },
+      { dir: "D", row: 1, col: 6, answer: "ORBIT", clue: "___ Guard, Gordon's Melmac service" },
+      { dir: "D", row: 2, col: 3, answer: "FUSCO", clue: "Paul ___, co-creator, voice, and puppeteer" },
+      { dir: "D", row: 2, col: 4, answer: "AMBASSADOR", clue: "Title ALF earns at the end of Project: ALF" },
+      { dir: "D", row: 3, col: 5, answer: "PUPPETEER", clue: "Lisa Buckley's job under the set" },
+      { dir: "A", row: 5, col: 3, answer: "CAPTURED", clue: "What the Alien Task Force finally did in the finale" },
+      { dir: "A", row: 7, col: 0, answer: "CLAUSEN", clue: "Alf ___, theme composer" },
+      { dir: "A", row: 8, col: 0, answer: "ANIMATED", clue: "ALF: The ___ Series, the Saturday-morning prequel" },
+      { dir: "A", row: 9, col: 4, answer: "DELUXE", clue: "___ Edition, the restored 2023 DVD set" }
+    ]
+  },
+  {
+    id: "alf-quiz",
+    code: "AD3",
+    setId: "alf",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1980s",
+    title: "ALF Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the crash landing to the cliffhanger. Beat all three for your free PDF!",
+    badgeSeries: "Melmac Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What is ALF's real name, and where is he from?",
+        options: [
+          "Gordon Shumway, of the planet Melmac",
+          "Willie Tanner, of Ohio",
+          "Neal Ochmonek, of Mars"
+        ],
+        answer: 0,
+        fact: "Willie Tanner nicknamed him ALF, for Alien Life Form, in the pilot. Gordon was in Melmac's Orbit Guard when his home planet was destroyed."
+      },
+      {
+        q: "How was ALF performed in a typical scene?",
+        options: [
+          "By an actor in a costume, alone",
+          "By three puppeteers working from beneath and off the set",
+          "By early computer animation"
+        ],
+        answer: 1,
+        fact: "Paul Fusco worked the mouth and right arm and voiced him live, Lisa Buckley ran the left arm, and Bob Fappiano controlled facial movements by radio. The set sat four feet up, full of trap doors."
+      },
+      {
+        q: "Why did the family cat Lucky live in fear?",
+        options: [
+          "ALF was allergic to cats",
+          "On Melmac, cats were a delicacy",
+          "Lucky owed ALF money"
+        ],
+        answer: 1,
+        fact: "When Lucky died in season four, ALF adopted kittens to eat, fell for one, and let the Tanners keep it — proof the houseguest had become family."
+      },
+      {
+        q: "How high did ALF climb in the Nielsen ratings?",
+        options: [
+          "First place, five seasons running",
+          "Tenth place in its second season",
+          "It never cracked the Top 50"
+        ],
+        answer: 1,
+        fact: "After a 28th-place first season, ALF reached tenth in 1987–88 with an 18.8 rating, spawning two Saturday-morning cartoons and a merchandising wave."
+      },
+      {
+        q: "How did the series end in March 1990?",
+        options: [
+          "ALF flew home to Melmac",
+          "On a cliffhanger, captured by the Alien Task Force",
+          "ALF married Rhonda on Earth"
+        ],
+        answer: 1,
+        fact: "'Consider Me Gone' was written as a season cliffhanger. NBC had verbally promised a fifth season, then withdrew, leaving ALF surrounded."
+      },
+      {
+        q: "When did fans finally get the ending?",
+        options: [
+          "The following fall",
+          "In the 1996 TV movie Project: ALF",
+          "Never — it is still unresolved"
+        ],
+        answer: 1,
+        fact: "ABC aired Project: ALF on February 17, 1996, picking up in military custody and ending with ALF named ambassador to Earth."
+      }
+    ]
+  },
   {
     id: "different-world-wordfind",
     code: "AC1",
@@ -3519,6 +3650,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-alf",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Tenth in America, Captured in the Finale.",
+    teaser: "A party puppet, a floor full of trap doors, a cat forever on the menu, and a cliffhanger that waited six years.",
+    relatedGameId: "alf-quiz",
+    body: [
+      "On September 22, 1986, a spacecraft took out the Tanners' garage roof, and NBC acquired the most demanding star in television. Paul Fusco had created the character two years earlier as a party puppet; with writer Tom Patchett he built ALF around Gordon Shumway of Melmac, an Orbit Guard member homeless since his planet's destruction, drawn to Earth by Willie Tanner's amateur radio signal. Willie named him ALF, for Alien Life Form, and social worker Willie, his wife Kate, daughter Lynn, and son Brian settled into hiding him from the Alien Task Force and the nosy Ochmoneks next door.",
+      "The performance was an engineering feat. The Tanner living room stood on a platform four feet high, cut with trap doors, and three puppeteers played one alien: Fusco on mouth, right arm, and voice; Lisa Buckley on the left arm beneath the set; Bob Fappiano on eyes and ears by radio control. It was slow, punishing work, and the strain on everyone was real. America never saw the effort — it saw a wisecracker who wanted to eat the cat. Season one finished 28th, season two reached tenth place, and two Saturday-morning cartoons and a mountain of merchandise followed.",
+      "The run lasted four seasons and 97 original episodes, and it ended on the most famous cliffhanger of its era. In 'Consider Me Gone,' broadcast March 24, 1990, Melmac survivors came to collect ALF, the Task Force intercepted the rendezvous, and the final shot left him surrounded, promising to be continued. NBC had verbally promised a fifth season and withdrew it. Closure took six years: Project: ALF, an ABC TV movie in February 1996, freed him and made him ambassador to Earth. The premiere turned forty in September 2026, and the kids who hid him the first time are showing him to their own.",
+      "Beat all three ALF games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-different-world",
     category: "Classic TV",
