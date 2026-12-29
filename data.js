@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "threes-company",
+    category: "Classic TV",
+    decade: "1970s",
+    displayName: "Three's Company",
+    title: "The Three's Company Collection",
+    subtitle: "Classic TV (1977–1984) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["threes-company-wordfind", "threes-company-crossword", "threes-company-quiz"],
+    giftTitle: "Three's Company: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/threes-company-highlights.pdf",
+    shop: { label: "Three's Company — The Complete Series on DVD", query: "Three's Company complete series DVD", url: "" }
+  },
+  {
     id: "brady-bunch",
     category: "Classic TV",
     decade: "1970s",
@@ -249,6 +261,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "threes-company-wordfind",
+    code: "X1",
+    setId: "threes-company",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1970s",
+    title: "Three's Company Word Find",
+    blurb: "Knock on Apartment 201's door and hunt down 10 familiar names, from Chrissy to Furley.",
+    badgeSeries: "Regal Beagle Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CHRISSY", "TRIPPER", "RITTER", "SOMERS", "FURLEY", "JANET", "ROPER", "LARRY", "CINDY", "TERRI"],
+    factDrops: [
+      "It took three pilots to get Three's Company on the air — the third one, taped in January 1977, finally convinced ABC!",
+      "The six-episode spring tryout in 1977 finished 11th in the ratings for the entire season. ABC renewed it in a hurry!"
+    ]
+  },
+  {
+    id: "threes-company-crossword",
+    code: "X2",
+    setId: "threes-company",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1970s",
+    title: "Three's Company Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a British flat to Jack's Bistro—100% fresh words, different from the word find!",
+    badgeSeries: "Regal Beagle Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Joe Raposo, beloved for his Sesame Street music, composed the Three's Company theme. The cast tried singing it themselves first — it did not go well.",
+    entries: [
+      { dir: "D", row: 0, col: 7, answer: "SANTAMONICA", clue: "Beachside California city where Apartment 201 sits" },
+      { dir: "A", row: 1, col: 0, answer: "REGALBEAGLE", clue: "Neighborhood pub where misunderstandings went public" },
+      { dir: "A", row: 1, col: 10, answer: "EMMY", clue: "Award John Ritter won in 1984 for playing Jack" },
+      { dir: "D", row: 3, col: 8, answer: "BRITISH", clue: "Man About the House, the original series, was ___" },
+      { dir: "A", row: 4, col: 6, answer: "FARCE", clue: "Comedy style built on doors and misunderstandings" },
+      { dir: "D", row: 5, col: 11, answer: "RAPOSO", clue: "Joe ___, Sesame Street composer of the theme" },
+      { dir: "A", row: 6, col: 4, answer: "PILOT", clue: "It took three of these to get the show on ABC" },
+      { dir: "A", row: 8, col: 6, answer: "BISTRO", clue: "Jack's ___ , the French restaurant he finally owns" },
+      { dir: "A", row: 9, col: 7, answer: "CHEF", clue: "Jack's profession, from student to restaurant owner" },
+      { dir: "A", row: 10, col: 6, answer: "LANDLORD", clue: "Mr. Roper, then Mr. Furley, held this job" }
+    ]
+  },
+  {
+    id: "threes-company-quiz",
+    code: "X3",
+    setId: "threes-company",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1970s",
+    title: "Three's Company Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from three pilots to a wedding goodbye. Beat all three for your free PDF!",
+    badgeSeries: "Regal Beagle Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Three's Company was adapted from which British sitcom?",
+        options: [
+          "Man About the House",
+          "Till Death Us Do Part",
+          "Steptoe and Son"
+        ],
+        answer: 0,
+        fact: "Brian Cooke and Johnnie Mortimer's Man About the House had a young chef sharing a London flat with two women. Don Nicholl, Michael Ross, and Bernie West moved it to Santa Monica and rebuilt it as farce."
+      },
+      {
+        q: "Where do Janet and Chrissy find Jack in the first episode?",
+        options: [
+          "Hiding in the closet",
+          "Asleep in their bathtub after a party",
+          "Locked out on the balcony"
+        ],
+        answer: 1,
+        fact: "Culinary student Jack Tripper crashed their roommate Eleanor's going-away party and was discovered the next morning in the bathtub — just as the apartment needed a third roommate to help with rent."
+      },
+      {
+        q: "Who composed the Three's Company theme music?",
+        options: [
+          "Frank De Vol",
+          "Sonny Curtis",
+          "Joe Raposo"
+        ],
+        answer: 2,
+        fact: "Joe Raposo, famous for Sesame Street and The Electric Company, composed the theme with lyrics by producer Don Nicholl. The cast tried singing it themselves first; session singers Ray Charles and Julia Rinker recorded the famous version."
+      },
+      {
+        q: "Who replaced the Ropers as the roommates' landlord in 1979?",
+        options: [
+          "Ralph Furley, played by Don Knotts",
+          "Larry Dallas, played by Richard Kline",
+          "Frank Angelino, played by Jordan Charney"
+        ],
+        answer: 0,
+        fact: "Norman Fell and Audra Lindley left for their own spin-off, The Ropers. Don Knotts arrived as flamboyant building manager Ralph Furley, whose brother Bart now owned the building — so the roommates' fib had to continue."
+      },
+      {
+        q: "Why did Suzanne Somers leave the show in 1981?",
+        options: [
+          "She moved to a spin-off of her own",
+          "A contract dispute after she asked for pay matching her co-star's",
+          "The writers ran out of Chrissy stories"
+        ],
+        answer: 1,
+        fact: "Earning about $30,000 an episode on a huge hit, Somers asked for a raise to match John Ritter's reported salary plus a profit share; the exact figures were disputed. ABC offered a small increase, Chrissy was reduced to brief phone calls from Fresno in season five, and her contract was not renewed."
+      },
+      {
+        q: "How does the series end in the 1984 finale?",
+        options: [
+          "Jack and Janet get married",
+          "The building is sold and everyone is evicted",
+          "Janet marries, Terri moves to Hawaii, and Jack moves in with his girlfriend Vicky"
+        ],
+        answer: 2,
+        fact: "In 'Friends and Lovers' on September 18, 1984, Janet married Phillip Dawson, Terri left for Hawaii, and Jack moved above his bistro with Vicky — leading into the spin-off Three's a Crowd. Ritter won his Emmy that same year."
+      }
+    ]
+  },
   {
     id: "brady-bunch-wordfind",
     code: "W1",
@@ -2733,6 +2864,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-threes-company",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Three Pilots, One Bathtub, Number Two.",
+    teaser: "A British flat, a landlord's rule, a Sesame Street theme, and a pay fight that changed television.",
+    relatedGameId: "threes-company-quiz",
+    body: [
+      "The idea came from Britain: Brian Cooke and Johnnie Mortimer's Man About the House, where a young chef shared a London flat with two women. American networks balked at a man living with two unmarried women, and it took three pilots to get the show made — the first with John Ritter as an aspiring filmmaker, the second recast, the third taped in January 1977 with Joyce DeWitt as Janet Wood and Suzanne Somers as Chrissy Snow. Developed by Don Nicholl, Michael Ross, and Bernie West, it premiered on ABC on March 15, 1977, with Jack Tripper discovered asleep in the roommates' bathtub.",
+      "Landlord Stanley Roper would not allow a man to live with two women, so the roommates let him believe Jack was gay — a fib very much of its era, and one that reads differently today. What powered the show was the farce machinery built on top of it: overheard half-sentences, visitors at the worst moment, someone in the closet. A six-episode tryout finished 11th for the whole season; by 1978–79 Three's Company was second in America at a 30.3 rating, and second again the next year as the highest-rated comedy on television. The Ropers left for their own spin-off in 1979 and Don Knotts arrived as Mr. Furley, wardrobe and all.",
+      "The hardest chapter came in 1980, when Somers — earning about $30,000 an episode on one of TV's biggest hits — asked for pay matching her co-star's, plus a profit share. ABC offered a small raise instead; Chrissy faded into brief phone calls from Fresno and Somers was gone in 1981, in an early landmark fight over equal pay. Cindy and then Terri took the third room, Jack got his bistro, and the show ran eight seasons and 172 episodes, ending with Janet's wedding in 1984 — the year Ritter won his Emmy. The premiere turns fifty on March 15, 2027.",
+      "Beat all three Three's Company games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-brady-bunch",
     category: "Classic TV",
