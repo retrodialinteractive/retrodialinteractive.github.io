@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "friends",
+    category: "Classic TV",
+    decade: "1990s",
+    displayName: "Friends",
+    title: "The Friends Collection",
+    subtitle: "Classic TV (1994–2004) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["friends-wordfind", "friends-crossword", "friends-quiz"],
+    giftTitle: "Friends: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/friends-highlights.pdf",
+    shop: { label: "Friends — The Complete Series on DVD/Blu-ray/4K (extended episodes on DVD only; broadcast versions in HD)", query: "Friends complete series DVD Blu-ray 4K", url: "" }
+  },
+  {
     id: "seinfeld",
     category: "Classic TV",
     decade: "1990s",
@@ -345,6 +357,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "friends-wordfind",
+    code: "AF1",
+    setId: "friends",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Friends Word Find",
+    blurb: "The orange couch is hiding in the grid — hunt down 10 familiar names, from Tribbiani to Buffay.",
+    badgeSeries: "Central Perk Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["TRIBBIANI", "SCHWIMMER", "ANISTON", "KUDROW", "BUFFAY", "RACHEL", "MONICA", "PHOEBE", "JOEY", "ROSS"],
+    factDrops: [
+      "All ten seasons of Friends finished in the Nielsen Top 10, and season eight reached number one!",
+      "Central Perk's Gunther was played by a real barista who knew how to work the espresso machine."
+    ]
+  },
+  {
+    id: "friends-crossword",
+    code: "AF2",
+    setId: "friends",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Friends Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Gunther to the fountain—100% fresh words, different from the word find!",
+    badgeSeries: "Central Perk Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "A radio DJ looped the short Friends theme into a full song — and the Rembrandts had to record a complete version.",
+    entries: [
+      { dir: "D", row: 0, col: 2, answer: "GUNTHER", clue: "Central Perk manager who pined for Rachel" },
+      { dir: "D", row: 1, col: 7, answer: "CENTRAL", clue: "___ Perk, the coffeehouse downstairs" },
+      { dir: "D", row: 2, col: 10, answer: "PIVOT", clue: "Ross's stairwell couch-moving command" },
+      { dir: "D", row: 3, col: 1, answer: "PERK", clue: "Central ___, where the couch always waited" },
+      { dir: "D", row: 3, col: 8, answer: "FOUNTAIN", clue: "Opening-credits splash spot, really in Burbank" },
+      { dir: "D", row: 3, col: 12, answer: "LOBSTER", clue: "Phoebe's word for a mate for life" },
+      { dir: "A", row: 5, col: 0, answer: "BREAK", clue: "Ross and Rachel were on one, allegedly" },
+      { dir: "A", row: 6, col: 2, answer: "REMBRANDTS", clue: "Band that performed the theme song" },
+      { dir: "A", row: 8, col: 7, answer: "JANICE", clue: "Chandler's on-again girlfriend with the famous laugh" },
+      { dir: "A", row: 10, col: 3, answer: "PHALANGE", clue: "Regina ___, Phoebe's alter ego surname" }
+    ]
+  },
+  {
+    id: "friends-quiz",
+    code: "AF3",
+    setId: "friends",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Friends Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the wedding dress to the 52-million-viewer finale. Beat all three for your free PDF!",
+    badgeSeries: "Central Perk Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who created Friends?",
+        options: ["David Crane and Marta Kauffman", "Larry David and Jerry Seinfeld", "Gary David Goldberg"],
+        answer: 0,
+        fact: "Crane and Kauffman, with executive producer Kevin S. Bright, built the show around the years when friends are your family."
+      },
+      {
+        q: "What is the coffeehouse where the gang claims the orange couch?",
+        options: ["Central Perk", "Monk's Cafe", "Cafe Nervosa"],
+        answer: 0,
+        fact: "Central Perk sat downstairs from the apartments — both sets built in Burbank, fountain included."
+      },
+      {
+        q: "Who performed the theme song, \"I'll Be There for You\"?",
+        options: ["The Rembrandts", "R.E.M.", "The Bangles"],
+        answer: 0,
+        fact: "A radio DJ looped the short TV version into a full track, and the Rembrandts recorded a complete version that became a chart hit."
+      },
+      {
+        q: "How did Friends do in the Nielsen ratings?",
+        options: ["Top 10 in all ten seasons, number one in season eight", "Cancelled after two seasons", "Never cracked the Top 30"],
+        answer: 0,
+        fact: "Every season finished in the Top 10, and 2001–02 reached number one — the same season that won the comedy-series Emmy."
+      },
+      {
+        q: "How many people watched the May 6, 2004 finale?",
+        options: ["About 12 million", "About 52.5 million", "About 200 million"],
+        answer: 1,
+        fact: "About 52.5 million American viewers — the most-watched entertainment telecast since the Seinfeld finale."
+      },
+      {
+        q: "In what year did all six friends reunite on the original sets?",
+        options: ["2014", "2021", "1999"],
+        answer: 1,
+        fact: "The unscripted 2021 reunion brought all six back to Central Perk and the apartments for one last gathering."
+      }
+    ]
+  },
   {
     id: "seinfeld-wordfind",
     code: "AE1",
@@ -3781,6 +3888,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-friends",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Six Friends, Ten Top-Ten Seasons.",
+    teaser: "A wedding dress in a coffeehouse, an orange couch, a theme song a DJ made into a hit, and 52 million goodbyes.",
+    relatedGameId: "friends-quiz",
+    body: [
+      "On September 22, 1994, Rachel Green fled her wedding and walked into Central Perk in her gown, and television acquired its most famous group of friends. David Crane and Marta Kauffman had set out to write about the years when friends are your family, and NBC's Thursday lineup gave them the perfect address. Jennifer Aniston, Courteney Cox, Lisa Kudrow, Matt LeBlanc, Matthew Perry, and David Schwimmer were largely unknowns; within two seasons, Rachel, Monica, Phoebe, Joey, Chandler, and Ross were everywhere.",
+      "The numbers still startle: all ten seasons finished in the Nielsen Top 10, and the eighth reached number one in America, winning the Emmy for Outstanding Comedy Series along the way. The Rembrandts' theme became a chart hit after a disc jockey looped it, Central Perk helped turn the coffeehouse into America's living room, and the language followed — pivot, smelly cat, and an eternal debate about a break. It was all filmed in Burbank, fountain included, which only made the New York of it feel warmer.",
+      "After 236 episodes, 'The Last One' aired on May 6, 2004, to about 52.5 million viewers, and the keys were left on the counter. In 2021 the six returned to the original sets for a reunion special — the last full gathering, as Matthew Perry, whose Chandler defined a generation's timing, died in 2023 at 54, having written candidly about addiction and worked to help others recover. The couch is still there whenever anyone presses play, and the friends are still, somehow, there for you.",
+      "Beat all three Friends games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-seinfeld",
     category: "Classic TV",
