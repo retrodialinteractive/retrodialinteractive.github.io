@@ -34,6 +34,18 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "dirty-dancing",
+    category: "Classic Movies",
+    decade: "1980s",
+    displayName: "Dirty Dancing",
+    title: "The Dirty Dancing Collection",
+    subtitle: "Classic Movies (1987) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["dirty-dancing-wordfind", "dirty-dancing-crossword", "dirty-dancing-quiz"],
+    giftTitle: "Dirty Dancing: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/dirty-dancing-highlights.pdf",
+    shop: { label: "Dirty Dancing — 35th Anniversary Edition on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "Dirty Dancing 35th anniversary 4K Blu-ray", url: "" }
+  },
+  {
     id: "smokey-and-the-bandit",
     category: "Classic Movies",
     decade: "1970s",
@@ -427,6 +439,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "dirty-dancing-wordfind",
+    code: "AL1",
+    setId: "dirty-dancing",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Dirty Dancing Word Find",
+    blurb: "Kellerman's is hiding in the grid — hunt down 10 names from the Catskills to the watermelon.",
+    badgeSeries: "Kellerman's Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["WATERMELON", "KELLERMAN", "CATSKILLS", "HOUSEMAN", "FRANCES", "SWAYZE", "ORBACH", "JOHNNY", "PENNY", "BABY"],
+    factDrops: [
+      "Dirty Dancing's soundtrack spent 18 weeks at number one and was certified 14-times Platinum in the United States.",
+      "Kellerman's was filmed in two states: Mountain Lake Lodge in Virginia and a former boys' camp on Lake Lure, North Carolina."
+    ]
+  },
+  {
+    id: "dirty-dancing-crossword",
+    code: "AL2",
+    setId: "dirty-dancing",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Dirty Dancing Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Bergstein to the Ronettes—100% fresh words, different from the word find!",
+    badgeSeries: "Kellerman's Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Bill Medley and Jennifer Warnes sang the finale duet, \"(I've Had) The Time of My Life\" — it won the Academy Award, the Golden Globe, and a Grammy.",
+    entries: [
+      { dir: "D", row: 0, col: 8, answer: "BERGSTEIN", clue: "Screenwriter Eleanor ___, who based Baby on her own Catskills summers" },
+      { dir: "A", row: 1, col: 4, answer: "MEDLEY", clue: "Bill ___, who sang the finale duet with Jennifer Warnes" },
+      { dir: "D", row: 3, col: 4, answer: "VESTRON", clue: "The home-video company whose film arm, ___ Pictures, made the movie" },
+      { dir: "D", row: 3, col: 11, answer: "IENNER", clue: "Music supervisor Jimmy ___, who assembled the soundtrack" },
+      { dir: "A", row: 4, col: 1, answer: "RONETTES", clue: "The girl group whose \"Be My Baby\" opens the film" },
+      { dir: "D", row: 4, col: 2, answer: "ORTEGA", clue: "Choreographer Kenny ___" },
+      { dir: "D", row: 6, col: 3, answer: "CARMEN", clue: "Eric ___, who sang \"Hungry Eyes\"" },
+      { dir: "A", row: 7, col: 3, answer: "ARDOLINO", clue: "Director Emile ___, in his feature debut" },
+      { dir: "A", row: 8, col: 2, answer: "GROSSINGER", clue: "The real Catskills resort where Bergstein's family summered" },
+      { dir: "A", row: 11, col: 0, answer: "WARNES", clue: "Jennifer ___, Medley's duet partner on the Oscar-winning song" }
+    ]
+  },
+  {
+    id: "dirty-dancing-quiz",
+    code: "AL3",
+    setId: "dirty-dancing",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Dirty Dancing Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Grossinger's to 14-times Platinum. Beat all three for your free PDF!",
+    badgeSeries: "Kellerman's Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "In what summer is the film set?",
+        options: ["1963", "1969", "1975"],
+        answer: 0,
+        fact: "The story unfolds at Kellerman's, a Catskills resort, in the summer of 1963 — the last summer before everything changed, as Baby's narration frames it."
+      },
+      {
+        q: "Who wrote the screenplay, from her own childhood summers?",
+        options: ["Linda Gottlieb", "Eleanor Bergstein", "Jennifer Grey"],
+        answer: 1,
+        fact: "Bergstein's family summered at Grossinger's in the Catskills, and she had been a young competitive dancer. Gottlieb produced the film."
+      },
+      {
+        q: "Who played Dr. Jake Houseman, Baby's father?",
+        options: ["Jack Weston", "Jerry Orbach", "Max Cantor"],
+        answer: 1,
+        fact: "Orbach, a Broadway legend later famous as Detective Lennie Briscoe, played the principled doctor. Weston played Max Kellerman; Cantor played Robbie Gould."
+      },
+      {
+        q: "Who sang \"Hungry Eyes\"?",
+        options: ["Patrick Swayze", "Bill Medley", "Eric Carmen"],
+        answer: 2,
+        fact: "Carmen, the former Raspberries frontman, sang \"Hungry Eyes\" into the Top 5. Swayze sang \"She's Like the Wind\"; Medley duetted with Jennifer Warnes on the finale."
+      },
+      {
+        q: "What did the soundtrack album achieve?",
+        options: ["18 weeks at number one, 14-times Platinum in the U.S.", "One week at number one, Gold in the U.S.", "It never charted until the stage musical"],
+        answer: 0,
+        fact: "The album spent 18 weeks atop the Billboard 200, was certified 14-times Platinum by the RIAA, and sold more than 32 million copies worldwide."
+      },
+      {
+        q: "Where was Kellerman's actually filmed?",
+        options: ["Grossinger's in the Catskills", "Virginia and North Carolina", "A Hollywood backlot"],
+        answer: 1,
+        fact: "Mountain Lake Lodge near Pembroke, Virginia, played the resort and lake; a former boys' camp on Lake Lure, North Carolina, supplied the staff cabins and final dance."
+      }
+    ]
+  },
   {
     id: "smokey-and-the-bandit-wordfind",
     code: "AK1",
@@ -4433,6 +4540,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-dirty-dancing",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "A $5 Million Summer That Sold 32 Million Records.",
+    teaser: "Eleanor Bergstein's own Catskills childhood, a resort built from two states, and the soundtrack that carried 1963 into 1987.",
+    relatedGameId: "dirty-dancing-quiz",
+    body: [
+      "Eleanor Bergstein did not research Dirty Dancing; she remembered it. The younger daughter of a New York Jewish doctor, she spent childhood summers at Grossinger's, the grand Catskills resort, and had been a young competitive dancer who knew the staff side of the talent-show curtain. When a dancing sequence was cut from an earlier script of hers, the idea grew into its own screenplay: Frances \"Baby\" Houseman, a sheltered teenager at the fictional Kellerman's resort in the summer of 1963, crosses the line between guests and staff and falls for dance instructor Johnny Castle. Bergstein finished the script in 1985 and wrote it scene by scene against specific records from her own collection — the soundtrack was in the screenplay before the film existed.",
+      "Every major studio passed. Producer Linda Gottlieb finally took it to Vestron Pictures, the new film arm of a home-video company, which approved about $5 million when an average film cost roughly $12 million. Director Emile Ardolino had never made a feature, but his PBS dance specials and Oscar-winning documentary proved he could film the feeling of dancing; choreographer Kenny Ortega built the numbers around Patrick Swayze, a trained dancer, and Jennifer Grey, who had danced since childhood. Kellerman's itself was stitched from two states — Mountain Lake Lodge in Virginia for the resort and the lake lift, a former boys' camp on Lake Lure, North Carolina, for the staff cabins, the watermelon stairs, and the final dance. Jerry Orbach played Baby's father, Cynthia Rhodes played Penny, and the serious thread Bergstein wove through the romance gave the summer its weight.",
+      "Released in August 1987, the film was a sleeper that kept waking up: over $214 million worldwide at the box office, then the first movie ever to sell a million copies on home video. But the second career was bigger. Music supervisor Jimmy Ienner built the soundtrack the way Bergstein wrote — the Ronettes' \"Be My Baby,\" the Five Satins, Mickey and Sylvia, and Bruce Channel carrying 1963, woven together with brand-new songs: Eric Carmen's \"Hungry Eyes,\" Merry Clayton's \"Yes,\" and Swayze himself singing \"She's Like the Wind.\" The finale duet, \"(I've Had) The Time of My Life\" by Bill Medley and Jennifer Warnes, won the Academy Award, the Golden Globe, and a Grammy. The album spent 18 weeks at number one, was certified 14-times Platinum in the United States, and sold more than 32 million copies worldwide — and it sent a generation of teenagers backward to the girl groups and doo-wop of our Classic Music shelves. That bridge, movie to music and back again, is exactly what this site is built to show.",
+      "A stage musical, a National Film Registry honor in 2024, and a fortieth anniversary in August 2027 later, nobody puts this summer in a corner. Beat all three Dirty Dancing games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium, with the full film and soundtrack story!"
+    ]
+  },
   {
     id: "story-smokey-and-the-bandit",
     category: "Classic Movies",
