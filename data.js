@@ -12,6 +12,17 @@ const STRIPE_CONFIG = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "bewitched",
+    category: "Classic TV",
+    decade: "1960s",
+    displayName: "Bewitched",
+    title: "The Bewitched Collection",
+    subtitle: "Classic TV (1964–1972) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["bewitched-wordfind", "bewitched-crossword", "bewitched-quiz"],
+    giftTitle: "Bewitched: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/bewitched-highlights.pdf"
+  },
+  {
     id: "dick-van-dyke",
     category: "Classic TV",
     decade: "1960s",
@@ -136,6 +147,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "bewitched-wordfind",
+    code: "Q1",
+    setId: "bewitched",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1960s",
+    title: "Bewitched Word Find",
+    blurb: "Track down 10 Morning Glory Circle names from Samantha's twitch to Gladys Kravitz—unlocking real backstage secrets along the way.",
+    badgeSeries: "Morning Glory Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["SAMANTHA", "DARRIN", "ENDORA", "TABITHA", "SERENA", "KRAVITZ", "LARRY", "CLARA", "ARTHUR", "BROOM"],
+    factDrops: [
+      "Bewitched finished its very first season ranked number 2 in America, with a 31.0 Nielsen rating—behind only Bonanza!",
+      "Hanna-Barbera drew the animated opening credits, and in 1965 cartoon Samantha and Darrin moved in next door to The Flintstones!"
+    ]
+  },
+  {
+    id: "bewitched-crossword",
+    code: "Q2",
+    setId: "bewitched",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1960s",
+    title: "Bewitched Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Pandora Spocks to the Salem statue—100% fresh words, different from the word find!",
+    badgeSeries: "Morning Glory Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The show won three Emmy Awards from 22 nominations—and two of them, for Alice Pearce and Marion Lorne, were won posthumously!",
+    entries: [
+      { dir: "A", row: 0, col: 1, answer: "BOMBAY", clue: "Dr. ___, the witch doctor who made house calls" },
+      { dir: "D", row: 0, col: 3, answer: "MOOREHEAD", clue: "Agnes ___, who played Endora" },
+      { dir: "D", row: 0, col: 10, answer: "SARGENT", clue: "Dick ___, the second Darrin" },
+      { dir: "A", row: 2, col: 2, answer: "MONTGOMERY", clue: "Elizabeth ___, Samantha herself" },
+      { dir: "A", row: 4, col: 0, answer: "SALEM", clue: "Massachusetts town with a Samantha statue" },
+      { dir: "A", row: 5, col: 5, answer: "MCMANN", clue: "___ and Tate, Darrin's advertising agency" },
+      { dir: "D", row: 5, col: 5, answer: "MAURICE", clue: "Samantha's theatrical father" },
+      { dir: "D", row: 5, col: 8, answer: "ASHER", clue: "William ___, director, producer, and Montgomery's husband" },
+      { dir: "A", row: 8, col: 0, answer: "PANDORA", clue: "___ Spocks, Serena's joke screen credit" },
+      { dir: "A", row: 10, col: 1, answer: "TWITCH", clue: "Samantha's famous nose ___" }
+    ]
+  },
+  {
+    id: "bewitched-quiz",
+    code: "Q3",
+    setId: "bewitched",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1960s",
+    title: "Bewitched Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from two Darrins to a bronze statue in Salem. Beat all three for your free PDF!",
+    badgeSeries: "Morning Glory Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "When did Darrin learn Samantha was a witch?",
+        options: [
+          "On their first date",
+          "After the wedding, on their honeymoon",
+          "He knew all along"
+        ],
+        answer: 1,
+        fact: "In the September 17, 1964 pilot, Samantha tells Darrin her secret only after they are married—and he makes her promise to live an ordinary mortal life, no witchcraft."
+      },
+      {
+        q: "How did Bewitched rank in its first season?",
+        options: [
+          "Number 2 in America, behind only Bonanza",
+          "It barely cracked the top 30",
+          "It was cancelled, then revived"
+        ],
+        answer: 0,
+        fact: "The debut season finished number 2 with a 31.0 Nielsen rating, stayed top 10 for three seasons, and ranked 11th for seasons four and five."
+      },
+      {
+        q: "Why were there two Darrins?",
+        options: [
+          "Dick York quit to make movies",
+          "A back injury forced Dick York to leave after five seasons",
+          "The network wanted a younger husband"
+        ],
+        answer: 1,
+        fact: "York had injured his back filming They Came to Cordura in 1959, worked in chronic pain, and collapsed on set in January 1969. Dick Sargent played Darrin for the final three seasons, with no explanation on screen."
+      },
+      {
+        q: "Who played Samantha's cousin Serena?",
+        options: [
+          "Agnes Moorehead",
+          "Elizabeth Montgomery, sometimes credited as Pandora Spocks",
+          "Erin Murphy"
+        ],
+        answer: 1,
+        fact: "Montgomery played both Samantha and her dark-haired cousin Serena, and in many later appearances the credits listed her as 'Pandora Spocks'—her own pun on Pandora's box."
+      },
+      {
+        q: "What was the Stephenses' home address?",
+        options: [
+          "1164 Morning Glory Circle",
+          "1313 Mockingbird Lane",
+          "704 Hauser Street"
+        ],
+        answer: 0,
+        fact: "The house at 1164 Morning Glory Circle sat in Westport, Connecticut, or Patterson, New York, depending on the episode—the show never quite settled it."
+      },
+      {
+        q: "Which famous animation studio made the opening credits?",
+        options: [
+          "Hanna-Barbera",
+          "Walt Disney Studios",
+          "Warner Bros. Cartoons"
+        ],
+        answer: 0,
+        fact: "Hanna-Barbera produced the animated opening and closing credits—and in 1965, cartoon Samantha and Darrin visited The Flintstones, voiced by Montgomery and Dick York."
+      }
+    ]
+  },
   {
     id: "dick-van-dyke-wordfind",
     code: "P1",
@@ -1787,6 +1917,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-bewitched",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "She Promised to Be Ordinary. America Made Her Number Two.",
+    teaser: "A rehearsal on a dark November day, a nose twitch that was really a lip, two Darrins, and a bronze witch in Salem.",
+    relatedGameId: "bewitched-quiz",
+    body: [
+      "Sol Saks wrote a pilot about a witch who marries a mortal and vows to live as a typical suburban housewife. The Samantha role was first offered to Tammy Grimes, who turned it down; Elizabeth Montgomery, newly married to director William Asher, took the part instead. Rehearsals began on November 22, 1963, the day President Kennedy was assassinated. Less than a year later, on September 17, 1964, Bewitched premiered on ABC—and finished its first season ranked number 2 in America, behind only Bonanza.",
+      "Samantha Stephens could do anything, and promised Darrin she wouldn't. That one rule powered eight seasons: Endora calling her son-in-law 'Durwood,' Gladys Kravitz seeing everything and being believed by no one, Larry Tate chasing the big account at McMann and Tate, and a nose twitch—really Montgomery's upper lip moving fast, a nervous mannerism Asher had noticed—that children everywhere tried to copy in mirrors. Hanna-Barbera drew the animated opening, and in 1965 cartoon Samantha and Darrin moved in next door to The Flintstones.",
+      "The show survived Tabitha's birth, a switch to color, and the most famous recast in sitcom history: Dick York's ruined back forced him out after five seasons, and Dick Sargent became Darrin with no explanation at all. It won three Emmys, two of them posthumous, and a Governors Award for the 1970 Christmas episode 'Sisters at Heart.' ABC still wanted more when Montgomery chose to stop in 1972, after 254 episodes. In 2005 Salem put up a bronze Samantha statue. She had promised to be ordinary; America never let her be.",
+      "Beat all three Bewitched games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-dick-van-dyke",
     category: "Classic TV",
