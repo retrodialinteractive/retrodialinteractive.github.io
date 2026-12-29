@@ -339,6 +339,7 @@
   // ---------- CHROME JUKEBOX RENDERER ----------
   let jukeboxCategoryFilter = "all";
   let jukeboxEraFilter = "all";
+  let jukeboxTypeFilter = "all";
 
   function eraMatchesDecade(era, decade) {
     if (decade === "all") return true;
@@ -359,21 +360,20 @@
     return String(era) === decade;
   }
 
-  function renderJukebox(filter) {
-    if (filter) jukeboxCategoryFilter = filter;
+  function renderJukebox() {
     const grid = document.getElementById("jukeboxGrid");
     grid.innerHTML = "";
 
+    // Channel, decade, and game type all combine (AND).
     const items = JUKEBOX_GAMES.filter((g) => {
       const categoryOk =
-        jukeboxCategoryFilter === "all" ||
-        g.category === jukeboxCategoryFilter ||
-        g.type === jukeboxCategoryFilter;
-      return categoryOk && eraMatchesDecade(g.era, jukeboxEraFilter);
+        jukeboxCategoryFilter === "all" || g.category === jukeboxCategoryFilter;
+      const typeOk = jukeboxTypeFilter === "all" || g.type === jukeboxTypeFilter;
+      return categoryOk && typeOk && eraMatchesDecade(g.era, jukeboxEraFilter);
     });
 
     if (!items.length) {
-      grid.innerHTML = `<p class="jukebox-empty">📺 No games on this channel yet — new drops are coming. Try another decade!</p>`;
+      grid.innerHTML = `<p class="jukebox-empty">📺 No games on this channel yet — new drops are coming. Try another channel, decade, or game type!</p>`;
       return;
     }
 
@@ -420,29 +420,63 @@
     });
   }
 
-  document.getElementById("jukeboxFilters").addEventListener("click", (e) => {
-    const btn = e.target.closest(".filter-btn");
-    if (!btn) return;
-    document.querySelectorAll("#jukeboxFilters .filter-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderJukebox(btn.dataset.filter);
-  });
+  function syncJukeboxFilterButtons() {
+    document.querySelectorAll("#jukeboxFilters .filter-btn").forEach((b) =>
+      b.classList.toggle("active", b.dataset.filter === jukeboxCategoryFilter)
+    );
+    document.querySelectorAll("#jukeboxEraFilters .filter-btn").forEach((b) =>
+      b.classList.toggle("active", b.dataset.era === jukeboxEraFilter)
+    );
+    document.querySelectorAll("[data-rail-era]").forEach((b) =>
+      b.classList.toggle("active", b.dataset.railEra === jukeboxEraFilter)
+    );
+    document.querySelectorAll("#jukeboxTypeFilters .filter-btn").forEach((b) =>
+      b.classList.toggle("active", b.dataset.type === jukeboxTypeFilter)
+    );
+  }
+
+  function setJukeboxCategory(category) {
+    jukeboxCategoryFilter = category;
+    syncJukeboxFilterButtons();
+    renderJukebox();
+  }
 
   function setJukeboxEra(era) {
     jukeboxEraFilter = era;
-    document.querySelectorAll("#jukeboxEraFilters .filter-btn").forEach((b) =>
-      b.classList.toggle("active", b.dataset.era === era)
-    );
-    document.querySelectorAll("[data-rail-era]").forEach((b) =>
-      b.classList.toggle("active", b.dataset.railEra === era)
-    );
+    syncJukeboxFilterButtons();
     renderJukebox();
   }
+
+  function setJukeboxType(type) {
+    jukeboxTypeFilter = type;
+    syncJukeboxFilterButtons();
+    renderJukebox();
+  }
+
+  function resetJukeboxFilters() {
+    jukeboxCategoryFilter = "all";
+    jukeboxEraFilter = "all";
+    jukeboxTypeFilter = "all";
+    syncJukeboxFilterButtons();
+    renderJukebox();
+  }
+
+  document.getElementById("jukeboxFilters").addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    setJukeboxCategory(btn.dataset.filter);
+  });
 
   document.getElementById("jukeboxEraFilters").addEventListener("click", (e) => {
     const btn = e.target.closest(".filter-btn");
     if (!btn) return;
     setJukeboxEra(btn.dataset.era);
+  });
+
+  document.getElementById("jukeboxTypeFilters").addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    setJukeboxType(btn.dataset.type);
   });
 
   // Side channel-guide rail: decade buttons tune the Jukebox and jump to it
@@ -454,8 +488,10 @@
   });
 
   // ---------- JUMP TO A SHOW ----------
-  // The dropdown builds itself from THEMED_SETS + JUKEBOX_GAMES, so every
-  // future set appears automatically in the right decade group.
+  // The dropdown builds itself from each set's explicit category + decade +
+  // displayName fields (its permanent shelf), so every future set appears
+  // automatically under "Category · Decade". Game-derived values are only a
+  // fallback if a future set forgets its fields.
   const JUMP_SHOW_NAMES = {
     "mayberry": "The Andy Griffith Show (Mayberry)",
     "lucy-desilu": "I Love Lucy & Desilu",
@@ -468,17 +504,14 @@
   };
 
   function jumpShowDisplayName(setObj) {
+    if (setObj.displayName) return setObj.displayName;
     if (JUMP_SHOW_NAMES[setObj.id]) return JUMP_SHOW_NAMES[setObj.id];
     return String(setObj.title || setObj.id)
       .replace(/\s+Collection$/i, "")
       .trim();
   }
 
-  function jumpShowGroup(setObj, games) {
-    const categories = games.map((g) => g.category || "");
-    if (categories.some((c) => /music/i.test(c))) return "Music";
-    if (categories.some((c) => /gaming/i.test(c))) return "Gaming";
-    // Classic TV and Classic Movies group by decade, derived from era.
+  function jumpShowDecadeFallback(games) {
     for (const game of games) {
       const era = String(game.era || "");
       const decadeMatch = era.match(/(1950s|1960s|1970s|1980s|1990s)/);
@@ -491,8 +524,16 @@
     return "More Shows";
   }
 
+  function jumpShowShelf(setObj, games) {
+    const category =
+      setObj.category || (games.find((g) => g.category) || {}).category || "More Shows";
+    const decade = setObj.decade || jumpShowDecadeFallback(games);
+    return { category, decade, label: `${category} · ${decade}` };
+  }
+
   function buildJumpToShowOptions() {
-    const groupOrder = ["1950s", "1960s", "1970s", "1980s", "1990s", "Music", "Gaming", "More Shows"];
+    const categoryOrder = ["Classic TV", "Classic Movies", "Classic Music", "Classic Gaming"];
+    const decadeOrder = ["1950s", "1960s", "1970s", "1980s", "1990s"];
     const groups = new Map();
 
     THEMED_SETS.forEach((setObj) => {
@@ -500,16 +541,25 @@
         (g) => g.setId === setObj.id || (setObj.requiredGameIds || []).includes(g.id)
       );
       if (!games.length) return;
-      const group = jumpShowGroup(setObj, games);
-      if (!groups.has(group)) groups.set(group, []);
-      groups.get(group).push({ id: setObj.id, name: jumpShowDisplayName(setObj) });
+      const shelf = jumpShowShelf(setObj, games);
+      if (!groups.has(shelf.label)) groups.set(shelf.label, { ...shelf, shows: [] });
+      groups.get(shelf.label).shows.push({ id: setObj.id, name: jumpShowDisplayName(setObj) });
     });
 
     const sortKey = (name) => name.replace(/^The\s+/i, "").toLowerCase();
-    const orderedGroups = [...groups.keys()].sort((a, b) => {
-      const ai = groupOrder.indexOf(a);
-      const bi = groupOrder.indexOf(b);
-      return (ai === -1 ? groupOrder.length : ai) - (bi === -1 ? groupOrder.length : bi);
+    const orderIndex = (order, value) => {
+      const i = order.indexOf(value);
+      return i === -1 ? order.length : i;
+    };
+    const orderedGroups = [...groups.values()].sort((a, b) => {
+      const byCategory =
+        orderIndex(categoryOrder, a.category) - orderIndex(categoryOrder, b.category) ||
+        a.category.localeCompare(b.category);
+      if (byCategory) return byCategory;
+      return (
+        orderIndex(decadeOrder, a.decade) - orderIndex(decadeOrder, b.decade) ||
+        a.decade.localeCompare(b.decade)
+      );
     });
 
     document.querySelectorAll(".jump-show-select").forEach((select) => {
@@ -521,9 +571,8 @@
 
       orderedGroups.forEach((group) => {
         const optgroup = document.createElement("optgroup");
-        optgroup.label = group;
-        groups
-          .get(group)
+        optgroup.label = `${group.label} (${group.shows.length})`;
+        group.shows
           .slice()
           .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name)))
           .forEach((show) => {
@@ -548,12 +597,9 @@
       select.value = setId;
     });
 
-    // Reset filters so the show's cards can never be hidden by a filter.
-    jukeboxCategoryFilter = "all";
-    document.querySelectorAll("#jukeboxFilters .filter-btn").forEach((b) =>
-      b.classList.toggle("active", b.dataset.filter === "all")
-    );
-    setJukeboxEra("all");
+    // Reset channel, decade, and game-type filters so the show's cards
+    // can never be hidden by a filter.
+    resetJukeboxFilters();
 
     document.querySelectorAll(".jump-show-select").forEach((select) => {
       select.value = "";
@@ -1713,7 +1759,7 @@
   // ---------- BOOT ----------
   initHeaderAndName();
   initHeroBackdrop();
-  renderJukebox("all");
+  renderJukebox();
   renderThemedSets();
   renderScrambleSelectors("all");
   loadScrambleScene(activeScramble);

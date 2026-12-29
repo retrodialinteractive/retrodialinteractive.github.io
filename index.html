@@ -146,24 +146,39 @@
           </select>
         </div>
 
-        <div id="jukeboxFilters" class="filter-bar" role="tablist" aria-label="Game categories">
-          <button class="filter-btn active" data-filter="all">All Channels</button>
-          <button class="filter-btn" data-filter="Classic TV">Classic TV</button>
-          <button class="filter-btn" data-filter="Classic Music">Classic Music</button>
-          <button class="filter-btn" data-filter="Classic Movies">Classic Movies</button>
-          <button class="filter-btn" data-filter="Classic Gaming">Classic Gaming</button>
-          <button class="filter-btn" data-filter="wordfind">Word Finds</button>
-          <button class="filter-btn" data-filter="crossword">Crosswords</button>
-          <button class="filter-btn" data-filter="quiz">Trivia Quizzes</button>
-        </div>
+        <div class="filter-rows">
+          <div class="filter-row">
+            <span class="filter-row-label" aria-hidden="true">Channel</span>
+            <div id="jukeboxFilters" class="filter-bar" role="tablist" aria-label="Game categories">
+              <button class="filter-btn active" data-filter="all">All Channels</button>
+              <button class="filter-btn" data-filter="Classic TV">Classic TV</button>
+              <button class="filter-btn" data-filter="Classic Movies">Classic Movies</button>
+              <button class="filter-btn" data-filter="Classic Music">Classic Music</button>
+              <button class="filter-btn" data-filter="Classic Gaming">Classic Gaming</button>
+            </div>
+          </div>
 
-        <div id="jukeboxEraFilters" class="filter-bar filter-bar-era" role="tablist" aria-label="Game decades">
-          <button class="filter-btn active" data-era="all">All Decades</button>
-          <button class="filter-btn" data-era="1950s">1950s</button>
-          <button class="filter-btn" data-era="1960s">1960s</button>
-          <button class="filter-btn" data-era="1970s">1970s</button>
-          <button class="filter-btn" data-era="1980s">1980s</button>
-          <button class="filter-btn" data-era="1990s">1990s</button>
+          <div class="filter-row">
+            <span class="filter-row-label" aria-hidden="true">Decade</span>
+            <div id="jukeboxEraFilters" class="filter-bar filter-bar-era" role="tablist" aria-label="Game decades">
+              <button class="filter-btn active" data-era="all">All Decades</button>
+              <button class="filter-btn" data-era="1950s">1950s</button>
+              <button class="filter-btn" data-era="1960s">1960s</button>
+              <button class="filter-btn" data-era="1970s">1970s</button>
+              <button class="filter-btn" data-era="1980s">1980s</button>
+              <button class="filter-btn" data-era="1990s">1990s</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <span class="filter-row-label" aria-hidden="true">Game</span>
+            <div id="jukeboxTypeFilters" class="filter-bar filter-bar-type" role="tablist" aria-label="Game types">
+              <button class="filter-btn active" data-type="all">All Types</button>
+              <button class="filter-btn" data-type="wordfind">Word Finds</button>
+              <button class="filter-btn" data-type="crossword">Crosswords</button>
+              <button class="filter-btn" data-type="quiz">Trivia Quizzes</button>
+            </div>
+          </div>
         </div>
 
         <div class="jukebox-cabinet">

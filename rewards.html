@@ -148,6 +148,7 @@
                 <span class="mono-tag">${complete ? "★ SET COMPLETE · READY TO CLAIM!" : `🎁 SET PROGRESS: ${doneCount} OF ${totalCount} COMPLETE`}</span>
                 <h2 style="font-family:var(--font-marquee);font-size:2rem;margin:0.2rem 0;letter-spacing:0.03em;">${setObj.title}</h2>
                 <p style="margin:0;color:var(--text-muted);">${setObj.subtitle}</p>
+                ${setObj.category && setObj.decade ? `<p style="margin:0.35rem 0 0;color:var(--neon-teal);font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.08em;">${setObj.category} · ${setObj.decade}</p>` : ""}
               </div>
               <div>
                 ${

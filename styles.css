@@ -1125,7 +1125,41 @@ body {
 }
 /* SIDE CHANNEL GUIDE RAIL + DECADE FILTERS */
 .channel-guide { display: none; }
-.filter-bar-era { margin-top: -0.9rem; }
+/* Separated Channel / Decade / Game filter rows */
+.filter-rows { margin-bottom: 1.75rem; }
+.filter-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+.filter-row:last-child { margin-bottom: 0; }
+.filter-row-label {
+  flex: 0 0 4.2rem;
+  text-align: right;
+  padding-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.filter-row .filter-bar {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+.filter-bar-type .filter-btn.active {
+  background: rgba(255, 179, 44, 0.16);
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(255, 179, 44, 0.45);
+}
+@media (max-width: 640px) {
+  .filter-row { flex-direction: column; align-items: center; gap: 0.35rem; }
+  .filter-row-label { flex: none; text-align: center; padding-top: 0; }
+  .filter-row .filter-bar { justify-content: center; }
+}
 .filter-bar-era .filter-btn.active {
   background: rgba(24, 230, 220, 0.16);
   border-color: var(--neon-teal);

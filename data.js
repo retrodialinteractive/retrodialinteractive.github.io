@@ -7,9 +7,15 @@ const STRIPE_CONFIG = {
 };
 
 // 2. THEMED COLLECTOR SETS (1 WORD FIND + 1 CROSSWORD + 1 TRIVIA QUIZ = FREE PDF GIFT!)
+// Every set MUST declare category + decade + displayName (its permanent shelf).
+// Larry's matching rule: 6 sets per category per decade — Classic TV, Classic Movies,
+// Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
     id: "dick-van-dyke",
+    category: "Classic TV",
+    decade: "1960s",
+    displayName: "The Dick Van Dyke Show",
     title: "The Dick Van Dyke Show Collection",
     subtitle: "Classic TV (1961–1966) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["dick-van-dyke-wordfind", "dick-van-dyke-crossword", "dick-van-dyke-quiz"],
@@ -18,6 +24,9 @@ const THEMED_SETS = [
   },
   {
     id: "beverly-hillbillies",
+    category: "Classic TV",
+    decade: "1960s",
+    displayName: "The Beverly Hillbillies",
     title: "The Beverly Hillbillies Collection",
     subtitle: "Classic TV (1962–1971) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["beverly-hillbillies-wordfind", "beverly-hillbillies-crossword", "beverly-hillbillies-quiz"],
@@ -26,6 +35,9 @@ const THEMED_SETS = [
   },
   {
     id: "donna-reed",
+    category: "Classic TV",
+    decade: "1950s",
+    displayName: "The Donna Reed Show",
     title: "The Donna Reed Collection",
     subtitle: "Classic TV (1958–1966) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["donna-reed-wordfind", "donna-reed-crossword", "donna-reed-quiz"],
@@ -34,6 +46,9 @@ const THEMED_SETS = [
   },
   {
     id: "danny-thomas",
+    category: "Classic TV",
+    decade: "1950s",
+    displayName: "The Danny Thomas Show",
     title: "The Danny Thomas Collection",
     subtitle: "Classic TV (1953–1964) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["danny-thomas-wordfind", "danny-thomas-crossword", "danny-thomas-quiz"],
@@ -42,6 +57,9 @@ const THEMED_SETS = [
   },
   {
     id: "burns-and-allen",
+    category: "Classic TV",
+    decade: "1950s",
+    displayName: "Burns and Allen",
     title: "The Burns and Allen Collection",
     subtitle: "Classic TV (1950–1958) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["burns-allen-wordfind", "burns-allen-crossword", "burns-allen-quiz"],
@@ -50,6 +68,9 @@ const THEMED_SETS = [
   },
   {
     id: "honeymooners",
+    category: "Classic TV",
+    decade: "1950s",
+    displayName: "The Honeymooners",
     title: "The Honeymooners Collection",
     subtitle: "Classic TV (1955–1956) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["honeymooners-wordfind", "honeymooners-crossword", "honeymooners-quiz"],
@@ -58,6 +79,9 @@ const THEMED_SETS = [
   },
   {
     id: "leave-it-to-beaver",
+    category: "Classic TV",
+    decade: "1950s",
+    displayName: "Leave It to Beaver",
     title: "The Leave It to Beaver Collection",
     subtitle: "Classic TV (1957–1963) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["beaver-wordfind", "beaver-crossword", "beaver-quiz"],
@@ -66,6 +90,9 @@ const THEMED_SETS = [
   },
   {
     id: "all-in-the-family",
+    category: "Classic TV",
+    decade: "1970s",
+    displayName: "All in the Family",
     title: "The All in the Family Collection",
     subtitle: "Classic TV (1971–1979) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["all-in-the-family-wordfind", "all-in-the-family-crossword", "all-in-the-family-quiz"],
@@ -74,6 +101,9 @@ const THEMED_SETS = [
   },
   {
     id: "huey-lewis",
+    category: "Classic Music",
+    decade: "1980s",
+    displayName: "Huey Lewis & The News",
     title: "The Heart of Rock & Roll: Huey Lewis & The News",
     subtitle: "Classic Music · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Rock Secrets Highlights PDF!",
     requiredGameIds: ["huey-wordfind", "huey-crossword", "huey-quiz"],
@@ -82,6 +112,9 @@ const THEMED_SETS = [
   },
   {
     id: "mayberry",
+    category: "Classic TV",
+    decade: "1960s",
+    displayName: "The Andy Griffith Show (Mayberry)",
     title: "The Mayberry Collection",
     subtitle: "The Andy Griffith Show · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free Collector's Guide PDF!",
     requiredGameIds: ["mayberry-wordfind", "mayberry-crossword", "mayberry-quiz"],
@@ -90,6 +123,9 @@ const THEMED_SETS = [
   },
   {
     id: "lucy-desilu",
+    category: "Classic TV",
+    decade: "1950s",
+    displayName: "I Love Lucy & Desilu",
     title: "The I Love Lucy & Desilu Collection",
     subtitle: "1951–1974 Studio Legends · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["lucy-wordfind", "lucy-crossword", "lucy-quiz"],
