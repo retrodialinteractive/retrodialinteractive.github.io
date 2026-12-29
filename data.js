@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "mary-tyler-moore",
+    category: "Classic TV",
+    decade: "1970s",
+    displayName: "The Mary Tyler Moore Show",
+    title: "The Mary Tyler Moore Show Collection",
+    subtitle: "Classic TV (1970–1977) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["mary-tyler-moore-wordfind", "mary-tyler-moore-crossword", "mary-tyler-moore-quiz"],
+    giftTitle: "The Mary Tyler Moore Show: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/mary-tyler-moore-highlights.pdf",
+    shop: { label: "The Mary Tyler Moore Show — The Complete Series on DVD", query: "The Mary Tyler Moore Show complete series DVD", url: "" }
+  },
+  {
     id: "mash",
     category: "Classic TV",
     decade: "1970s",
@@ -225,6 +237,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "mary-tyler-moore-wordfind",
+    code: "V1",
+    setId: "mary-tyler-moore",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1970s",
+    title: "The Mary Tyler Moore Show Word Find",
+    blurb: "Head to the WJM newsroom and hunt down 10 familiar names, from Morgenstern to Grant.",
+    badgeSeries: "WJM Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["MORGENSTERN", "LINDSTROM", "SLAUGHTER", "GEORGETTE", "RICHARDS", "PHYLLIS", "BAXTER", "NIVENS", "GRANT", "RHODA"],
+    factDrops: [
+      "Mary Richards was originally going to be a divorcée — CBS feared viewers would think Mary Tyler Moore had divorced Rob Petrie!",
+      "Minneapolis put up a bronze statue of Mary's hat toss in 2002, near the corner where the opening was filmed, and Moore came to dedicate it!"
+    ]
+  },
+  {
+    id: "mary-tyler-moore-crossword",
+    code: "V2",
+    setId: "mary-tyler-moore",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1970s",
+    title: "The Mary Tyler Moore Show Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from the hat toss to Chuckles the Clown—100% fresh words, different from the word find!",
+    badgeSeries: "WJM Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The MTM Enterprises kitten was named Mimsie. She would not meow on cue, so the crew used reversed footage with a dubbed meow.",
+    entries: [
+      { dir: "A", row: 0, col: 0, answer: "HATTOSS", clue: "Opening-credits move that became a Minneapolis statue" },
+      { dir: "D", row: 0, col: 3, answer: "TINKER", clue: "Grant ___, Moore's husband and MTM co-founder" },
+      { dir: "A", row: 2, col: 1, answer: "MINNEAPOLIS", clue: "City Mary moves to for her new life" },
+      { dir: "D", row: 2, col: 11, answer: "SPUNK", clue: "Quality Lou claims to hate in the pilot" },
+      { dir: "D", row: 4, col: 9, answer: "BROOKS", clue: "James L. ___, co-creator of the series" },
+      { dir: "A", row: 5, col: 2, answer: "PRODUCER", clue: "Mary's job at WJM: associate ___" },
+      { dir: "D", row: 5, col: 7, answer: "CURTIS", clue: "Sonny ___, who wrote and performed the theme" },
+      { dir: "A", row: 7, col: 3, answer: "NEWSROOM", clue: "WJM workplace that became Mary's second family" },
+      { dir: "A", row: 9, col: 6, answer: "MIMSIE", clue: "Kitten in the MTM Enterprises logo" },
+      { dir: "A", row: 10, col: 0, answer: "CHUCKLES", clue: "WJM clown whose funeral Mary could not survive straight-faced" }
+    ]
+  },
+  {
+    id: "mary-tyler-moore-quiz",
+    code: "V3",
+    setId: "mary-tyler-moore",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1970s",
+    title: "The Mary Tyler Moore Show Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a network fight to a group hug. Beat all three for your free PDF!",
+    badgeSeries: "WJM Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What was Mary Richards originally going to be?",
+        options: [
+          "A recently divorced 30-year-old",
+          "A married mother of three",
+          "A former child star"
+        ],
+        answer: 0,
+        fact: "James L. Brooks and Allan Burns envisioned Mary as a divorcée starting over. CBS objected — executives feared viewers would think Mary Tyler Moore had divorced Rob Petrie — so Mary arrived in Minneapolis after a broken engagement instead, still single and supporting herself."
+      },
+      {
+        q: "What job does Lou Grant give Mary in the pilot?",
+        options: [
+          "Weather girl",
+          "Associate producer of the Six O'Clock News",
+          "Station manager"
+        ],
+        answer: 1,
+        fact: "Mary applied for a secretarial job at WJM-TV, the lowest-rated station in Minneapolis, and Lou hired her as associate producer — right after telling her she had spunk and that he hated spunk."
+      },
+      {
+        q: "Who wrote and performed the theme, 'Love Is All Around'?",
+        options: [
+          "Sonny Curtis",
+          "James L. Brooks",
+          "Mary Tyler Moore"
+        ],
+        answer: 0,
+        fact: "Sonny Curtis wrote and performed the opening theme, played over Mary arriving in Minneapolis and tossing her hat into the air at Seventh Street and Nicollet Mall."
+      },
+      {
+        q: "What happens to Mary in 'Chuckles Bites the Dust'?",
+        options: [
+          "She is promoted to producer",
+          "She cannot stop laughing at Chuckles the Clown's funeral",
+          "She quits WJM"
+        ],
+        answer: 1,
+        fact: "After scolding the newsroom for joking about Chuckles' absurd parade death, Mary falls apart laughing at the funeral. David Lloyd's script, aired October 25, 1975, won the Emmy for Outstanding Writing in a Comedy Series."
+      },
+      {
+        q: "How many Primetime Emmy Awards did the series win?",
+        options: [
+          "15",
+          "29",
+          "42"
+        ],
+        answer: 1,
+        fact: "The show won 29 Emmys from 67 nominations, including Outstanding Comedy Series in 1975, 1976, and 1977 — a series record until Frasier won its 30th in 2002."
+      },
+      {
+        q: "How does the series end on March 19, 1977?",
+        options: [
+          "Mary marries Lou",
+          "Everyone is fired except Ted, and the staff shares a group hug",
+          "WJM becomes the top-rated station in town"
+        ],
+        answer: 1,
+        fact: "The creators ended the show by choice after seven seasons. In 'The Last Show,' WJM's new owners fire everyone but Ted Baxter; the staff hugs, shuffles to Mary's desk for tissues, and Mary turns out the newsroom lights. The finale turns fifty on March 19, 2027."
+      }
+    ]
+  },
   {
     id: "mash-wordfind",
     code: "U1",
@@ -2471,6 +2602,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-mary-tyler-moore",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Lou Hated Her Spunk. America Loved It.",
+    teaser: "A divorce the network would not allow, a hat over Nicollet Mall, a clown's funeral, and a group hug goodbye.",
+    relatedGameId: "mary-tyler-moore-quiz",
+    body: [
+      "James L. Brooks and Allan Burns wanted Mary Richards to be a 30-year-old divorcée starting over in Minneapolis. CBS said no — executives worried viewers would think Mary Tyler Moore had divorced Rob Petrie, and network research warned that audiences would not accept a divorced heroine. So Mary arrived after a broken engagement instead, took an apartment from Phyllis Lindstrom, befriended upstairs neighbor Rhoda Morgenstern, and walked into WJM-TV, the lowest-rated station in town, on September 19, 1970.",
+      "Lou Grant hired her as associate producer of the Six O'Clock News after the most famous job interview in sitcom history: she had spunk, he hated spunk, she got the job. Around her gathered Murray Slaughter writing the news, Ted Baxter anchoring it with total confidence, and later Sue Ann Nivens smiling her way through the Happy Homemaker show and Georgette Franklin loving Ted anyway. The show peaked at seventh in the ratings in 1972–73, won 29 Emmys, and spun off Rhoda, Phyllis, and Lou Grant — a workplace that became a family, in a decade when that was a new idea.",
+      "It also knew when to leave. Brooks, Burns, and Moore ended the series by choice after seven seasons and 168 episodes, while it was still fresh. In 'The Last Show' on March 19, 1977, WJM's new owners fired everyone except Ted, and the staff shuffled across the newsroom in one tearful group hug before Mary turned out the lights. Minneapolis later put up a bronze statue of her hat toss. The finale turns fifty on March 19, 2027 — and she still looks like she is going to make it.",
+      "Beat all three Mary Tyler Moore games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-mash",
     category: "Classic TV",
