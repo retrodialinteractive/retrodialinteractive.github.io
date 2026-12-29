@@ -9,6 +9,14 @@ const STRIPE_CONFIG = {
 // 2. THEMED COLLECTOR SETS (1 WORD FIND + 1 CROSSWORD + 1 TRIVIA QUIZ = FREE PDF GIFT!)
 const THEMED_SETS = [
   {
+    id: "donna-reed",
+    title: "The Donna Reed Collection",
+    subtitle: "Classic TV (1958–1966) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["donna-reed-wordfind", "donna-reed-crossword", "donna-reed-quiz"],
+    giftTitle: "The Donna Reed Show: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/donna-reed-highlights.pdf"
+  },
+  {
     id: "danny-thomas",
     title: "The Danny Thomas Collection",
     subtitle: "Classic TV (1953–1964) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
@@ -76,6 +84,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "donna-reed-wordfind",
+    code: "N1",
+    setId: "donna-reed",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1950s",
+    title: "The Donna Reed Show Word Find",
+    blurb: "Track down 10 Hilldale names from Donna and Alex Stone to the Kelseys next door—unlocking real backstage secrets along the way.",
+    badgeSeries: "Hilldale Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["DONNA", "ALEX", "MARY", "JEFF", "TRISHA", "STONE", "HILLDALE", "MIDGE", "SMITTY", "KELSEY"],
+    factDrops: [
+      "In March 1962 both Stone teenagers hit the Billboard Hot 100 in the same week: Shelley Fabares with 'Johnny Angel' and Paul Petersen with 'She Can't Find Her Keys'!",
+      "Donna Reed was her own show's uncredited producer and director—she studied lighting and cinematography until she had mastered both!"
+    ]
+  },
+  {
+    id: "donna-reed-crossword",
+    code: "N2",
+    setId: "donna-reed",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1950s",
+    title: "The Donna Reed Show Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Denison, Iowa to Colonel Hogan's neighbor—100% fresh words, different from the word find!",
+    badgeSeries: "Hilldale Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The Donna Reed Show was the first television family sitcom to place the mother at the center of the story—and Donna Reed ran it behind the camera too, as uncredited producer and director!",
+    entries: [
+      { dir: "D", row: 0, col: 7, answer: "SCREENGEMS", clue: "Columbia Pictures TV arm that co-produced the series (2 words)" },
+      { dir: "A", row: 6, col: 1, answer: "MULLENGER", clue: "Donna Reed's birth surname" },
+      { dir: "D", row: 2, col: 9, answer: "PETERSEN", clue: "Surname of the real-life brother and sister who played Jeff and Trisha" },
+      { dir: "A", row: 0, col: 1, answer: "FABARES", clue: "Shelley ___, who played Mary Stone" },
+      { dir: "A", row: 9, col: 3, answer: "DENISON", clue: "Iowa hometown where Donna Reed was born and raised on a farm" },
+      { dir: "A", row: 4, col: 6, answer: "KEATON", clue: "Buster ___, hospital janitor in the 1958 Christmas episode" },
+      { dir: "D", row: 6, col: 4, answer: "LORENE", clue: "Reed's Oscar-winning role in From Here to Eternity" },
+      { dir: "A", row: 11, col: 0, answer: "CRANE", clue: "Bob ___, who played neighbor Dr. Dave Kelsey" },
+      { dir: "D", row: 0, col: 11, answer: "TODON", clue: "Production company named for Tony Owen plus Donna Reed" },
+      { dir: "A", row: 2, col: 3, answer: "OSCAR", clue: "Award Reed won for From Here to Eternity" }
+    ]
+  },
+  {
+    id: "donna-reed-quiz",
+    code: "N3",
+    setId: "donna-reed",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1950s",
+    title: "The Donna Reed Show Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a number-one record to the neighbor who became Colonel Hogan. Beat all three for your free PDF!",
+    badgeSeries: "Hilldale Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What made The Donna Reed Show a first in television when it premiered in 1958?",
+        options: [
+          "It was the first family sitcom filmed in color",
+          "It was the first family sitcom to place the mother at the center of the story",
+          "It was the first sitcom set in a small town"
+        ],
+        answer: 1,
+        fact: "Family sitcoms were built around fathers. Donna Stone—assertive, funny, and active in Hilldale—changed that for eight seasons and 275 episodes."
+      },
+      {
+        q: "What was Dr. Alex Stone's job in Hilldale?",
+        options: [
+          "A pediatrician",
+          "A dentist",
+          "A high-school principal"
+        ],
+        answer: 0,
+        fact: "Carl Betz played pediatrician Alex Stone, whose house calls and young patients often set the week's story in motion."
+      },
+      {
+        q: "Which Stone teenager took 'Johnny Angel' to number one in 1962?",
+        options: [
+          "Paul Petersen, who played Jeff",
+          "Shelley Fabares, who played Mary",
+          "Patty Petersen, who played Trisha"
+        ],
+        answer: 1,
+        fact: "Fabares' 'Johnny Angel' topped the Billboard Hot 100 in April 1962 and earned a gold record—entering the chart the same week as Petersen's 'She Can't Find Her Keys.'"
+      },
+      {
+        q: "Trisha Stone, adopted by the Stones in 1963, was played by Patty Petersen. Who was she in real life?",
+        options: [
+          "Donna Reed's daughter",
+          "Shelley Fabares' sister",
+          "Paul Petersen's real-life younger sister"
+        ],
+        answer: 2,
+        fact: "When Mary left for college, Jeff gained a new sister on screen—and Paul Petersen's actual sister Patty played her."
+      },
+      {
+        q: "The show's production company, Todon, got its name from what?",
+        options: [
+          "Tony Owen plus Donna Reed",
+          "A town in Iowa",
+          "The sponsor's initials"
+        ],
+        answer: 0,
+        fact: "Reed and her husband, producer Tony Owen, formed Todon Productions—and Reed herself worked uncredited as producer and director."
+      },
+      {
+        q: "Neighbor Dr. Dave Kelsey, played by Bob Crane, left Hilldale in 1964. What role made Crane famous next?",
+        options: [
+          "Sheriff Andy Taylor",
+          "Colonel Robert Hogan on Hogan's Heroes",
+          "Rob Petrie on The Dick Van Dyke Show"
+        ],
+        answer: 1,
+        fact: "Reed spotted radio personality Crane on The Dick Van Dyke Show and hired him; a year after leaving Hilldale he was Colonel Hogan."
+      }
+    ]
+  },
   {
     id: "danny-thomas-wordfind",
     code: "M1",
@@ -1370,6 +1497,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-donna-reed",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Donna Stone Ran Hilldale. Donna Reed Ran the Show.",
+    teaser: "An Iowa farm girl, an Oscar, two teen-idol hit records, and the first TV mother at the center of her own sitcom—who also produced and directed it.",
+    relatedGameId: "donna-reed-quiz",
+    body: [
+      "Donna Reed was born Donna Belle Mullenger on a farm near Denison, Iowa, in 1921. Hollywood made her Mary Hatch Bailey in It's a Wonderful Life (1946), then handed her an Academy Award for playing Lorene in From Here to Eternity (1953). When the film roles stayed bland, Reed and her husband Tony Owen built their own: Todon Productions, named for Tony plus Donna, launched The Donna Reed Show on ABC on September 24, 1958.",
+      "It was the first television family sitcom to place the mother at the center of the story. Donna Stone, wife of pediatrician Alex and mother of Mary and Jeff in fictional Hilldale, was assertive, funny, and active in her community. Behind the camera Reed was just as much in charge, working as uncredited producer and director and mastering lighting and cinematography herself. The show nearly died in its first Wednesday-night season, moved to Thursdays, and ran eight seasons and 275 episodes.",
+      "Hilldale even produced hit records: in March 1962 Shelley Fabares' 'Johnny Angel' and Paul Petersen's 'She Can't Find Her Keys' entered the Billboard Hot 100 the same week, and 'Johnny Angel' went to number one. When Mary left for college, the Stones adopted Trisha—played by Petersen's real sister Patty—and neighbor Bob Crane left in 1964 to become Colonel Hogan. Reed ended the series herself in 1966, tired of the grind while ratings were still decent. Donna Stone ran Hilldale; Donna Reed ran everything else.",
+      "Beat all three Donna Reed games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-danny-thomas",
     category: "Classic TV",
