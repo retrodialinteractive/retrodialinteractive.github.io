@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "la-bamba",
+    category: "Classic Movies",
+    decade: "1980s",
+    displayName: "La Bamba",
+    title: "The La Bamba Collection",
+    subtitle: "Classic Movies (1987) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["la-bamba-wordfind", "la-bamba-crossword", "la-bamba-quiz"],
+    giftTitle: "La Bamba: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/la-bamba-highlights.pdf",
+    shop: { label: "La Bamba — on Blu-ray (limited editions; original soundtrack album sold separately — not Volume 2)", query: "La Bamba 1987 Blu-ray Lou Diamond Phillips", url: "" },
+    crossovers: [
+      { setId: "buddy-holly", note: "Ritchie Valens died beside Buddy Holly and the Big Bopper on February 3, 1959 — the day the music died. Marshall Crenshaw plays Holly inside this film and sings his song on its soundtrack." }
+    ]
+  },
+  {
     id: "dirty-dancing",
     category: "Classic Movies",
     decade: "1980s",
@@ -439,6 +454,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "la-bamba-wordfind",
+    code: "AM1",
+    setId: "la-bamba",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "La Bamba Word Find",
+    blurb: "Pacoima is hiding in the grid — hunt down 10 names from the Valenzuela family to Los Lobos.",
+    badgeSeries: "Pacoima Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["VALENZUELA", "PHILLIPS", "MORALES", "PACOIMA", "VALENS", "CONNIE", "DONNA", "ROSIE", "LOBOS", "BOB"],
+    factDrops: [
+      "Ritchie Valens's whole recording career lasted about eight months, from May 1958 to February 3, 1959.",
+      "Los Lobos' cover of \"La Bamba\" spent three weeks at number one in 1987 — Valens's original had peaked at number 22."
+    ]
+  },
+  {
+    id: "la-bamba-crossword",
+    code: "AM2",
+    setId: "la-bamba",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "La Bamba Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Valdez to the Surf Ballroom—100% fresh words, different from the word find!",
+    badgeSeries: "Pacoima Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Marshall Crenshaw plays Buddy Holly in the film and sings Holly's \"Crying, Waiting, Hoping\" on the soundtrack — the crossover is cast, not just mentioned.",
+    entries: [
+      { dir: "A", row: 10, col: 4, answer: "HACKFORD", clue: "Producer Taylor ___, who first discussed a Valens film in 1973" },
+      { dir: "D", row: 4, col: 5, answer: "CRENSHAW", clue: "Marshall ___, who plays Buddy Holly in the film" },
+      { dir: "D", row: 4, col: 9, answer: "HIDALGO", clue: "David ___, the Los Lobos voice behind Lou Diamond Phillips" },
+      { dir: "A", row: 7, col: 3, answer: "SANTANA", clue: "Carlos ___, who co-composed the score with Miles Goodman" },
+      { dir: "A", row: 6, col: 1, answer: "VALDEZ", clue: "Writer-director Luis ___, founder of El Teatro Campesino" },
+      { dir: "D", row: 4, col: 3, answer: "ALLSUP", clue: "Tommy ___, who lost the plane seat to Valens on a coin toss" },
+      { dir: "D", row: 5, col: 10, answer: "SETZER", clue: "Brian ___, who plays Eddie Cochran and sings \"Summertime Blues\"" },
+      { dir: "D", row: 5, col: 7, answer: "KEANE", clue: "Bob ___, the Del-Fi Records owner who shortened Valenzuela to Valens" },
+      { dir: "D", row: 4, col: 8, answer: "COIN", clue: "The toss that decided the last seat on the plane" },
+      { dir: "A", row: 2, col: 0, answer: "SURF", clue: "The ___ Ballroom in Clear Lake, Iowa, site of the last show" }
+    ]
+  },
+  {
+    id: "la-bamba-quiz",
+    code: "AM3",
+    setId: "la-bamba",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "La Bamba Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Pacoima to number one. Beat all three for your free PDF!",
+    badgeSeries: "Pacoima Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who played Ritchie Valens?",
+        options: ["Esai Morales", "Lou Diamond Phillips", "Joe Pantoliano"],
+        answer: 1,
+        fact: "Phillips, a Dallas acting teacher found in a Texas talent search, first read for Bob — then was asked to read for Ritchie. Morales, who had read for Ritchie, played Bob; Pantoliano played Bob Keane."
+      },
+      {
+        q: "Who actually sang Valens's songs in the film?",
+        options: ["Lou Diamond Phillips", "David Hidalgo of Los Lobos", "Carlos Santana"],
+        answer: 1,
+        fact: "Phillips learned the guitar parts and stage moves, but Hidalgo provided the singing voice, and Los Lobos re-recorded Valens's songs for the soundtrack."
+      },
+      {
+        q: "What was Ritchie Valens's birth name?",
+        options: ["Richard Steven Valenzuela", "Ricardo Valens", "Robert Valenzuela"],
+        answer: 0,
+        fact: "Born Richard Steven Valenzuela in Pacoima on May 13, 1941, he was renamed by Del-Fi owner Bob Keane when he signed in May 1958."
+      },
+      {
+        q: "Which song was the flip side of \"Donna\"?",
+        options: ["Come On, Let's Go", "La Bamba", "We Belong Together"],
+        answer: 1,
+        fact: "\"Donna,\" written for Donna Ludwig, reached number two; its flip side, the Spanish-language folk song \"La Bamba,\" peaked at number 22 in Valens's lifetime."
+      },
+      {
+        q: "What did the Los Lobos soundtrack achieve?",
+        options: ["Two weeks at number one, double Platinum in the U.S.", "It charted only in California", "Gold, twenty years later"],
+        answer: 0,
+        fact: "The album topped the Billboard 200 for two weeks in September 1987 and was certified double Platinum; the title single spent three weeks at number one."
+      },
+      {
+        q: "Who else died in the February 3, 1959 plane crash?",
+        options: ["Buddy Holly and the Big Bopper", "Eddie Cochran and Gene Vincent", "Sam Cooke and Otis Redding"],
+        answer: 0,
+        fact: "Buddy Holly and J.P. \"The Big Bopper\" Richardson died with Valens and pilot Roger Peterson after the Surf Ballroom show in Clear Lake, Iowa — the day the music died."
+      }
+    ]
+  },
   {
     id: "dirty-dancing-wordfind",
     code: "AL1",
@@ -4540,6 +4650,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-la-bamba",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Eight Months, Then Number One.",
+    teaser: "A Pacoima teenager, a coin toss in Clear Lake, and the Los Lobos soundtrack that took his folk song to the top of the world.",
+    relatedGameId: "la-bamba-quiz",
+    body: [
+      "Ritchie Valens had eight months. Born Richard Steven Valenzuela in Pacoima on May 13, 1941, he was discovered playing a Saturday matinee in San Fernando, signed to tiny Del-Fi Records in May 1958 — owner Bob Keane shortened his name for the marquee — and by that fall he was on American Bandstand. \"Come On, Let's Go\" reached number 42. Then came the double-sided record that made him immortal: \"Donna,\" a ballad for his girlfriend Donna Ludwig that reached number two, backed with \"La Bamba,\" a traditional Mexican wedding song he rebuilt as rock and roll and sang in Spanish, a language he barely spoke. It peaked at number 22. He was 17, and he was just getting started.",
+      "On February 2, 1959, the Winter Dance Party tour played the Surf Ballroom in Clear Lake, Iowa — an open date filled at short notice, in the middle of a brutal bus tour. Buddy Holly chartered a small plane to the next stop. The Big Bopper, ill with flu, took Waylon Jennings's seat. Valens, who feared flying, won the last seat from Tommy Allsup on a coin toss. In the early hours of February 3, the plane crashed outside Clear Lake, killing Holly, Valens, Richardson, and pilot Roger Peterson. Don McLean would later call it the day the music died. On this site that night has two doors: this one, and the Buddy Holly collection on our Classic Music · 1950s shelf.",
+      "The film took fourteen years to arrive. Producer Taylor Hackford and Daniel Valdez first discussed it in 1973; in 1984 the family came aboard and Daniel's brother Luis — founder of El Teatro Campesino, the father of Chicano theater — wrote the script in about three months and directed. Columbia would distribute but not finance, so the picture was made independently for $6.5 million. A Texas talent search found Lou Diamond Phillips, who first read for half-brother Bob and was asked to read for Ritchie instead; Esai Morales, who had read for Ritchie, became Bob. Rosana DeSoto played mother Connie, Elizabeth Peña played Rosie, and Danielle von Zerneck played Donna.",
+      "Then the second career began. Los Lobos — the East Los Angeles band raised on the same two musical worlds as Valens — re-recorded his songs, with David Hidalgo's voice behind Phillips's performance, and appeared in the film themselves. Marshall Crenshaw played Buddy Holly and sang Holly's \"Crying, Waiting, Hoping\"; Brian Setzer played Eddie Cochran; Howard Huntsberry played Jackie Wilson. Released in July 1987, the film earned about $54 million and a Golden Globe nomination for Best Motion Picture, Drama. The soundtrack spent two weeks at number one and went double Platinum, and Los Lobos' \"La Bamba\" topped the Hot 100 for three weeks — a Spanish-language folk song, carried by a 17-year-old from Pacoima, finishing its journey twenty-nine years later. The Library of Congress added the film to the National Film Registry in 2017; it turns forty in July 2027.",
+      "Beat all three La Bamba games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium, with the full Valens and Los Lobos story!"
+    ]
+  },
   {
     id: "story-dirty-dancing",
     category: "Classic Movies",
