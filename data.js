@@ -9,6 +9,14 @@ const STRIPE_CONFIG = {
 // 2. THEMED COLLECTOR SETS (1 WORD FIND + 1 CROSSWORD + 1 TRIVIA QUIZ = FREE PDF GIFT!)
 const THEMED_SETS = [
   {
+    id: "burns-and-allen",
+    title: "The Burns and Allen Collection",
+    subtitle: "Classic TV (1950–1958) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["burns-allen-wordfind", "burns-allen-crossword", "burns-allen-quiz"],
+    giftTitle: "Burns and Allen: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/burns-allen-highlights.pdf"
+  },
+  {
     id: "honeymooners",
     title: "The Honeymooners Collection",
     subtitle: "Classic TV (1955–1956) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
@@ -60,6 +68,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "burns-allen-wordfind",
+    code: "L1",
+    setId: "burns-and-allen",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1950s",
+    title: "Burns and Allen Word Find",
+    blurb: "Track down 10 names from George and Gracie to the Mortons next door—unlocking real vaudeville-to-TV secrets along the way.",
+    badgeSeries: "Goodnight Gracie Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["GEORGE", "GRACIE", "BURNS", "ALLEN", "VAUDEVILLE", "RADIO", "CIGAR", "MORTON", "BLANCHE", "RONNIE"],
+    factDrops: [
+      "The act started backwards: George was the comedian and Gracie played straight—until Burns noticed audiences laughing harder at Gracie's lines and flipped the roles!",
+      "In 1940 Gracie ran for President on the Surprise Party ticket, kangaroo mascot and all, on a cross-country whistle-stop train tour!"
+    ]
+  },
+  {
+    id: "burns-allen-crossword",
+    code: "L2",
+    setId: "burns-and-allen",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1950s",
+    title: "Burns and Allen Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Nathan Birnbaum to the four Harry Mortons—100% fresh words, different from the word find!",
+    badgeSeries: "Goodnight Gracie Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "George Burns was TV's first great fourth-wall breaker—he even watched the plot unfold on a television set in his den and commented on scenes he wasn't in!",
+    entries: [
+      { dir: "D", row: 3, col: 9, answer: "MANSFIELD", clue: "New York theatre where the first TV episodes aired live" },
+      { dir: "A", row: 8, col: 3, answer: "CARNATION", clue: "Evaporated milk sponsor of the TV series" },
+      { dir: "D", row: 2, col: 5, answer: "BENADERET", clue: "Bea ___, who played Blanche Morton" },
+      { dir: "A", row: 3, col: 1, answer: "VONZELL", clue: "Announcer Harry ___ who played himself" },
+      { dir: "D", row: 1, col: 7, answer: "COLUMBIA", clue: "CBS ___ Square, the show's Hollywood home" },
+      { dir: "A", row: 5, col: 0, answer: "BIRNBAUM", clue: "Nathan ___, George Burns's birth name" },
+      { dir: "D", row: 0, col: 3, answer: "HENNING", clue: "Writer Paul ___, later creator of The Beverly Hillbillies" },
+      { dir: "A", row: 10, col: 2, answer: "CANTOR", clue: "Eddie ___, whose radio show gave Gracie her break" },
+      { dir: "D", row: 3, col: 11, answer: "KEATING", clue: "Larry ___, the fourth and final Harry Morton" },
+      { dir: "D", row: 5, col: 0, answer: "BENNY", clue: "Jack ___, the Burns' famous friend and fellow vaudevillian" }
+    ]
+  },
+  {
+    id: "burns-allen-quiz",
+    code: "L3",
+    setId: "burns-and-allen",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1950s",
+    title: "Burns and Allen Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a missing brother to a presidential run. Beat all three for your free PDF!",
+    badgeSeries: "Goodnight Gracie Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did the Burns and Allen act originally work in vaudeville?",
+        options: [
+          "George was the comedian and Gracie played straight",
+          "Gracie sang and George tap-danced",
+          "They were a dramatic acting team"
+        ],
+        answer: 0,
+        fact: "Burns flipped the act after noticing audiences laughed harder at Gracie's straight lines than his punchlines—and created comedy history."
+      },
+      {
+        q: "When George closed each show with 'Say goodnight, Gracie,' what did Gracie reply?",
+        options: [
+          "'Goodnight, Gracie'",
+          "Simply 'Goodnight'",
+          "'Goodnight, George'"
+        ],
+        answer: 1,
+        fact: "The famous exchange is often misremembered—Gracie never said 'Goodnight, Gracie.' She just said 'Goodnight.'"
+      },
+      {
+        q: "Gracie ran for President in 1940 on which party ticket?",
+        options: [
+          "The Surprise Party, with a kangaroo mascot",
+          "The Birthday Party, with a cake mascot",
+          "The Tea Party, with a teapot mascot"
+        ],
+        answer: 0,
+        fact: "Slogan: 'It's in the bag.' The gag grew into a book, a whistle-stop train tour, and reportedly thousands of real write-in votes."
+      },
+      {
+        q: "What did George do in his den in later episodes?",
+        options: [
+          "Practiced his violin",
+          "Watched the show's plot on a television set",
+          "Wrote letters to the sponsor"
+        ],
+        answer: 1,
+        fact: "Burns broke the fourth wall like nobody else on early TV, commenting on scenes he wasn't even in."
+      },
+      {
+        q: "How many actors played neighbor Harry Morton during the TV run?",
+        options: [
+          "One",
+          "Two",
+          "Four"
+        ],
+        answer: 2,
+        fact: "Hal March, John Brown, Fred Clark, and Larry Keating—whom George introduced mid-scene when Clark left for Broadway."
+      },
+      {
+        q: "Why did the series end in 1958?",
+        options: [
+          "CBS cancelled it for low ratings",
+          "Gracie retired, worn down by the grind and heart trouble",
+          "George wanted to make movies"
+        ],
+        answer: 1,
+        fact: "George tried continuing without her; the solo show lasted one season. He later won an Oscar at 80 and lived to 100."
+      }
+    ]
+  },
   {
     id: "honeymooners-wordfind",
     code: "K1",
@@ -1116,6 +1243,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-burns-and-allen",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Say Goodnight, Gracie: Forty Years of Illogical Logic",
+    teaser: "A flipped vaudeville act, a missing brother, a presidential run, and the first man to watch his own sitcom from his den.",
+    relatedGameId: "burns-allen-quiz",
+    body: [
+      "George Burns and Gracie Allen met as small-time vaudevillians in the early 1920s, with George as the comedian and Gracie playing straight. When audiences laughed harder at Gracie's lines, Burns flipped the act — himself the patient straight man, Gracie the comic genius of 'illogical logic.' They married in 1926 and conquered every medium that came along: vaudeville, film, and then radio, where Gracie's 1933 search for her 'missing brother' and her 1940 Surprise Party presidential run became national sensations.",
+      "Television arrived in 1950, and Burns and Allen played versions of themselves — the first show-business couple shown at home. George stepped out of scenes to talk to the audience and eventually watched the plot on a TV in his den, breaking the fourth wall decades before it was fashionable. Neighbor Harry Morton was played by four different actors, one introduced mid-scene by George himself.",
+      "Gracie retired in 1958, worn down by heart trouble, and the partnership ended with a sip of champagne from a paper cup at the wrap party. George went on to win an Oscar at 80 and live to 100, always giving Gracie the credit — and, on their shared marker, top billing: 'Gracie Allen & George Burns — Together Again.'",
+      "Beat all three Burns and Allen games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-honeymooners",
     category: "Classic TV",
