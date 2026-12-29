@@ -28,7 +28,26 @@ const SHOP_LINKS = {
 // and a dormant shop placeholder (see SHOP_LINKS above).
 // Larry's matching rule: 6 sets per category per decade — Classic TV, Classic Movies,
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
+// Larry's crossover rule: movies/music/TV connections are mentioned on BOTH sides.
+// A set may carry crossovers: [{ setId, note }] — the SEO generator renders a
+// "Crossover connections" section on its show page linking each existing target,
+// and the target set should carry the reverse entry.
 const THEMED_SETS = [
+  {
+    id: "smokey-and-the-bandit",
+    category: "Classic Movies",
+    decade: "1970s",
+    displayName: "Smokey and the Bandit",
+    title: "The Smokey and the Bandit Collection",
+    subtitle: "Classic Movies (1977) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["smokey-and-the-bandit-wordfind", "smokey-and-the-bandit-crossword", "smokey-and-the-bandit-quiz"],
+    giftTitle: "Smokey and the Bandit: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/smokey-bandit-highlights.pdf",
+    shop: { label: "Smokey and the Bandit — 40th Anniversary Edition on Blu-ray (original soundtrack intact)", query: "Smokey and the Bandit 40th anniversary Blu-ray", url: "" },
+    crossovers: [
+      { setId: "honeymooners", note: "Jackie Gleason went from Ralph Kramden, Brooklyn's blustering bus driver, to Sheriff Buford T. Justice — the same comic engine, twenty years and a badge later." }
+    ]
+  },
   {
     id: "home-improvement",
     category: "Classic TV",
@@ -339,7 +358,10 @@ const THEMED_SETS = [
     requiredGameIds: ["honeymooners-wordfind", "honeymooners-crossword", "honeymooners-quiz"],
     giftTitle: "The Honeymooners: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
     giftFile: "guides/honeymooners-highlights.pdf",
-    shop: { label: "The Honeymooners — The Classic 39 Episodes on Blu-ray/DVD", query: "The Honeymooners classic 39 episodes Blu-ray DVD", url: "" }
+    shop: { label: "The Honeymooners — The Classic 39 Episodes on Blu-ray/DVD", query: "The Honeymooners classic 39 episodes Blu-ray DVD", url: "" },
+    crossovers: [
+      { setId: "smokey-and-the-bandit", note: "Jackie Gleason's Ralph Kramden grew up into Sheriff Buford T. Justice in the 1977 chase classic — catch him on the Classic Movies · 1970s shelf." }
+    ]
   },
   {
     id: "leave-it-to-beaver",
@@ -405,6 +427,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "smokey-and-the-bandit-wordfind",
+    code: "AK1",
+    setId: "smokey-and-the-bandit",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Smokey and the Bandit Word Find",
+    blurb: "The whole beer run is hiding in the grid — hunt down 10 names from Texarkana to Atlanta.",
+    badgeSeries: "East Bound Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["TEXARKANA", "REYNOLDS", "GLEASON", "TRANSAM", "SNOWMAN", "JUSTICE", "ATLANTA", "BANDIT", "CARRIE", "COORS"],
+    factDrops: [
+      "Smokey and the Bandit was the second-highest-grossing domestic film of 1977 — only Star Wars earned more.",
+      "Jerry Reed did double duty: he played the Snowman and co-wrote and sang the theme, \"East Bound and Down.\""
+    ]
+  },
+  {
+    id: "smokey-and-the-bandit-crossword",
+    code: "AK2",
+    setId: "smokey-and-the-bandit",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Smokey and the Bandit Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Needham to Kramden—100% fresh words, different from the word find!",
+    badgeSeries: "East Bound Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Jackie Gleason's Buford T. Justice was Ralph Kramden in a sheriff's hat — and Gleason had been a movie star too, Oscar-nominated as Minnesota Fats in The Hustler (1961).",
+    entries: [
+      { dir: "A", row: 5, col: 2, answer: "FELLER", clue: "Dick ___, who co-wrote \"East Bound and Down\" with Jerry Reed" },
+      { dir: "D", row: 2, col: 6, answer: "BIGENOS", clue: "Pat McCormick's wealthy bettor, ___ ___ (two words)" },
+      { dir: "D", row: 4, col: 3, answer: "NEEDHAM", clue: "Stuntman-turned-director Hal ___, making his directing debut" },
+      { dir: "A", row: 6, col: 2, answer: "LEGEND", clue: "Jerry Reed's opening-credits song, \"The ___\"" },
+      { dir: "A", row: 8, col: 4, answer: "JUSTIS", clue: "Bill ___, who composed and arranged the score (and made \"Raunchy\")" },
+      { dir: "A", row: 7, col: 0, answer: "FRED", clue: "The Snowman's basset hound" },
+      { dir: "A", row: 10, col: 0, answer: "KRAMDEN", clue: "Ralph ___, Jackie Gleason's Honeymooners bus driver" },
+      { dir: "D", row: 1, col: 5, answer: "HUSTLER", clue: "The ___ (1961), Gleason's Oscar-nominated turn as Minnesota Fats" },
+      { dir: "D", row: 0, col: 7, answer: "HUBBARD", clue: "Jerry Reed's birth surname, his songwriting credit" },
+      { dir: "D", row: 5, col: 8, answer: "JUNIOR", clue: "Buford T. Justice's son, played by Mike Henry" }
+    ]
+  },
+  {
+    id: "smokey-and-the-bandit-quiz",
+    code: "AK3",
+    setId: "smokey-and-the-bandit",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Smokey and the Bandit Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a stuntman's debut to second in America. Beat all three for your free PDF!",
+    badgeSeries: "East Bound Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What was the Bandit's cargo, and how long did he have?",
+        options: ["400 cases of Coors in 28 hours", "200 cases of Coors in 48 hours", "400 cases of Coors in 72 hours"],
+        answer: 0,
+        fact: "Big Enos and Little Enos bet the Bandit he couldn't haul 400 cases of Coors from Texarkana to Atlanta in 28 hours — Coors wasn't legally sold east of Texas then."
+      },
+      {
+        q: "Who directed the film, in his directing debut?",
+        options: ["Hal Needham", "Burt Reynolds", "Robert L. Levy"],
+        answer: 0,
+        fact: "Legendary stuntman Hal Needham directed his first film from a story he cooked up with Levy; Reynolds, his friend and roommate, agreed to star."
+      },
+      {
+        q: "Who played Sheriff Buford T. Justice?",
+        options: ["Jerry Reed", "Jackie Gleason", "Pat McCormick"],
+        answer: 1,
+        fact: "Gleason — Ralph Kramden of The Honeymooners twenty years earlier — stole the picture as the blustering Texas sheriff. Reed played the Snowman; McCormick played Big Enos."
+      },
+      {
+        q: "Who co-wrote and sang \"East Bound and Down\"?",
+        options: ["Bill Justis", "Dick Feller alone", "Jerry Reed"],
+        answer: 2,
+        fact: "Reed co-wrote it with Dick Feller (credited under Reed's birth name, Jerry Hubbard) and sang it — while also playing the Snowman. Justis composed the score."
+      },
+      {
+        q: "What car did the Bandit drive?",
+        options: ["A black-and-gold Pontiac Trans Am", "A red Ford Mustang", "A silver Chevrolet Camaro"],
+        answer: 0,
+        fact: "The 1977 black-and-gold Special Edition Trans Am became a star itself; Trans Am sales climbed from about 47,000 in 1976 to over 117,000 by 1979."
+      },
+      {
+        q: "How did the film finish at the 1977 box office?",
+        options: ["First, ahead of Star Wars", "Second, behind only Star Wars", "Tenth, a sleeper hit"],
+        answer: 1,
+        fact: "Made for about $4.3 million, it grossed roughly $127 million in North America — the year's number two domestic film, behind only Star Wars."
+      }
+    ]
+  },
   {
     id: "home-improvement-wordfind",
     code: "AJ1",
@@ -4316,6 +4433,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-smokey-and-the-bandit",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Second Only to Star Wars.",
+    teaser: "A stuntman's first film, a truckload of Coors, Ralph Kramden in a sheriff's hat — and the black Trans Am that outsold everything but a galaxy far, far away.",
+    relatedGameId: "smokey-and-the-bandit-quiz",
+    body: [
+      "In 1977, the two biggest movies in America were a space opera and a beer run. Smokey and the Bandit opened that May as the directing debut of Hal Needham, a legendary Hollywood stuntman who had spent his career falling off things for other people. Needham planned it as a cheap B-movie starring country singer Jerry Reed; his friend and housemate Burt Reynolds read the idea, liked the concept, and signed on as the Bandit. Universal trimmed the budget to about $4.3 million days before shooting. The bet at the story's center was pure 1970s: haul 400 cases of Coors from Texarkana to Atlanta in 28 hours, back when Coors wasn't legally sold east of Texas. Reed's Snowman drove the truck, Reynolds ran interference in a black-and-gold Pontiac Trans Am, Sally Field's runaway bride Carrie — \"Frog\" on the CB — rode shotgun, and the whole South turned into a chase.",
+      "The man chasing them is why this set lives on two of our shelves at once. Sheriff Buford T. Justice was played by Jackie Gleason, and if the bluster feels familiar, it should: twenty years earlier Gleason had been Ralph Kramden, the Brooklyn bus driver of The Honeymooners, forever one scheme away from the moon. Gleason was no TV refugee slumming in movies, either — he had earned an Academy Award nomination as Minnesota Fats in The Hustler (1961), won a Tony on Broadway, and sold millions of mood-music albums under his own name. Justice is Kramden with a badge and a Texas drawl: the same timing, the same wounded pride, the same genius for coming apart in public. It introduced Gleason to a whole new generation — find his other home on our Classic TV · 1950s shelf, in The Honeymooners collection.",
+      "The music crossed over just as hard. Jerry Reed didn't only play the Snowman; he co-wrote and sang the theme, \"East Bound and Down\" (with Dick Feller, credited under Reed's birth name, Jerry Hubbard), plus the opening-credits song \"The Legend,\" while Bill Justis — the man behind the 1957 instrumental hit \"Raunchy\" — composed and arranged the score. The soundtrack album carried the CB chatter right into living rooms, and the song became Reed's signature for the rest of his career.",
+      "Nobody at Universal expected what happened next. Southern drive-ins went wild, the studio widened the release, and the little chase picture grossed roughly $127 million in North America — the second-highest-grossing domestic film of 1977, behind only Star Wars. The Trans Am became a star in its own right: Pontiac sold just under 47,000 in 1976 and more than 117,000 by 1979, and black-and-gold became the color combination a generation wanted. Two sequels followed in 1980 and 1983 — Reed himself took the wheel as the Bandit in Part 3 — plus a run of TV movies in the 1990s. The original turns fifty in 2027, and it still moves like it has somewhere to be.",
+      "Beat all three Smokey and the Bandit games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium, with the full Gleason and Jerry Reed story!"
+    ]
+  },
   {
     id: "story-home-improvement",
     category: "Classic TV",
