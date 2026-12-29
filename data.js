@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "different-world",
+    category: "Classic TV",
+    decade: "1980s",
+    displayName: "A Different World",
+    title: "The A Different World Collection",
+    subtitle: "Classic TV (1987–1993) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["different-world-wordfind", "different-world-crossword", "different-world-quiz"],
+    giftTitle: "A Different World: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/different-world-highlights.pdf",
+    shop: { label: "A Different World — Season 1 on DVD (edited syndicated versions; no complete-series set exists)", query: "A Different World season 1 DVD", url: "" }
+  },
+  {
     id: "night-court",
     category: "Classic TV",
     decade: "1980s",
@@ -309,6 +321,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "different-world-wordfind",
+    code: "AC1",
+    setId: "different-world",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1980s",
+    title: "A Different World Word Find",
+    blurb: "Class is in session at Hillman — hunt down 10 familiar names, from Hardison to Bonet.",
+    badgeSeries: "Hillman Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["HARDISON", "WHITLEY", "FREDDIE", "JALEESA", "HILLMAN", "GILBERT", "DENISE", "DWAYNE", "SUMMER", "BONET"],
+    factDrops: [
+      "A Different World finished second in the Nielsen ratings in its first season, then stayed in the Top 4 for four straight seasons!",
+      "Debbie Allen, a Howard University alumna, took over as producer-director in season two and directed 83 of the 144 episodes."
+    ]
+  },
+  {
+    id: "different-world-crossword",
+    code: "AC2",
+    setId: "different-world",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1980s",
+    title: "A Different World Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Atlanta research trips to the Netflix sequel—100% fresh words, different from the word find!",
+    badgeSeries: "Hillman Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Three singers carried the theme across six seasons: Phoebe Snow, then Aretha Franklin, then Boyz II Men.",
+    entries: [
+      { dir: "D", row: 0, col: 7, answer: "ATLANTA", clue: "City whose colleges the writers visited each spring" },
+      { dir: "D", row: 0, col: 8, answer: "SNOW", clue: "Phoebe ___, season-one theme singer" },
+      { dir: "A", row: 2, col: 4, answer: "TAYLOR", clue: "Colonel Bradford ___, ROTC commander" },
+      { dir: "A", row: 3, col: 0, answer: "VIRGINIA", clue: "Hillman College's home state" },
+      { dir: "A", row: 4, col: 3, answer: "ALLEN", clue: "Debbie ___, producer-director from season two" },
+      { dir: "D", row: 4, col: 3, answer: "ARETHA", clue: "___ Franklin, theme singer for seasons two to five" },
+      { dir: "D", row: 5, col: 4, answer: "HBCU", clue: "Hillman's kind of college, for short" },
+      { dir: "D", row: 5, col: 6, answer: "PRIDE", clue: "Felicia ___, creator of the Netflix sequel" },
+      { dir: "A", row: 6, col: 2, answer: "DEBORAH", clue: "Whitley and Dwayne's daughter in the 2026 sequel" },
+      { dir: "A", row: 9, col: 2, answer: "GAINES", clue: "Mr. ___, proprietor of the Pit cafeteria" }
+    ]
+  },
+  {
+    id: "different-world-quiz",
+    code: "AC3",
+    setId: "different-world",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1980s",
+    title: "A Different World Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Hillman's first semester to its Netflix return. Beat all three for your free PDF!",
+    badgeSeries: "Hillman Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where is A Different World set?",
+        options: [
+          "Hillman College, a fictional historically Black college in Virginia",
+          "A Brooklyn high school",
+          "A Chicago advertising office"
+        ],
+        answer: 0,
+        fact: "The series premiered September 24, 1987, as a spin-off of The Cosby Show, following Denise Huxtable to her parents' alma mater. It was the first sitcom to immerse America in student life at a historically Black college."
+      },
+      {
+        q: "How did the first season rank in the Nielsen ratings?",
+        options: [
+          "47th place",
+          "Second in America, at a 25.0 rating",
+          "It was cancelled after six episodes"
+        ],
+        answer: 1,
+        fact: "Scheduled Thursdays between The Cosby Show and Cheers, it finished second in 1987–88 and stayed in the Top 4 for four straight seasons."
+      },
+      {
+        q: "Who reinvented the show in season two?",
+        options: [
+          "Debbie Allen, a Howard University alumna who became producer-director",
+          "A new network president",
+          "The original cast, by voting on scripts"
+        ],
+        answer: 0,
+        fact: "Allen reshaped the writing staff and cast, sent writers to Atlanta each spring to visit Morehouse and Spelman, and directed 83 of the 144 episodes."
+      },
+      {
+        q: "Who sang the opening theme across the six seasons?",
+        options: [
+          "Only the cast, a cappella",
+          "Phoebe Snow, then Aretha Franklin, then Boyz II Men",
+          "A different singer every episode"
+        ],
+        answer: 1,
+        fact: "Snow sang season one, Franklin seasons two through five, and Boyz II Men with Terrence Forsythe season six. Cast member Dawnn Lewis co-wrote the song."
+      },
+      {
+        q: "What happened at Whitley's wedding in May 1992?",
+        options: [
+          "She married Byron Douglas as planned",
+          "Dwayne interrupted the ceremony and Whitley chose him at the altar",
+          "The wedding was called off by Colonel Taylor"
+        ],
+        answer: 1,
+        fact: "The two-part fifth-season finale 'Save the Best for Last' paid off five seasons of Whitley and Dwayne; season six followed them as newlyweds."
+      },
+      {
+        q: "How did Hillman return in 2026?",
+        options: [
+          "A Netflix sequel following Whitley and Dwayne's daughter Deborah, renewed for season two",
+          "A theatrical movie",
+          "It never returned"
+        ],
+        answer: 0,
+        fact: "Created by Felicia Pride with Debbie Allen returning as executive producer and director, the sequel premiered September 24, 2026 — exactly 39 years after the original — and was renewed that October."
+      }
+    ]
+  },
   {
     id: "night-court-wordfind",
     code: "AB1",
@@ -3388,6 +3519,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-different-world",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Number Two in America, Then Debbie Allen Made It Real.",
+    teaser: "A spin-off between two giants, a Howard alumna's reinvention, Whitley and Dwayne, and a campus that came back.",
+    relatedGameId: "different-world-quiz",
+    body: [
+      "On September 24, 1987, NBC sent Denise Huxtable off to college. A Different World began as a spin-off of The Cosby Show — that origin is part of its history, stated plainly — with Lisa Bonet enrolling at Hillman College, a fictional historically Black college in Virginia and her parents' alma mater. Scheduled Thursdays between its parent show and Cheers, it finished its first season second in the Nielsen ratings at 25.0. But critics said the campus did not feel real, and the producers listened.",
+      "For season two they hired Debbie Allen — Howard University alumna, dancer, choreographer, director — as producer-director, and she rebuilt the show from the quad up. The writing staff changed, writers traveled to Atlanta each spring to visit Morehouse and Spelman, and new students arrived: Cree Summer's Freddie Brooks, Charnele Brown's Kim Reese, Lou Myers's Mr. Gaines of the Pit, Glynn Turman's Colonel Taylor. Bonet departed, and the heart of the series became Jasmine Guy's Whitley Gilbert and Kadeem Hardison's Dwayne Wayne, sparring their way toward one of television's great romances. The revamped show stayed in the Top 4 for four straight seasons.",
+      "Hillman ran six seasons and 144 episodes, ending in July 1993, and its influence outlasted its schedule: enrollment at historically Black colleges rose by about a quarter during its run, and a generation pictured college through Gilbert Hall. In 2026 the campus reopened — a Netflix sequel created by Felicia Pride, with Allen returning, following Whitley and Dwayne's daughter Deborah through her own freshman year. It premiered exactly thirty-nine years after the original and was renewed within days. The premiere turns forty on September 24, 2027, with Hillman still in session.",
+      "Beat all three A Different World games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-night-court",
     category: "Classic TV",
