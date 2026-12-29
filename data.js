@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "home-improvement",
+    category: "Classic TV",
+    decade: "1990s",
+    displayName: "Home Improvement",
+    title: "The Home Improvement Collection",
+    subtitle: "Classic TV (1991–1999) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["home-improvement-wordfind", "home-improvement-crossword", "home-improvement-quiz"],
+    giftTitle: "Home Improvement: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/home-improvement-highlights.pdf",
+    shop: { label: "Home Improvement — The Complete Series on DVD", query: "Home Improvement complete series DVD toolbox", url: "" }
+  },
+  {
     id: "full-house",
     category: "Classic TV",
     decade: "1990s",
@@ -393,6 +405,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "home-improvement-wordfind",
+    code: "AJ1",
+    setId: "home-improvement",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Home Improvement Word Find",
+    blurb: "The Taylor house is hiding in the grid — hunt down 10 familiar names, from Richardson to Wilson.",
+    badgeSeries: "Tool Time Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["RICHARDSON", "HINDMAN", "BORLAND", "BINFORD", "DETROIT", "TAYLOR", "WILSON", "RANDY", "MARK", "JILL"],
+    factDrops: [
+      "Home Improvement peaked at number two in America in 1993–94 — the same year Tim Allen had the number-one book and a hit movie!",
+      "Wilson's full face was never shown in eight seasons — only the top of his head over the fence."
+    ]
+  },
+  {
+    id: "home-improvement-crossword",
+    code: "AJ2",
+    setId: "home-improvement",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Home Improvement Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Finestra to the fence—100% fresh words, different from the word find!",
+    badgeSeries: "Tool Time Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Dan Foliart composed the theme, \"Iron John's Rock,\" sampling power-tool sounds and Tim Allen's signature grunt.",
+    entries: [
+      { dir: "D", row: 1, col: 6, answer: "WILLIAMS", clue: "Co-creator Matt ___" },
+      { dir: "D", row: 4, col: 4, answer: "FINESTRA", clue: "Co-creator Carmen ___" },
+      { dir: "A", row: 4, col: 4, answer: "FOLIART", clue: "Theme composer Dan ___" },
+      { dir: "D", row: 4, col: 10, answer: "TOOLTIME", clue: "Tim's Binford-sponsored show-within-the-show" },
+      { dir: "A", row: 5, col: 2, answer: "HEIDI", clue: "Tool Time assistant ___ Keppert, played by Debbe Dunning" },
+      { dir: "D", row: 3, col: 7, answer: "LISA", clue: "First Tool Time assistant, played by Pamela Anderson" },
+      { dir: "A", row: 6, col: 1, answer: "GRUNT", clue: "Tim's signature sound" },
+      { dir: "D", row: 7, col: 7, answer: "FENCE", clue: "Wilson was always hidden behind the backyard ___" },
+      { dir: "A", row: 11, col: 3, answer: "HAMMER", clue: "Tool Tim should probably not be trusted with" },
+      { dir: "D", row: 5, col: 9, answer: "KEPPERT", clue: "Heidi's surname" }
+    ]
+  },
+  {
+    id: "home-improvement-quiz",
+    code: "AJ3",
+    setId: "home-improvement",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1990s",
+    title: "Home Improvement Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from stand-up act to number two in America. Beat all three for your free PDF!",
+    badgeSeries: "Tool Time Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who played Tim Taylor?",
+        options: ["Richard Karn", "Tim Allen", "Earl Hindman"],
+        answer: 1,
+        fact: "The series was built around Allen's stand-up act. Karn played co-host Al Borland and Hindman played Wilson."
+      },
+      {
+        q: "What company sponsored Tool Time?",
+        options: ["Binford Tools", "Acme Hardware", "Taylor Tool Co."],
+        answer: 0,
+        fact: "The fictional Binford Tool Company sponsored Tim's show — and supplied the tools he overpowered."
+      },
+      {
+        q: "Who played Jill Taylor?",
+        options: ["Debbe Dunning", "Pamela Anderson", "Patricia Richardson"],
+        answer: 2,
+        fact: "Richardson replaced Frances Fisher as Jill just days before the pilot taped. Anderson and Dunning played Tool Time assistants Lisa and Heidi."
+      },
+      {
+        q: "What was the show's best Nielsen season ranking?",
+        options: ["Number two", "Number sixteen", "Number forty-one"],
+        answer: 0,
+        fact: "It peaked at number two in the household ratings in 1993–94; some tables rank that season first by total viewers."
+      },
+      {
+        q: "Which son did Jonathan Taylor Thomas play?",
+        options: ["Brad", "Randy", "Mark"],
+        answer: 1,
+        fact: "Thomas played middle son Randy. Zachery Ty Bryan played Brad and Taran Noah Smith played Mark."
+      },
+      {
+        q: "How long did the series run?",
+        options: ["6 seasons, 148 episodes", "10 seasons, 236 episodes", "8 seasons, 204 episodes"],
+        answer: 2,
+        fact: "ABC, September 17, 1991 to May 25, 1999 — ending still in the Top 10, with the Taylors moving their whole house."
+      }
+    ]
+  },
   {
     id: "full-house-wordfind",
     code: "AI1",
@@ -4209,6 +4316,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-home-improvement",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "More Power, Second in America.",
+    teaser: "A stand-up act, a Binford sponsorship, a neighbor behind a fence, and ABC's workshop flagship of the 1990s.",
+    relatedGameId: "home-improvement-quiz",
+    body: [
+      "Carmen Finestra, David McFadzean, and Matt Williams built Home Improvement around Tim Allen's stand-up act about men and their tools, and ABC premiered it on September 17, 1991. Allen played Tim Taylor, host of Tool Time, a Binford-sponsored do-it-yourself show in suburban Detroit — and a husband and father whose answer to every problem, at work and at home, was more power.",
+      "The family made it sing. Patricia Richardson, cast as Jill just days before the pilot taped, was the dry, patient center; Zachery Ty Bryan, Jonathan Taylor Thomas, and Taran Noah Smith grew up on camera as Brad, Randy, and Mark. Richard Karn's Al Borland was the competent co-host forever cleaning up Tim's accidents, Pamela Anderson and then Debbe Dunning asked the audience what time it was, and Earl Hindman's Wilson dispensed philosophy from behind the backyard fence, his full face never shown in eight seasons.",
+      "The ratings were enormous. The show debuted in the Top 5, stayed in or near the Top 10 for its whole run, and peaked at number two in the household ratings in 1993–94 — some tables rank that season first by total viewers — the same year Allen also had the number-one book and the hit film The Santa Clause. It ended May 25, 1999, after eight seasons and 204 episodes, still in the Top 10, with the Taylors moving their entire house on a truck. The complete series later arrived on DVD in a collectible toolbox.",
+      "Beat all three Home Improvement games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-full-house",
     category: "Classic TV",
