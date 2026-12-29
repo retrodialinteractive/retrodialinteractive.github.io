@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "star-wars",
+    category: "Classic Movies",
+    decade: "1970s",
+    displayName: "Star Wars",
+    title: "The Star Wars Collection",
+    subtitle: "Classic Movies (1977) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["star-wars-wordfind", "star-wars-crossword", "star-wars-quiz"],
+    giftTitle: "Star Wars: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/star-wars-highlights.pdf",
+    shop: { label: "Star Wars — Original Trilogy on 4K Ultra HD/Blu-ray (revised Special Edition versions; the unaltered 1977 cut has no official HD disc — restored original returns to theaters Feb 2027)", query: "Star Wars original trilogy 4K Ultra HD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "jurassic-park", note: "John Williams wrote both scores — the London Symphony fanfare that launched this galaxy in 1977 and the dinosaur wonder of 1993. One composer, two shelves, sixteen years apart." }
+    ]
+  },
+  {
     id: "fleetwood-mac",
     category: "Classic Music",
     decade: "1970s",
@@ -484,6 +499,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "star-wars-wordfind",
+    code: "AP1",
+    setId: "star-wars",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Star Wars Word Find",
+    blurb: "Tatooine is hiding in the grid — hunt down 10 names from the desert planet to the Death Star.",
+    badgeSeries: "Tatooine Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["SKYWALKER", "LIGHTSABER", "MILLENNIUM", "CHEWBACCA", "TATOOINE", "FALCON", "KENOBI", "VADER", "LEIA", "JEDI"],
+    factDrops: [
+      "Star Wars opened on May 25, 1977, in just 32 theaters — and turns fifty in May 2027, with the restored original cut returning to theaters that February.",
+      "John Williams's soundtrack album peaked at number two and became the best-selling symphonic album of all time."
+    ]
+  },
+  {
+    id: "star-wars-crossword",
+    code: "AP2",
+    setId: "star-wars",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Star Wars Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Elstree to the disco charts—100% fresh words, different from the word find!",
+    badgeSeries: "Tatooine Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Smokey and the Bandit opened six days before Star Wars in May 1977 and finished the year second only to it — find that film beside this one on our Classic Movies · 1970s shelf.",
+    entries: [
+      { dir: "D", row: 2, col: 1, answer: "WILLIAMS", clue: "John ___, whose London Symphony score won the Oscar" },
+      { dir: "D", row: 1, col: 6, answer: "TUNISIA", clue: "Desert country that stood in for Tatooine in 1976" },
+      { dir: "D", row: 3, col: 11, answer: "DYKSTRA", clue: "John ___, whose motion-control camera made the space battles" },
+      { dir: "D", row: 4, col: 3, answer: "KURTZ", clue: "Gary ___, the producer who organized the production" },
+      { dir: "D", row: 4, col: 10, answer: "ELSTREE", clue: "London studio whose nine stages held the Death Star and cantina" },
+      { dir: "A", row: 5, col: 2, answer: "LUCAS", clue: "George ___, writer-director who traded salary for sequel rights" },
+      { dir: "D", row: 5, col: 0, answer: "MECO", clue: "Producer whose disco Star Wars theme hit number one in 1977" },
+      { dir: "A", row: 6, col: 4, answer: "GUINNESS", clue: "Alec ___, Oscar-nominated as Obi-Wan Kenobi" },
+      { dir: "A", row: 7, col: 0, answer: "CANTINA", clue: "Mos Eisley bar where Han Solo met Greedo" },
+      { dir: "A", row: 7, col: 7, answer: "BURTT", clue: "Ben ___, sound designer who built the lightsaber hum from junk" }
+    ]
+  },
+  {
+    id: "star-wars-quiz",
+    code: "AP3",
+    setId: "star-wars",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Star Wars Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from 32 theaters to the disco charts. Beat all three for your free PDF!",
+    badgeSeries: "Tatooine Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How many theaters opened Star Wars on May 25, 1977?",
+        options: ["32", "320", "1,000"],
+        answer: 0,
+        fact: "Fox could book only 32 theaters at first. Lines around the block forced a rapid expansion, and by late summer it played in more than a thousand."
+      },
+      {
+        q: "Who provided Darth Vader's voice?",
+        options: ["David Prowse", "James Earl Jones", "Alec Guinness"],
+        answer: 1,
+        fact: "Prowse wore the armor; Jones recorded the voice afterward — uncredited on the original release at his own request."
+      },
+      {
+        q: "Which orchestra played John Williams's score?",
+        options: ["The Boston Pops", "The London Symphony Orchestra", "The New York Philharmonic"],
+        answer: 1,
+        fact: "Williams conducted the London Symphony over eight sessions in March 1977. The album peaked at number two and became the best-selling symphonic album ever."
+      },
+      {
+        q: "What beat Williams's own theme on the singles chart in 1977?",
+        options: ["A disco version by Meco", "A country version", "The cantina band's live recording"],
+        answer: 0,
+        fact: "Williams's main title reached number ten, but Meco's disco medley \"Star Wars Theme/Cantina Band\" hit number one for two weeks and sold two million copies."
+      },
+      {
+        q: "Why did Lucas found Industrial Light & Magic?",
+        options: ["Fox's effects department had been shut down", "He wanted a toy company", "The studio demanded it"],
+        answer: 0,
+        fact: "With no in-house effects department at Fox, Lucas built ILM in a Van Nuys warehouse in 1975; John Dykstra's motion-control camera made the space battles possible."
+      },
+      {
+        q: "What returns to theaters on February 19, 2027?",
+        options: ["A remake", "The restored original 1977 cut", "The Special Edition in 3D"],
+        answer: 1,
+        fact: "For the fiftieth anniversary, Lucasfilm is re-releasing a newly restored version of the original theatrical film — not the revised Special Edition on modern discs."
+      }
+    ]
+  },
   {
     id: "fleetwood-mac-wordfind",
     code: "AO1",
@@ -4870,6 +4980,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-star-wars",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Thirty-Two Theaters, Then the Galaxy.",
+    teaser: "A warehouse effects company, a symphony orchestra, a disco number one — and the beer run that finished second.",
+    relatedGameId: "star-wars-quiz",
+    body: [
+      "In May 1977, the two biggest movies in America opened six days apart. Smokey and the Bandit came first, on May 19; Star Wars followed on May 25, in just 32 theaters, because 20th Century Fox could not convince exhibitors to book more. George Lucas, busy approving advertising and mixing sound, forgot his own film was opening that day. That evening he saw the lines outside a Hollywood theater and understood. By late summer the film played in more than a thousand theaters, some for over a year, and its initial run grossed $410 million worldwide — passing Jaws as the highest-grossing film ever made until E.T. arrived in 1982. Smokey finished 1977 at number two, second only to Star Wars, which is why the two sets open this shelf side by side.",
+      "Almost nothing about it was supposed to work. United Artists and Universal had passed on the script; Fox executive Alan Ladd Jr. admitted he did not understand the story but believed in Lucas after American Graffiti. Lucas kept his directing fee modest and negotiated instead for sequel and merchandising control — rights the studio considered worthless. Fox's effects department had been shut down, so Lucas founded Industrial Light & Magic in a Van Nuys warehouse, where John Dykstra's team built a computer-controlled motion-control camera to make model spaceships bank and dive. The shoot itself was misery: a rainstorm in the Tunisian desert standing in for Tatooine, malfunctioning droids, all nine sound stages at Elstree Studios in London, and a largely unknown cast — Mark Hamill, Carrie Fisher, and Harrison Ford, a carpenter between acting jobs — anchored by Alec Guinness and Peter Cushing, with David Prowse in Vader's armor and James Earl Jones as his voice.",
+      "Then came the second career, the one this site exists to trace. John Williams recorded his symphonic score with the London Symphony Orchestra in March 1977; the double-LP soundtrack peaked at number two, went Platinum, and became the best-selling symphonic album of all time, while Williams's main title reached number ten as a single. And then a producer named Meco rebuilt those themes as a disco medley — \"Star Wars Theme/Cantina Band\" hit number one in October 1977 and sold two million copies. A movie score, a symphony orchestra, and a dance floor, all in one summer. Sound designer Ben Burtt completed the spell, building the lightsaber hum from a projector motor and a television tube, blasters from a hammered radio-tower wire, and the TIE fighter scream from an elephant and a car on wet pavement.",
+      "The film won six Academy Awards, entered the National Film Registry in its first class in 1989, and saw its soundtrack join the National Recording Registry in 2004. But the version in the registry — the 1977 theatrical cut — became the hardest to see after the 1997 Special Edition altered scenes, most famously letting Greedo fire first in the cantina; the unaltered original has never had an official high-definition home release. That changes in the fiftieth year: a newly restored original returns to theaters on February 19, 2027, ahead of the exact anniversary on May 25. Thirty-two theaters, fifty years ago — and the galaxy is still expanding.",
+      "Beat all three Star Wars games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium, with the full film, Williams score, and version-wars story!"
+    ]
+  },
   {
     id: "story-fleetwood-mac",
     category: "Classic Music",
