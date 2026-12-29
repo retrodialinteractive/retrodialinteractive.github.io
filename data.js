@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "buddy-holly",
+    category: "Classic Music",
+    decade: "1950s",
+    displayName: "Buddy Holly",
+    title: "The Buddy Holly Collection",
+    subtitle: "Classic Music (1957–1959) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["buddy-holly-wordfind", "buddy-holly-crossword", "buddy-holly-quiz"],
+    giftTitle: "Buddy Holly: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/buddy-holly-highlights.pdf",
+    shop: { label: "Buddy Holly — greatest-hits collection on vinyl/CD (the Crickets and solo Coral sides together)", query: "Buddy Holly greatest hits vinyl CD Crickets", url: "" },
+    crossovers: [
+      { setId: "la-bamba", note: "Ritchie Valens won the last seat on Holly's chartered plane on a coin toss — and in the 1987 film La Bamba, Marshall Crenshaw plays Holly at the Surf Ballroom and sings his song on the soundtrack." }
+    ]
+  },
+  {
     id: "la-bamba",
     category: "Classic Movies",
     decade: "1980s",
@@ -454,6 +469,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "buddy-holly-wordfind",
+    code: "AN1",
+    setId: "buddy-holly",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Buddy Holly Word Find",
+    blurb: "Lubbock is hiding in the grid — hunt down 10 names from the Crickets to Clear Lake.",
+    badgeSeries: "Clear Lake Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["MARIAELENA", "SULLIVAN", "CRICKETS", "JENNINGS", "ALLISON", "MAULDIN", "LUBBOCK", "HOLLEY", "VALENS", "BOPPER"],
+    factDrops: [
+      "Buddy Holly's national recording career lasted barely eighteen months — and the Beatles named themselves partly after his band, the Crickets.",
+      "Holly recorded under two names at once: the Crickets on Brunswick, and Buddy Holly on Coral."
+    ]
+  },
+  {
+    id: "buddy-holly-crossword",
+    code: "AN2",
+    setId: "buddy-holly",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Buddy Holly Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Clovis to American Pie—100% fresh words, different from the word find!",
+    badgeSeries: "Clear Lake Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "In La Bamba (1987), Marshall Crenshaw plays Buddy Holly at the Surf Ballroom and sings Holly's \"Crying, Waiting, Hoping\" on the soundtrack — find that film on our Classic Movies · 1980s shelf.",
+    entries: [
+      { dir: "A", row: 6, col: 1, answer: "MCLEAN", clue: "Don ___, whose \"American Pie\" named the day the music died" },
+      { dir: "D", row: 3, col: 6, answer: "BRUNSWICK", clue: "Label that released \"That'll Be the Day\" under the Crickets' name" },
+      { dir: "A", row: 8, col: 6, answer: "WAYNE", clue: "John ___, whose Searchers line gave \"That'll Be the Day\" its title" },
+      { dir: "D", row: 6, col: 2, answer: "CLOVIS", clue: "New Mexico town where Norman Petty's studio stood" },
+      { dir: "A", row: 4, col: 4, answer: "SURF", clue: "The ___ Ballroom in Clear Lake, site of the last show" },
+      { dir: "D", row: 1, col: 4, answer: "GLASSES", clue: "Heavy black frames that became Holly's trademark" },
+      { dir: "D", row: 7, col: 10, answer: "PETTY", clue: "Norman ___, the Clovis producer who charged by the song" },
+      { dir: "A", row: 2, col: 0, answer: "CORAL", clue: "Label that released Holly's solo singles, including \"Peggy Sue\"" },
+      { dir: "A", row: 11, col: 0, answer: "BUSEY", clue: "Gary ___, Oscar-nominated for playing Holly in 1978" },
+      { dir: "D", row: 1, col: 1, answer: "COIN", clue: "The toss that gave Ritchie Valens the last plane seat" }
+    ]
+  },
+  {
+    id: "buddy-holly-quiz",
+    code: "AN3",
+    setId: "buddy-holly",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Buddy Holly Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Lubbock to Clear Lake. Beat all three for your free PDF!",
+    badgeSeries: "Clear Lake Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What was Buddy Holly's birth name?",
+        options: ["Charles Hardin Holley", "Buddy Holley Jr.", "Charles Buddy Holly"],
+        answer: 0,
+        fact: "Born Charles Hardin Holley in Lubbock, Texas, on September 7, 1936, he lost the final \"e\" on his first record contract and kept it lost."
+      },
+      {
+        q: "Why was \"That'll Be the Day\" released under the Crickets' name?",
+        options: ["Holly was shy about solo billing", "His Decca contract barred re-recording it under his own name", "Brunswick lost his solo contract"],
+        answer: 1,
+        fact: "Decca had dropped Holly after the Nashville sessions and held rights to the songs he cut there — so the Clovis remake came out as the Crickets on Brunswick and topped the American and British charts."
+      },
+      {
+        q: "Where did the Crickets make their classic recordings?",
+        options: ["Sun Studio, Memphis", "Norman Petty's studio in Clovis, New Mexico", "Abbey Road, London"],
+        answer: 1,
+        fact: "Petty charged by the song, not the hour, so Holly could experiment with overdubbing and double-tracking — the studio became an instrument."
+      },
+      {
+        q: "Who was \"Peggy Sue\" named for?",
+        options: ["Holly's wife", "Drummer Jerry Allison's girlfriend", "A Lubbock waitress"],
+        answer: 1,
+        fact: "First called \"Cindy Lou,\" the song was renamed for Peggy Sue Gerron, Allison's girlfriend; it reached number three with \"Everyday\" on the flip side."
+      },
+      {
+        q: "Who gave up his plane seat to the Big Bopper?",
+        options: ["Tommy Allsup", "Waylon Jennings", "Carl Bunch"],
+        answer: 1,
+        fact: "Jennings, Holly's bass player on the Winter Dance Party tour, gave his seat to the flu-stricken J.P. Richardson; Ritchie Valens won the last seat from Tommy Allsup on a coin toss."
+      },
+      {
+        q: "Which song named February 3, 1959 \"the day the music died\"?",
+        options: ["\"American Pie\" by Don McLean", "\"That'll Be the Day\"", "\"La Bamba\" by Los Lobos"],
+        answer: 0,
+        fact: "McLean, a 13-year-old paperboy when Holly died, built his 1971 epic around that morning; it spent four weeks at number one and the album was dedicated to Holly."
+      }
+    ]
+  },
   {
     id: "la-bamba-wordfind",
     code: "AM1",
@@ -4650,6 +4760,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-buddy-holly",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Eighteen Months, Then the Music Died.",
+    teaser: "A Lubbock kid in heavy glasses, a studio in Clovis, a coin toss in Clear Lake — and the echo through American Pie and La Bamba.",
+    relatedGameId: "buddy-holly-quiz",
+    body: [
+      "Charles Hardin Holley was born in Lubbock, Texas, on September 7, 1936, and his national recording career lasted barely eighteen months. In that sliver of time he helped invent the modern rock band. Decca Records had signed him in 1956, sent him to Nashville to be molded into a country singer, and dropped him when it didn't take — and his contract barred him from re-recording his Nashville songs under his own name. So he formed a band, the Crickets, with drummer Jerry Allison, bassist Joe B. Mauldin, and rhythm guitarist Niki Sullivan, and crossed into New Mexico to record at Norman Petty's studio in Clovis. Petty charged by the song rather than the hour, which bought time to experiment: overdubbed voices, double-tracked guitar, the studio itself as an instrument. The Clovis remake of \"That'll Be the Day,\" released under the Crickets' name in May 1957, topped the American and British charts by September.",
+      "For the next year and a half Holly's records came out under two names at once — the Crickets on Brunswick, Buddy Holly on Coral. \"Oh, Boy!\" and \"Not Fade Away\" were Crickets records; \"Peggy Sue,\" renamed from \"Cindy Lou\" for Allison's girlfriend and reaching number three with \"Everyday\" on the flip, was a solo record. The look matched the sound: heavy black glasses a Lubbock optician talked him into, a Fender Stratocaster played with locked-wrist downstrokes, a hiccup in the voice that made every record unmistakable in two bars. In early 1958 the Crickets toured Britain, and the teenagers studying those records included the future Beatles — who took their insect name as a nod to the Crickets and made their first recording a Holly cover — and the future Rolling Stones, who would cut \"Not Fade Away\" as an early single. Bob Dylan saw Holly in Duluth days before the end and spoke of it for the rest of his life.",
+      "By late 1958 Holly had split from Petty and the Crickets, married Maria Elena Santiago, and moved to New York, where he recorded with orchestras — \"True Love Ways,\" Paul Anka's \"It Doesn't Matter Anymore\" — pointing somewhere new. But royalties were tangled and he needed money, so he joined the Winter Dance Party: twenty-four Midwestern cities in twenty-four days from January 23, 1959, with Ritchie Valens, the Big Bopper, and Dion and the Belmonts, backed by Waylon Jennings, Tommy Allsup, and Carl Bunch. The buses were unheated and kept breaking down; flu ran through the company. On February 2 the tour filled an open date at the Surf Ballroom in Clear Lake, Iowa. After the show Holly chartered a small plane to Fargo. Jennings gave his seat to the ill Big Bopper; Valens, who feared flying, won the last seat from Allsup on a coin toss. The plane crashed minutes after takeoff in the early hours of February 3, 1959, killing Holly, Valens, J.P. Richardson, and pilot Roger Peterson. Holly was 22; Valens was 17.",
+      "The echo has never stopped. Don McLean, a 13-year-old paperboy when he learned of the crash, named that morning \"the day the music died\" in his 1971 epic \"American Pie,\" four weeks at number one with the album dedicated to Holly. Gary Busey earned an Academy Award nomination playing Holly in The Buddy Holly Story in 1978; Paul McCartney, by then owner of Holly's publishing, answered its inventions with his own documentary. And in 1987, Marshall Crenshaw played Holly inside La Bamba, Ritchie Valens's film, singing \"Crying, Waiting, Hoping\" on its soundtrack — the two stories meeting on screen as they had in Clear Lake. That film waits on our Classic Movies · 1980s shelf; this collection is the other door into the same night. Holly entered the Rock and Roll Hall of Fame in its first class, in 1986, and his hits turn seventy in 2027.",
+      "Beat all three Buddy Holly games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium, with the full Crickets, Clear Lake, and crossover story!"
+    ]
+  },
   {
     id: "story-la-bamba",
     category: "Classic Movies",
