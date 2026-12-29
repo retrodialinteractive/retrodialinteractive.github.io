@@ -6,8 +6,26 @@ const STRIPE_CONFIG = {
   vipWithBumps: "https://buy.stripe.com/dRmfZjeny1u3eyW6CIew801"
 };
 
+// SHOP LINK PLACEHOLDERS (dormant — visitors see nothing)
+// Larry's plan: build traffic for several months first, join the affiliate
+// program later (it requires qualifying sales soon after applying, so
+// applying too early risks being dropped). Until then these placeholders
+// render NOTHING anywhere: no buttons, no text, no links.
+// To activate later: paste each set's affiliate URL into its shop.url
+// (or fill SHOP_LINKS.tag and let the generator build search links from
+// each set's shop.query), set enabled: true, re-run
+// ~/workspace/retrodial/generate-seo-pages.py, and push. The generator
+// then adds a shop box with rel="sponsored nofollow noopener" and the
+// required affiliate disclosure to each show page.
+// Future sets MUST include a shop placeholder like the ones below.
+const SHOP_LINKS = {
+  enabled: false,
+  tag: ""
+};
+
 // 2. THEMED COLLECTOR SETS (1 WORD FIND + 1 CROSSWORD + 1 TRIVIA QUIZ = FREE PDF GIFT!)
-// Every set MUST declare category + decade + displayName (its permanent shelf).
+// Every set MUST declare category + decade + displayName (its permanent shelf)
+// and a dormant shop placeholder (see SHOP_LINKS above).
 // Larry's matching rule: 6 sets per category per decade — Classic TV, Classic Movies,
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
@@ -20,7 +38,8 @@ const THEMED_SETS = [
     subtitle: "Classic TV (1964–1966) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["addams-family-wordfind", "addams-family-crossword", "addams-family-quiz"],
     giftTitle: "The Addams Family: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
-    giftFile: "guides/addams-family-highlights.pdf"
+    giftFile: "guides/addams-family-highlights.pdf",
+    shop: { label: "The Addams Family — The Complete Series on DVD", query: "The Addams Family complete series DVD", url: "" }
   },
   {
     id: "gilligans-island",
@@ -31,7 +50,8 @@ const THEMED_SETS = [
     subtitle: "Classic TV (1964–1967) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["gilligans-island-wordfind", "gilligans-island-crossword", "gilligans-island-quiz"],
     giftTitle: "Gilligan's Island: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
-    giftFile: "guides/gilligans-island-highlights.pdf"
+    giftFile: "guides/gilligans-island-highlights.pdf",
+    shop: { label: "Gilligan's Island — The Complete Series on DVD", query: "Gilligan's Island complete series DVD", url: "" }
   },
   {
     id: "bewitched",
@@ -42,7 +62,8 @@ const THEMED_SETS = [
     subtitle: "Classic TV (1964–1972) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["bewitched-wordfind", "bewitched-crossword", "bewitched-quiz"],
     giftTitle: "Bewitched: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
-    giftFile: "guides/bewitched-highlights.pdf"
+    giftFile: "guides/bewitched-highlights.pdf",
+    shop: { label: "Bewitched — The Complete Series on DVD", query: "Bewitched complete series DVD", url: "" }
   },
   {
     id: "dick-van-dyke",
@@ -53,7 +74,8 @@ const THEMED_SETS = [
     subtitle: "Classic TV (1961–1966) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["dick-van-dyke-wordfind", "dick-van-dyke-crossword", "dick-van-dyke-quiz"],
     giftTitle: "The Dick Van Dyke Show: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
-    giftFile: "guides/dick-van-dyke-highlights.pdf"
+    giftFile: "guides/dick-van-dyke-highlights.pdf",
+    shop: { label: "The Dick Van Dyke Show — The Complete Series on DVD/Blu-ray", query: "The Dick Van Dyke Show complete series DVD Blu-ray", url: "" }
   },
   {
     id: "beverly-hillbillies",
@@ -64,7 +86,8 @@ const THEMED_SETS = [
     subtitle: "Classic TV (1962–1971) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["beverly-hillbillies-wordfind", "beverly-hillbillies-crossword", "beverly-hillbillies-quiz"],
     giftTitle: "The Beverly Hillbillies: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
-    giftFile: "guides/beverly-hillbillies-highlights.pdf"
+    giftFile: "guides/beverly-hillbillies-highlights.pdf",
+    shop: { label: "The Beverly Hillbillies — The Complete Series on DVD", query: "The Beverly Hillbillies complete series DVD", url: "" }
   },
   {
     id: "donna-reed",
@@ -75,7 +98,8 @@ const THEMED_SETS = [
     subtitle: "Classic TV (1958–1966) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["donna-reed-wordfind", "donna-reed-crossword", "donna-reed-quiz"],
     giftTitle: "The Donna Reed Show: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
-    giftFile: "guides/donna-reed-highlights.pdf"
+    giftFile: "guides/donna-reed-highlights.pdf",
+    shop: { label: "The Donna Reed Show on DVD", query: "The Donna Reed Show DVD", url: "" }
   },
   {
     id: "danny-thomas",
@@ -86,7 +110,8 @@ const THEMED_SETS = [
     subtitle: "Classic TV (1953–1964) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["danny-thomas-wordfind", "danny-thomas-crossword", "danny-thomas-quiz"],
     giftTitle: "The Danny Thomas Show: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
-    giftFile: "guides/danny-thomas-highlights.pdf"
+    giftFile: "guides/danny-thomas-highlights.pdf",
+    shop: { label: "The Danny Thomas Show / Make Room for Daddy on DVD", query: "Make Room for Daddy Danny Thomas DVD", url: "" }
   },
   {
     id: "burns-and-allen",
@@ -97,7 +122,8 @@ const THEMED_SETS = [
     subtitle: "Classic TV (1950–1958) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["burns-allen-wordfind", "burns-allen-crossword", "burns-allen-quiz"],
     giftTitle: "Burns and Allen: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
-    giftFile: "guides/burns-allen-highlights.pdf"
+    giftFile: "guides/burns-allen-highlights.pdf",
+    shop: { label: "The Burns and Allen Show on DVD", query: "Burns and Allen show DVD", url: "" }
   },
   {
     id: "honeymooners",
@@ -108,7 +134,8 @@ const THEMED_SETS = [
     subtitle: "Classic TV (1955–1956) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["honeymooners-wordfind", "honeymooners-crossword", "honeymooners-quiz"],
     giftTitle: "The Honeymooners: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
-    giftFile: "guides/honeymooners-highlights.pdf"
+    giftFile: "guides/honeymooners-highlights.pdf",
+    shop: { label: "The Honeymooners — The Classic 39 Episodes on Blu-ray/DVD", query: "The Honeymooners classic 39 episodes Blu-ray DVD", url: "" }
   },
   {
     id: "leave-it-to-beaver",
@@ -119,7 +146,8 @@ const THEMED_SETS = [
     subtitle: "Classic TV (1957–1963) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["beaver-wordfind", "beaver-crossword", "beaver-quiz"],
     giftTitle: "Leave It to Beaver: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
-    giftFile: "guides/beaver-highlights.pdf"
+    giftFile: "guides/beaver-highlights.pdf",
+    shop: { label: "Leave It to Beaver — The Complete Series on DVD", query: "Leave It to Beaver complete series DVD", url: "" }
   },
   {
     id: "all-in-the-family",
@@ -130,7 +158,8 @@ const THEMED_SETS = [
     subtitle: "Classic TV (1971–1979) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["all-in-the-family-wordfind", "all-in-the-family-crossword", "all-in-the-family-quiz"],
     giftTitle: "All in the Family: 10 Wildest Behind-the-Scenes Secrets (Highlights PDF)",
-    giftFile: "guides/all-in-the-family-highlights.pdf"
+    giftFile: "guides/all-in-the-family-highlights.pdf",
+    shop: { label: "All in the Family — The Complete Series on DVD", query: "All in the Family complete series DVD", url: "" }
   },
   {
     id: "huey-lewis",
@@ -141,7 +170,8 @@ const THEMED_SETS = [
     subtitle: "Classic Music · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Rock Secrets Highlights PDF!",
     requiredGameIds: ["huey-wordfind", "huey-crossword", "huey-quiz"],
     giftTitle: "Huey Lewis & The News: 10 Wildest Rock Secrets (Free Highlights PDF)",
-    giftFile: "guides/huey-lewis-highlights.pdf"
+    giftFile: "guides/huey-lewis-highlights.pdf",
+    shop: { label: "Huey Lewis & The News — Greatest Hits on Vinyl", query: "Huey Lewis and the News greatest hits vinyl", url: "" }
   },
   {
     id: "mayberry",
@@ -152,7 +182,8 @@ const THEMED_SETS = [
     subtitle: "The Andy Griffith Show · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free Collector's Guide PDF!",
     requiredGameIds: ["mayberry-wordfind", "mayberry-crossword", "mayberry-quiz"],
     giftTitle: "The Ultimate Mayberry Compendium (PDF)",
-    giftFile: "guides/mayberry-compendium.pdf"
+    giftFile: "guides/mayberry-compendium.pdf",
+    shop: { label: "The Andy Griffith Show — The Complete Series on DVD", query: "The Andy Griffith Show complete series DVD", url: "" }
   },
   {
     id: "lucy-desilu",
@@ -163,7 +194,8 @@ const THEMED_SETS = [
     subtitle: "1951–1974 Studio Legends · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
     requiredGameIds: ["lucy-wordfind", "lucy-crossword", "lucy-quiz"],
     giftTitle: "I Love Lucy & Desilu: 10 Wildest Secrets (Free Highlights PDF)",
-    giftFile: "guides/lucy-highlights.pdf"
+    giftFile: "guides/lucy-highlights.pdf",
+    shop: { label: "I Love Lucy — The Complete Series on DVD/Blu-ray", query: "I Love Lucy complete series DVD Blu-ray", url: "" }
   }
 ];
 
