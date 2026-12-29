@@ -9,6 +9,14 @@ const STRIPE_CONFIG = {
 // 2. THEMED COLLECTOR SETS (1 WORD FIND + 1 CROSSWORD + 1 TRIVIA QUIZ = FREE PDF GIFT!)
 const THEMED_SETS = [
   {
+    id: "beverly-hillbillies",
+    title: "The Beverly Hillbillies Collection",
+    subtitle: "Classic TV (1962–1971) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["beverly-hillbillies-wordfind", "beverly-hillbillies-crossword", "beverly-hillbillies-quiz"],
+    giftTitle: "The Beverly Hillbillies: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/beverly-hillbillies-highlights.pdf"
+  },
+  {
     id: "donna-reed",
     title: "The Donna Reed Collection",
     subtitle: "Classic TV (1958–1966) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
@@ -84,6 +92,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "beverly-hillbillies-wordfind",
+    code: "O1",
+    setId: "beverly-hillbillies",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1960s",
+    title: "The Beverly Hillbillies Word Find",
+    blurb: "Track down 10 Clampett names and words from the cement pond to the vittles—unlocking real backstage secrets along the way.",
+    badgeSeries: "Cement Pond Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CLAMPETT", "GRANNY", "JETHRO", "ELLY", "DRYSDALE", "JANE", "OZARK", "VITTLES", "CRITTER", "POND"],
+    factDrops: [
+      "The Beverly Hillbillies was the number-one show in America in both of its first two seasons, peaking at a 39.1 Nielsen rating in 1963–64!",
+      "Creator Paul Henning wrote the theme song himself—and Flatt and Scruggs took 'The Ballad of Jed Clampett' to number one on the country chart!"
+    ]
+  },
+  {
+    id: "beverly-hillbillies-crossword",
+    code: "O2",
+    setId: "beverly-hillbillies",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1960s",
+    title: "The Beverly Hillbillies Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Cousin Pearl to the giant jackrabbit—100% fresh words, different from the word find!",
+    badgeSeries: "Cement Pond Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "On January 8, 1964, 'The Giant Jackrabbit'—Granny mistaking a kangaroo for an oversized rabbit—drew about 65 percent of all televisions in use, one of the most-watched half-hours in TV history!",
+    entries: [
+      { dir: "A", row: 5, col: 1, answer: "BENADERET", clue: "Bea ___, who played Cousin Pearl in season one" },
+      { dir: "D", row: 0, col: 4, answer: "FILMWAYS", clue: "Production company behind the series" },
+      { dir: "A", row: 3, col: 4, answer: "MARGARET", clue: "Mrs. ___ Drysdale, the horrified next-door neighbor" },
+      { dir: "D", row: 1, col: 2, answer: "BAILEY", clue: "Raymond ___, who played banker Milburn Drysdale" },
+      { dir: "D", row: 0, col: 11, answer: "FLATT", clue: "Lester ___, half of the theme-song bluegrass duo" },
+      { dir: "A", row: 7, col: 4, answer: "SIMON", clue: "Al ___, executive producer who asked Henning to develop the show" },
+      { dir: "D", row: 0, col: 7, answer: "KANGAROO", clue: "Animal Granny mistook for a giant jackrabbit" },
+      { dir: "A", row: 2, col: 0, answer: "PEARL", clue: "Jethro's mother and Jed's cousin" },
+      { dir: "D", row: 7, col: 6, answer: "MOSES", clue: "Granny's surname: Daisy May ___" },
+      { dir: "A", row: 10, col: 3, answer: "EBSEN", clue: "Buddy ___, who played Jed Clampett" }
+    ]
+  },
+  {
+    id: "beverly-hillbillies-quiz",
+    code: "O3",
+    setId: "beverly-hillbillies",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1960s",
+    title: "The Beverly Hillbillies Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a country chart-topper to the giant jackrabbit. Beat all three for your free PDF!",
+    badgeSeries: "Cement Pond Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did the Clampetts get rich?",
+        options: [
+          "Jed struck oil on his Ozark land",
+          "Granny inherited a Beverly Hills mansion",
+          "Jethro won a television game show"
+        ],
+        answer: 0,
+        fact: "Jed Clampett discovered oil on his land in the Ozarks, sold to the oil company, and loaded the family truck for Beverly Hills in the September 26, 1962 premiere."
+      },
+      {
+        q: "Who wrote 'The Ballad of Jed Clampett,' the show's theme song?",
+        options: [
+          "Earl Scruggs",
+          "Creator Paul Henning",
+          "Buddy Ebsen"
+        ],
+        answer: 1,
+        fact: "Henning wrote words and music himself. Flatt and Scruggs performed it, and their single spent three weeks at number one on the Billboard country chart in early 1963."
+      },
+      {
+        q: "How did the show rank in the Nielsen ratings in its first two seasons?",
+        options: [
+          "It barely cracked the top 30",
+          "It was number one both seasons",
+          "It was cancelled, then brought back"
+        ],
+        answer: 1,
+        fact: "Critics sneered, but America tuned in: number one in 1962–63 at 36.0 and again in 1963–64 at 39.1, with a top-20 finish in eight of nine seasons."
+      },
+      {
+        q: "What education was Jethro Bodine so proud of?",
+        options: [
+          "A college degree in business",
+          "His sixth-grade education",
+          "Graduating top of his class"
+        ],
+        answer: 1,
+        fact: "Max Baer Jr.'s Jethro never let a sixth-grade education slow down his career plans, from brain surgeon to double-naught spy."
+      },
+      {
+        q: "In 'The Giant Jackrabbit' (January 8, 1964), what had Granny actually seen?",
+        options: [
+          "A kangaroo",
+          "A neighbor's Great Dane",
+          "Elly May's pet chimpanzee"
+        ],
+        answer: 0,
+        fact: "Granny's kangaroo sighting drew about 23 million households—some 65 percent of televisions in use—one of the most-watched half-hours in television history."
+      },
+      {
+        q: "Before creating the Hillbillies, Paul Henning spent a decade writing for which comedy team?",
+        options: [
+          "Abbott and Costello",
+          "George Burns and Gracie Allen",
+          "Laurel and Hardy"
+        ],
+        answer: 1,
+        fact: "Henning wrote for Burns and Allen on radio and then television, and Bea Benaderet—Blanche Morton on their show—played Cousin Pearl in the Hillbillies' first season."
+      }
+    ]
+  },
   {
     id: "donna-reed-wordfind",
     code: "N1",
@@ -1497,6 +1624,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-beverly-hillbillies",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "The Critics Hated It. America Made It Number One.",
+    teaser: "A Missouri farm boy who wrote for Burns and Allen, a theme song that topped the country chart, and a kangaroo that stopped a nation.",
+    relatedGameId: "beverly-hillbillies-quiz",
+    body: [
+      "Paul Henning grew up on a farm near Independence, Missouri, camped in the Ozarks as a boy, and spent a decade writing for George Burns and Gracie Allen. When producer Al Simon asked him to develop a series, Henning imagined a poor country family striking oil and moving to Beverly Hills. The Beverly Hillbillies premiered on CBS on September 26, 1962—and the critics called it strained and painful.",
+      "America disagreed, loudly. The show was number one in both of its first two seasons, peaking at a 39.1 Nielsen rating, and Henning's own theme song, performed by Flatt and Scruggs, topped the country chart. The joke cut both ways: the Clampetts were innocent about city ways but shrewd, honest, and kind, while banker greed and Beverly Hills snobbery supplied the foolishness. On January 8, 1964, Granny mistook a kangaroo for a giant jackrabbit and some 65 percent of televisions in use were watching.",
+      "Nine seasons and 274 episodes later, CBS cancelled the show in the 1971 rural purge, chasing younger urban viewers while millions still watched. Henning's Hooterville universe—Petticoat Junction and Green Acres—went with it. But reruns never let the family leave: Jed, Granny, and Elly May, who appear in every episode, are still by the cement pond today.",
+      "Beat all three Beverly Hillbillies games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-donna-reed",
     category: "Classic TV",
