@@ -9,6 +9,14 @@ const STRIPE_CONFIG = {
 // 2. THEMED COLLECTOR SETS (1 WORD FIND + 1 CROSSWORD + 1 TRIVIA QUIZ = FREE PDF GIFT!)
 const THEMED_SETS = [
   {
+    id: "dick-van-dyke",
+    title: "The Dick Van Dyke Show Collection",
+    subtitle: "Classic TV (1961–1966) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["dick-van-dyke-wordfind", "dick-van-dyke-crossword", "dick-van-dyke-quiz"],
+    giftTitle: "The Dick Van Dyke Show: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/dick-van-dyke-highlights.pdf"
+  },
+  {
     id: "beverly-hillbillies",
     title: "The Beverly Hillbillies Collection",
     subtitle: "Classic TV (1962–1971) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
@@ -92,6 +100,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "dick-van-dyke-wordfind",
+    code: "P1",
+    setId: "dick-van-dyke",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1960s",
+    title: "The Dick Van Dyke Show Word Find",
+    blurb: "Track down 10 New Rochelle names and words from the ottoman to the walnuts—unlocking real backstage secrets along the way.",
+    badgeSeries: "Ottoman Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["PETRIE", "LAURA", "RITCHIE", "BUDDY", "SALLY", "BRADY", "OTTOMAN", "WALNUT", "CAPRI", "HELPER"],
+    factDrops: [
+      "The show finished its first season ranked 80th in the Nielsen ratings—and climbed to number 3 by 1963–64!",
+      "Viewers used to make bets on the opening credits: would Rob trip over the ottoman this week, or sidestep it?"
+    ]
+  },
+  {
+    id: "dick-van-dyke-crossword",
+    code: "P2",
+    setId: "dick-van-dyke",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1960s",
+    title: "The Dick Van Dyke Show Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Carl Reiner's failed pilot to the planet Twilo—100% fresh words, different from the word find!",
+    badgeSeries: "Ottoman Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The production company was Calvada—its name stitched together from Carl Reiner, Sheldon Leonard, Van Dyke, and Danny Thomas!",
+    entries: [
+      { dir: "A", row: 5, col: 1, answer: "AMSTERDAM", clue: "Morey ___, who played Buddy Sorrell" },
+      { dir: "D", row: 0, col: 7, answer: "CALVADA", clue: "Production company named for Carl, Leonard, Van Dyke and Danny" },
+      { dir: "D", row: 4, col: 5, answer: "LEONARD", clue: "Sheldon ___, the producer who recast Rob Petrie" },
+      { dir: "A", row: 9, col: 0, answer: "REINER", clue: "Carl ___, creator of the series and the voice of Alan Brady" },
+      { dir: "A", row: 2, col: 3, answer: "DESILU", clue: "Studio where the series was filmed before a live audience" },
+      { dir: "A", row: 10, col: 5, answer: "DEACON", clue: "Richard ___, who played producer Mel Cooley" },
+      { dir: "D", row: 1, col: 1, answer: "CAESAR", clue: "Sid ___, whose Your Show of Shows inspired the series" },
+      { dir: "D", row: 6, col: 10, answer: "HAGEN", clue: "Earle ___, composer of the swinging theme song" },
+      { dir: "D", row: 7, col: 2, answer: "TWILO", clue: "Planet Kolak came from in the walnut episode" },
+      { dir: "A", row: 11, col: 0, answer: "MOORE", clue: "Mary Tyler ___, who played Laura Petrie" }
+    ]
+  },
+  {
+    id: "dick-van-dyke-quiz",
+    code: "P3",
+    setId: "dick-van-dyke",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1960s",
+    title: "The Dick Van Dyke Show Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a failed pilot to a mountain of walnuts. Beat all three for your free PDF!",
+    badgeSeries: "Ottoman Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who played Rob Petrie in the original 1960 pilot, Head of the Family?",
+        options: [
+          "Creator Carl Reiner",
+          "Johnny Carson",
+          "Danny Thomas"
+        ],
+        answer: 0,
+        fact: "Reiner wrote the show from his own life as a Sid Caesar writer and starred in the pilot. Producer Sheldon Leonard loved the scripts but recast the lead with Dick Van Dyke."
+      },
+      {
+        q: "What was Rob Petrie's job?",
+        options: [
+          "Head writer of The Alan Brady Show",
+          "A New Rochelle dentist",
+          "A television repairman"
+        ],
+        answer: 0,
+        fact: "Rob led the writing team of Buddy Sorrell and Sally Rogers, under producer Mel Cooley and the unseen star Alan Brady, played by Carl Reiner."
+      },
+      {
+        q: "How did the show rank in its first season—and its third?",
+        options: [
+          "Number 1 both seasons",
+          "80th, then number 3",
+          "It was cancelled, then revived"
+        ],
+        answer: 1,
+        fact: "CBS nearly cancelled it after a first season ranked 80th at 16.1. Sponsor pressure and a Wednesday move saved it; by 1963–64 it was number 3 at 33.3."
+      },
+      {
+        q: "In 'It May Look Like a Walnut,' what do the walnuts steal?",
+        options: [
+          "Thumbs and imaginations",
+          "Television antennas",
+          "Rob's typewriter"
+        ],
+        answer: 0,
+        fact: "Kolak of the planet Twilo—played by Danny Thomas—uses walnuts to steal thumbs and imaginations in Rob's dream. TV Guide ranked it among the greatest episodes ever."
+      },
+      {
+        q: "What did Mary Tyler Moore insist Laura Petrie wear around the house?",
+        options: [
+          "Dresses and pearls",
+          "Capri pants and flats",
+          "An evening gown"
+        ],
+        answer: 1,
+        fact: "Moore argued real housewives wore pants at home, won the fight, and Laura's capri-pants look became a fashion benchmark."
+      },
+      {
+        q: "Why did the series end after five seasons in 1966?",
+        options: [
+          "CBS cancelled it in a ratings slump",
+          "The cast and producers had agreed on five years from the start",
+          "The studio burned down"
+        ],
+        answer: 1,
+        fact: "It quit while it was ahead: still ranked number 16, with 15 Emmy Awards, after 158 black-and-white episodes. Nobody cancelled the Petries—they simply finished."
+      }
+    ]
+  },
   {
     id: "beverly-hillbillies-wordfind",
     code: "O1",
@@ -1624,6 +1751,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-dick-van-dyke",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Ranked 80th, Then It Quit While It Was Ahead",
+    teaser: "Carl Reiner fired himself, a sponsor saved the show, Laura wore capri pants, and the ottoman became a national bet.",
+    relatedGameId: "dick-van-dyke-quiz",
+    body: [
+      "Carl Reiner wrote his own life into a pilot called Head of the Family in 1960, playing comedy writer Robbie Petrie himself. CBS passed. Producer Sheldon Leonard loved the scripts and told Reiner the fix was simple: somebody better should play him. Dick Van Dyke became Rob, Danny Thomas suggested Mary Tyler Moore as Laura, and Reiner kept the role of Rob's vain, unseen boss, Alan Brady. The Dick Van Dyke Show premiered on CBS on October 3, 1961, filmed before a live audience at Desilu.",
+      "America almost missed it. The first season finished ranked 80th in the Nielsen ratings, and CBS was ready to cancel. Sponsor Procter & Gamble pushed back, the show moved to Wednesdays, and season two jumped to number 9; by 1963–64 it was number 3, right behind The Beverly Hillbillies. Half the comedy lived in a writers' room with Buddy and Sally, half in a New Rochelle living room where Laura wore capri pants instead of pearls and Rob met the ottoman coming through the door—sometimes tripping, sometimes not, while viewers bet on which.",
+      "It gave television the walnut dream, the wrong-baby panic of 'That's My Boy??' with the longest laugh in the show's history, and Laura blurting out Alan Brady's bald secret coast to coast. Then, after five seasons, 158 black-and-white episodes, and 15 Emmy Awards, it stopped—not cancelled, still ranked number 16, exactly as everyone had agreed at the start. It quit while it was ahead, and sixty years of sitcoms have been trying to catch up.",
+      "Beat all three Dick Van Dyke games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-beverly-hillbillies",
     category: "Classic TV",
