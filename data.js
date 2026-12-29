@@ -12,6 +12,17 @@ const STRIPE_CONFIG = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "gilligans-island",
+    category: "Classic TV",
+    decade: "1960s",
+    displayName: "Gilligan's Island",
+    title: "The Gilligan's Island Collection",
+    subtitle: "Classic TV (1964–1967) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["gilligans-island-wordfind", "gilligans-island-crossword", "gilligans-island-quiz"],
+    giftTitle: "Gilligan's Island: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/gilligans-island-highlights.pdf"
+  },
+  {
     id: "bewitched",
     category: "Classic TV",
     decade: "1960s",
@@ -147,6 +158,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "gilligans-island-wordfind",
+    code: "R1",
+    setId: "gilligans-island",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1960s",
+    title: "Gilligan's Island Word Find",
+    blurb: "Track down 10 castaway names and words from the Minnow to the lagoon—unlocking real backstage secrets along the way.",
+    badgeSeries: "Minnow Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["PROFESSOR", "GILLIGAN", "SKIPPER", "MARYANN", "COCONUT", "GINGER", "HOWELL", "MINNOW", "LAGOON", "LOVEY"],
+    factDrops: [
+      "The S.S. Minnow was named, with an extra 'n,' for FCC chairman Newton Minow—who had called television a vast wasteland!",
+      "The first season's 36 episodes were filmed in black and white and later colorized; seasons two and three were filmed in color!"
+    ]
+  },
+  {
+    id: "gilligans-island-crossword",
+    code: "R2",
+    setId: "gilligans-island",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1960s",
+    title: "Gilligan's Island Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Newton Minow to the Mosquitoes—100% fresh words, different from the word find!",
+    badgeSeries: "Minnow Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The island was really at CBS Studio Center in Studio City, Los Angeles, complete with a purpose-built lagoon that was drained and used as a parking lot between seasons!",
+    entries: [
+      { dir: "D", row: 0, col: 0, answer: "MINOW", clue: "Newton ___, FCC chairman the boat was named for" },
+      { dir: "D", row: 0, col: 1, answer: "SUMMERS", clue: "Mary Ann's surname" },
+      { dir: "A", row: 0, col: 1, answer: "SCHWARTZ", clue: "Sherwood ___, creator of the series" },
+      { dir: "D", row: 2, col: 5, answer: "GUNSMOKE", clue: "Western restored by CBS that took Gilligan's time slot" },
+      { dir: "D", row: 2, col: 9, answer: "DENVER", clue: "Bob ___, who played Gilligan" },
+      { dir: "A", row: 3, col: 1, answer: "MOSQUITOES", clue: "Rock band that landed on the island in 1965" },
+      { dir: "A", row: 4, col: 0, answer: "WELLINGTONS", clue: "Group that sang the first-season theme" },
+      { dir: "D", row: 4, col: 6, answer: "GRUMBY", clue: "Jonas ___, the Skipper's full name" },
+      { dir: "D", row: 4, col: 10, answer: "SCHAFER", clue: "Natalie ___, who played Lovey Howell" },
+      { dir: "A", row: 9, col: 0, answer: "HINKLEY", clue: "Roy ___, the Professor's full name" }
+    ]
+  },
+  {
+    id: "gilligans-island-quiz",
+    code: "R3",
+    setId: "gilligans-island",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1960s",
+    title: "Gilligan's Island Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from 'and the rest' to the Western that sank the show. Beat all three for your free PDF!",
+    badgeSeries: "Minnow Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How long was the Minnow's tour supposed to last?",
+        options: [
+          "Three hours",
+          "Three days",
+          "A week in Hawaii"
+        ],
+        answer: 0,
+        fact: "Five passengers set sail on a three-hour tour from Honolulu aboard the charter boat S.S. Minnow—and a storm left all seven castaways on an uncharted island."
+      },
+      {
+        q: "Who created Gilligan's Island?",
+        options: [
+          "Sherwood Schwartz",
+          "Paul Henning",
+          "Carl Reiner"
+        ],
+        answer: 0,
+        fact: "Schwartz traced the idea to a college speech exercise about being stranded on a desert island, and called his seven castaways a social microcosm. He later created The Brady Bunch."
+      },
+      {
+        q: "In the first-season theme song, how were the Professor and Mary Ann billed?",
+        options: [
+          "By their full names",
+          "As 'and the rest'",
+          "They were not mentioned at all"
+        ],
+        answer: 1,
+        fact: "Tina Louise's contract protected her billing position, so Russell Johnson and Dawn Wells were squeezed into the lyric as 'and the rest.' Bob Denver pushed back, and from season two the song named 'the Professor and Mary Ann.'"
+      },
+      {
+        q: "What are the Skipper's and the Professor's full names?",
+        options: [
+          "Jonas Grumby and Roy Hinkley",
+          "Thurston Howell and Willy Gilligan",
+          "They were never given names"
+        ],
+        answer: 0,
+        fact: "Captain Jonas Grumby and Professor Roy Hinkley were named mainly in radio reports. Mary Ann's surname was Summers, Ginger's was Grant, and Lovey Howell's first name was Eunice."
+      },
+      {
+        q: "Why was the show cancelled after three seasons?",
+        options: [
+          "The cast quit",
+          "CBS restored Gunsmoke and gave it Gilligan's time slot",
+          "The lagoon dried up"
+        ],
+        answer: 1,
+        fact: "CBS had assured Sherwood Schwartz of a fourth season, and some cast members bought houses. Then the network un-cancelled Gunsmoke under pressure from chief William S. Paley, his wife Babe, affiliates, and fans—and moved the Western into Gilligan's Monday slot."
+      },
+      {
+        q: "How did the original series end on April 17, 1967?",
+        options: [
+          "The castaways were rescued",
+          "It did not end—it ran eight seasons",
+          "Still stranded, with no farewell, in 'Gilligan, the Goddess'"
+        ],
+        answer: 2,
+        fact: "Nobody knew it was the finale, because a fourth season was expected. The castaways finally got rescued in the 1978 TV movie Rescue from Gilligan's Island—then got wrecked on the same island again."
+      }
+    ]
+  },
   {
     id: "bewitched-wordfind",
     code: "Q1",
@@ -1917,6 +2047,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-gilligans-island",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "Cancelled by Gunsmoke, Rescued by Reruns.",
+    teaser: "A college speech, a boat named for a regulator, two castaways called 'the rest,' and a fourth season that vanished.",
+    relatedGameId: "gilligans-island-quiz",
+    body: [
+      "Sherwood Schwartz got the idea in a college public-speaking class: if you were stranded on a desert island, what one thing would you want? His answer became seven people — a first mate, a skipper, a millionaire and his wife, a movie star, a professor, and a farm girl — a social microcosm that had to learn to get along to survive. The 1963 pilot had a different Professor, a secretary Ginger, and no Mary Ann at all; CBS ordered the series anyway, recast three roles, and Gilligan's Island premiered on September 26, 1964. The boat, the S.S. Minnow, was named with an extra 'n' for FCC chairman Newton Minow, who had called television a vast wasteland.",
+      "The theme song told the whole story in a minute — except, at first, for two of the castaways. Tina Louise's contract protected her billing, so the Professor and Mary Ann were waved away as 'and the rest' until Bob Denver pushed back and season two named them outright. The show tied for 18th in its first season, ranked 22nd in its second, and even after sliding to 49th on Monday nights it was still winning its time slot against The Monkees. CBS assured Schwartz of a fourth year, and some of the cast bought houses.",
+      "Then CBS un-cancelled Gunsmoke. Under pressure from network chief William S. Paley, his wife Babe, affiliates, and fans, the Western was restored and moved into Gilligan's Monday 7:30 slot, where it surged back into the top five. The sitcom was quietly cancelled while the cast was on vacation, and 'Gilligan, the Goddess' aired on April 17, 1967, with no rescue and no goodbye. Reruns did the rescuing instead: after-school broadcasts through the 1970s and 1980s made 98 episodes immortal, and three reunion movies finally brought the castaways home — then wrecked them again.",
+      "Beat all three Gilligan's Island games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-bewitched",
     category: "Classic TV",
