@@ -30,6 +30,18 @@ const SHOP_LINKS = {
 // Classic Music x 1950s-1990s x 6 = 90-set target. Classic Gaming is not counted.
 const THEMED_SETS = [
   {
+    id: "mash",
+    category: "Classic TV",
+    decade: "1970s",
+    displayName: "M*A*S*H",
+    title: "The M*A*S*H Collection",
+    subtitle: "Classic TV (1972–1983) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["mash-wordfind", "mash-crossword", "mash-quiz"],
+    giftTitle: "M*A*S*H: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/mash-highlights.pdf",
+    shop: { label: "M*A*S*H — The Complete Series on DVD", query: "MASH complete series DVD", url: "" }
+  },
+  {
     id: "happy-days",
     category: "Classic TV",
     decade: "1970s",
@@ -213,6 +225,125 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "mash-wordfind",
+    code: "U1",
+    setId: "mash",
+    type: "wordfind",
+    category: "Classic TV",
+    era: "1970s",
+    title: "M*A*S*H Word Find",
+    blurb: "Report to the 4077th and hunt down 10 familiar names, from Winchester to Radar.",
+    badgeSeries: "4077th Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["WINCHESTER", "HOULIHAN", "HAWKEYE", "TRAPPER", "KLINGER", "MULCAHY", "POTTER", "BURNS", "BLAKE", "RADAR"],
+    factDrops: [
+      "M*A*S*H ranked 46th in its first season and was nearly cancelled — then CBS moved it to Saturday night and it spent a decade near the top!",
+      "The outdoor 4077th stood near Malibu, California. A real brush fire destroyed most of the set during filming of the finale and was written into the story!"
+    ]
+  },
+  {
+    id: "mash-crossword",
+    code: "U2",
+    setId: "mash",
+    type: "crossword",
+    category: "Classic TV",
+    era: "1970s",
+    title: "M*A*S*H Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Gelbart to the signpost—100% fresh words, different from the word find!",
+    badgeSeries: "4077th Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Larry Gelbart and Gene Reynolds fought CBS over the laugh track and won one key concession: no canned laughter in the operating room.",
+    entries: [
+      { dir: "A", row: 0, col: 4, answer: "SIGNPOST", clue: "Camp landmark pointing toward home, in every direction" },
+      { dir: "D", row: 0, col: 4, answer: "SWAMP", clue: "Tent shared by Hawkeye and his fellow surgeons" },
+      { dir: "D", row: 1, col: 6, answer: "GELBART", clue: "Larry ___, who developed the television series" },
+      { dir: "A", row: 2, col: 0, answer: "KOREA", clue: "Country where the 4077th is stationed" },
+      { dir: "D", row: 2, col: 2, answer: "REYNOLDS", clue: "Gene ___, producer and director of the pilot" },
+      { dir: "D", row: 2, col: 5, answer: "MANDEL", clue: "Johnny ___, composer of the theme music" },
+      { dir: "A", row: 3, col: 4, answer: "MALIBU", clue: "California ranch country where the outdoor camp stood" },
+      { dir: "A", row: 6, col: 0, answer: "CHOPPER", clue: "Aircraft that brought the wounded to the 4077th" },
+      { dir: "D", row: 6, col: 1, answer: "HOOKER", clue: "Richard ___, pen name of the novelist" },
+      { dir: "A", row: 7, col: 4, answer: "ALTMAN", clue: "Robert ___, director of the 1970 film" }
+    ]
+  },
+  {
+    id: "mash-quiz",
+    code: "U3",
+    setId: "mash",
+    type: "quiz",
+    category: "Classic TV",
+    era: "1970s",
+    title: "M*A*S*H Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a surgeon's novel to a record-setting farewell. Beat all three for your free PDF!",
+    badgeSeries: "4077th Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who wrote the novel behind M*A*S*H?",
+        options: [
+          "Dr. H. Richard Hornberger, as Richard Hooker",
+          "Larry Gelbart, under his own name",
+          "Robert Altman, after directing the film"
+        ],
+        answer: 0,
+        fact: "Hornberger had served as a surgeon with a Mobile Army Surgical Hospital in Korea. Writing with W. C. Heinz as Richard Hooker, he published the novel in 1968; Altman's film followed in 1970 and the CBS series in 1972."
+      },
+      {
+        q: "What was the unit at the center of the series?",
+        options: [
+          "The 8063rd",
+          "The 4077th Mobile Army Surgical Hospital",
+          "The 121st Evacuation Hospital"
+        ],
+        answer: 1,
+        fact: "The fictional 4077th was stationed in Korea during the Korean War. Its exteriors were filmed near Malibu, California, on ground now part of Malibu Creek State Park."
+      },
+      {
+        q: "What compromise did the producers win in the laugh-track fight?",
+        options: [
+          "Laughter only during commercials",
+          "A live audience in the operating room",
+          "No canned laughter in operating-room scenes"
+        ],
+        answer: 2,
+        fact: "Larry Gelbart and Gene Reynolds wanted no laugh track at all. CBS insisted, but agreed to keep it out of the operating room; British broadcasts omitted the track entirely."
+      },
+      {
+        q: "Why did the cast of 'Abyssinia, Henry' not know the ending?",
+        options: [
+          "The final page was withheld until filming",
+          "The episode was improvised",
+          "Henry's fate was decided by viewers"
+        ],
+        answer: 0,
+        fact: "The scripts distributed to the cast omitted the last page. Only Alan Alda was told in advance that Radar would announce Henry Blake's plane had been shot down."
+      },
+      {
+        q: "Who created the theme, 'Suicide Is Painless'?",
+        options: [
+          "Johnny Mandel and Mike Altman",
+          "Larry Gelbart and Gene Reynolds",
+          "Alan Alda and Wayne Rogers"
+        ],
+        answer: 0,
+        fact: "Johnny Mandel wrote the music and Mike Altman — director Robert Altman's teenage son — wrote the lyrics for the 1970 film. The television series used an instrumental version."
+      },
+      {
+        q: "How many people watched the finale on February 28, 1983?",
+        options: [
+          "About 52 million",
+          "About 84 million",
+          "About 106 million on average"
+        ],
+        answer: 2,
+        fact: "'Goodbye, Farewell and Amen' drew a Nielsen average audience of about 106 million and a 77 share. It is still the most-watched single episode of a scripted series in U.S. history."
+      }
+    ]
+  },
   {
     id: "happy-days-wordfind",
     code: "T1",
@@ -2340,6 +2471,20 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-mash",
+    category: "Classic TV",
+    readTime: "4 Min Read",
+    title: "A Three-Year War That Ran Eleven Seasons.",
+    teaser: "A surgeon's novel, a near-cancellation, a laugh-track fight, a secret last page, and 106 million goodbyes.",
+    relatedGameId: "mash-quiz",
+    body: [
+      "Dr. H. Richard Hornberger had been a surgeon with a Mobile Army Surgical Hospital in Korea, and in 1968, writing with W. C. Heinz as Richard Hooker, he turned that experience into a novel. Robert Altman's film followed in 1970, and on September 17, 1972, CBS brought the 4077th to television, developed by Larry Gelbart with Gene Reynolds producing and directing the pilot. Alan Alda's Hawkeye Pierce would stay for the whole run; almost everyone around him would change.",
+      "It nearly ended at once. The first season finished 46th in the ratings, but a move to Saturday night between All in the Family and The Mary Tyler Moore Show rescued it, and M*A*S*H spent nine of its eleven seasons in the Nielsen Top 10 without ever finishing a season at number one. Gelbart and Reynolds fought CBS over the laugh track and won the right to silence it in the operating room, where the show's jokes gave way to the work of saving lives.",
+      "The company kept changing and somehow kept cohering: Henry Blake's death, revealed in a final page withheld from the cast; Colonel Potter, B. J. Hunnicutt, and Charles Winchester arriving; Radar going home and Klinger taking his desk. On February 28, 1983, 'Goodbye, Farewell and Amen' drew an average audience of about 106 million people, still the most-watched single episode of a scripted series in American history. A three-year war had run eleven seasons, and America was not ready to leave the 4077th.",
+      "Beat all three M*A*S*H games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium!"
+    ]
+  },
   {
     id: "story-happy-days",
     category: "Classic TV",
