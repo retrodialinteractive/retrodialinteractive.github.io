@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "fleetwood-mac",
+    category: "Classic Music",
+    decade: "1970s",
+    displayName: "Fleetwood Mac",
+    title: "The Fleetwood Mac Collection",
+    subtitle: "Classic Music (1967–2022) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["fleetwood-mac-wordfind", "fleetwood-mac-crossword", "fleetwood-mac-quiz"],
+    giftTitle: "Fleetwood Mac: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/fleetwood-mac-highlights.pdf",
+    shop: { label: "Fleetwood Mac — Rumours on vinyl (the 1977 album; deluxe editions add the Silver Springs outtake)", query: "Fleetwood Mac Rumours vinyl LP", url: "" },
+    crossovers: [
+      { setId: "forrest-gump", note: "\"Go Your Own Way\" rides the Forrest Gump soundtrack, one of the best-selling film albums ever made — Lindsey Buckingham's farewell to Stevie Nicks, carrying a movie through the seventies." }
+    ]
+  },
+  {
     id: "buddy-holly",
     category: "Classic Music",
     decade: "1950s",
@@ -469,6 +484,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "fleetwood-mac-wordfind",
+    code: "AO1",
+    setId: "fleetwood-mac",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Fleetwood Mac Word Find",
+    blurb: "Sausalito is hiding in the grid — hunt down 10 names from the blues years to Rumours.",
+    badgeSeries: "Rumours Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["BUCKINGHAM", "CHRISTINE", "FLEETWOOD", "RHIANNON", "RUMOURS", "LINDSEY", "STEVIE", "DREAMS", "MCVIE", "TUSK"],
+    factDrops: [
+      "Rumours was released on February 4, 1977, and turns fifty in February 2027 — it still moves about a million units a year in the United States.",
+      "Buckingham and Nicks joined Fleetwood Mac on New Year's Eve 1974, after Mick Fleetwood heard their song \"Frozen Love\" at Sound City studios."
+    ]
+  },
+  {
+    id: "fleetwood-mac-crossword",
+    code: "AO2",
+    setId: "fleetwood-mac",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Fleetwood Mac Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Albatross to Silver Springs—100% fresh words, different from the word find!",
+    badgeSeries: "Rumours Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "\"Go Your Own Way\" rides the Forrest Gump soundtrack — when that film joins our Classic Movies · 1990s shelf, the crossover runs both ways.",
+    entries: [
+      { dir: "D", row: 0, col: 1, answer: "GRAMMY", clue: "Rumours won Album of the Year at these awards in 1978" },
+      { dir: "A", row: 0, col: 5, answer: "SPRINGS", clue: "Silver ___, the Nicks song cut from Rumours and exiled to a B-side" },
+      { dir: "D", row: 0, col: 6, answer: "PERFECT", clue: "Christine McVie's maiden name" },
+      { dir: "D", row: 1, col: 4, answer: "SAUSALITO", clue: "California town whose Record Plant studio hosted the Rumours sessions" },
+      { dir: "A", row: 2, col: 1, answer: "ALBATROSS", clue: "Peter Green instrumental that topped the British chart in 1969" },
+      { dir: "D", row: 2, col: 8, answer: "SONGBIRD", clue: "Christine McVie's piano benediction closing side one of Rumours" },
+      { dir: "D", row: 4, col: 11, answer: "OLSEN", clue: "Keith ___, the Sound City engineer who played Mick Fleetwood \"Frozen Love\"" },
+      { dir: "D", row: 7, col: 0, answer: "WELCH", clue: "Bob ___, the guitarist whose departure opened the door for Buckingham" },
+      { dir: "A", row: 8, col: 7, answer: "GREEN", clue: "Peter ___, the founding guitarist who named the band" },
+      { dir: "A", row: 9, col: 0, answer: "LONDON", clue: "City where Fleetwood Mac formed as a blues band in 1967" }
+    ]
+  },
+  {
+    id: "fleetwood-mac-quiz",
+    code: "AO3",
+    setId: "fleetwood-mac",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Fleetwood Mac Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from London blues to Sausalito. Beat all three for your free PDF!",
+    badgeSeries: "Rumours Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did Fleetwood Mac get its name?",
+        options: ["From a London street", "From Mick Fleetwood's and John McVie's surnames", "From a racehorse"],
+        answer: 1,
+        fact: "Peter Green combined drummer Mick Fleetwood's surname with bassist John McVie's, shortened to Mac — and the rhythm section became the band's two constants."
+      },
+      {
+        q: "What condition did Lindsey Buckingham set for joining in 1974?",
+        options: ["A solo album first", "Stevie Nicks had to join too", "The band had to move to London"],
+        answer: 1,
+        fact: "Mick Fleetwood heard \"Frozen Love\" at Sound City and offered Buckingham the guitarist job; Buckingham agreed only if his partner Stevie Nicks came with him. They joined on New Year's Eve 1974."
+      },
+      {
+        q: "Which Rumours song was the band's only American number-one single?",
+        options: ["\"Go Your Own Way\"", "\"Don't Stop\"", "\"Dreams\""],
+        answer: 2,
+        fact: "Stevie Nicks wrote \"Dreams\" as her answer to Buckingham's \"Go Your Own Way\"; hers topped the chart, his reached number ten."
+      },
+      {
+        q: "Who suggested the title Rumours?",
+        options: ["Stevie Nicks", "John McVie", "The record label"],
+        answer: 1,
+        fact: "Bassist John McVie proposed it for all the gossip swirling around the band as both couples in the group broke up during the sessions."
+      },
+      {
+        q: "What was unusual about Tusk (1979), the follow-up to Rumours?",
+        options: ["It was recorded in one day", "It was a double album costing over a million dollars", "It had no singles"],
+        answer: 1,
+        fact: "Buckingham pushed for a sprawling, experimental double album, partly recorded at home; it was then the most expensive rock album ever made."
+      },
+      {
+        q: "Why did \"Dreams\" return to the American Top 20 in 2020?",
+        options: ["A movie soundtrack", "A viral skateboard-and-cranberry-juice video", "A reunion tour"],
+        answer: 1,
+        fact: "Nathan Apodaca's skateboard video lip-syncing \"Dreams\" went massively viral, sending the 43-year-old song back up the chart."
+      }
+    ]
+  },
   {
     id: "buddy-holly-wordfind",
     code: "AN1",
@@ -4760,6 +4870,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-fleetwood-mac",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Five People, Two Breakups, Forty Million Records.",
+    teaser: "A London blues band, a tape heard by accident at Sound City, and the Sausalito sessions where everybody wrote songs about each other.",
+    relatedGameId: "fleetwood-mac-quiz",
+    body: [
+      "Fleetwood Mac began in London in 1967 as a British blues band, named by guitarist Peter Green for its rhythm section: drummer Mick Fleetwood and bassist John McVie, shortened to Mac. Green's instrumental \"Albatross\" topped the British chart in 1969, but Green himself was gone by 1970, his mental health collapsing under fame. That same year Christine McVie — born Christine Perfect, a blues singer and pianist who had married John in 1968 — joined full-time, bringing a third lead voice and the plainspoken songwriting that would one day produce \"Don't Stop\" and \"Songbird.\" Through the early seventies the band cycled through guitarists, survived a manager who sent a fake Fleetwood Mac on tour, and relocated to California.",
+      "The turn came by accident. In late 1974, scouting Los Angeles studios after guitarist Bob Welch quit, Mick Fleetwood visited Sound City in Van Nuys, where engineer Keith Olsen played him \"Frozen Love\" from a flop 1973 album by the duo Buckingham Nicks. Fleetwood wanted the guitarist; Lindsey Buckingham would come only if Stevie Nicks came too. They joined on New Year's Eve 1974, and the new lineup's self-titled 1975 album — the white album, with \"Rhiannon\" and \"Landslide\" — slowly climbed to number one in America.",
+      "Then both couples in the band broke up at once: John and Christine McVie divorced, Buckingham and Nicks split, and Fleetwood's own marriage crumbled. Instead of quitting, the five checked into the Record Plant in Sausalito in 1976 and wrote about each other, to each other, singing harmonies on the evidence. John suggested the title: Rumours. Released February 4, 1977, it spent 31 non-consecutive weeks at number one, won the Grammy for Album of the Year, and produced four Top Ten singles — Buckingham's \"Go Your Own Way,\" Nicks's answering \"Dreams\" (the band's only American number one), and Christine's \"Don't Stop\" and \"You Make Loving Fun.\" It has sold more than 40 million copies and turns fifty in February 2027.",
+      "The chain held, mostly, for decades: the million-dollar double album Tusk, the polished Tango in the Night, Buckingham's 1987 departure and 1997 return for The Dance, Christine's retirement and 2014 comeback, and Buckingham's dismissal in 2018, replaced by Mike Campbell and Neil Finn. Christine McVie died on November 30, 2022, at 79, and the survivors have said the band cannot really continue without her. But the songs keep crossing over — \"Go Your Own Way\" rides the Forrest Gump soundtrack, and in 2020 a skateboard, a bottle of cranberry juice, and \"Dreams\" sent a 43-year-old song back into the Top 20.",
+      "Beat all three Fleetwood Mac games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete Compendium, with the full blues-to-Rumours story!"
+    ]
+  },
   {
     id: "story-buddy-holly",
     category: "Classic Music",
