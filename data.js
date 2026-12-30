@@ -34,6 +34,18 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "abba",
+    category: "Classic Music",
+    decade: "1970s",
+    displayName: "ABBA",
+    title: "The ABBA Collection",
+    subtitle: "Classic Music (1972\u2013present) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["abba-wordfind", "abba-crossword", "abba-quiz"],
+    giftTitle: "ABBA: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/abba-highlights.pdf",
+    shop: { label: "ABBA \u2014 greatest hits on vinyl (the Polar years)", query: "ABBA greatest hits vinyl LP", url: "" }
+  },
+  {
     id: "eagles",
     category: "Classic Music",
     decade: "1970s",
@@ -1039,6 +1051,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "abba-wordfind",
+    code: "CA1",
+    setId: "abba",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1970s",
+    title: "ABBA Word Find",
+    blurb: "From a Brighton song contest to a London arena of digital avatars \u2014 hunt down 10 names from Stockholm to Chiquitita.",
+    badgeSeries: "Dancing Queen Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["DANCINGQUEEN", "CHIQUITITA", "STOCKHOLM", "ANDERSSON", "WATERLOO", "FERNANDO", "MAMMAMIA", "LYNGSTAD", "ULVAEUS", "AGNETHA"],
+    factDrops: [
+      "\"Dancing Queen\" reached number one in America on April 9, 1977 \u2014 for exactly one week. It is ABBA's only US chart-topper.",
+      "ABBA won Eurovision in Brighton on April 6, 1974. The Mamma Mia! musical opened in London on April 6, 1999 \u2014 twenty-five years to the day."
+    ]
+  },
+  {
+    id: "abba-crossword",
+    code: "CA2",
+    setId: "abba",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1970s",
+    title: "ABBA Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Napoleon costume to digital avatars\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Dancing Queen Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "ABBA Gold became the first album ever to spend 1,000 weeks on the British albums chart, in July 2021.",
+    entries: [
+      { dir: "A", row: 5, col: 1, answer: "EUROVISION", clue: "The song contest ABBA won in 1974" },
+      { dir: "D", row: 1, col: 7, answer: "HALLSTROM", clue: "Lasse ___, director of ABBA's famous promo clips" },
+      { dir: "A", row: 1, col: 3, answer: "BRIGHTON", clue: "The English seaside city where Waterloo won" },
+      { dir: "D", row: 4, col: 10, answer: "ANDERSON", clue: "Stig ___, the manager who named the group (one S)" },
+      { dir: "A", row: 11, col: 4, answer: "RINGRING", clue: "Their 1973 contest entry, which finished third" },
+      { dir: "D", row: 4, col: 3, answer: "ARRIVAL", clue: "The 1976 album carrying Dancing Queen" },
+      { dir: "A", row: 9, col: 0, answer: "VOYAGE", clue: "Their first album in forty years, in 2021" },
+      { dir: "D", row: 3, col: 1, answer: "CHESS", clue: "The Björn-and-Benny musical written with Tim Rice" },
+      { dir: "A", row: 8, col: 6, answer: "POLAR", clue: "Stig Anderson's Stockholm record label" },
+      { dir: "A", row: 3, col: 5, answer: "GOLD", clue: "The 1992 compilation that spent 1,000 weeks on the UK chart" }
+    ]
+  },
+  {
+    id: "abba-quiz",
+    code: "CA3",
+    setId: "abba",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1970s",
+    title: "ABBA Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Brighton to the ABBAtars. Beat all three for your free PDF!",
+    badgeSeries: "Dancing Queen Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where did ABBA win the Eurovision Song Contest in 1974?",
+        options: ["Brighton, England", "Stockholm, Sweden", "Dublin, Ireland"],
+        answer: 0,
+        fact: "On April 6, 1974, \"Waterloo\" won in Brighton with 24 points \u2014 Sweden's first Eurovision title. The conductor led the orchestra dressed as Napoleon."
+      },
+      {
+        q: "What is ABBA's only American number-one single?",
+        options: ["Dancing Queen", "Waterloo", "Take a Chance on Me"],
+        answer: 0,
+        fact: "It reached number one on the Billboard Hot 100 on April 9, 1977, for exactly one week. Britain, meanwhile, gave ABBA nine number-one singles."
+      },
+      {
+        q: "Which country adopted ABBA first, before Britain or America?",
+        options: ["Australia", "Canada", "Japan"],
+        answer: 0,
+        fact: "The TV show Countdown played their promo clips until Australia surrendered: \"Fernando\" held number one there for fourteen weeks in 1976."
+      },
+      {
+        q: "When did the Mamma Mia! stage musical open in London?",
+        options: ["April 6, 1999 \u2014 twenty-five years to the day after Brighton", "New Year's Eve 1999", "The same week as the film, in 2008"],
+        answer: 0,
+        fact: "The musical opened at the Prince Edward Theatre exactly a quarter-century after the Eurovision win. More than 70 million people have seen it since."
+      },
+      {
+        q: "Who sang \"The Winner Takes It All,\" Björn's lyric about a marriage ending?",
+        options: ["Agnetha \u2014 his own ex-wife", "Frida", "Both women together"],
+        answer: 0,
+        fact: "Björn and Agnetha separated in 1979; the song became a British number one in 1980, sung by the woman it was about."
+      },
+      {
+        q: "What happened in 2021 and 2022?",
+        options: ["A new album, Voyage, then a London residency with digital ABBAtars", "A farewell world tour", "A Eurovision comeback"],
+        answer: 0,
+        fact: "Voyage was their first album in forty years and reached number two in America. Since May 2022, motion-captured avatars have performed nightly in London with a live band."
+      }
+    ]
+  },
   {
     id: "eagles-wordfind",
     code: "BZ1",
@@ -8940,6 +9047,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-abba",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "The Song Contest That Conquered the World.",
+    teaser: "Two couples from Stockholm, a conductor dressed as Napoleon, and one week at number one in America.",
+    relatedGameId: "abba-quiz",
+    body: [
+      "ABBA were two couples before they were a group. Björn Ulvaeus and Benny Andersson met in 1966, stars of rival Swedish bands, and began writing together. In 1969 both found their partners around Melodifestivalen, Sweden's Eurovision selection: Benny met Anni-Frid Lyngstad backstage, Björn met Agnetha Fältskog filming a television special. Björn and Agnetha married in 1971, with Benny at the organ. When the four began recording together in 1972, manager Stig Anderson of Polar Music shortened their billing to the initials \u2014 Agnetha, Björn, Benny, Anni-Frid \u2014 a palindrome a Swedish canned-fish company kindly agreed to share.",
+      "Their first try at the contest, \"Ring Ring\" in 1973, finished third at home. For 1974 they wrote a glam-rock stomper; Stig found its title in a book of quotations and turned Napoleon's most famous defeat into a love song about surrender. On April 6, 1974, in Brighton, England, ABBA sang \"Waterloo\" in satin and silver platform boots while the conductor led the orchestra dressed as Napoleon. Sweden won with 24 points, the single topped the British chart and reached number six in America, and in 2005 viewers voted it the best song in Eurovision's first fifty years.",
+      "The follow-ups stalled, and for a year they looked like a footnote \u2014 until Australia's Countdown kept playing their promo clips and the country surrendered completely. \"Fernando\" held number one there for fourteen weeks. Then came Arrival and \"Dancing Queen\": six weeks at number one in Britain, chart-topper in more than fifteen countries, and on April 9, 1977, number one in America for exactly one week \u2014 their only US chart-topper. Britain gave them nine number-one singles and ten number-one albums. At their peak they were among Sweden's biggest exports.",
+      "Benny and Frida married in October 1978; within months Björn and Agnetha announced their separation. The group kept working through Voulez-Vous and a world tour, and in 1980 Agnetha sang \"The Winner Takes It All,\" Björn's lyric about their own marriage's end, to another British number one. Benny and Frida divorced in 1981, The Visitors closed the original run, and after a final performance in December 1982 there was never even a breakup announcement. The revival, when it came, was bigger than the career: ABBA Gold spent 1,000 weeks on the British chart, the Mamma Mia! musical opened on April 6, 1999 \u2014 twenty-five years to the day after Brighton \u2014 and the 2008 film conquered the world again. In 2021 they released Voyage, their first album in forty years, and since 2022 digital ABBAtars have performed nightly in London. That is why our badge set is the Dancing Queen Series.",
+      "Beat all three ABBA games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page ABBA Compendium: Stockholm, Brighton, Australia, and the Voyage in full."
+    ]
+  },
   {
     id: "story-eagles",
     category: "Classic Music",
