@@ -34,6 +34,18 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "madonna",
+    category: "Classic Music",
+    decade: "1980s",
+    displayName: "Madonna",
+    title: "The Madonna Collection",
+    subtitle: "Classic Music (1983\u2013present) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["madonna-wordfind", "madonna-crossword", "madonna-quiz"],
+    giftTitle: "Madonna: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/madonna-highlights.pdf",
+    shop: { label: "Madonna \u2014 greatest hits on vinyl (the Sire and Warner years)", query: "Madonna greatest hits vinyl LP", url: "" }
+  },
+  {
     id: "simon-and-garfunkel",
     category: "Classic Music",
     decade: "1960s",
@@ -843,6 +855,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "madonna-wordfind",
+    code: "BM1",
+    setId: "madonna",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Madonna Word Find",
+    blurb: "The Queen of Pop is hiding in the grid \u2014 hunt down 10 names from Michigan to Vogue.",
+    badgeSeries: "Material Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["BORDERLINE", "MICHIGAN", "LUCKYSTAR", "CICCONE", "MATERIAL", "TRUEBLUE", "HOLIDAY", "PRAYER", "EVITA", "VOGUE"],
+    factDrops: [
+      "Madonna Louise Ciccone was born in Bay City, Michigan, and came to New York in 1978 to be a dancer \u2014 pop stardom was the detour that took over.",
+      "Guinness World Records recognizes Madonna as the best-selling female recording artist of all time, with an estimated 300 to 400 million records sold."
+    ]
+  },
+  {
+    id: "madonna-crossword",
+    code: "BM2",
+    setId: "madonna",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Madonna Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Danceteria to Copacabana\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Material Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "In 1989 Pepsi cancelled its five-million-dollar Madonna campaign after the \u201cLike a Prayer\u201d video drew Vatican condemnation and boycott calls. Madonna kept the fee, and the song spent three weeks at number one.",
+    entries: [
+      { dir: "A", row: 0, col: 0, answer: "MAVERICK", clue: "The record label Madonna founded in 1992" },
+      { dir: "D", row: 0, col: 6, answer: "CROUCH", clue: "Andra\u00e9 ___, whose choir sang on \u201cLike a Prayer\u201d" },
+      { dir: "A", row: 2, col: 5, answer: "RODGERS", clue: "Nile ___, Chic guitarist who produced Like a Virgin" },
+      { dir: "D", row: 2, col: 3, answer: "KAMINS", clue: "Mark ___, the Danceteria DJ who played her demo" },
+      { dir: "D", row: 2, col: 11, answer: "STEIN", clue: "Seymour ___, Sire Records president who signed her" },
+      { dir: "D", row: 4, col: 8, answer: "ORBIT", clue: "William ___, producer of Ray of Light" },
+      { dir: "A", row: 5, col: 2, answer: "FINCHER", clue: "David ___, director of the black-and-white \u201cVogue\u201d video" },
+      { dir: "A", row: 8, col: 5, answer: "PETTIBONE", clue: "Shep ___, remixer who built \u201cVogue\u201d on a tiny budget" },
+      { dir: "D", row: 8, col: 10, answer: "BRAY", clue: "Stephen ___, co-writer and co-producer on True Blue" },
+      { dir: "A", row: 10, col: 6, answer: "LEONARD", clue: "Patrick ___, her other True Blue collaborator" }
+    ]
+  },
+  {
+    id: "madonna-quiz",
+    code: "BM3",
+    setId: "madonna",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Madonna Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Michigan to the record books. Beat all three for your free PDF!",
+    badgeSeries: "Material Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Why did Madonna move to New York City in 1978?",
+        options: ["To pursue a career in dance", "To sign with Sire Records", "To act on Broadway"],
+        answer: 0,
+        fact: "Born in Bay City, Michigan, and raised near Detroit, Madonna won a dance scholarship to the University of Michigan, then left college for New York. She worked as a hatcheck girl and elevator operator, studied modern dance, and played in bands before the clubs turned her toward pop."
+      },
+      {
+        q: "How did she get her record deal?",
+        options: ["A televised talent show", "She persuaded club DJs to play her demo", "Her father knew the label president"],
+        answer: 1,
+        fact: "In 1982 Madonna carried her demo around New York nightclubs. DJ Mark Kamins at Danceteria took an interest and arranged a meeting with Sire Records president Seymour Stein, who signed her to a two-single deal. Her debut album followed in July 1983."
+      },
+      {
+        q: "What did Madonna perform atop at the first MTV Video Music Awards in 1984?",
+        options: ["A giant wedding cake", "A grand piano", "A replica of the Statue of Liberty"],
+        answer: 0,
+        fact: "Opening the inaugural VMAs on September 14, 1984, she sang \u201cLike a Virgin\u201d in a wedding gown atop a giant wedding cake. The song became her first number one, spending six weeks on top, and the album was the first by a woman to sell over five million copies in the United States."
+      },
+      {
+        q: "What happened after the \u201cLike a Prayer\u201d video aired in 1989?",
+        options: ["MTV banned it permanently", "Pepsi cancelled its campaign, but Madonna kept the fee", "The song was withdrawn from sale"],
+        answer: 1,
+        fact: "Pepsi had paid a reported five million dollars to premiere the song in a commercial and sponsor her tour. The video's religious imagery drew Vatican condemnation and boycott calls, so Pepsi cancelled the deal. Madonna kept the fee, MTV kept the video in heavy rotation, and the song spent three weeks at number one."
+      },
+      {
+        q: "How was \u201cVogue\u201d originally meant to be released?",
+        options: ["As a movie theme", "As a B-side made on a small budget", "As a charity single"],
+        answer: 1,
+        fact: "Warner Bros. gave remixer Shep Pettibone about five thousand dollars to build a track intended as a B-side. Madonna wrote words celebrating voguing, the pose-striking dance from New York's Black and Latino ballroom scene. Released as a single in 1990, it spent three weeks at number one in America."
+      },
+      {
+        q: "What record does Guinness World Records credit to Madonna?",
+        options: ["Most number-one albums by any artist", "Best-selling female recording artist of all time", "Longest concert tour ever"],
+        answer: 1,
+        fact: "Estimates put her sales between 300 and 400 million records worldwide; only the Beatles, Elvis Presley, and Michael Jackson have conclusively sold more. She has twelve Billboard Hot 100 number ones and entered the Rock and Roll Hall of Fame in 2008, her first year of eligibility."
+      }
+    ]
+  },
   {
     id: "simon-and-garfunkel-wordfind",
     code: "BL1",
@@ -7414,6 +7521,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-madonna",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "She Kept the Five Million.",
+    teaser: "A Michigan dancer, a wedding cake, a cancelled Pepsi deal \u2014 and the best-selling female artist of all time.",
+    relatedGameId: "madonna-quiz",
+    body: [
+      "Madonna Louise Ciccone was born in Bay City, Michigan, in 1958 and raised near Detroit. Her mother died when she was five. She traded piano lessons for ballet, won a dance scholarship, and in 1978 left college for New York City to become a dancer. She worked as a hatcheck girl and an elevator operator, studied modern dance, and played in small bands \u2014 then started carrying her demo tape around the nightclubs, persuading DJs to play it. One of them, Mark Kamins at Danceteria, got her a meeting with Sire Records president Seymour Stein. Her debut album arrived in 1983, and when she disliked the producer's mixes, she brought in a club DJ to redo them. That fight set the pattern: Madonna would run her own records.",
+      "In September 1984 she opened the first MTV Video Music Awards singing \u201cLike a Virgin\u201d atop a giant wedding cake. The song spent six weeks at number one, and the album became the first by a woman to sell more than five million copies in America. Critics called her a novelty; True Blue (1986), which she co-wrote and co-produced in full, topped the charts in 28 countries and sold more than 25 million copies. By the end of the decade she stood alongside Michael Jackson and Prince as one of the three defining solo stars of the era \u2014 the only one who had to fight the word \u201cnovelty\u201d to get there.",
+      "The boldest collision came in 1989. Pepsi paid a reported five million dollars to premiere \u201cLike a Prayer\u201d in a television commercial and sponsor her tour. The wholesome ad aired in about forty countries; then the actual video reached MTV, with burning crosses, stigmata, and a saint who comes to life in a church. The Vatican condemned it, religious groups called for a boycott, and Pepsi cancelled the campaign. Madonna refused to change the video and kept the five-million-dollar fee. MTV kept the clip in heavy rotation, and the song spent three weeks at number one. A year later \u201cVogue,\u201d built as a five-thousand-dollar B-side with remixer Shep Pettibone, carried the pose-striking dance of New York's Black and Latino ballroom scene to number one around the world.",
+      "Guinness World Records recognizes Madonna as the best-selling female recording artist of all time, with an estimated 300 to 400 million records sold; only the Beatles, Elvis, and Michael Jackson have conclusively sold more. She founded her own label, won a Golden Globe for Evita, made the Grammy-winning Ray of Light at forty, and entered the Rock and Roll Hall of Fame in 2008. In 2023, after a serious infection put her in intensive care, she recovered to play the Celebration Tour and closed it before an estimated 1.6 million people on Copacabana Beach. That is why our badge set is the Material Series: she was never just the material girl. She owned the material.",
+      "Beat all three Madonna games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Madonna Compendium: Michigan, the clubs, the cake, the boycott, and the record books in full."
+    ]
+  },
   {
     id: "story-simon-and-garfunkel",
     category: "Classic Music",
