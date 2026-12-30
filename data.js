@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "queen",
+    category: "Classic Music",
+    decade: "1970s",
+    displayName: "Queen",
+    title: "The Queen Collection",
+    subtitle: "Classic Music (1970\u2013present) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["queen-wordfind", "queen-crossword", "queen-quiz"],
+    giftTitle: "Queen: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/queen-highlights.pdf",
+    shop: { label: "Queen \u2014 greatest hits on vinyl (the EMI years)", query: "Queen greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "abba", note: "ABBA's Mamma Mia ended Bohemian Rhapsody's nine-week run at number one in Britain in January 1976 \u2014 the two bands now share our Classic Music shelf." }
+    ]
+  },
+  {
     id: "abba",
     category: "Classic Music",
     decade: "1970s",
@@ -43,7 +58,10 @@ const THEMED_SETS = [
     requiredGameIds: ["abba-wordfind", "abba-crossword", "abba-quiz"],
     giftTitle: "ABBA: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
     giftFile: "guides/abba-highlights.pdf",
-    shop: { label: "ABBA \u2014 greatest hits on vinyl (the Polar years)", query: "ABBA greatest hits vinyl LP", url: "" }
+    shop: { label: "ABBA \u2014 greatest hits on vinyl (the Polar years)", query: "ABBA greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "queen", note: "Mamma Mia knocked Queen's Bohemian Rhapsody off number one in Britain after nine weeks, in January 1976 \u2014 Queen hold their own set on this shelf." }
+    ]
   },
   {
     id: "eagles",
@@ -1051,6 +1069,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "queen-wordfind",
+    code: "CB1",
+    setId: "queen",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Queen Word Find",
+    blurb: "From Stone Town, Zanzibar to twenty minutes at Wembley \u2014 hunt down 10 names from Killer Queen to the Champions.",
+    badgeSeries: "Bohemian Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CHAMPIONS", "BOHEMIAN", "RHAPSODY", "ZANZIBAR", "MERCURY", "WEMBLEY", "RADIO", "DEACON", "TAYLOR", "KILLER"],
+    factDrops: [
+      "Kenny Everett was told not to play Bohemian Rhapsody. He played it fourteen times in one weekend, and EMI surrendered.",
+      "ABBA's Mamma Mia ended Bohemian Rhapsody's nine-week run at number one in Britain \u2014 ABBA share our Classic Music shelf."
+    ]
+  },
+  {
+    id: "queen-crossword",
+    code: "CB2",
+    setId: "queen",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Queen Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a fireplace guitar to Knebworth\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Bohemian Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Queen's 1981 Greatest Hits is the best-selling album in British chart history.",
+    entries: [
+      { dir: "D", row: 4, col: 0, answer: "TRIDENT", clue: "The London studio company that first signed Queen" },
+      { dir: "A", row: 8, col: 0, answer: "EVERETT", clue: "Kenny ___, the DJ who played Bohemian Rhapsody fourteen times" },
+      { dir: "D", row: 7, col: 3, answer: "CREST", clue: "The coat of arms Freddie designed from the four zodiac signs" },
+      { dir: "A", row: 5, col: 0, answer: "REDSPECIAL", clue: "Brian May's homemade guitar, built with his father" },
+      { dir: "D", row: 1, col: 5, answer: "BOWIE", clue: "David ___, their Under Pressure duet partner" },
+      { dir: "A", row: 3, col: 1, answer: "KNEBWORTH", clue: "The park where Freddie played his last Queen concert, 1986" },
+      { dir: "A", row: 10, col: 3, answer: "SMILE", clue: "The band May and Taylor played in before Queen" },
+      { dir: "A", row: 1, col: 5, answer: "BULSARA", clue: "Freddie's birth surname" },
+      { dir: "D", row: 0, col: 3, answer: "GOWERS", clue: "Bruce ___, director of the Bohemian Rhapsody video" },
+      { dir: "D", row: 0, col: 11, answer: "BAKER", clue: "Roy Thomas ___, producer of A Night at the Opera" }
+    ]
+  },
+  {
+    id: "queen-quiz",
+    code: "CB3",
+    setId: "queen",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Queen Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Zanzibar to Live Aid. Beat all three for your free PDF!",
+    badgeSeries: "Bohemian Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where was Freddie Mercury born?",
+        options: ["Stone Town, Zanzibar", "Bombay, India", "Feltham, London"],
+        answer: 0,
+        fact: "He was born Farrokh Bulsara on September 5, 1946, to Parsi parents from western India. The family fled the Zanzibar Revolution to Feltham, Middlesex, in 1964."
+      },
+      {
+        q: "Who renamed the band Smile to Queen?",
+        options: ["Freddie Mercury, the new singer", "Brian May", "Their record label"],
+        answer: 0,
+        fact: "Freddie joined May and Taylor in 1970, persuaded them to become Queen over their reservations, changed his own surname to Mercury, and designed the crest from the four zodiac signs. John Deacon completed the line-up in 1971."
+      },
+      {
+        q: "How did Bohemian Rhapsody get released unedited?",
+        options: ["DJ Kenny Everett played it fourteen times in one weekend", "EMI loved it immediately", "It was shortened for radio first"],
+        answer: 0,
+        fact: "EMI thought six minutes unplayable. Everett, given a copy not to broadcast, played it fourteen times over one October weekend in 1975 until listeners besieged record shops. It spent nine weeks at number one in Britain."
+      },
+      {
+        q: "Which record ended Bohemian Rhapsody's nine weeks at number one?",
+        options: ["ABBA's Mamma Mia", "Elton John's Island Girl", "David Bowie's Golden Years"],
+        answer: 0,
+        fact: "Mamma Mia displaced it in January 1976. ABBA hold their own set on our Classic Music \u00b7 1970s shelf \u2014 a small piece of chart history preserved."
+      },
+      {
+        q: "Who wrote Another One Bites the Dust?",
+        options: ["John Deacon, the quiet bassist", "Freddie Mercury", "Brian May"],
+        answer: 0,
+        fact: "All four members wrote hits: Freddie's Bohemian Rhapsody, Brian's We Will Rock You, Roger's Radio Ga Ga, and Deacon's Another One Bites the Dust, an American number one in 1980."
+      },
+      {
+        q: "What happened on July 13, 1985?",
+        options: ["Queen stole Live Aid at Wembley in twenty minutes", "Freddie's last concert", "Bohemian Rhapsody was recorded"],
+        answer: 0,
+        fact: "Written off as a seventies band, Queen rehearsed a short set to the second and conquered 72,000 people at Wembley. Freddie's last Queen concert came a year later, at Knebworth in August 1986."
+      }
+    ]
+  },
   {
     id: "abba-wordfind",
     code: "CA1",
@@ -9047,6 +9160,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-queen",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Fourteen Plays in One Weekend.",
+    teaser: "A refugee from Zanzibar, a guitar built from a fireplace, and a six-minute single the label begged to cut.",
+    relatedGameId: "queen-quiz",
+    body: [
+      "Freddie Mercury was born Farrokh Bulsara on September 5, 1946, in Stone Town, Zanzibar, to Parsi parents from western India. He spent much of his childhood at boarding schools in India, came home to Zanzibar, and in 1964 fled with his family to Feltham, Middlesex, escaping the violence of the Zanzibar Revolution. In London he studied graphic art and design at Ealing Art College, sold second-hand clothes at Kensington Market, and sang in bands that went nowhere. His market-stall partner was a drummer named Roger Taylor, who played with guitarist Brian May in a band called Smile. May's guitar, the Red Special, was homemade \u2014 built with his father from an old fireplace mantel. When Smile's singer left in 1970, Freddie joined, talked them into renaming the group Queen over their reservations, changed his own surname to Mercury, and drew the band's crest from the four members' zodiac signs. Bassist John Deacon completed the line-up in 1971, and it never changed.",
+      "Killer Queen made them stars in 1974, and for A Night at the Opera in 1975 Freddie brought in a song he had been assembling for years: a ballad, an opera, and a hard-rock finale in under six minutes, no chorus, the choir built from some 180 vocal overdubs by three men. EMI wanted a shorter single. Instead a copy reached Capital Radio DJ Kenny Everett, a friend of the band, with instructions not to play it. Everett played it fourteen times over one weekend. Listeners besieged record shops for a single that did not exist, EMI surrendered, and Bohemian Rhapsody was released unedited on October 31, 1975. It spent nine weeks at number one in Britain, through Christmas, until ABBA's Mamma Mia displaced it \u2014 ABBA hold their own set on our Classic Music shelf. The four-hour, \u00a34,500 video shot at Elstree is credited with launching the music-video era.",
+      "Queen were four songwriters, not a star and a backing band: Brian's We Will Rock You, Freddie's We Are the Champions and Crazy Little Thing Called Love, Roger's Radio Ga Ga, and quiet John Deacon's Another One Bites the Dust, an American number one. Their 1981 Greatest Hits became the best-selling album in British chart history. But by 1985 they looked finished \u2014 a flop solo album, American radio gone cold, the press writing obituaries. Then came Live Aid, July 13, 1985, Wembley Stadium, 72,000 people. Queen rehearsed a twenty-minute set to the second and played it like a band with nothing to lose: Bohemian Rhapsody, Radio Ga Ga with the whole stadium clapping overhead, Hammer to Fall, Crazy Little Thing, We Will Rock You, We Are the Champions. It is routinely ranked among the greatest live performances in rock history, and it relaunched them overnight.",
+      "Freddie's last Queen concert was at Knebworth in August 1986. Diagnosed with AIDS in 1987, he kept it private and kept recording, racing the clock through The Miracle and Innuendo. On November 23, 1991, he publicly confirmed his diagnosis; he died the next day at home in Kensington, aged 45. Bohemian Rhapsody returned to number one that Christmas \u2014 the only recording ever to be Britain's Christmas number one twice \u2014 and the 1992 tribute concert at Wembley founded the Mercury Phoenix Trust. The 2018 film of his life became the highest-grossing musical biopic ever made. That is why our badge set is the Bohemian Series: a refugee, a fireplace guitar, fourteen plays in one weekend, and twenty minutes that conquered Wembley.",
+      "Beat all three Queen games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Queen Compendium: Zanzibar, Smile, the opera, Live Aid, and the farewell in full."
+    ]
+  },
   {
     id: "story-abba",
     category: "Classic Music",
