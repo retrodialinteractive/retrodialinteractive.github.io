@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "the-rolling-stones",
+    category: "Classic Music",
+    decade: "1960s",
+    displayName: "The Rolling Stones",
+    title: "The Rolling Stones Collection",
+    subtitle: "Classic Music (1962\u2013present) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["the-rolling-stones-wordfind", "the-rolling-stones-crossword", "the-rolling-stones-quiz"],
+    giftTitle: "The Rolling Stones: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/the-rolling-stones-highlights.pdf",
+    shop: { label: "The Rolling Stones \u2014 greatest hits on vinyl (the Decca and Rolling Stones Records years)", query: "The Rolling Stones greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "the-beatles", note: "The famous rivalry began as friendship: Lennon and McCartney gave the Stones \"I Wanna Be Your Man,\" their first British Top 20 hit, and Paul McCartney played bass on their 2023 album. The friends on this same shelf." }
+    ]
+  },
+  {
     id: "frank-sinatra",
     category: "Classic Music",
     decade: "1950s",
@@ -144,7 +159,8 @@ const THEMED_SETS = [
     shop: { label: "The Beatles \u2014 studio albums vinyl box set (the UK catalogue, mono and stereo editions sold separately)", query: "The Beatles vinyl box set studio albums", url: "" },
     crossovers: [
       { setId: "a-hard-days-night", note: "Their first film, shot in black and white in a matter of weeks in 1964, captured Beatlemania at full scream \u2014 the band on our Classic Movies shelf, playing themselves. Play the records, then watch the day in the life." },
-      { setId: "chuck-berry", note: "The Beatles covered Berry more than any other writer \u2014 \"Roll Over Beethoven,\" \"Rock and Roll Music,\" and a stack more. The teacher on our Classic Music \u00b7 1950s shelf." }
+      { setId: "chuck-berry", note: "The Beatles covered Berry more than any other writer \u2014 \"Roll Over Beethoven,\" \"Rock and Roll Music,\" and a stack more. The teacher on our Classic Music \u00b7 1950s shelf." },
+      { setId: "the-rolling-stones", note: "Lennon and McCartney gave the Stones \"I Wanna Be Your Man,\" their first British Top 20 hit \u2014 the rivalry was always part friendship, and McCartney played bass on their 2023 album. The anti-Beatles on this same shelf." }
     ]
   },
   {
@@ -777,6 +793,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "the-rolling-stones-wordfind",
+    code: "BI1",
+    setId: "the-rolling-stones",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1960s",
+    title: "The Rolling Stones Word Find",
+    blurb: "The tongue is hiding in the grid — hunt down 10 names from Dartford to the Marquee.",
+    badgeSeries: "Tongue Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["HONKYTONK", "DARTFORD", "RICHARDS", "MARQUEE", "JAGGER", "TONGUE", "WATTS", "WYMAN", "EXILE", "ANGIE"],
+    factDrops: [
+      "Jagger and Richards met again on platform two of Dartford railway station on October 17, 1961, over the American blues records under Jagger's arm. A blue plaque marks the spot.",
+      "The tongue-and-lips logo was designed by art student John Pasche in 1970, after Jagger pointed him to the stuck-out tongue of the Hindu goddess Kali."
+    ]
+  },
+  {
+    id: "the-rolling-stones-crossword",
+    code: "BI2",
+    setId: "the-rolling-stones",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1960s",
+    title: "The Rolling Stones Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Brian Jones's advert to the tongue logo—100% fresh words, different from the word find!",
+    badgeSeries: "Tongue Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Lennon and McCartney gave the Stones \"I Wanna Be Your Man\" in 1963. It became their first British Top 20 hit — the famous rivalry began as friendship.",
+    entries: [
+      { dir: "A", row: 5, col: 2, answer: "ALTAMONT", clue: "California speedway of the tragic free concert, December 1969" },
+      { dir: "D", row: 4, col: 4, answer: "STEWART", clue: "Ian ___, pianist sidelined from photos but kept for life" },
+      { dir: "A", row: 6, col: 0, answer: "KORNER", clue: "Alexis ___, whose Blues Incorporated incubated the band" },
+      { dir: "D", row: 5, col: 9, answer: "TAYLOR", clue: "Mick ___, the twenty-year-old guitarist who replaced Brian Jones" },
+      { dir: "A", row: 8, col: 3, answer: "PASCHE", clue: "John ___, art student who designed the tongue logo" },
+      { dir: "D", row: 5, col: 7, answer: "OLDHAM", clue: "Andrew Loog ___, the teenage manager who made them the anti-Beatles" },
+      { dir: "D", row: 5, col: 1, answer: "JONES", clue: "Brian ___, founder who named the band" },
+      { dir: "A", row: 7, col: 5, answer: "MUDDY", clue: "___ Waters, whose \"Rollin' Stone\" named the band" },
+      { dir: "D", row: 7, col: 8, answer: "DECCA", clue: "Label that signed the Stones after rejecting the Beatles" },
+      { dir: "A", row: 4, col: 1, answer: "CHESS", clue: "Chicago studio where \"Satisfaction\" was first tried" }
+    ]
+  },
+  {
+    id: "the-rolling-stones-quiz",
+    code: "BI3",
+    setId: "the-rolling-stones",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1960s",
+    title: "The Rolling Stones Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a station platform to sixty years on. Beat all three for your free PDF!",
+    badgeSeries: "Tongue Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where did Jagger and Richards reconnect in 1961?",
+        options: ["At the Marquee Club", "On platform two of Dartford railway station", "In a London record shop"],
+        answer: 1,
+        fact: "Primary-school classmates who had lost touch, they met on October 17, 1961, over the Chuck Berry and Muddy Waters records under Jagger's arm."
+      },
+      {
+        q: "Who founded and named the band?",
+        options: ["Mick Jagger", "Andrew Loog Oldham", "Brian Jones"],
+        answer: 2,
+        fact: "Jones advertised for musicians in 1962, assembled the group, and named it after Muddy Waters' \"Rollin' Stone.\" Their first public show was at the Marquee Club that July."
+      },
+      {
+        q: "What did the Beatles give the Stones in 1963?",
+        options: ["\"I Wanna Be Your Man,\" their first British Top 20 hit", "A recording contract", "Their first tour bus"],
+        answer: 0,
+        fact: "Lennon and McCartney handed over the unfinished song, and Jones's slide guitar drove the Stones' version into the Top 20. The rivalry began as friendship."
+      },
+      {
+        q: "How did \"Satisfaction\" begin?",
+        options: ["As a horn arrangement", "Keith Richards dreamed the riff and taped it half-asleep", "Brian Jones wrote it on sitar"],
+        answer: 1,
+        fact: "Richards woke, played the riff into a cassette, and slept on. The fuzzbox version he considered a sketch became their first American number one in 1965."
+      },
+      {
+        q: "What happened at Altamont in December 1969?",
+        options: ["Their biggest crowd ever", "A fan, Meredith Hunter, was killed during their set", "They announced their retirement"],
+        answer: 1,
+        fact: "Violence around the Hells Angels working security ended in the killing of eighteen-year-old Meredith Hunter near the stage. It remains the darkest day in the band's history."
+      },
+      {
+        q: "What did the Stones achieve in 2023?",
+        options: ["A reunion tour", "Hackney Diamonds, a Grammy-winning album of new songs", "Their first number one"],
+        answer: 1,
+        fact: "Their first album of new material in eighteen years reached number one in Britain, included two tracks with Charlie Watts, and won the Grammy for Best Rock Album."
+      }
+    ]
+  },
   {
     id: "frank-sinatra-wordfind",
     code: "BH1",
@@ -6968,6 +7079,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-the-rolling-stones",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "The Anti-Beatles Who Needed the Beatles.",
+    teaser: "A station platform, a teenage manager, and a borrowed song — how the dangerous ones outlasted everyone.",
+    relatedGameId: "the-rolling-stones-quiz",
+    body: [
+      "Everybody knows the poster version: the Beatles were the lovable ones, the Rolling Stones the dangerous ones. What the poster leaves out is how much the dangerous ones owed the lovable ones. In 1963, when the Stones were a scruffy London blues band with one minor hit, John Lennon and Paul McCartney gave them a song. \"I Wanna Be Your Man\" became the Stones' first British Top 20 hit, and watching the Beatles write showed Mick Jagger and Keith Richards what they had to become. Sixty years later Paul McCartney played bass on a Stones album. The rivalry was real marketing and real friendship at the same time.",
+      "The band itself was Brian Jones's creation. Jagger and Richards had reconnected on platform two of Dartford station in 1961 over American blues records, but it was Jones who advertised for musicians, assembled the group, and named it after a Muddy Waters song. Manager Andrew Loog Oldham, nineteen years old and fresh from promoting the Beatles, dressed them as the anti-Beatles and pushed Jagger and Richards to write. In 1965 Richards dreamed a riff, taped it half-asleep, and argued against releasing it. \"Satisfaction\" made them stars in America.",
+      "The sixties ended hard. Jones, sidelined by drugs, was dismissed in June 1969 and found dead in his pool less than a month later, aged twenty-seven. That December, at the Altamont free concert in California, eighteen-year-old Meredith Hunter was killed near the stage during their set — a tragedy that has shadowed the band ever since. They answered the seventies by forming their own label, adopting John Pasche's tongue logo, and releasing Sticky Fingers and Exile on Main St., the core of the greatest run in rock.",
+      "Charlie Watts, the jazz drummer who joined in 1963, died in 2021 after fifty-eight years behind the kit. The band toured on with Steve Jordan, then released Hackney Diamonds in 2023 — new songs, a British number one, a Grammy, and McCartney guesting as if to close the circle. More than 250 million albums sold, and still rolling. The anti-Beatles turned out to be the ones who never stopped.",
+      "Beat all three Rolling Stones games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Rolling Stones Compendium: Dartford, Brian Jones, Altamont, and the tongue in full."
+    ]
+  },
   {
     id: "story-frank-sinatra",
     category: "Classic Music",
