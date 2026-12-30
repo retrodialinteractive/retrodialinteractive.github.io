@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "tlc",
+    category: "Classic Music",
+    decade: "1990s",
+    displayName: "TLC",
+    title: "The TLC Collection",
+    subtitle: "Classic Music (1991\u2013present) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["tlc-wordfind", "tlc-crossword", "tlc-quiz"],
+    giftTitle: "TLC: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/tlc-highlights.pdf",
+    shop: { label: "TLC \u2014 greatest hits on vinyl (the LaFace years)", query: "TLC greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "the-supremes", note: "Billboard ranks TLC the second most successful girl group in chart history, behind only the Supremes \u2014 and the best-selling American girl group since them. Diana, Mary, and Florence on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "shania-twain",
     category: "Classic Music",
     decade: "1990s",
@@ -591,7 +606,10 @@ const THEMED_SETS = [
     requiredGameIds: ["the-supremes-wordfind", "the-supremes-crossword", "the-supremes-quiz"],
     giftTitle: "The Supremes: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
     giftFile: "guides/the-supremes-highlights.pdf",
-    shop: { label: "The Supremes — greatest hits on vinyl (the Holland-Dozier-Holland years)", query: "The Supremes greatest hits vinyl", url: "" }
+    shop: { label: "The Supremes — greatest hits on vinyl (the Holland-Dozier-Holland years)", query: "The Supremes greatest hits vinyl", url: "" },
+    crossovers: [
+      { setId: "tlc", note: "Thirty years later, TLC became the best-selling American girl group since the Supremes \u2014 Billboard still ranks the Supremes first, TLC second. T-Boz, Left Eye, and Chilli on our Classic Music shelf." }
+    ]
   },
   {
     id: "a-hard-days-night",
@@ -1265,6 +1283,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "tlc-wordfind",
+    code: "CO1",
+    setId: "tlc",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1990s",
+    title: "TLC Word Find",
+    blurb: "From an Atlanta hair salon to a diamond album \u2014 hunt down 10 names from T-Boz, Left Eye, and Chilli.",
+    badgeSeries: "Waterfalls Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["WATERFALLS", "NOSCRUBS", "UNPRETTY", "FANMAIL", "ATLANTA", "TBOZ", "LEFTEYE", "CHILLI", "BABYFACE", "CREEP"],
+    factDrops: [
+      "CrazySexyCool (1994) was the first album by a girl group certified diamond in the United States \u2014 and all four of its singles reached the top five.",
+      "Waterfalls spent seven weeks at number one in 1995, and its video made TLC the first Black act to win Video of the Year at the MTV Video Music Awards."
+    ]
+  },
+  {
+    id: "tlc-crossword",
+    code: "CO2",
+    setId: "tlc",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1990s",
+    title: "TLC Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Philadelphia keyboard to a diamond certification\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Waterfalls Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "At the height of CrazySexyCool, TLC filed for bankruptcy in 1995, saying their contracts left them a fraction of what the sales suggested.",
+    entries: [
+      { dir: "A", row: 3, col: 5, answer: "ROZONDA", clue: "Chilli's first name" },
+      { dir: "D", row: 1, col: 9, answer: "HONDURAS", clue: "Country where Left Eye died in 2002" },
+      { dir: "A", row: 2, col: 5, answer: "DIAMOND", clue: "Certification CrazySexyCool earned, a first for a girl group" },
+      { dir: "D", row: 1, col: 6, answer: "TIONNE", clue: "T-Boz's first name" },
+      { dir: "A", row: 6, col: 1, answer: "PEBBLES", clue: "Singer-manager who renamed the group TLC" },
+      { dir: "A", row: 4, col: 1, answer: "AUSTIN", clue: "Dallas ___, their longtime producer" },
+      { dir: "A", row: 7, col: 7, answer: "GRAMMY", clue: "They have won five of these awards" },
+      { dir: "D", row: 6, col: 5, answer: "LAFACE", clue: "L.A. Reid and Babyface's label" },
+      { dir: "A", row: 5, col: 8, answer: "DUPRI", clue: "Jermaine ___, producer on CrazySexyCool" },
+      { dir: "D", row: 3, col: 2, answer: "SUPERNOVA", clue: "Left Eye's 2001 solo album" }
+    ]
+  },
+  {
+    id: "tlc-quiz",
+    code: "CO3",
+    setId: "tlc",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1990s",
+    title: "TLC Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Atlanta to FanMail. Beat all three for your free PDF!",
+    badgeSeries: "Waterfalls Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What do the letters TLC stand for?",
+        options: ["Tender Loving Care", "T-Boz, Left Eye, and Chilli", "The Ladies of Cool"],
+        answer: 1,
+        fact: "The name began as Tionne, Lisa, and Crystal, then settled into the stage names when Rozonda \u201cChilli\u201d Thomas joined Tionne \u201cT-Boz\u201d Watkins and Lisa \u201cLeft Eye\u201d Lopes in Atlanta."
+      },
+      {
+        q: "In CrazySexyCool, who was who?",
+        options: ["Left Eye crazy, Chilli sexy, T-Boz cool", "T-Boz crazy, Left Eye sexy, Chilli cool", "Chilli crazy, T-Boz sexy, Left Eye cool"],
+        answer: 0,
+        fact: "The 1994 album title was a casting sheet: Left Eye the Crazy, Chilli the Sexy, T-Boz the Cool \u2014 three sides of the same women."
+      },
+      {
+        q: "How long did Waterfalls spend at number one?",
+        options: ["One week", "Seven weeks", "Sixteen weeks"],
+        answer: 1,
+        fact: "Waterfalls held number one for seven weeks in the summer of 1995, the biggest hit of TLC's career, and its video won MTV's Video of the Year."
+      },
+      {
+        q: "What happened at the height of CrazySexyCool's success?",
+        options: ["They broke up", "They filed for bankruptcy", "They moved to London"],
+        answer: 1,
+        fact: "In 1995, with a diamond album on the charts, TLC filed for bankruptcy, saying their contracts left them a fraction of what the sales suggested. The fight delayed FanMail for years."
+      },
+      {
+        q: "Why is the third album called FanMail?",
+        options: ["It was recorded by mail", "It honored letters fans sent during the long wait", "A fan won a naming contest"],
+        answer: 1,
+        fact: "FanMail (1999) was named for the letters fans sent during the four-year silence. It debuted at number one and gave them No Scrubs and Unpretty."
+      },
+      {
+        q: "What did T-Boz and Chilli decide after Left Eye's death in 2002?",
+        options: ["Replace her with a new singer", "Never replace her; continue as a duo", "Retire the name forever"],
+        answer: 1,
+        fact: "Lisa Lopes was killed in a car accident in Honduras on April 25, 2002, at age 30. T-Boz and Chilli finished 3D with her recorded verses and have kept her place in the group open ever since."
+      }
+    ]
+  },
   {
     id: "shania-twain-wordfind",
     code: "CN1",
@@ -10496,6 +10609,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-tlc",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Crazy, Sexy, Cool \u2014 and Broke at the Top.",
+    teaser: "Three Atlanta voices, a diamond album, a bankruptcy filing, and a chair left empty on purpose.",
+    relatedGameId: "tlc-quiz",
+    body: [
+      "TLC came together in Atlanta around 1990, when producer Ian Burke and teenager Crystal Jones imagined a tomboyish girl group answering Bell Biv DeVoe. Tionne Watkins answered the call, and so did Lisa Lopes, newly arrived from Philadelphia with a small keyboard and about $750. Singer Perri \u201cPebbles\u201d Reid took them on, Rozonda Thomas replaced Jones, and the letters settled: T-Boz, Left Eye, and Chilli. Signed to L.A. Reid and Babyface's LaFace label, they debuted in 1992 in baggy clothes with condoms pinned on as a safe-sex message, and the hits started immediately.",
+      "The second album made them superstars. CrazySexyCool (1994) \u2014 Left Eye the Crazy, Chilli the Sexy, T-Boz the Cool \u2014 traded cartoon energy for smooth, grown-up R&B. Creep held number one for four weeks; Waterfalls, a warning about drugs and unsafe sex wrapped in silk, spent seven weeks on top and won MTV's Video of the Year. The album became the first by a girl group certified diamond in America. And then, in 1995, at the very height of it, TLC filed for bankruptcy, saying their contracts left them a fraction of what the sales suggested.",
+      "The fight to fix their affairs, plus T-Boz's sickle cell anemia, silenced the group for over four years. Fans wrote letters; the letters named the comeback. FanMail (1999) debuted at number one, No Scrubs put a new word in the language, Unpretty topped the chart too, and the tally reached nine top-ten hits, four number ones, five Grammys, and more than 60 million records \u2014 the best-selling American girl group since the Supremes, who hold their own set on our Classic Music shelf.",
+      "On April 25, 2002, Lisa \u201cLeft Eye\u201d Lopes was killed in a car accident in Honduras. She was 30. T-Boz and Chilli finished the album in progress with her recorded verses and made a decision they have kept ever since: no replacement, ever. TLC continues as a duo, with Left Eye's place in the formation left open. That is why our badge set is the Waterfalls Series.",
+      "Beat all three TLC games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page TLC Compendium: Atlanta, CrazySexyCool, FanMail, and the trio in full."
+    ]
+  },
   {
     id: "story-shania-twain",
     category: "Classic Music",
