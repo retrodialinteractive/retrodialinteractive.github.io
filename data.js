@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "michael-jackson",
+    category: "Classic Music",
+    decade: "1980s",
+    displayName: "Michael Jackson",
+    title: "The Michael Jackson Collection",
+    subtitle: "Classic Music (1964\u20132009) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["michael-jackson-wordfind", "michael-jackson-crossword", "michael-jackson-quiz"],
+    giftTitle: "Michael Jackson: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/michael-jackson-highlights.pdf",
+    shop: { label: "Michael Jackson \u2014 Thriller on vinyl (the best-selling album of all time)", query: "Michael Jackson Thriller vinyl LP", url: "" },
+    crossovers: [
+      { setId: "footloose", note: "In April 1984 the Footloose soundtrack album reached number one in America, ending Thriller's run at the top \u2014 the small-town dance movie briefly dethroned the biggest album ever made. Bomont on our Classic Movies shelf." }
+    ]
+  },
+  {
     id: "garth-brooks",
     category: "Classic Music",
     decade: "1990s",
@@ -769,6 +784,7 @@ const THEMED_SETS = [
     giftFile: "guides/footloose-highlights.pdf",
     shop: { label: "Footloose \u2014 on Blu-ray (original soundtrack album sold separately)", query: "Footloose 1984 Blu-ray", url: "" },
     crossovers: [
+      { setId: "michael-jackson", note: "In April 1984 this film's soundtrack album reached number one in America, ending Thriller's run at the top \u2014 the small-town dance movie briefly dethroned the biggest album ever made. The Thriller singer on our Classic Music shelf." },
       { setId: "kenny-loggins", note: "Kenny Loggins co-wrote and sang this film's title song \u2014 his only number-one single \u2014 plus \"I'm Free (Heaven Helps the Man).\" Two years later he sang \"Danger Zone\" for Top Gun. One singer, two shelves." }
     ]
   },
@@ -1299,6 +1315,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "michael-jackson-wordfind",
+    code: "CQ1",
+    setId: "michael-jackson",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Michael Jackson Word Find",
+    blurb: "From a two-bedroom house in Gary to the best-selling album ever made \u2014 hunt down 10 names from the Thriller years.",
+    badgeSeries: "Thriller Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["THRILLER", "BILLIEJEAN", "MOONWALK", "OFFTHEWALL", "BEATIT", "MOTOWN", "GARY", "GLOVE", "EPIC", "DANGEROUS"],
+    factDrops: [
+      "Thriller (1982) was the first album to generate seven top-ten singles on the Billboard Hot 100, and spent 37 non-consecutive weeks at number one in America.",
+      "Jackson debuted the moonwalk on the Motown 25 television special in 1983, performing Billie Jean in a single rhinestone glove before an estimated 47 million viewers."
+    ]
+  },
+  {
+    id: "michael-jackson-crossword",
+    code: "CQ2",
+    setId: "michael-jackson",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Michael Jackson Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from the Scarecrow to eight Grammys\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Thriller Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Thriller won eight Grammy Awards in a single night in February 1984, including Album of the Year \u2014 a record at the time.",
+    entries: [
+      { dir: "A", row: 2, col: 1, answer: "VINCENT", clue: "___ Price, who speaks the passage on Thriller" },
+      { dir: "D", row: 0, col: 3, answer: "LANDIS", clue: "John ___, director of the Thriller short film" },
+      { dir: "D", row: 5, col: 3, answer: "SWEDIEN", clue: "Bruce ___, engineer of Off the Wall, Thriller, and Bad" },
+      { dir: "A", row: 7, col: 2, answer: "TEMPERTON", clue: "Rod ___, songwriter of the title track Thriller" },
+      { dir: "D", row: 5, col: 5, answer: "PEPSI", clue: "Soda commercial that burned him in 1984" },
+      { dir: "D", row: 0, col: 6, answer: "DANIEL", clue: "Jeffrey ___, dancer who taught him the moonwalk" },
+      { dir: "A", row: 3, col: 0, answer: "GORDY", clue: "Berry ___, Motown founder who signed the Jackson 5" },
+      { dir: "D", row: 1, col: 10, answer: "MCCARTNEY", clue: "Paul ___, his duet partner on The Girl Is Mine" },
+      { dir: "A", row: 1, col: 2, answer: "VANHALEN", clue: "Eddie ___, guitarist on Beat It" },
+      { dir: "D", row: 0, col: 0, answer: "DANGEROUS", clue: "His 1991 album, made with Teddy Riley" }
+    ]
+  },
+  {
+    id: "michael-jackson-quiz",
+    code: "CQ3",
+    setId: "michael-jackson",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Michael Jackson Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Gary to Thriller. Beat all three for your free PDF!",
+    badgeSeries: "Thriller Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where was Michael Jackson born?",
+        options: ["Detroit, Michigan", "Gary, Indiana", "Chicago, Illinois"],
+        answer: 1,
+        fact: "He was born in Gary, Indiana, in 1958, the eighth of ten children. The Jackson 5 signed to Motown in 1968, and their first four singles all reached number one in 1970."
+      },
+      {
+        q: "How did Jackson meet producer Quincy Jones?",
+        options: ["Jones supervised the music of The Wiz, where Jackson played the Scarecrow", "Motown assigned Jones to the Jackson 5", "They met at the Grammy Awards"],
+        answer: 0,
+        fact: "Jones supervised the music for The Wiz (1978). Jackson asked him to recommend producers for his solo album, and Jones offered to do it himself. The result was Off the Wall."
+      },
+      {
+        q: "What record did Thriller set for singles?",
+        options: ["First album with seven top-ten singles", "First album with ten number ones", "First album released only as singles"],
+        answer: 0,
+        fact: "Thriller was the first album to generate seven top-ten singles on the Billboard Hot 100, including the number ones Billie Jean and Beat It. It spent 37 weeks at number one in America."
+      },
+      {
+        q: "Where did the moonwalk debut?",
+        options: ["The Thriller video", "The Motown 25 television special in 1983", "The Bad tour"],
+        answer: 1,
+        fact: "Jackson performed Billie Jean on Motown 25 in March 1983, wearing a single rhinestone glove, and glided backward in the moonwalk Jeffrey Daniel had taught him. An estimated 47 million watched the broadcast."
+      },
+      {
+        q: "How many Grammy Awards did Thriller win in one night?",
+        options: ["Three", "Five", "Eight"],
+        answer: 2,
+        fact: "At the February 1984 Grammys, Thriller won eight awards, including Album of the Year and Record of the Year for Beat It \u2014 a single-night record at the time."
+      },
+      {
+        q: "What did Bad achieve that no album had before?",
+        options: ["Five number-one singles from one album", "A million copies in a day", "Number one in every country"],
+        answer: 0,
+        fact: "Bad (1987) was the first album to produce five Hot 100 number ones, from I Just Can't Stop Loving You to Dirty Diana. Jackson wrote nine of its eleven tracks."
+      }
+    ]
+  },
   {
     id: "garth-brooks-wordfind",
     code: "CP1",
@@ -10720,6 +10831,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-michael-jackson",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Every Song a Single.",
+    teaser: "A Gary childhood, a Scarecrow, one glove \u2014 and the album that outsold everything, told plainly.",
+    relatedGameId: "michael-jackson-quiz",
+    body: [
+      "Michael Joseph Jackson was born in Gary, Indiana, in 1958, the eighth of ten children in a two-bedroom house. His father Joseph rehearsed the boys relentlessly, and by 1970 the Jackson 5 had done something no group had done before: their first four Motown singles all reached number one. Michael was eleven when the run began. Solo hits followed while he was still a teenager, and when the group left Motown for Epic he began writing more of the material himself.",
+      "In 1978 he played the Scarecrow in The Wiz, whose music was supervised by Quincy Jones. Jackson asked Jones to recommend producers for his next solo album; Jones offered to do it himself. Off the Wall (1979) produced two number-one singles and made Jackson the first solo artist to place four singles from one album in the American top ten. It won only one Grammy, and Jackson took that as a snub. The next album, he said, would be impossible to ignore \u2014 every song strong enough to be a single.",
+      "Thriller, released November 29, 1982, was that album. It became the first to generate seven top-ten singles, spent 37 non-consecutive weeks at number one in America, and was the best-selling album in the United States in both 1983 and 1984. On the Motown 25 special in 1983 he debuted the moonwalk in a single rhinestone glove before an estimated 47 million viewers, and the Thriller short film, directed by John Landis with Vincent Price speaking, changed what a music video could be. Sales are commonly estimated around 70 million copies worldwide. In February 1984 the album won eight Grammys in one night. That spring, the Footloose soundtrack briefly knocked it off the top of the chart \u2014 Footloose holds its own set on our Classic Movies shelf.",
+      "Bad (1987) became the first album to produce five number-one singles, and Dangerous and later records kept him a global draw. From 1993 onward, allegations of child sexual abuse shadowed his life: he denied them, settled a civil suit in 1994 without admitting guilt, and in 2005 a jury acquitted him on all counts. He died in 2009 at 50, rehearsing a comeback. Later claims, including the 2019 documentary Leaving Neverland, remain disputed by his estate. Our compendium gives the music its chapters and those facts a plain one of their own. That is why our badge set is the Thriller Series.",
+      "Beat all three Michael Jackson games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Michael Jackson Compendium: Gary, Quincy Jones, Thriller, Bad, and a plain note on the rest."
+    ]
+  },
   {
     id: "story-garth-brooks",
     category: "Classic Music",
