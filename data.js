@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "the-sound-of-music",
+    category: "Classic Movies",
+    decade: "1960s",
+    displayName: "The Sound of Music",
+    title: "The Sound of Music Collection",
+    subtitle: "Classic Movies (1965) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["the-sound-of-music-wordfind", "the-sound-of-music-crossword", "the-sound-of-music-quiz"],
+    giftTitle: "The Sound of Music: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/the-sound-of-music-highlights.pdf",
+    shop: { label: "The Sound of Music — on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "The Sound of Music 1965 4K Ultra HD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "mary-poppins", note: "Julie Andrews filmed Maria the same year she won the Oscar as Mary Poppins — two governesses, one voice, back to back. The nanny on our Classic Movies shelf, practically perfect in every way." }
+    ]
+  },
+  {
     id: "the-supremes",
     category: "Classic Music",
     decade: "1960s",
@@ -701,6 +716,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "the-sound-of-music-wordfind",
+    code: "BD1",
+    setId: "the-sound-of-music",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "The Sound of Music Word Find",
+    blurb: "Salzburg is hiding in the grid — hunt down 10 names from the abbey to the Alps.",
+    badgeSeries: "Salzburg Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["GOVERNESS", "EDELWEISS", "VONTRAPP", "MIRABELL", "SALZBURG", "WHISTLE", "GRETL", "LIESL", "MARIA", "ROLF"],
+    factDrops: [
+      "The film passed Gone with the Wind in 1966 to become the highest-grossing movie of all time, and is credited with saving 20th Century-Fox after Cleopatra.",
+      "Julie Andrews filmed Maria the same year she won the Oscar as Mary Poppins — her set joins this shelf next, and the crossover link will walk you from the abbey to Cherry Tree Lane."
+    ]
+  },
+  {
+    id: "the-sound-of-music-crossword",
+    code: "BD2",
+    setId: "the-sound-of-music",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "The Sound of Music Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Broadway farewell to a Salzburg roadshow—100% fresh words, different from the word find!",
+    badgeSeries: "Salzburg Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "With Oscar Hammerstein gone, Richard Rodgers wrote both music and lyrics for the film's two new songs, \u201cI Have Confidence\u201d and \u201cSomething Good.\u201d",
+    entries: [
+      { dir: "A", row: 5, col: 0, answer: "HAMMERSTEIN", clue: "Oscar ___, lyricist of the Rodgers and Hammerstein score" },
+      { dir: "D", row: 2, col: 7, answer: "KOSTAL", clue: "Irwin ___, who arranged and conducted the film score" },
+      { dir: "D", row: 4, col: 0, answer: "CHARMIAN", clue: "___ Carr, who played Liesl" },
+      { dir: "A", row: 8, col: 0, answer: "MARTIN", clue: "Mary ___, Broadway's original Maria in 1959" },
+      { dir: "D", row: 0, col: 5, answer: "RODGERS", clue: "Richard ___, composer of the score" },
+      { dir: "A", row: 0, col: 0, answer: "PARKER", clue: "Eleanor ___, who played the Baroness" },
+      { dir: "D", row: 0, col: 10, answer: "LEHMAN", clue: "Ernest ___, who wrote the screenplay" },
+      { dir: "D", row: 2, col: 2, answer: "PLUMMER", clue: "Christopher ___, who played Captain von Trapp" },
+      { dir: "A", row: 10, col: 0, answer: "ANDREWS", clue: "Julie ___, who played Maria" },
+      { dir: "D", row: 7, col: 4, answer: "WISE", clue: "Robert ___, the producer-director" }
+    ]
+  },
+  {
+    id: "the-sound-of-music-quiz",
+    code: "BD3",
+    setId: "the-sound-of-music",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "The Sound of Music Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a real memoir to the film that saved a studio. Beat all three for your free PDF!",
+    badgeSeries: "Salzburg Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who played Maria in the original 1959 Broadway production?",
+        options: ["Julie Andrews", "Mary Martin", "Ethel Merman"],
+        answer: 1,
+        fact: "Mary Martin originated Maria opposite Theodore Bikel's Captain. The show ran 1,443 performances and was Rodgers and Hammerstein's last collaboration — Hammerstein died in August 1960."
+      },
+      {
+        q: "What had Julie Andrews just filmed when she was cast as Maria?",
+        options: ["Mary Poppins", "My Fair Lady", "Thoroughly Modern Millie"],
+        answer: 0,
+        fact: "Mary Poppins was still unreleased when director Robert Wise screened Disney footage and cast her. She won the Oscar for the nanny role the same year she filmed Maria."
+      },
+      {
+        q: "Whose singing voice is heard for Captain von Trapp in the film?",
+        options: ["Christopher Plummer's own", "Bill Lee's", "Richard Rodgers's"],
+        answer: 1,
+        fact: "Plummer recorded his own vocals, but in post-production they were replaced by veteran playback singer Bill Lee. Andrews sang every note herself."
+      },
+      {
+        q: "How did the real von Trapp family leave Austria in 1938?",
+        options: ["Hiking over the Alps", "By train to Italy", "By boat from Salzburg"],
+        answer: 1,
+        fact: "They left openly by train in June 1938 with an American concert contract signed. As daughter Maria put it, they told people they were going to America to sing — no mountain climb with suitcases."
+      },
+      {
+        q: "Which film did The Sound of Music pass in 1966 as the highest-grossing of all time?",
+        options: ["Ben-Hur", "Gone with the Wind", "Cleopatra"],
+        answer: 1,
+        fact: "By November 1966 it had passed Gone with the Wind and held the all-time crown for five years — and it is credited with saving Fox after Cleopatra nearly bankrupted the studio."
+      },
+      {
+        q: "How many Academy Awards did the film win?",
+        options: ["Two", "Five", "Ten"],
+        answer: 1,
+        fact: "Five wins from ten nominations, including Best Picture and Best Director for Robert Wise. Andrews was nominated again the year after her Mary Poppins win."
+      }
+    ]
+  },
   {
     id: "the-supremes-wordfind",
     code: "BC1",
@@ -6417,6 +6527,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-the-sound-of-music",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "The Film That Saved the Studio.",
+    teaser: "A singing governess, a studio near bankruptcy — and the roadshow that passed Gone with the Wind.",
+    relatedGameId: "the-sound-of-music-quiz",
+    body: [
+      "In 1964, 20th Century-Fox was a studio in trouble. Cleopatra had ballooned toward $40 million in costs, forced out the studio president, and left Fox fighting for survival. Into that wreckage walked an $8.2 million musical about a young Austrian postulant sent to govern seven children — with a leading lady, Julie Andrews, whose film debut had not yet been released. Fox had paid $1.25 million for the rights in 1960, then a record sum. Now the singing governess was, quietly, a rescue mission.",
+      "The material had already lived several lives. Maria von Trapp's 1949 memoir became two West German films, then the 1959 Broadway musical that was Rodgers and Hammerstein's final collaboration, with Mary Martin as Maria. Screenwriter Ernest Lehman's first and only choice for the film was Andrews; director Robert Wise screened unreleased footage of her in Disney's Mary Poppins and agreed. She worried the show was too sweet, and Wise and Lehman — who shared the concern — promised a Maria with a spine. Christopher Plummer, wary of musicals, pressed for a Captain who was dry, funny, and grieving rather than cardboard. Mary Poppins holds her own set on our Classic Movies shelf, and the crossover link walks you from the abbey to Cherry Tree Lane: Andrews won her Oscar as the nanny the same year she filmed Maria.",
+      "The shoot married two Salzburgs. The real city supplied the Mirabell Gardens, Nonnberg Abbey's gates, and the Felsenreitschule where the family sings its farewell — a stage the real Trapps had genuinely performed on. Hollywood supplied the interiors, the cemetery, the gazebo, and half the villa: Schloss Frohnburg for the front, Schloss Leopoldskron for the lake. The famous opening spin was filmed on a meadow in Bavaria, Germany. And the climax is pure invention: the real von Trapps, married in 1927, left Austria openly by train to Italy in June 1938, concert contract in hand. As daughter Maria put it, they did not climb over mountains with heavy suitcases and instruments.",
+      "The film premiered as a reserved-seat roadshow at New York's Rivoli Theatre on March 2, 1965 — and the roadshow simply kept going, for four and a half years. It was the highest-grossing film of 1965; by November 1966 it had passed Gone with the Wind as the highest-grossing film of all time, a crown it held for five years. Five Academy Awards followed, including Best Picture and Best Director, and the soundtrack sold more than 20 million copies. Fox was saved, and studio wags nicknamed the picture The Sound of Money. Sixty years on, Salzburg still fills with visitors tracing Maria's route — the hills, and the ledger, are alive.",
+      "Beat all three Sound of Music games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Sound of Music Compendium: the real von Trapps, the Salzburg shoot, and the roadshow phenomenon in full."
+    ]
+  },
   {
     id: "story-the-supremes",
     category: "Classic Music",
