@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "west-side-story",
+    category: "Classic Movies",
+    decade: "1960s",
+    displayName: "West Side Story",
+    title: "The West Side Story Collection",
+    subtitle: "Classic Movies (1961) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["west-side-story-wordfind", "west-side-story-crossword", "west-side-story-quiz"],
+    giftTitle: "West Side Story: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/west-side-story-highlights.pdf",
+    shop: { label: "West Side Story \u2014 on Blu-ray (1961 original; original soundtrack album sold separately)", query: "West Side Story 1961 Blu-ray", url: "" },
+    crossovers: [
+      { setId: "the-sound-of-music", note: "Robert Wise directed both: the Jets and Sharks in 1961, then the von Trapps in 1965 \u2014 two Best Picture winners in four years. The hills on our Classic Movies shelf." }
+    ]
+  },
+  {
     id: "american-graffiti",
     category: "Classic Movies",
     decade: "1970s",
@@ -416,6 +431,7 @@ const THEMED_SETS = [
     giftFile: "guides/the-sound-of-music-highlights.pdf",
     shop: { label: "The Sound of Music — on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "The Sound of Music 1965 4K Ultra HD Blu-ray", url: "" },
     crossovers: [
+      { setId: "west-side-story", note: "Robert Wise directed both: the Jets and Sharks in 1961, then the von Trapps in 1965 \u2014 two Best Picture winners in four years. The gangs on our Classic Movies shelf." },
       { setId: "mary-poppins", note: "Julie Andrews filmed Maria the same year she won the Oscar as Mary Poppins — two governesses, one voice, back to back. The nanny on our Classic Movies shelf, practically perfect in every way." }
     ]
   },
@@ -1101,6 +1117,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "west-side-story-wordfind",
+    code: "CE1",
+    setId: "west-side-story",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "West Side Story Word Find",
+    blurb: "Two gangs, one playground, and a love story \u2014 hunt down 10 names from the Jets to the Sharks.",
+    badgeSeries: "Jets & Sharks Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["SOMEWHERE", "BERNARDO", "TONIGHT", "AMERICA", "SHARKS", "ANITA", "MARIA", "TONY", "RIFF", "JETS"],
+    factDrops: [
+      "George Chakiris won the Oscar as Bernardo, leader of the Sharks \u2014 after playing Riff, leader of the Jets, in the London stage production.",
+      "The soundtrack album was the best-performing album in America in both 1962 and 1963."
+    ]
+  },
+  {
+    id: "west-side-story-crossword",
+    code: "CE2",
+    setId: "west-side-story",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "West Side Story Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from ghost singers to the Rivoli Theatre\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Jets & Sharks Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "West Side Story won 10 of its 11 Academy Award nominations \u2014 still the most Oscars ever won by a musical.",
+    entries: [
+      { dir: "A", row: 5, col: 2, answer: "CHAKIRIS", clue: "George ___, Oscar-winning Bernardo who had played Riff in London" },
+      { dir: "D", row: 4, col: 4, answer: "TAMBLYN", clue: "Russ ___, the gymnast who played Riff" },
+      { dir: "D", row: 4, col: 7, answer: "KRUPKE", clue: "Officer ___, the policeman the Jets sing about" },
+      { dir: "A", row: 10, col: 0, answer: "MORENO", clue: "Rita ___, Anita, the first Latina actress to win an Oscar" },
+      { dir: "A", row: 8, col: 0, answer: "RIVOLI", clue: "The New York theatre where the film premiered in October 1961" },
+      { dir: "A", row: 9, col: 6, answer: "LEHMAN", clue: "Ernest ___, who wrote the screenplay" },
+      { dir: "D", row: 4, col: 11, answer: "LAURENTS", clue: "Arthur ___, who wrote the stage musical's book" },
+      { dir: "D", row: 0, col: 2, answer: "MIRISCH", clue: "The ___ Company, which produced the film" },
+      { dir: "D", row: 7, col: 1, answer: "NIXON", clue: "Marni ___, Maria's uncredited singing voice" },
+      { dir: "A", row: 2, col: 1, answer: "BRYANT", clue: "Jimmy ___, Tony's uncredited singing voice" }
+    ]
+  },
+  {
+    id: "west-side-story-quiz",
+    code: "CE3",
+    setId: "west-side-story",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "West Side Story Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a fired director to a record-breaking album. Beat all three for your free PDF!",
+    badgeSeries: "Jets & Sharks Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What was the musical originally called?",
+        options: ["East Side Story \u2014 a Catholic boy and a Jewish girl on the Lower East Side", "Jets and Sharks", "Romeo in New York"],
+        answer: 0,
+        fact: "Jerome Robbins pitched it in 1949 and Arthur Laurents drafted East Side Story. Shelved for years, it returned as rival gangs on the Upper West Side, with Stephen Sondheim writing lyrics in his Broadway debut."
+      },
+      {
+        q: "What happened to co-director Jerome Robbins during filming?",
+        options: ["He quit to return to Broadway", "He was dismissed for running behind schedule \u2014 then shared the Best Director Oscar", "He was replaced by Leonard Bernstein"],
+        answer: 1,
+        fact: "After 45 days the film was 24 days behind schedule. Robert Wise finished it but insisted Robbins keep co-directing credit, and both men won Best Director \u2014 the first shared directing Oscar."
+      },
+      {
+        q: "Who actually sang Maria's songs?",
+        options: ["Natalie Wood", "Rita Moreno", "Marni Nixon, uncredited at the time"],
+        answer: 2,
+        fact: "Wood pre-recorded and filmed to her own voice, but the music team used soprano Marni Nixon, who re-recorded to match the filmed performance and later won a share of the soundtrack royalties."
+      },
+      {
+        q: "What is unusual about George Chakiris as Bernardo?",
+        options: ["He had played Riff, leader of the rival Jets, in London", "He had never danced before", "He was dubbed by Jimmy Bryant"],
+        answer: 0,
+        fact: "Chakiris switched gangs for the film and won the Best Supporting Actor Oscar. He was also the only principal who did all of his own singing."
+      },
+      {
+        q: "Where were the opening street scenes filmed?",
+        options: ["On a Hollywood backlot", "On real Manhattan blocks about to be demolished for Lincoln Center", "In Puerto Rico"],
+        answer: 1,
+        fact: "West 68th Street and an East 110th Street playground stood in for the neighborhood; the 68th Street blocks were inside the San Juan Hill clearance zone and were torn down soon after."
+      },
+      {
+        q: "How did the film do at the Academy Awards?",
+        options: ["It won Best Picture only", "It was shut out", "It won 10 of 11 nominations \u2014 the most Oscars ever for a musical"],
+        answer: 2,
+        fact: "Only the screenplay nomination lost. Rita Moreno became the first Latina actress to win an Oscar, and the soundtrack album was America's best-performing album in both 1962 and 1963."
+      }
+    ]
+  },
   {
     id: "american-graffiti-wordfind",
     code: "CD1",
@@ -9382,6 +9493,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-west-side-story",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "The Director They Fired Won the Oscar.",
+    teaser: "A Romeo and Juliet that took eight years, streets filmed before the wrecking ball, and voices nobody credited.",
+    relatedGameId: "west-side-story-quiz",
+    body: [
+      "Jerome Robbins pitched it in 1949: Romeo and Juliet as a Catholic boy and a Jewish girl on Manhattan's Lower East Side. Arthur Laurents drafted East Side Story, the team shelved it, and years later Leonard Bernstein and Laurents revived it with a new address \u2014 the Upper West Side, where the feuding families became two teenage gangs, the Jets and the Sharks. A 25-year-old Stephen Sondheim wrote the lyrics, his Broadway debut. The show opened at the Winter Garden on September 26, 1957, opening with a danced prologue instead of a song and ending in tragedy instead of a finale. Broadway respected it. The film would conquer the world.",
+      "Producer Walter Mirisch paired Robbins, who had never directed a film, with veteran Robert Wise: Robbins would stage the musical numbers, Wise the dramatic scenes. Robbins shot take after take; after 45 days the picture was 24 days behind schedule and over budget, and he was dismissed. Wise finished the film \u2014 then insisted Robbins keep co-directing credit. At the Academy Awards both men won Best Director, the first shared directing Oscar in history. Wise went on to direct The Sound of Music four years later; it holds its own set on our Classic Movies shelf.",
+      "The opening was shot on real Manhattan streets \u2014 West 68th Street and an East 110th Street playground \u2014 in a neighborhood already slated for demolition to build Lincoln Center. The wrecking crews waited for the dancers. Natalie Wood played Maria and Richard Beymer Tony, but the singing belonged to ghost voices: Marni Nixon sang Maria, Jimmy Bryant sang Tony, Betty Wand partly sang Anita, and Tucker Smith sang Riff. Only George Chakiris, Bernardo, did all his own singing \u2014 after playing Riff, leader of the rival Jets, in London. An honest word on casting: Wood and Chakiris were not Puerto Rican, actors playing Puerto Ricans were darkened with makeup, and Rita Moreno, the only principal of Puerto Rican heritage, was darkened too \u2014 something she has criticized for decades, even as her Anita made her the first Latina actress to win an Oscar.",
+      "The film premiered October 18, 1961, earned some $44 million on about $6.75 million, and won 10 of its 11 Academy Award nominations, including Best Picture \u2014 still the most Oscars ever won by a musical. The soundtrack album was the best-performing album in America in both 1962 and 1963, topping Billboard's separate mono and stereo charts; because those charts were split, week counts differ, but the run remains the longest at number one in chart history. The Library of Congress added the film to the National Film Registry in 1997, and Spielberg filmed the story again in 2021, with Moreno returning. That is why our badge set is the Jets & Sharks Series.",
+      "Beat all three West Side Story games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page West Side Story Compendium: East Side Story, the two directors, the vanishing streets, and the ghost voices in full."
+    ]
+  },
   {
     id: "story-american-graffiti",
     category: "Classic Movies",
