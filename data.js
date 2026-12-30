@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "goldfinger",
+    category: "Classic Movies",
+    decade: "1960s",
+    displayName: "Goldfinger",
+    title: "The Goldfinger Collection",
+    subtitle: "Classic Movies (1964) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["goldfinger-wordfind", "goldfinger-crossword", "goldfinger-quiz"],
+    giftTitle: "Goldfinger: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/goldfinger-highlights.pdf",
+    shop: { label: "Goldfinger \u2014 on Blu-ray (original soundtrack album sold separately)", query: "Goldfinger 1964 Blu-ray", url: "" },
+    crossovers: [
+      { setId: "a-hard-days-night", note: "Margaret Nolan, the gold-painted model in Goldfinger's title sequence, also appears in the Beatles' film \u2014 and Barry's Goldfinger soundtrack album displaced A Hard Day's Night at number one in America. The Beatles on our Classic Movies shelf." }
+    ]
+  },
+  {
     id: "west-side-story",
     category: "Classic Movies",
     decade: "1960s",
@@ -459,6 +474,7 @@ const THEMED_SETS = [
     giftFile: "guides/a-hard-days-night-highlights.pdf",
     shop: { label: "A Hard Day's Night — on Blu-ray (Criterion restoration; original soundtrack album sold separately)", query: "A Hard Day's Night 1964 Criterion Blu-ray", url: "" },
     crossovers: [
+      { setId: "goldfinger", note: "Margaret Nolan, glimpsed in the casino scene here, is the gold-painted model in Goldfinger's title sequence \u2014 and Barry's Goldfinger album displaced this soundtrack at number one in America in 1965. Bond on our Classic Movies shelf." },
       { setId: "the-beatles", note: "The band on our Classic Music shelf, playing themselves at the height of Beatlemania — Liverpool, Hamburg, Sullivan, and the rooftop. Watch the day in the life, then play the records." }
     ]
   },
@@ -1117,6 +1133,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "goldfinger-wordfind",
+    code: "CF1",
+    setId: "goldfinger",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "Goldfinger Word Find",
+    blurb: "A gold-obsessed villain, a gadget car, and Fort Knox \u2014 hunt down 10 names from Miami to Kentucky.",
+    badgeSeries: "Fort Knox Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["GOLDFINGER", "MONEYPENNY", "FORTKNOX", "CONNERY", "ODDJOB", "BASSEY", "AURIC", "MIAMI", "TILLY", "JILL"],
+    factDrops: [
+      "Shirley Bassey held the final note of the title song until she nearly fainted \u2014 and sang two more Bond themes, more than any other singer.",
+      "Corgi's die-cast Aston Martin DB5, painted gold with a working ejector seat, was the biggest-selling toy of 1964."
+    ]
+  },
+  {
+    id: "goldfinger-crossword",
+    code: "CF2",
+    setId: "goldfinger",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "Goldfinger Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a dubbed villain to a gold-painted girl\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Fort Knox Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Goldfinger cost about $3 million \u2014 as much as the first two Bond films combined \u2014 and became the first Bond film to gross over $100 million.",
+    entries: [
+      { dir: "A", row: 3, col: 0, answer: "BLACKMAN", clue: "Honor ___, Pussy Galore, fresh from The Avengers" },
+      { dir: "D", row: 1, col: 7, answer: "PINEWOOD", clue: "The studio where the Fort Knox vault was built" },
+      { dir: "A", row: 4, col: 0, answer: "BRICUSSE", clue: "Leslie ___, co-lyricist of the title song" },
+      { dir: "A", row: 2, col: 4, answer: "HAMILTON", clue: "Guy ___, the director who added the swagger" },
+      { dir: "D", row: 4, col: 5, answer: "SAKATA", clue: "Harold ___, Olympic weightlifter who played Oddjob" },
+      { dir: "D", row: 2, col: 11, answer: "NEWLEY", clue: "Anthony ___, co-lyricist who sang the demo" },
+      { dir: "A", row: 9, col: 4, answer: "BARRY", clue: "John ___, composer of score and title song" },
+      { dir: "D", row: 0, col: 10, answer: "FROBE", clue: "Gert ___, the villain, dubbed by Michael Collins" },
+      { dir: "A", row: 7, col: 4, answer: "EATON", clue: "Shirley ___, Jill Masterson, the golden girl" },
+      { dir: "D", row: 0, col: 5, answer: "ADAM", clue: "Ken ___, production designer of the vault and the DB5" }
+    ]
+  },
+  {
+    id: "goldfinger-quiz",
+    code: "CF3",
+    setId: "goldfinger",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "Goldfinger Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a dubbed villain to a number-one album. Beat all three for your free PDF!",
+    badgeSeries: "Fort Knox Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What is Goldfinger's actual plan for Fort Knox?",
+        options: ["Steal all the gold", "Irradiate the gold with a dirty bomb so his own gold soars in value", "Melt it into a Rolls-Royce"],
+        answer: 1,
+        fact: "Ian Fleming's novel had him stealing the gold, but screenwriter Richard Maibaum pointed out that hauling it away would take days. Operation Grand Slam instead makes America's gold untouchable."
+      },
+      {
+        q: "What car does Q give Bond?",
+        options: ["An Aston Martin DB5 with an ejector seat", "A gold Rolls-Royce Phantom III", "A Ford Mustang convertible"],
+        answer: 0,
+        fact: "Fleming's Bond drove a DB Mark III. Designer Ken Adam upgraded to the brand-new DB5, and John Stears' team spent about six weeks adding machine guns, revolving plates, and the ejector seat."
+      },
+      {
+        q: "Who sang the title song?",
+        options: ["Matt Monro", "Shirley Bassey", "Honor Blackman"],
+        answer: 1,
+        fact: "John Barry composed it, Anthony Newley and Leslie Bricusse wrote the lyric without seeing the film, and Bassey held the final note until she nearly fainted. She sang two more Bond themes, more than any other singer."
+      },
+      {
+        q: "What is unusual about Gert Frobe's performance as Goldfinger?",
+        options: ["He improvised every line", "He spoke little English, so Michael Collins dubbed nearly all his dialogue", "He played Oddjob too"],
+        answer: 1,
+        fact: "Frobe learned his lines phonetically and delivered them too slowly. Collins' redub is praised as one of the most successful dubs in cinema history."
+      },
+      {
+        q: "Who played Oddjob?",
+        options: ["A professional wrestler and Olympic silver-medalist weightlifter", "A former MI6 agent", "Sean Connery in disguise"],
+        answer: 0,
+        fact: "Harold Sakata won weightlifting silver at the 1948 London Olympics and wrestled as Tosh Togo. He burned his hands filming Oddjob's electrocution and finished the take."
+      },
+      {
+        q: "How did the soundtrack album do in America?",
+        options: ["It never charted", "It reached number one, the first Bond soundtrack to top the chart", "It was banned"],
+        answer: 1,
+        fact: "Barry's album hit number one on the Billboard 200 in March 1965, displacing the Beatles' A Hard Day's Night, and stayed on the chart 70 weeks. The film also won the series' first Oscar, for sound effects editing."
+      }
+    ]
+  },
   {
     id: "west-side-story-wordfind",
     code: "CE1",
@@ -9493,6 +9604,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-goldfinger",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Three Million, Then a Hundred.",
+    teaser: "A dubbed villain, a car built by committee, and a singer who nearly fainted on the last note.",
+    relatedGameId: "goldfinger-quiz",
+    body: [
+      "By 1964 James Bond had made two films and real money, so producers Albert Broccoli and Harry Saltzman bet bigger: Goldfinger cost about $3 million, as much as Dr. No and From Russia With Love combined. Director Guy Hamilton, who had turned down Dr. No, loosened the formula with humor and gadgets, and screenwriter Richard Maibaum repaired Ian Fleming's plot \u2014 instead of stealing the gold from Fort Knox, which would have taken days to haul away, Auric Goldfinger would irradiate it with a dirty bomb and make his own gold priceless. Sean Connery arrived ten days into shooting, fresh from Hitchcock's Marnie, and the third Bond film became the template every later one measured itself against.",
+      "The casting was inspired and improbable. German actor Gert Frobe, hired after the producers saw him play a murderer in a 1958 thriller, spoke little English; he delivered his lines phonetically and actor Michael Collins redubbed nearly all of them, in a match still praised as one of cinema's most successful dubs. Honor Blackman came from The Avengers to play pilot Pussy Galore, a name American censors tried to ban and Broccoli defended. Harold Sakata, an Olympic silver-medalist weightlifter turned wrestler, played the silent Oddjob and burned his hands filming his death scene. And Shirley Eaton, found dead covered in gold paint after a few minutes of screen time, landed on the cover of Life magazine.",
+      "Then there is the car. Fleming's Bond drove an Aston Martin DB Mark III; production designer Ken Adam chose the brand-new DB5, Aston Martin reluctantly loaned two, and effects man John Stears spent about six weeks adding machine guns, revolving number plates, a smoke screen, an oil slick, tire shredders, and a passenger ejector seat. The script had asked only for the smoke screen \u2014 Hamilton suggested the plates because of his parking tickets, his stepson suggested the ejector seat from television. Corgi's gold die-cast DB5 became the biggest-selling toy of 1964, and the real car became the most famous in the world.",
+      "Goldfinger also began the great Bond title-song tradition. John Barry composed the song, Anthony Newley and Leslie Bricusse wrote the lyric without seeing the film, and Shirley Bassey recorded it holding the final note until she nearly fainted. The single was her only American top-ten hit, Barry's soundtrack album reached number one in America \u2014 the first Bond soundtrack to top the chart, displacing the Beatles' A Hard Day's Night, which holds its own set on our Classic Movies shelf \u2014 and Bassey sang two more Bond themes, more than any other singer. The film recouped its budget in about two weeks, became the first Bond picture past $100 million, and won the series' first Oscar. That is why our badge set is the Fort Knox Series.",
+      "Beat all three Goldfinger games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Goldfinger Compendium: the dubbed villain, the DB5, the golden girl, and Shirley Bassey in full."
+    ]
+  },
   {
     id: "story-west-side-story",
     category: "Classic Movies",
