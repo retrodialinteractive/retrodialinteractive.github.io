@@ -34,6 +34,22 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "bee-gees",
+    category: "Classic Music",
+    decade: "1970s",
+    displayName: "Bee Gees",
+    title: "The Bee Gees Collection",
+    subtitle: "Classic Music (1958\u20132003) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["bee-gees-wordfind", "bee-gees-crossword", "bee-gees-quiz"],
+    giftTitle: "Bee Gees: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/bee-gees-highlights.pdf",
+    shop: { label: "Bee Gees \u2014 greatest hits on vinyl (the harmony years and the Fever years)", query: "Bee Gees greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "saturday-night-fever", note: "The brothers wrote the Fever songs in a French chateau without ever visiting the set \u2014 and the soundtrack spent 24 weeks at number one. The dance floor on our Classic Movies shelf." },
+      { setId: "grease", note: "Barry Gibb wrote the Grease title song for Frankie Valli, a number one in the summer of 1978 \u2014 two of the biggest movie soundtracks ever, back to back, from one songwriting family." }
+    ]
+  },
+  {
     id: "jailhouse-rock",
     category: "Classic Movies",
     decade: "1950s",
@@ -611,6 +627,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "bee-gees-wordfind",
+    code: "AX1",
+    setId: "bee-gees",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Bee Gees Word Find",
+    blurb: "The harmony is hiding in the grid \u2014 hunt down 10 names from the falsetto to the Fever.",
+    badgeSeries: "Falsetto Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["FALSETTO", "MAURICE", "STIGWOOD", "HARMONY", "BROADWAY", "TRAVOLTA", "ISLANDS", "GUILTY", "TRAGEDY", "EMOTION"],
+    factDrops: [
+      "Barry Gibb discovered his falsetto in 1975 when producer Arif Mardin asked if one of the brothers could scream in tune.",
+      "Saturday Night Fever and Grease are both coming to our Classic Movies shelf \u2014 the crossover links will walk you between the brothers and the dance floor."
+    ]
+  },
+  {
+    id: "bee-gees-crossword",
+    code: "AX2",
+    setId: "bee-gees",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Bee Gees Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Miami studio to five songs in the top ten\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Falsetto Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "On the chart of March 25, 1978, five songs in the American top ten were written by the Gibb brothers \u2014 at the same time.",
+    entries: [
+      { dir: "A", row: 4, col: 3, answer: "STREISAND", clue: "Barbra ___, who took their \"Woman in Love\" to number one in 1980" },
+      { dir: "D", row: 3, col: 5, answer: "CRITERIA", clue: "The Miami studio where Main Course reinvented the brothers" },
+      { dir: "A", row: 10, col: 0, answer: "ELLIMAN", clue: "Yvonne ___, whose \"If I Can't Have You\" was a Gibb-written number one" },
+      { dir: "A", row: 7, col: 4, answer: "KENDALL", clue: "Alan ___, the longtime lead guitarist behind the brothers" },
+      { dir: "D", row: 0, col: 7, answer: "MARDIN", clue: "Arif ___, the producer who asked Barry to scream in tune" },
+      { dir: "D", row: 6, col: 0, answer: "UNICEF", clue: "The charity that received the royalties from \"Too Much Heaven\"" },
+      { dir: "A", row: 1, col: 5, answer: "WEAVER", clue: "Blue ___, the keyboard player whose synth bass doubled Maurice's" },
+      { dir: "D", row: 7, col: 2, answer: "VALLI", clue: "Frankie ___, who sang Barry's \"Grease\" title song to number one" },
+      { dir: "D", row: 0, col: 10, answer: "BRYON", clue: "Dennis ___, the drummer of the Fever-era band" },
+      { dir: "D", row: 7, col: 8, answer: "ANDY", clue: "___ Gibb, the youngest brother, a teen idol in the Fever years" }
+    ]
+  },
+  {
+    id: "bee-gees-quiz",
+    code: "AX3",
+    setId: "bee-gees",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Bee Gees Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a broken record to five songs in the top ten. Beat all three for your free PDF!",
+    badgeSeries: "Falsetto Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where did the name Bee Gees actually come from?",
+        options: ["Brothers Gibb", "The initials of Bill Gates, Bill Goode, and Barry Gibb", "A Brisbane bee farm"],
+        answer: 1,
+        fact: "Radio presenter Bill Gates named them the BGs after his initials, promoter Bill Goode's, and Barry Gibb's. The spelling became Bee Gees \u2014 Brothers Gibb came later as the tidy explanation."
+      },
+      {
+        q: "How did Barry Gibb discover his famous falsetto?",
+        options: ["A singing teacher trained it", "Producer Arif Mardin asked if he could scream in tune", "He lost his normal voice for a year"],
+        answer: 1,
+        fact: "Recording \"Nights on Broadway\" in Miami in 1975, Mardin wanted a scream in the chorus. Barry sang higher and higher until the falsetto came out \u2014 a voice he had never used before."
+      },
+      {
+        q: "How long did the Saturday Night Fever soundtrack top the American album chart?",
+        options: ["Four weeks", "24 consecutive weeks", "It never reached number one"],
+        answer: 1,
+        fact: "The soundtrack spent 24 consecutive weeks at number one and won five Grammy Awards, including Album of the Year. The brothers wrote the songs in France without ever visiting the film set."
+      },
+      {
+        q: "What happened on the American chart of March 25, 1978?",
+        options: ["Five Gibb-written songs were in the top ten at once", "The brothers held every top-ten spot", "Their album outsold the Beatles"],
+        answer: 0,
+        fact: "Their own \"Night Fever\" and \"Stayin' Alive,\" plus songs for Yvonne Elliman, Samantha Sang, and brother Andy \u2014 five of the top ten, all written by the Gibbs."
+      },
+      {
+        q: "Who sang the Grease title song Barry Gibb wrote?",
+        options: ["John Travolta", "Frankie Valli", "Andy Gibb"],
+        answer: 1,
+        fact: "Barry wrote \"Grease\" for Frankie Valli, and it reached number one in the summer of 1978 \u2014 two of the biggest movie soundtracks ever, back to back, from one songwriting family."
+      },
+      {
+        q: "What did Barry and Robin do after Maurice died in 2003?",
+        options: ["Hired a replacement brother", "Retired the Bee Gees name", "Changed the name to the BGs"],
+        answer: 1,
+        fact: "They decided the name belonged to the three of them together. Robin died in 2012, leaving Barry as the last of the three voices."
+      }
+    ]
+  },
   {
     id: "jailhouse-rock-wordfind",
     code: "AW1",
@@ -5757,6 +5868,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-bee-gees",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Can You Scream in Tune?",
+    teaser: "A broken record, a Miami studio, five songs in the top ten \u2014 and the voice Barry didn't know he had.",
+    relatedGameId: "bee-gees-quiz",
+    body: [
+      "The most imitated vocal sound of the 1970s was discovered by accident, in a Miami studio, because a producer wanted a scream. In January 1975 the Bee Gees were recording \"Nights on Broadway\" at Criteria Studios with Arif Mardin, the soul-and-jazz veteran manager Robert Stigwood had paired them with to rescue a fading career. Mardin asked whether one of the brothers could scream during the chorus to make it more exciting. Barry Gibb sang higher and higher until out came a sustained falsetto, powerful and controlled, that he had never used before. Within two albums it was the signature sound of the group \u2014 and soon, of disco itself.",
+      "The brothers had already been stars once. Barry, born on the Isle of Man in 1946, and twins Robin and Maurice, born there in 1949, learned harmony in a Manchester house, emigrated to Australia in 1958, and were named the BGs by Brisbane radio presenter Bill Gates after his initials, promoter Bill Goode's, and Barry's \u2014 not, as everyone assumes, for Brothers Gibb. Back in London in 1967, \"Massachusetts\" topped the British chart, Robin's vibrato carried \"Words\" and \"I Started a Joke,\" and \"How Can You Mend a Broken Heart\" became their first American number one in 1971. Then the hits thinned, and Stigwood sent them to Miami. \"Jive Talkin',\" its rhythm taken from tires thumping over a causeway, restarted the engine; the falsetto built the rocket.",
+      "The rocket was Saturday Night Fever. Stigwood commissioned songs for a small Brooklyn dance film while the brothers recorded in a French chateau; they never visited the set or watched John Travolta rehearse. \"How Deep Is Your Love,\" \"Stayin' Alive,\" and \"Night Fever\" all reached number one, the soundtrack spent 24 consecutive weeks atop the album chart and won five Grammys, and in the spring of 1978 the Gibbs achieved something no one else has: five songs they wrote in the American top ten at the same time, Barry breaking a Lennon\u2013McCartney record with four consecutive songwriting number ones. That same summer Barry's \"Grease,\" sung by Frankie Valli, topped the chart too. Fever and Grease both hold sets on our Classic Movies shelf, and the crossover links on this page walk you between the brothers and the dance floor \u2014 one songwriting family, two of the biggest soundtracks ever made.",
+      "When the disco backlash cooled their own American run, they simply wrote number ones for everyone else: Barbra Streisand, Dionne Warwick, Kenny Rogers and Dolly Parton, Diana Ross. Maurice died unexpectedly in January 2003 at 53, and Barry and Robin retired the Bee Gees name, deciding it belonged to the three of them together; Robin died in 2012. Barry carries the songs on alone. But every record still opens the same way \u2014 three voices that grew up in the same house, stacking into a harmony no one else could reproduce, because it was literally family.",
+      "Beat all three Bee Gees games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Bee Gees Compendium: the falsetto, the Fever, and the songwriting firm in full."
+    ]
+  },
   {
     id: "story-jailhouse-rock",
     category: "Classic Movies",
