@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "the-lion-king",
+    category: "Classic Movies",
+    decade: "1990s",
+    displayName: "The Lion King",
+    title: "The Lion King Collection",
+    subtitle: "Classic Movies (1994) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["the-lion-king-wordfind", "the-lion-king-crossword", "the-lion-king-quiz"],
+    giftTitle: "The Lion King: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/the-lion-king-highlights.pdf",
+    shop: { label: "The Lion King — on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "The Lion King 1994 4K Ultra HD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "elton-john", note: "Elton John wrote the songs with lyricist Tim Rice — “Circle of Life,” “Hakuna Matata,” and the Oscar-winning “Can You Feel the Love Tonight.” The singer joins our Classic Music shelf next." }
+    ]
+  },
+  {
     id: "celine-dion",
     category: "Classic Music",
     decade: "1990s",
@@ -909,6 +924,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "the-lion-king-wordfind",
+    code: "BR1",
+    setId: "the-lion-king",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "The Lion King Word Find",
+    blurb: "The Pride Lands are hiding in the grid — hunt down 10 names from Pride Rock to the elephant graveyard.",
+    badgeSeries: "Pride Rock Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["PRIDEROCK", "MUFASA", "RAFIKI", "SARABI", "PUMBAA", "HYENAS", "SIMBA", "TIMON", "NALA", "ZAZU"],
+    factDrops: [
+      "Disney's top animators mostly chose to work on Pocahontas; The Lion King was made by the so-called B-team — and out-grossed it by hundreds of millions.",
+      "Nathan Lane and Ernie Sabella auditioned for hyena roles, were found funnier together, and were recast as Timon and Pumbaa."
+    ]
+  },
+  {
+    id: "the-lion-king-crossword",
+    code: "BR2",
+    setId: "the-lion-king",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "The Lion King Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from the B-team to Broadway—100% fresh words, different from the word find!",
+    badgeSeries: "Pride Rock Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Three of the five Best Original Song Oscar nominees that year came from The Lion King — only the second time that had ever happened.",
+    entries: [
+      { dir: "A", row: 0, col: 2, answer: "ELTON", clue: "___ John, who wrote the songs with Tim Rice" },
+      { dir: "D", row: 0, col: 4, answer: "TIMRICE", clue: "The lyricist who brought Elton John to the Pride Lands (two words)" },
+      { dir: "D", row: 0, col: 9, answer: "HAMLET", clue: "Shakespeare tragedy behind the murdered king and exiled prince" },
+      { dir: "D", row: 0, col: 11, answer: "ALLERS", clue: "Roger ___, co-director with Rob Minkoff" },
+      { dir: "A", row: 2, col: 1, answer: "TAYMOR", clue: "Julie ___, director of the Broadway stage musical" },
+      { dir: "D", row: 3, col: 7, answer: "BRODERICK", clue: "Matthew ___, voice of adult Simba" },
+      { dir: "A", row: 5, col: 2, answer: "POCAHONTAS", clue: "The Disney film that drew most of the studio's top animators away" },
+      { dir: "A", row: 8, col: 2, answer: "ZIMMER", clue: "Hans ___, Oscar-winning composer of the score" },
+      { dir: "A", row: 9, col: 7, answer: "IRONS", clue: "Jeremy ___, the silky voice of Scar" },
+      { dir: "A", row: 11, col: 4, answer: "MINKOFF", clue: "Rob ___, co-director with Roger Allers" }
+    ]
+  },
+  {
+    id: "the-lion-king-quiz",
+    code: "BR3",
+    setId: "the-lion-king",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "The Lion King Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the B-team to the eleven-billion-dollar stage show. Beat all three for your free PDF!",
+    badgeSeries: "Pride Rock Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Which Disney film drew most of the studio's top animators away from The Lion King?",
+        options: ["Pocahontas", "Aladdin", "Hercules"],
+        answer: 0,
+        fact: "Pocahontas was the prestige project executives believed in; The Lion King was staffed by the so-called B-team. The B-team's film earned $763 million in its first run and became the highest-grossing film of 1994."
+      },
+      {
+        q: "Who wrote the songs for The Lion King?",
+        options: ["Elton John and Tim Rice", "Alan Menken and Howard Ashman", "Randy Newman"],
+        answer: 0,
+        fact: "Lyricist Tim Rice first approached ABBA's Benny Andersson, who was unavailable, then suggested Elton John. Together they wrote five songs, including “Circle of Life” and “Hakuna Matata.” Elton John joins our Classic Music shelf next."
+      },
+      {
+        q: "How did Nathan Lane and Ernie Sabella become Timon and Pumbaa?",
+        options: ["They auditioned for hyenas and were funnier together", "They were the directors' first and only choices", "They won a radio contest"],
+        answer: 0,
+        fact: "Lane and Sabella came in to audition for hyena roles; the filmmakers found them funnier as a pair than apart and recast them as Timon and Pumbaa. The hyenas went to Whoopi Goldberg, Cheech Marin, and Jim Cummings."
+      },
+      {
+        q: "Which song won the Academy Award for Best Original Song?",
+        options: ["Can You Feel the Love Tonight", "Hakuna Matata", "Circle of Life"],
+        answer: 0,
+        fact: "Three of the five Oscar song nominees that year came from The Lion King — only the second time that had happened. “Can You Feel the Love Tonight” won, and Hans Zimmer won Best Original Score."
+      },
+      {
+        q: "What record does the film still hold?",
+        options: ["Highest-grossing hand-drawn animated film of all time", "Longest animated film ever made", "First film released on DVD"],
+        answer: 0,
+        fact: "With roughly $980 million worldwide after re-releases, The Lion King remains the highest-grossing traditionally animated, hand-drawn film in history — and its soundtrack is the only animated-film soundtrack certified Diamond in America."
+      },
+      {
+        q: "What did Julie Taymor's Broadway version become?",
+        options: ["The highest-grossing stage musical in history", "A one-season experiment", "A touring ice show"],
+        answer: 0,
+        fact: "Opened on Broadway in November 1997 with actors in masks and giant puppets, the stage Lion King won six Tony Awards and has grossed more than eleven billion dollars worldwide across all productions — more than any single film ever made."
+      }
+    ]
+  },
   {
     id: "celine-dion-wordfind",
     code: "BQ1",
@@ -7955,6 +8065,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-the-lion-king",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "The B-Team Took the Throne.",
+    teaser: "Disney bet on Pocahontas, handed the lions to the second team, and watched them make the biggest hand-drawn film ever.",
+    relatedGameId: "the-lion-king-quiz",
+    body: [
+      "In the early 1990s Disney had two animated features in production, and everyone at the studio knew which one mattered. Pocahontas was the prestige picture — human characters, historical romance, a possible Best Picture nomination. Most of the top animators chose it. The other film, about talking lions, with no fairy tale behind it, went to the so-called B-team: directors Roger Allers and Rob Minkoff, producer Don Hahn, and a crew of younger artists. The idea had begun in 1988 as, essentially, Bambi in Africa. Early titles included King of the Kalahari and King of the Jungle — dropped once someone noted that lions do not live in jungles. As Scar became Mufasa's brother, the writers saw Hamlet on the savanna; screenwriter Irene Mecchi called the pitch Bamblet.",
+      "Being underestimated turned out to be freedom. The team opened the film with a near-wordless sunrise ceremony, let the villain's song be a rally in a graveyard, and killed the father on screen, staying with the cub's grief. James Earl Jones gave Mufasa warmth as well as authority; Jeremy Irons made Scar silky rather than snarling. Nathan Lane and Ernie Sabella auditioned for hyenas, were found funnier together, and were recast as Timon and Pumbaa. The wildebeest stampede, two and a half minutes on screen, took the computer-animation team more than two years and brand-new herd software. Disney was so confident in the opening that it released Circle of Life itself as the teaser trailer.",
+      "The music was its own gamble. Lyricist Tim Rice, fresh from Aladdin, insisted on choosing his partner; Alan Menken was unavailable, ABBA's Benny Andersson could not do it, so Rice suggested Elton John — and Disney said yes. John and Rice wrote five songs, Hans Zimmer composed the score with African choral elements arranged by Lebo M, and at the Academy Awards three of the five Best Original Song nominees came from this one film. Can You Feel the Love Tonight won; Zimmer won Best Original Score. The soundtrack spent nine weeks at number one, was America's best-selling album of 1994, and became the only animated-film soundtrack certified Diamond. Elton John joins our Classic Music shelf next; this is the film that started his second career.",
+      "On a budget of about $45 million, The Lion King earned $763 million in its initial run — the highest-grossing film of 1994 and, then, the second-biggest film of all time behind Jurassic Park. Re-releases pushed it to roughly $980 million, still the highest-grossing hand-drawn animated film in history, with more than 55 million home-video copies sold. Then Julie Taymor's 1997 Broadway version, all masks and giant puppets, won six Tony Awards and went on to gross more than eleven billion dollars worldwide — the highest-grossing stage musical ever, bigger than any single movie. James Earl Jones died in September 2024 at 93. That is why our badge set is the Pride Rock Series: the B-team took the throne, and they have not given it back.",
+      "Beat all three Lion King games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Lion King Compendium: the B-team, the songs, the stampede, and Broadway in full."
+    ]
+  },
   {
     id: "story-celine-dion",
     category: "Classic Music",
