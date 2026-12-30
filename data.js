@@ -34,6 +34,18 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "prince",
+    category: "Classic Music",
+    decade: "1980s",
+    displayName: "Prince",
+    title: "The Prince Collection",
+    subtitle: "Classic Music (1978\u20132016) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["prince-wordfind", "prince-crossword", "prince-quiz"],
+    giftTitle: "Prince: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/prince-highlights.pdf",
+    shop: { label: "Prince \u2014 greatest hits on vinyl (the Warner Bros. years)", query: "Prince greatest hits vinyl LP", url: "" }
+  },
+  {
     id: "madonna",
     category: "Classic Music",
     decade: "1980s",
@@ -855,6 +867,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "prince-wordfind",
+    code: "BN1",
+    setId: "prince",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Prince Word Find",
+    blurb: "The Purple One is hiding in the grid \u2014 hunt down 10 names from Minneapolis to Paisley Park.",
+    badgeSeries: "Paisley Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["PAISLEYPARK", "REVOLUTION", "PURPLERAIN", "APOLLONIA", "MORRISDAY", "CORVETTE", "SHEILAE", "NELSON", "VAULT", "KISS"],
+    factDrops: [
+      "Prince Rogers Nelson was born in Minneapolis in 1958, named for his father John's stage name, Prince Rogers.",
+      "In the summer of 1984 Prince held the number-one film, album, and single in America at the same time \u2014 the first singer ever to do it."
+    ]
+  },
+  {
+    id: "prince-crossword",
+    code: "BN2",
+    setId: "prince",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Prince Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Chanhassen to the symbol\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Paisley Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "In 1993, fighting Warner Bros. over his masters and release pace, Prince changed his name to an unpronounceable symbol. He won the masters back in 2014.",
+    entries: [
+      { dir: "D", row: 0, col: 9, answer: "MELVOIN", clue: "Wendy ___, the Revolution guitarist" },
+      { dir: "D", row: 1, col: 2, answer: "COLEMAN", clue: "Lisa ___, the Revolution keyboardist" },
+      { dir: "A", row: 2, col: 1, answer: "BOBBYZ", clue: "The Revolution drummer, billed with an initial" },
+      { dir: "D", row: 2, col: 3, answer: "BROWNMARK", clue: "The Revolution bassist, two words run together" },
+      { dir: "D", row: 4, col: 6, answer: "HUSNEY", clue: "Owen ___, the Minneapolis manager who shopped his demo" },
+      { dir: "A", row: 5, col: 8, answer: "FINK", clue: "Matt \u201cDoctor\u201d ___, the Revolution keyboardist" },
+      { dir: "A", row: 6, col: 0, answer: "CHANHASSEN", clue: "Minnesota suburb where Paisley Park stands" },
+      { dir: "A", row: 7, col: 3, answer: "MOON", clue: "Chris ___, who recorded the teenage Prince's demo" },
+      { dir: "A", row: 8, col: 2, answer: "WARNER", clue: "The Bros. label he signed with at nineteen \u2014 and later fought" },
+      { dir: "A", row: 9, col: 5, answer: "SYMBOL", clue: "What he changed his name to in 1993" }
+    ]
+  },
+  {
+    id: "prince-quiz",
+    code: "BN3",
+    setId: "prince",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Prince Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Minneapolis to the Super Bowl rain. Beat all three for your free PDF!",
+    badgeSeries: "Paisley Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where was Prince born and raised?",
+        options: ["Detroit, Michigan", "Minneapolis, Minnesota", "Chicago, Illinois"],
+        answer: 1,
+        fact: "Prince Rogers Nelson was born in Minneapolis on June 7, 1958, to jazz singer Mattie Shaw and pianist John Nelson, who performed as Prince Rogers \u2014 the stage name his son inherited. He never really left: his studio home, Paisley Park, stood in nearby Chanhassen."
+      },
+      {
+        q: "What was unusual about his debut album, For You (1978)?",
+        options: ["It was recorded live in one take", "He played all 27 instruments listed in its credits", "It had no vocals"],
+        answer: 1,
+        fact: "Prince signed with Warner Bros. in 1977, at nineteen, with creative control almost unheard of for a new artist. On For You he wrote, arranged, composed, and produced everything and played every instrument credited. One-man records became his method for life."
+      },
+      {
+        q: "What did Prince achieve in the summer of 1984?",
+        options: ["The number-one film, album, and single in America at once", "Three albums in the Top Ten at once", "A concert on every continent in one month"],
+        answer: 0,
+        fact: "Purple Rain the film topped the box office, Purple Rain the album spent 24 straight weeks at number one, and \u201cWhen Doves Cry\u201d \u2014 recorded with no bass line \u2014 was his first number-one single. No singer had held all three at once before. He also won the Academy Award for the film's song score."
+      },
+      {
+        q: "Which Sin\u00e9ad O'Connor hit did Prince write?",
+        options: ["Nothing Compares 2 U", "Manic Monday", "I Feel for You"],
+        answer: 0,
+        fact: "Prince first released \u201cNothing Compares 2 U\u201d through his side project the Family in 1985; O'Connor's 1990 version became a worldwide number one. The other two are his as well \u2014 \u201cManic Monday\u201d for the Bangles and \u201cI Feel for You\u201d for Chaka Khan."
+      },
+      {
+        q: "Why did Prince change his name to a symbol in 1993?",
+        options: ["He lost a bet", "A contract fight with Warner Bros. over his masters and release pace", "A court ordered it"],
+        answer: 1,
+        fact: "Warner Bros. owned his master recordings and would not release music as fast as he made it. Prince adopted an unpronounceable symbol, appeared with \u201cslave\u201d written on his cheek, and left the label in 1996 with a triple album called Emancipation. In 2014 a new deal returned his masters to him."
+      },
+      {
+        q: "What happened during his 2007 Super Bowl halftime show?",
+        options: ["The power failed", "He closed with \u201cPurple Rain\u201d in a downpour", "He performed entirely acoustically"],
+        answer: 1,
+        fact: "On February 4, 2007, in Miami Gardens, Florida, Prince played the halftime show in pouring rain on a slick, symbol-shaped stage. Producer Don Mischer recalled Prince asking if it could rain harder. The set is widely considered the greatest halftime show of all time."
+      }
+    ]
+  },
   {
     id: "madonna-wordfind",
     code: "BM1",
@@ -7521,6 +7628,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-prince",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "He Asked for More Rain.",
+    teaser: "A Minneapolis teenager, a purple summer, a symbol instead of a name \u2014 and a Super Bowl in a downpour.",
+    relatedGameId: "prince-quiz",
+    body: [
+      "Prince Rogers Nelson was born in Minneapolis in 1958, named for his father John's stage name, Prince Rogers. His mother sang jazz; his father played piano. The son taught himself piano, guitar, and drums, and after graduating from Central High School in 1976 he recorded a demo with producer Chris Moon. Manager Owen Husney shopped it to the major labels, and in 1977 Warner Bros. signed the nineteen-year-old on terms almost unheard of for a newcomer: creative control, including producing himself. His debut, For You (1978), credited him with playing all 27 instruments listed. One musician building entire records alone became the method of a lifetime \u2014 and the Minneapolis sound, funk and rock and synthesizers in one pair of hands, was born.",
+      "By 1982 the double album 1999 had sold millions, and \u201cLittle Red Corvette\u201d was, with Michael Jackson's \u201cBillie Jean,\u201d one of the first videos by a Black artist in heavy rotation on MTV. His band, the Revolution \u2014 Wendy Melvoin, Lisa Coleman, Matt Fink, Brown Mark, and Bobby Z. \u2014 was deliberately mixed across race and gender. Then came the summer of 1984: Purple Rain the film topped the box office, Purple Rain the album spent 24 consecutive weeks at number one, and \u201cWhen Doves Cry,\u201d recorded with no bass line, was the biggest single of the year. No singer had held the number-one film, album, and single in America at once. Prince won the Academy Award for the film's song score, and Minneapolis was, improbably, the capital of pop.",
+      "He followed it with Sign o' the Times (1987), widely considered his masterpiece, and opened Paisley Park in Chanhassen that same year \u2014 studios, a soundstage, and eventually his home, with a Vault inside for the songs he recorded faster than any label could release. His overflow supplied other stars: \u201cManic Monday\u201d for the Bangles, \u201cI Feel for You\u201d for Chaka Khan, \u201cNothing Compares 2 U\u201d for Sin\u00e9ad O'Connor. But Warner Bros. owned his masters and controlled his release pace, and in 1993 he changed his name to an unpronounceable symbol, appeared with \u201cslave\u201d on his cheek, and left the label in 1996 with a triple album called Emancipation. He resumed his name in 2000 and won his masters back in 2014.",
+      "On February 4, 2007, Prince headlined the Super Bowl halftime show in Miami Gardens in a downpour, on a slick stage shaped like his symbol, closing with \u201cPurple Rain\u201d as the sky opened. Producer Don Mischer recalled warning him about the rain and Prince asking whether it could rain harder. It is widely considered the greatest halftime show ever. Prince died at Paisley Park on April 21, 2016, at 57, from an accidental overdose of fentanyl in counterfeit pain pills. He left 39 studio albums, more than 100 million records sold, seven Grammy Awards, and a Vault that still yields new albums. That is why our badge set is the Paisley Series: he built his own house, and the music never left it.",
+      "Beat all three Prince games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Prince Compendium: Minneapolis, the purple summer, the symbol, and the rain in full."
+    ]
+  },
   {
     id: "story-madonna",
     category: "Classic Music",
