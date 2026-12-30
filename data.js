@@ -34,6 +34,22 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "american-graffiti",
+    category: "Classic Movies",
+    decade: "1970s",
+    displayName: "American Graffiti",
+    title: "The American Graffiti Collection",
+    subtitle: "Classic Movies (1973) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["american-graffiti-wordfind", "american-graffiti-crossword", "american-graffiti-quiz"],
+    giftTitle: "American Graffiti: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/american-graffiti-highlights.pdf",
+    shop: { label: "American Graffiti \u2014 on Blu-ray (41 Original Hits soundtrack album sold separately)", query: "American Graffiti 1973 Blu-ray", url: "" },
+    crossovers: [
+      { setId: "happy-days", note: "Ron Howard went straight from Steve Bolander's last night in Modesto to Richie Cunningham: ABC revived its shelved Happy Days pilot and styled it to echo this film. The sitcom on our Classic TV shelf." },
+      { setId: "buddy-holly", note: "Buddy Holly sings twice on the soundtrack \u2014 That'll Be the Day and Maybe Baby \u2014 among 42 original hits Lucas licensed from his own record collection. The singer on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "rocky",
     category: "Classic Movies",
     decade: "1970s",
@@ -647,7 +663,8 @@ const THEMED_SETS = [
     shop: { label: "Buddy Holly — greatest-hits collection on vinyl/CD (the Crickets and solo Coral sides together)", query: "Buddy Holly greatest hits vinyl CD Crickets", url: "" },
     crossovers: [
       { setId: "la-bamba", note: "Ritchie Valens won the last seat on Holly's chartered plane on a coin toss — and in the 1987 film La Bamba, Marshall Crenshaw plays Holly at the Surf Ballroom and sings his song on the soundtrack." },
-      { setId: "elvis-presley", note: "Holly opened for Elvis in Lubbock three times in 1955 and shifted from country to rock and roll on the spot. He later said that without Elvis Presley, none of them would have made it." }
+      { setId: "elvis-presley", note: "Holly opened for Elvis in Lubbock three times in 1955 and shifted from country to rock and roll on the spot. He later said that without Elvis Presley, none of them would have made it." },
+      { setId: "american-graffiti", note: "Holly sings That'll Be the Day and Maybe Baby on the American Graffiti soundtrack \u2014 two of 42 original hits George Lucas licensed from his own record collection to score one night in 1962. The film on our Classic Movies shelf." }
     ]
   },
   {
@@ -897,7 +914,10 @@ const THEMED_SETS = [
     requiredGameIds: ["happy-days-wordfind", "happy-days-crossword", "happy-days-quiz"],
     giftTitle: "Happy Days: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
     giftFile: "guides/happy-days-highlights.pdf",
-    shop: { label: "Happy Days — Seasons 1–6 on DVD", query: "Happy Days seasons 1-6 DVD", url: "" }
+    shop: { label: "Happy Days — Seasons 1–6 on DVD", query: "Happy Days seasons 1-6 DVD", url: "" },
+    crossovers: [
+      { setId: "american-graffiti", note: "This series exists because of that film: ABC revived its shelved pilot after American Graffiti became a phenomenon, styled it to echo the movie, and cast Ron Howard straight from Steve Bolander to Richie Cunningham. The film on our Classic Movies shelf." }
+    ]
   },
   {
     id: "addams-family",
@@ -1081,6 +1101,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "american-graffiti-wordfind",
+    code: "CD1",
+    setId: "american-graffiti",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "American Graffiti Word Find",
+    blurb: "One night, four friends, and a whole town cruising \u2014 hunt down 10 names from Modesto to the Thunderbird.",
+    badgeSeries: "Modesto Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["THUNDERBIRD", "CRUISING", "MODESTO", "IMPALA", "MILNER", "LAURIE", "DEBBIE", "FALFA", "CAROL", "TOAD"],
+    factDrops: [
+      "Lucas said he was all four boys: he started as Terry the Toad, became drag champion John Milner, and ended as Curt, who leaves for college.",
+      "Buddy Holly sings That'll Be the Day and Maybe Baby on the soundtrack \u2014 he holds his own set on our Classic Music shelf."
+    ]
+  },
+  {
+    id: "american-graffiti-crossword",
+    code: "CD2",
+    setId: "american-graffiti",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "American Graffiti Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a carpenter named Harrison Ford to the Wolfman himself\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Modesto Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "American Graffiti cost roughly $770,000, was shot in about 28 nights, and became one of the most profitable films ever made.",
+    entries: [
+      { dir: "A", row: 2, col: 3, answer: "PETALUMA", clue: "The town that stood in for Modesto after San Rafael said no" },
+      { dir: "D", row: 0, col: 6, answer: "PHARAOHS", clue: "The gang that makes Curt help rip out a police car's axle" },
+      { dir: "A", row: 0, col: 3, answer: "COPPOLA", clue: "Francis Ford ___, the producer who backed Lucas" },
+      { dir: "A", row: 4, col: 3, answer: "HOWARD", clue: "Ron ___, Steve Bolander, soon to be Richie Cunningham" },
+      { dir: "A", row: 7, col: 2, answer: "LUCAS", clue: "George ___, the Modesto boy who directed it" },
+      { dir: "A", row: 6, col: 6, answer: "HUYCK", clue: "Willard ___, co-writer with Gloria Katz" },
+      { dir: "D", row: 5, col: 2, answer: "WOLFMAN", clue: "___ Jack, the voice on every car radio in town" },
+      { dir: "A", row: 9, col: 0, answer: "SOMERS", clue: "Suzanne ___, the blonde in the white Thunderbird" },
+      { dir: "D", row: 1, col: 10, answer: "KATZ", clue: "Gloria ___, co-writer with Willard Huyck" },
+      { dir: "D", row: 2, col: 0, answer: "DREYFUSS", clue: "Richard ___, who played Curt Henderson" }
+    ]
+  },
+  {
+    id: "american-graffiti-quiz",
+    code: "CD3",
+    setId: "american-graffiti",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "American Graffiti Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from 42 licensed hits to the epilogue that broke hearts. Beat all three for your free PDF!",
+    badgeSeries: "Modesto Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Why did Lucas call the film a musical?",
+        options: ["42 original rock and roll records carry it like songs in a stage musical", "The cast sang between takes", "It was adapted from a Broadway show"],
+        answer: 0,
+        fact: "Nobody sings or dances, but Lucas wrote specific 1955\u20131962 hits into the script scene by scene. Licensing the 42 songs took about a tenth of the whole budget."
+      },
+      {
+        q: "Which giant of rock and roll is missing from the soundtrack?",
+        options: ["Elvis Presley \u2014 his songs cost too much to license", "Buddy Holly", "Chuck Berry"],
+        answer: 0,
+        fact: "Buddy Holly sings That'll Be the Day and Maybe Baby, and Chuck Berry sings Johnny B. Goode. Elvis was priced out of the night entirely."
+      },
+      {
+        q: "What was Harrison Ford doing before he played Bob Falfa?",
+        options: ["Working as a carpenter", "Starring in westerns", "Directing commercials"],
+        answer: 0,
+        fact: "Ford had mostly given up acting and had done carpentry for casting director Fred Roos. Falfa was his first significant role; four years later Lucas cast him as Han Solo."
+      },
+      {
+        q: "Where was Modesto actually filmed?",
+        options: ["Mostly Petaluma, after San Rafael revoked permission", "On a Universal backlot", "In Modesto itself"],
+        answer: 0,
+        fact: "Filming began in San Rafael in June 1972, but the city would not allow a third day. The production moved to Petaluma and shot about 28 nights there."
+      },
+      {
+        q: "What is the connection to Happy Days?",
+        options: ["ABC revived its shelved pilot and styled it to echo the film, casting Ron Howard", "It was a direct spin-off with the same characters", "There is none at all"],
+        answer: 0,
+        fact: "The Happy Days pilot had aired in 1972 as part of Love, American Style. The film's success revived it, with Steve Bolander himself, Ron Howard, as Richie Cunningham. Happy Days holds its own set on our Classic TV shelf."
+      },
+      {
+        q: "What did the film's success make possible?",
+        options: ["Star Wars \u2014 the profits bankrolled Lucasfilm", "A sequel the following year", "Lucas retiring from directing"],
+        answer: 0,
+        fact: "On roughly $770,000, the film earned over $55 million in its first run. The American Film Institute has said that without it, Star Wars would have been impossible."
+      }
+    ]
+  },
   {
     id: "rocky-wordfind",
     code: "CC1",
@@ -9267,6 +9382,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-american-graffiti",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "One Night, Then the Sixties.",
+    teaser: "Four friends, 42 records, a carpenter named Harrison Ford, and four lines of text that broke hearts.",
+    relatedGameId: "american-graffiti-quiz",
+    body: [
+      "George Lucas grew up cruising Modesto, California, and nearly died doing it: a street-racing crash just after his high school graduation in 1962 put him in hospital and turned him toward film school. His first feature, THX 1138, was cold and futuristic and emptied theaters. His wife Marcia and his friend Francis Ford Coppola urged him to make something warm. So Lucas went home on paper, to the last night of summer 1962, and split himself four ways: Terry the Toad, the eager kid; John Milner, the drag-racing champion; Curt Henderson, the intellectual leaving for college; and Steve Bolander, the class president who cannot decide whether to go. One night, four versions of the same boy, all of them cruising.",
+      "Lucas insisted the film was a musical, though nobody sings or dances. The music carries it: 42 original rock and roll records from 1955 to 1962, chosen from his own collection of 45s and written into the script scene by scene, at a cost of about a tenth of the entire budget. Every car radio in town is tuned to Wolfman Jack, the howling disc jockey of Lucas's teenage years, who plays himself. Buddy Holly sings That'll Be the Day and Maybe Baby; Chuck Berry, the Beach Boys, Bill Haley, and Fats Domino fill out the night. Elvis Presley is the famous absence \u2014 his songs cost too much. Buddy Holly holds his own set on our Classic Music shelf.",
+      "The budget was roughly $770,000, and it shows in the best way. The cast was mostly unknown: Ron Howard as Steve, Richard Dreyfuss as Curt, Paul Le Mat as Milner, Charles Martin Smith as Toad, Cindy Williams, Candy Clark, twelve-year-old Mackenzie Phillips, and Suzanne Somers as the blonde in the white Thunderbird. Harrison Ford, who had drifted into carpentry, played the rival racer Bob Falfa \u2014 his first significant role, four years before Han Solo. Filming began in San Rafael, which revoked permission after the second day, so Petaluma stood in for Modesto across about 28 chilly nights, with some 300 vintage cars rented from local owners who drag raced between takes.",
+      "At dawn, Falfa's Chevy burns on Paradise Road, Steve decides to stay, and Curt boards a plane east, looking down at a white Thunderbird below. Then four lines of text fold the night into the decade: John Milner killed by a drunk driver in December 1964; Terry Fields missing in action near An Loc in December 1965; Steve Bolander an insurance agent in Modesto; Curt Henderson a writer living in Canada. The film earned over $55 million in its first run, won five Academy Award nominations including Best Picture, and bankrolled Lucasfilm \u2014 without it, there is no Star Wars. ABC revived its shelved Happy Days pilot in its image, with Ron Howard as Richie Cunningham; Happy Days holds its own set on our Classic TV shelf. That is why our badge set is the Modesto Series.",
+      "Beat all three American Graffiti games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page American Graffiti Compendium: Modesto, the 42 records, the 28 nights, and the epilogue in full."
+    ]
+  },
   {
     id: "story-rocky",
     category: "Classic Movies",
