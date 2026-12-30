@@ -34,6 +34,18 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "singin-in-the-rain",
+    category: "Classic Movies",
+    decade: "1950s",
+    displayName: "Singin' in the Rain",
+    title: "The Singin' in the Rain Collection",
+    subtitle: "Classic Movies (1952) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["singin-in-the-rain-wordfind", "singin-in-the-rain-crossword", "singin-in-the-rain-quiz"],
+    giftTitle: "Singin' in the Rain: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/singin-in-the-rain-highlights.pdf",
+    shop: { label: "Singin' in the Rain \u2014 on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "Singin in the Rain 1952 4K Ultra HD Blu-ray", url: "" }
+  },
+  {
     id: "chuck-berry",
     category: "Classic Music",
     decade: "1950s",
@@ -753,6 +765,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "singin-in-the-rain-wordfind",
+    code: "BG1",
+    setId: "singin-in-the-rain",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Singin' in the Rain Word Find",
+    blurb: "The lamppost is hiding in the grid \u2014 hunt down 10 names from Monumental Pictures to the puddles.",
+    badgeSeries: "Lamppost Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["MONUMENTAL", "LAMPPOST", "LOCKWOOD", "UMBRELLA", "BROADWAY", "PUDDLES", "SIMPSON", "COSMO", "KATHY", "LINA"],
+    factDrops: [
+      "The songs came first: producer Arthur Freed built the film around the catalog he had written with Nacio Herb Brown for MGM's early talkies, then hired Betty Comden and Adolph Green to invent a story to hold them.",
+      "Gene Kelly shot the title number running a fever of about 103 degrees. The rain held no milk or ink \u2014 it shows because cinematographer Harold Rosson backlit the drops."
+    ]
+  },
+  {
+    id: "singin-in-the-rain-crossword",
+    code: "BG2",
+    setId: "singin-in-the-rain",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Singin' in the Rain Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a song catalog to a dubbing hall of mirrors\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Lamppost Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The dubbing joke ran backward: Jean Hagen, who played Lina, recorded the refined dialogue Kathy is supposed to dub for Lina \u2014 while uncredited Betty Noyes sang some of Debbie Reynolds's songs.",
+    entries: [
+      { dir: "D", row: 4, col: 9, answer: "CHARISSE", clue: "Cyd ___, who vamps Kelly in the Broadway Melody ballet" },
+      { dir: "A", row: 11, col: 4, answer: "PLUNKETT", clue: "Walter ___, the costume designer" },
+      { dir: "D", row: 6, col: 7, answer: "COMDEN", clue: "Betty ___, co-writer of the screenplay with Adolph Green" },
+      { dir: "A", row: 7, col: 3, answer: "HAYTON", clue: "Lennie ___, musical director, Oscar-nominated for the scoring" },
+      { dir: "D", row: 2, col: 8, answer: "ROSSON", clue: "Harold ___, cinematographer who backlit the rain" },
+      { dir: "A", row: 3, col: 7, answer: "DONEN", clue: "Stanley ___, co-director with Gene Kelly" },
+      { dir: "D", row: 0, col: 10, answer: "HAGEN", clue: "Jean ___, Lina Lamont and the film's acting Oscar nominee" },
+      { dir: "D", row: 5, col: 5, answer: "NOYES", clue: "Betty ___, uncredited singer who dubbed some of Reynolds's songs" },
+      { dir: "A", row: 9, col: 1, answer: "MOSES", clue: "The tongue-twister diction number: \"___ Supposes\"" },
+      { dir: "A", row: 3, col: 3, answer: "FREED", clue: "Arthur ___, producer whose old song catalog inspired the film" }
+    ]
+  },
+  {
+    id: "singin-in-the-rain-quiz",
+    code: "BG3",
+    setId: "singin-in-the-rain",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Singin' in the Rain Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a recycled songbook to the greatest musical ever made. Beat all three for your free PDF!",
+    badgeSeries: "Lamppost Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where did most of the film's songs come from?",
+        options: ["A Broadway stage musical", "Arthur Freed and Nacio Herb Brown's catalog from MGM's early talkies", "They were all written new for the film"],
+        answer: 1,
+        fact: "Freed built the picture around songs he and Brown had written from 1929 to 1939. Only two numbers were new: \"Moses\" and \"Make 'Em Laugh.\""
+      },
+      {
+        q: "Why did writers Comden and Green set the story in 1927?",
+        options: ["Kelly insisted on period costumes", "Hollywood was learning to talk, so the old songs would sound brand new", "MGM had leftover silent-film sets"],
+        answer: 1,
+        fact: "The transition from silents to talkies let a 1929 songbook become the plot: a silent idol, a leading lady with a dreadful voice, and a chorus girl hired to dub her."
+      },
+      {
+        q: "What was Debbie Reynolds's dance background when cast at 19?",
+        options: ["Broadway chorus veteran", "Ballet school graduate", "A gymnast with no formal dance training"],
+        answer: 2,
+        fact: "Kelly cast her for her youth and trained her for months. The \"Good Morning\" marathon left burst blood vessels in her feet; she called the film and childbirth the two hardest things she ever did."
+      },
+      {
+        q: "What is true about the famous title number?",
+        options: ["Milk was added to the rain so it would show", "Kelly danced it with a fever of about 103 degrees", "It was filmed in one take on a real street"],
+        answer: 1,
+        fact: "Kelly rested in the sun between takes to bake out the fever. The milk story is a myth \u2014 the rain shows because Harold Rosson backlit it against the shop windows."
+      },
+      {
+        q: "In real life, who recorded the refined dialogue Kathy dubs for Lina?",
+        options: ["Debbie Reynolds herself", "Jean Hagen, who played Lina", "Judy Garland"],
+        answer: 1,
+        fact: "Reynolds's accent was judged wrong for those lines, so Hagen supplied them \u2014 the actress being dubbed dubbed her own dubber. Betty Noyes sang some of Reynolds's songs, uncredited."
+      },
+      {
+        q: "How was the film received in 1952, and where does it stand now?",
+        options: ["A huge hit then, forgotten now", "A modest hit then; now number one on the AFI's Greatest Movie Musicals list", "A flop that bankrupted the Freed unit"],
+        answer: 1,
+        fact: "It cost about $2.54 million, earned roughly $7.2 million, and won no Oscars. It later entered the National Film Registry's first class in 1989 and topped the AFI musicals list."
+      }
+    ]
+  },
   {
     id: "chuck-berry-wordfind",
     code: "BF1",
@@ -6754,6 +6861,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-singin-in-the-rain",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "The Songs Were Older Than the Story.",
+    teaser: "A producer's recycled songbook, a fever in the rain \u2014 and the modest hit that became the greatest musical ever made.",
+    relatedGameId: "singin-in-the-rain-quiz",
+    body: [
+      "Arthur Freed had a trunk full of songs and an idea. In the first years of the talkies he had written lyrics to Nacio Herb Brown's music for MGM; by 1951 he ran the studio's great musical unit, and he proposed building a new Technicolor picture around that old catalog \u2014 \"Singin' in the Rain,\" \"Broadway Melody,\" \"You Were Meant for Me.\" Betty Comden and Adolph Green were brought from New York to invent a story to hold them, and after first refusing the assignment, they found the key: set it in 1927, when Hollywood itself was learning to talk, and every recycled song would sound brand new. Only two numbers were written fresh, \"Moses\" and \"Make 'Em Laugh.\"",
+      "Gene Kelly and Stanley Donen co-directed, Kelly starring as silent idol Don Lockwood, Donald O'Connor as his pal Cosmo, and 19-year-old Debbie Reynolds \u2014 a gymnast with no dance training \u2014 as Kathy, the chorus girl hired to dub the dreadful voice of Jean Hagen's Lina Lamont. Reynolds trained for months under the demanding Kelly; the \"Good Morning\" marathon burst blood vessels in her feet. O'Connor filmed his wall-flip \"Make 'Em Laugh\" and spent days recovering. And Kelly shot the title number, the most joyful scene in movie history, running a fever of about 103 degrees, resting in the sun between takes while his wool suit shrank in the manufactured rain \u2014 rain with no milk in it, made visible by Harold Rosson's backlighting.",
+      "The dubbing plot turned out to be a hall of mirrors. In the story, Kathy secretly supplies Lina's voice. In the studio, Hagen \u2014 whose real voice was low and trained \u2014 recorded the refined dialogue Kathy is supposed to dub for Lina, because Reynolds's accent was judged wrong for it; and uncredited Betty Noyes sang some of Reynolds's own songs, including the climactic reveal. Hagen earned the film's only acting Oscar nomination. Cyd Charisse, meanwhile, stopped the plot for the fourteen-minute \"Broadway Melody\" ballet and stole it anyway.",
+      "Released in the spring of 1952, the film was a modest hit \u2014 about $7.2 million against a $2.54 million cost \u2014 with two Oscar nominations and no wins, and some critics ranked it below Kelly's An American in Paris. Then came the long climb: the National Film Registry's first class in 1989, number one on the AFI's Greatest Movie Musicals list, fifth among all American films. Its shelf-mate Jailhouse Rock arrived five years later, when rock and roll did to the musical what sound had done to the silents. Between them, the decade's whole story.",
+      "Beat all three Singin' in the Rain games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Singin' in the Rain Compendium: the Freed unit, the fever, and the dubbing hall of mirrors in full."
+    ]
+  },
   {
     id: "story-chuck-berry",
     category: "Classic Music",
