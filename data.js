@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "forrest-gump",
+    category: "Classic Movies",
+    decade: "1990s",
+    displayName: "Forrest Gump",
+    title: "The Forrest Gump Collection",
+    subtitle: "Classic Movies (1994) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["forrest-gump-wordfind", "forrest-gump-crossword", "forrest-gump-quiz"],
+    giftTitle: "Forrest Gump: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/forrest-gump-highlights.pdf",
+    shop: { label: "Forrest Gump — on 4K Ultra HD/Blu-ray (soundtrack album sold separately; Alan Silvestri score album separate again)", query: "Forrest Gump 1994 4K Ultra HD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "fleetwood-mac", note: "\"Go Your Own Way\" carries Forrest through the seventies on one of the best-selling film albums ever made — Lindsey Buckingham's farewell to Stevie Nicks, on the band's own Classic Music shelf." }
+    ]
+  },
+  {
     id: "jurassic-park",
     category: "Classic Movies",
     decade: "1990s",
@@ -954,6 +969,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "forrest-gump-wordfind",
+    code: "BU1",
+    setId: "forrest-gump",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "Forrest Gump Word Find",
+    blurb: "Greenbow is hiding in the grid — hunt down 10 names from the feather to the shrimp boat.",
+    badgeSeries: "Greenbow Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CHOCOLATES", "LIEUTENANT", "GREENBOW", "SAVANNAH", "PINGPONG", "FEATHER", "ALABAMA", "SHRIMP", "JENNY", "BUBBA"],
+    factDrops: [
+      "The famous bench was a fiberglass prop brought to Chippewa Square in Savannah; one now sits in the Savannah History Museum.",
+      "The box of chocolates Forrest offers strangers was packed with sand so it would hold its shape under the lights."
+    ]
+  },
+  {
+    id: "forrest-gump-crossword",
+    code: "BU2",
+    setId: "forrest-gump",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "Forrest Gump Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from the novel to the run its makers paid for—100% fresh words, different from the word find!",
+    badgeSeries: "Greenbow Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Forrest Gump won six of its thirteen Oscar nominations, including Best Picture, Best Director, and Best Actor.",
+    entries: [
+      { dir: "A", row: 5, col: 2, answer: "HANKS", clue: "Tom ___, who copied young Forrest's accent" },
+      { dir: "A", row: 5, col: 6, answer: "SINISE", clue: "Gary ___, Lieutenant Dan, legs erased frame by frame" },
+      { dir: "D", row: 1, col: 11, answer: "SILVESTRI", clue: "Alan ___, composer of the feather theme" },
+      { dir: "D", row: 0, col: 5, answer: "ZEMECKIS", clue: "Robert ___, director who helped pay for the run" },
+      { dir: "D", row: 3, col: 7, answer: "WRIGHT", clue: "Robin ___, Jenny across three decades" },
+      { dir: "A", row: 8, col: 2, answer: "BRYANT", clue: "Coach Bear ___, who spots Forrest running" },
+      { dir: "D", row: 1, col: 8, answer: "VIETNAM", clue: "The war where Forrest meets Bubba and Lieutenant Dan" },
+      { dir: "A", row: 2, col: 1, answer: "GROOM", clue: "Winston ___, author of the 1986 novel" },
+      { dir: "D", row: 0, col: 3, answer: "FOOTBALL", clue: "The sport that takes Forrest to college" },
+      { dir: "D", row: 2, col: 2, answer: "ROTH", clue: "Eric ___, screenwriter of the bench frame" }
+    ]
+  },
+  {
+    id: "forrest-gump-quiz",
+    code: "BU3",
+    setId: "forrest-gump",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "Forrest Gump Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the feather on a wire to the six Oscars. Beat all three for your free PDF!",
+    badgeSeries: "Greenbow Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How was the opening feather filmed?",
+        options: ["A real feather on a wire against blue screen, composited in", "Dropped from a helicopter over Savannah", "Entirely drawn by hand"],
+        answer: 0,
+        fact: "A real feather was guided on a thin wire against blue screen and composited into the shots, with its final landing at Forrest's feet completed digitally — chance, landing exactly on its mark."
+      },
+      {
+        q: "Who paid for Forrest's cross-country run?",
+        options: ["Tom Hanks and Robert Zemeckis, out of their own pockets", "A shoe company, for product placement", "The state of Alabama"],
+        answer: 0,
+        fact: "Paramount balked at the cost and the budget ran dry, so Hanks and Zemeckis split the cost themselves in exchange for a larger share of the gross. Each later received a reported $40 million."
+      },
+      {
+        q: "How were Lieutenant Dan's missing legs achieved?",
+        options: ["Blue-screen socks, a false-bottomed wheelchair, and digital erasure", "Gary Sinise is a double amputee", "Mirrors under the wheelchair"],
+        answer: 0,
+        fact: "Sinise wore blue-screen socks and tucked his legs into a wheelchair designed by magician Ricky Jay; ILM removed his lower legs frame by frame. Veterans' groups honored the portrayal within weeks."
+      },
+      {
+        q: "Where is Greenbow, Alabama?",
+        options: ["Fictional — filmed mostly around Beaufort, South Carolina", "A real town near Montgomery", "A suburb of Savannah"],
+        answer: 0,
+        fact: "Greenbow is invented. Downtown was Varnville, South Carolina, the Vietnam jungle was Hunting Island and Fripp Island, and the bench sat in Savannah, Georgia — a fiberglass prop, now in a museum."
+      },
+      {
+        q: "Whose voice did Tom Hanks copy for Forrest?",
+        options: ["Michael Conner Humphreys, the boy playing young Forrest", "His own grandfather", "A recording of Winston Groom"],
+        answer: 0,
+        fact: "Zemeckis insisted on the novel's heavy accent, and Hanks modeled it on Humphreys's natural Mississippi speech — the adult star copying the child. It took three days of unusable footage to learn the role."
+      },
+      {
+        q: "How did the film finish at the box office and Oscars?",
+        options: ["Over $678 million worldwide and six Academy Awards", "A modest hit that won one Oscar", "It lost money until home video"],
+        answer: 0,
+        fact: "Made for about $55 million, it was America's top-grossing film of 1994 and second worldwide behind The Lion King, winning Best Picture, Director, Actor, Adapted Screenplay, Visual Effects, and Film Editing."
+      }
+    ]
+  },
   {
     id: "jurassic-park-wordfind",
     code: "BT1",
@@ -8285,6 +8395,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-forrest-gump",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "The Run They Paid For Themselves.",
+    teaser: "A feather on a wire, a prop bench, a box of sand — and the sequence Paramount would not fund.",
+    relatedGameId: "forrest-gump-quiz",
+    body: [
+      "Winston Groom's 1986 novel drifted its hero through forty years of American history, and Hollywood passed on it for years before producer Wendy Finerman's persistence and Eric Roth's screenplay found their director. Roth added the frame the novel never had: Forrest on a bench in Savannah in 1981, telling his life to strangers, a feather drifting down at the beginning and away at the end. Tom Hanks read the script and signed on within ninety minutes. Robert Zemeckis insisted on the heavy Southern accent of the book, and Hanks modeled his voice on Michael Conner Humphreys, the Mississippi boy playing young Forrest — the star copying the child. It took three days of unusable footage to learn the role.",
+      "The film's magic is machinery you never see. The feather was a real feather on a wire against blue screen, composited in, its landing finished digitally. The bench was a fiberglass prop carried into Chippewa Square; one now sits in the Savannah History Museum. The box of chocolates was packed with sand. Forrest shakes hands with three real presidents inside archival footage, plays championship ping-pong against a ball added later, and Gary Sinise — blue-screen socks, a false-bottomed wheelchair by magician Ricky Jay, legs erased frame by frame — became Lieutenant Dan so convincingly that Disabled American Veterans honored him within weeks of release. Greenbow, Alabama, is fictional: downtown was Varnville, South Carolina, and Vietnam was the sea islands off Beaufort.",
+      "Then the money ran out. Paramount would not fund the sequence Zemeckis considered essential — Forrest, left by Jenny, simply running across America for three years — and considered pulling the plug entirely. Zemeckis and Hanks split the cost out of their own pockets for a larger share of the gross, and a small crew filmed the run out of order from Maine to Monument Valley, tracking beard length shot by shot; in some wide shots the runner is Hanks's brother Jim. Both men had deferred salary for percentages, and when the film earned more than $678 million on a $55 million budget, each received a reported $40 million. The run they bought became the passage everyone remembers.",
+      "And it is a jukebox. The soundtrack indexes American music decade by decade — Elvis Presley's Hound Dog, Aretha Franklin's Respect, the Beach Boys' Sloop John B, Simon & Garfunkel's Mrs. Robinson, the Supremes' Stoned Love, Fleetwood Mac's Go Your Own Way carrying Forrest through the seventies. That band holds its own set on our Classic Music shelf; this film is the doorway. The double album sat at number two for seven weeks, displaced by The Lion King — the only film that out-grossed this one worldwide in 1994 — and sold more than twelve million copies. Six Oscars followed, including Best Picture and Hanks's second straight Best Actor. That is why our badge set is the Greenbow Series: a feather, a bench, and a run its makers paid for themselves.",
+      "Beat all three Forrest Gump games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Forrest Gump Compendium: the novel, the invisible effects, the run, Lieutenant Dan, and the soundtrack in full."
+    ]
+  },
   {
     id: "story-jurassic-park",
     category: "Classic Movies",
