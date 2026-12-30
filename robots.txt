@@ -3,5 +3,6 @@ Allow: /
 Disallow: /welcome.html
 Disallow: /welcome-backstage.html
 Disallow: /members.html
+Disallow: /guides/
 
 Sitemap: https://retrodialinteractive.com/sitemap.xml
