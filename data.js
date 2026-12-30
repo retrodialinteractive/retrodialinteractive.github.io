@@ -34,6 +34,18 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "bon-jovi",
+    category: "Classic Music",
+    decade: "1980s",
+    displayName: "Bon Jovi",
+    title: "The Bon Jovi Collection",
+    subtitle: "Classic Music (1983\u2013present) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["bon-jovi-wordfind", "bon-jovi-crossword", "bon-jovi-quiz"],
+    giftTitle: "Bon Jovi: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/bon-jovi-highlights.pdf",
+    shop: { label: "Bon Jovi \u2014 greatest hits on vinyl (the Slippery When Wet and New Jersey years)", query: "Bon Jovi greatest hits vinyl LP", url: "" }
+  },
+  {
     id: "prince",
     category: "Classic Music",
     decade: "1980s",
@@ -867,6 +879,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "bon-jovi-wordfind",
+    code: "BO1",
+    setId: "bon-jovi",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Bon Jovi Word Find",
+    blurb: "The Jersey kids are hiding in the grid \u2014 hunt down 10 names from Sayreville to the Prayer.",
+    badgeSeries: "Prayer Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["SAYREVILLE", "SLIPPERY", "NEWJERSEY", "MEDICINE", "SAMBORA", "RUNAWAY", "TALKBOX", "WANTED", "PRAYER", "GINA"],
+    factDrops: [
+      "Jon Bon Jovi swept floors at his cousin Tony's Power Station studio and recorded demos after hours \u2014 one of them, \u201cRunaway,\u201d got him a record deal before he had a band.",
+      "Bon Jovi tested the Slippery When Wet demos on local New Jersey and New York teenagers and let the kids help pick the songs."
+    ]
+  },
+  {
+    id: "bon-jovi-crossword",
+    code: "BO2",
+    setId: "bon-jovi",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Bon Jovi Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from the basement sessions to the Hall of Fame\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Prayer Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Richie Sambora left Bon Jovi in April 2013, just before a concert in Calgary, after thirty years as guitarist and co-songwriter.",
+    entries: [
+      { dir: "D", row: 0, col: 9, answer: "PHILX", clue: "The guitarist who stepped in when Sambora left, billed with an initial" },
+      { dir: "A", row: 1, col: 0, answer: "DESMOND", clue: "___ Child, the professional songwriter behind the big choruses" },
+      { dir: "A", row: 2, col: 0, answer: "FOREVER", clue: "Their sixteenth studio album, released in 2024" },
+      { dir: "A", row: 3, col: 0, answer: "TORRES", clue: "Tico ___, the drummer from the beginning" },
+      { dir: "A", row: 3, col: 5, answer: "STANLEY", clue: "Paul ___, the Kiss star who passed along Desmond Child's number" },
+      { dir: "A", row: 4, col: 3, answer: "CRUSH", clue: "The 2000 album that delivered \u201cIt's My Life\u201d" },
+      { dir: "A", row: 5, col: 1, answer: "SOUL", clue: "___ Kitchen, the community restaurant Jon founded in New Jersey" },
+      { dir: "A", row: 6, col: 0, answer: "FAIRBAIRN", clue: "Bruce ___, producer of Slippery When Wet and New Jersey" },
+      { dir: "A", row: 7, col: 1, answer: "BRYAN", clue: "David ___, the keyboard player and Jon's school friend" },
+      { dir: "D", row: 1, col: 3, answer: "MERCURY", clue: "The label that signed Jon in 1983" }
+    ]
+  },
+  {
+    id: "bon-jovi-quiz",
+    code: "BO3",
+    setId: "bon-jovi",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Bon Jovi Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Sayreville to the Hall of Fame. Beat all three for your free PDF!",
+    badgeSeries: "Prayer Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where was Bon Jovi formed in 1983?",
+        options: ["Asbury Park, New Jersey", "Sayreville, New Jersey", "Hoboken, New Jersey"],
+        answer: 1,
+        fact: "Jon Bon Jovi assembled the band in Sayreville, the New Jersey town where he grew up: David Bryan on keyboards, Richie Sambora on guitar, Alec John Such on bass, and Tico Torres on drums."
+      },
+      {
+        q: "How did Jon get his record deal?",
+        options: ["A demo called \u201cRunaway\u201d became a local radio hit", "He won a television talent show", "Bruce Springsteen recommended him"],
+        answer: 0,
+        fact: "Jon swept floors at his cousin Tony Bongiovi's Power Station studio and recorded demos after hours. \u201cRunaway\u201d caught on with local radio, Mercury Records signed him in 1983, and the song reached number 39 in 1984."
+      },
+      {
+        q: "Who co-wrote \u201cLivin' on a Prayer\u201d with Jon and Richie?",
+        options: ["Desmond Child", "Diane Warren", "Jim Steinman"],
+        answer: 0,
+        fact: "Professional songwriter Desmond Child, whose number Paul Stanley passed along, wrote some thirty songs with Jon and Richie, many in the basement of Sambora's parents' house. The band tested the demos on local teenagers."
+      },
+      {
+        q: "What record did the album New Jersey (1988) set?",
+        options: ["Five Top Ten singles from one hard-rock album", "The longest album ever released", "Ten number-one singles"],
+        answer: 0,
+        fact: "New Jersey produced five Top Ten singles \u2014 a record for a hard-rock album \u2014 including the number ones \u201cBad Medicine\u201d and \u201cI'll Be There for You.\u201d"
+      },
+      {
+        q: "Which song introduced Bon Jovi to a new generation in 2000?",
+        options: ["It's My Life", "Always", "Blaze of Glory"],
+        answer: 0,
+        fact: "\u201cIt's My Life,\u201d from the album Crush and co-written again with Desmond Child, became a worldwide hit in 2000. Crush sold eight million copies."
+      },
+      {
+        q: "What happened in April 2013?",
+        options: ["Richie Sambora left the band", "The band retired", "Jon Bon Jovi changed his name"],
+        answer: 0,
+        fact: "Just before a concert in Calgary, guitarist and co-songwriter Richie Sambora left after thirty years, later saying he needed time with his daughter. Phil X stepped in, and the band carried on."
+      }
+    ]
+  },
   {
     id: "prince-wordfind",
     code: "BN1",
@@ -7628,6 +7735,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-bon-jovi",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "The Kids Picked the Songs.",
+    teaser: "A studio janitor, thirty basement demos, and a pizza-parlor focus group that chose two number-one singles.",
+    relatedGameId: "bon-jovi-quiz",
+    body: [
+      "John Francis Bongiovi Jr. grew up in Sayreville, New Jersey, playing in local bands, one of them with keyboard player David Bryan. His cousin Tony Bongiovi co-owned the Power Station, a celebrated New York studio, and Jon swept floors there and recorded demos after hours. One demo, \u201cRunaway,\u201d became a local radio hit and won him a Mercury Records deal in 1983 \u2014 before he had a band. He assembled one in Sayreville: Bryan, guitarist Richie Sambora, bassist Alec John Such, and drummer Tico Torres. \u201cRunaway\u201d reached number 39 in 1984.",
+      "Two respectable albums followed, and Jon knew the songs were not strong enough. A phone number from Kiss's Paul Stanley connected him and Richie with professional songwriter Desmond Child. The three wrote some thirty songs, many in the basement of Sambora's parents' house. Then the band did something almost unheard of: they played the demos for local New Jersey and New York teenagers and let the kids help choose the album's songs and running order. The pizza-parlor focus group picked the winners.",
+      "Recorded in Vancouver with producer Bruce Fairbairn, Slippery When Wet arrived in August 1986 and spent eight weeks atop the Billboard 200. \u201cYou Give Love a Bad Name\u201d and \u201cLivin' on a Prayer\u201d both reached number one; \u201cWanted Dead or Alive\u201d reached the Top Ten. The album has sold more than 28 million copies. New Jersey (1988) followed with five Top Ten singles, a record for a hard-rock album, and a tour of more than 230 shows that nearly broke the band apart.",
+      "They rebuilt themselves in the nineties while their peers faded, wrote a second anthem, \u201cIt's My Life,\u201d for a new century in 2000, and entered the Rock and Roll Hall of Fame in 2018. In April 2013 Richie Sambora left after thirty years; Phil X stepped in and the band carried on, releasing their sixteenth studio album, Forever, in 2024. More than 130 million records sold. That is why our badge set is the Prayer Series: they are still holding on to what they've got.",
+      "Beat all three Bon Jovi games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Bon Jovi Compendium: Sayreville, the basement, the Prayer, and the departure in full."
+    ]
+  },
   {
     id: "story-prince",
     category: "Classic Music",
