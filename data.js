@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "jailhouse-rock",
+    category: "Classic Movies",
+    decade: "1950s",
+    displayName: "Jailhouse Rock",
+    title: "The Jailhouse Rock Collection",
+    subtitle: "Classic Movies (1957) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["jailhouse-rock-wordfind", "jailhouse-rock-crossword", "jailhouse-rock-quiz"],
+    giftTitle: "Jailhouse Rock: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/jailhouse-rock-highlights.pdf",
+    shop: { label: "Jailhouse Rock \u2014 on Blu-ray (no original soundtrack LP was ever issued \u2014 the 1957 songs came out as a five-song EP)", query: "Jailhouse Rock 1957 Blu-ray Elvis Presley", url: "" },
+    crossovers: [
+      { setId: "elvis-presley", note: "Elvis's third film and his best \u2014 the singer on our Classic Music shelf, in the cell-block number that invented the music video. Play the King, then play the convict." }
+    ]
+  },
+  {
     id: "elvis-presley",
     category: "Classic Music",
     decade: "1950s",
@@ -596,6 +611,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "jailhouse-rock-wordfind",
+    code: "AW1",
+    setId: "jailhouse-rock",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Jailhouse Rock Word Find",
+    blurb: "The cell block is hiding in the grid \u2014 hunt down 10 names from Vince Everett to Laurel Records.",
+    badgeSeries: "Cell Block Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["EVERETT", "HOUGHTON", "CELLBLOCK", "LAUREL", "GENEVA", "PEGGY", "WARDEN", "GUITAR", "RECORDS", "PRISON"],
+    factDrops: [
+      "\"Jailhouse Rock\" spent seven weeks at number one in 1957 \u2014 and entered the British chart at number one, a first.",
+      "Elvis holds his own set on our Classic Music \u00b7 1950s shelf \u2014 the crossover links walk you between the singer and the cell block."
+    ]
+  },
+  {
+    id: "jailhouse-rock-crossword",
+    code: "AW2",
+    setId: "jailhouse-rock",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Jailhouse Rock Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a locked hotel room to a tooth cap in the King's lung\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Cell Block Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "There was never a Jailhouse Rock soundtrack LP \u2014 RCA issued a five-song EP that spent 28 weeks at number one on the EP chart.",
+    entries: [
+      { dir: "A", row: 5, col: 1, answer: "ABERBACH", clue: "Jean ___, the publisher who locked Leiber and Stoller in a hotel room until they wrote" },
+      { dir: "D", row: 1, col: 4, answer: "ROMERO", clue: "Alex ___, the uncredited choreographer who rebuilt the dance from Elvis's own moves" },
+      { dir: "A", row: 1, col: 1, answer: "NEDRICK", clue: "___ Young, the blacklisted writer whose story MGM declined to announce" },
+      { dir: "A", row: 4, col: 2, answer: "ALEXANDER", clue: "Jeff ___, the music supervisor with the official producer credit" },
+      { dir: "D", row: 2, col: 1, answer: "PANAVISION", clue: "The new anamorphic lens MGM used for the first time on this film" },
+      { dir: "D", row: 2, col: 3, answer: "TYLER", clue: "Judy ___, Peggy Van Alden, lost in a car crash days after filming wrapped" },
+      { dir: "D", row: 0, col: 9, answer: "LEIBER", clue: "Jerry ___, half the team that wrote four songs in about four hours" },
+      { dir: "D", row: 1, col: 10, answer: "THORPE", clue: "Richard ___, the single-take director who wrapped in five weeks" },
+      { dir: "A", row: 6, col: 2, answer: "TROSPER", clue: "Guy ___, who wrote the screenplay from Young's story" },
+      { dir: "A", row: 2, col: 2, answer: "STOLLER", clue: "Mike ___, who plays piano on screen in Vince's first recording session" }
+    ]
+  },
+  {
+    id: "jailhouse-rock-quiz",
+    code: "AW3",
+    setId: "jailhouse-rock",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Jailhouse Rock Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the locked hotel room to the National Film Registry. Beat all three for your free PDF!",
+    badgeSeries: "Cell Block Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did Leiber and Stoller finally write the film's songs?",
+        options: ["On a beach in Malibu", "Locked in a hotel room until they produced", "By telegram from Nashville"],
+        answer: 1,
+        fact: "After months of sending MGM nothing, publisher Jean Aberbach locked them in their New York hotel room. About four hours later they emerged with four songs, title track included."
+      },
+      {
+        q: "What happened to Elvis during the title dance number?",
+        options: ["He broke an ankle", "A dental cap lodged in his lung", "He lost his voice for a month"],
+        answer: 1,
+        fact: "Sliding down a pole from the upper tier of the cell-block set, Elvis aspirated a tooth cap. After a night in hospital to remove it, he resumed filming the next day."
+      },
+      {
+        q: "Why did MGM leave the film off its planned-releases list?",
+        options: ["Elvis was about to be drafted", "The story writer was blacklisted", "The budget had doubled"],
+        answer: 1,
+        fact: "The story came from Nedrick Young, a blacklisted writer. A year later Young won an Academy Award for The Defiant Ones \u2014 another film that begins behind bars."
+      },
+      {
+        q: "What format did the 1957 soundtrack take?",
+        options: ["A full LP album", "A five-song EP", "No record at all"],
+        answer: 1,
+        fact: "Unlike Loving You, Jailhouse Rock never got a soundtrack LP. The five-song EP spent 28 weeks at number one on Billboard's EP chart and was 1958's best-selling EP."
+      },
+      {
+        q: "Who had Judy Tyler played on television as a teenager?",
+        options: ["Princess Summerfall Winterspring", "Daisy Duck", "Little Orphan Annie"],
+        answer: 0,
+        fact: "Tyler was Princess Summerfall Winterspring on Howdy Doody from 1950 to 1953. Days after Jailhouse Rock wrapped, she was killed in a Wyoming car crash at 24; Elvis skipped the premiere."
+      },
+      {
+        q: "How long did the title single top the American chart?",
+        options: ["One week", "Seven weeks", "It never charted"],
+        answer: 1,
+        fact: "\"Jailhouse Rock\" spent seven weeks at number one in the fall of 1957, also topped the country and R&B charts, and debuted at number one in Britain \u2014 a first."
+      }
+    ]
+  },
   {
     id: "elvis-presley-wordfind",
     code: "AV1",
@@ -5647,6 +5757,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-jailhouse-rock",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Locked In, Singing Out.",
+    teaser: "Songwriters locked in a hotel room, a convict in a cell block, a tooth cap in the King's lung \u2014 and Judy Tyler.",
+    relatedGameId: "jailhouse-rock-quiz",
+    body: [
+      "Everybody in Jailhouse Rock is locked in somewhere. Vince Everett is locked in a cell for manslaughter. Jerry Leiber and Mike Stoller were locked in a New York hotel room by publisher Jean Aberbach, who refused to let them out until they wrote the songs they had promised MGM months earlier. About four hours later they emerged with four, including the title track \u2014 written as a tongue-in-cheek novelty in the style of their Coasters songs. Elvis sang it absolutely straight, and it spent seven weeks at number one.",
+      "The film was Elvis's third feature and his first for MGM, shot in black and white in five weeks in the spring of 1957 by Richard Thorpe, a director famous for single takes. The story came from Nedrick Young, a blacklisted writer, which is why MGM quietly left the picture off its published list of planned releases. Vince, mentored by cellmate Hunk Houghton (Mickey Shaughnessy) and promoted after parole by Peggy Van Alden (Judy Tyler), is selfish, arrogant, and ungrateful \u2014 and that edge is exactly why this film still lives while the later formula pictures feel embalmed. A year after its release, Young won an Academy Award for The Defiant Ones, another story that begins behind bars.",
+      "The title number was the first scene filmed. Choreographer Alex Romero first built it from smooth Fred Astaire-style steps; Elvis was not convinced, so Romero watched him move the way he did on stage and rebuilt the routine from Elvis's own vocabulary, with Russ Tamblyn helping the night before. The cell-block sequence is still cited as his greatest musical moment on screen and a forerunner of the music video. It nearly cost him his voice: sliding down a pole, Elvis aspirated a dental cap that lodged in his lung, spent a night in hospital, and was back at work the next day.",
+      "Then the shadow. Judy Tyler, once Princess Summerfall Winterspring on Howdy Doody, was killed in a car crash near Rock River, Wyoming, on July 3, 1957, days after filming wrapped, at 24. Elvis was devastated, skipped the Memphis premiere, and reportedly never watched the finished film. It opened nationwide that November, grossed about four million dollars on a one-million budget, and in 2004 became the only Elvis feature selected for the National Film Registry. There was never even a soundtrack LP \u2014 just a five-song EP that ruled the EP chart for 28 weeks. Elvis holds his own set on our Classic Music \u00b7 1950s shelf; the crossover links walk you between the singer and the cell block, one King, two shelves.",
+      "Beat all three Jailhouse Rock games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Jailhouse Rock Compendium: the locked hotel room, the dance number, and Judy Tyler in full."
+    ]
+  },
   {
     id: "story-elvis-presley",
     category: "Classic Music",
