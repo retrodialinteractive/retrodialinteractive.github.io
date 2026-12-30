@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "lady-and-the-tramp",
+    category: "Classic Movies",
+    decade: "1950s",
+    displayName: "Lady and the Tramp",
+    title: "The Lady and the Tramp Collection",
+    subtitle: "Classic Movies (1955) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["lady-and-the-tramp-wordfind", "lady-and-the-tramp-crossword", "lady-and-the-tramp-quiz"],
+    giftTitle: "Lady and the Tramp: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/lady-and-the-tramp-highlights.pdf",
+    shop: { label: "Lady and the Tramp \u2014 on Blu-ray (1955 original; original soundtrack album sold separately)", query: "Lady and the Tramp 1955 Blu-ray", url: "" },
+    crossovers: [
+      { setId: "toy-story", note: "Animation firsts, forty years apart: Lady and the Tramp was the first animated feature filmed in CinemaScope in 1955, and Toy Story was the first fully computer-animated feature in 1995. Pixar's toys on our Classic Movies shelf." }
+    ]
+  },
+  {
     id: "rear-window",
     category: "Classic Movies",
     decade: "1950s",
@@ -250,7 +265,10 @@ const THEMED_SETS = [
     requiredGameIds: ["toy-story-wordfind", "toy-story-crossword", "toy-story-quiz"],
     giftTitle: "Toy Story: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
     giftFile: "guides/toy-story-highlights.pdf",
-    shop: { label: "Toy Story — on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "Toy Story 1995 4K Ultra HD Blu-ray", url: "" }
+    shop: { label: "Toy Story — on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "Toy Story 1995 4K Ultra HD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "lady-and-the-tramp", note: "Animation firsts, forty years apart: Toy Story was the first fully computer-animated feature in 1995, and Lady and the Tramp was the first animated feature filmed in CinemaScope in 1955. Disney\u2019s two dogs on our Classic Movies shelf." }
+    ]
   },
   {
     id: "forrest-gump",
@@ -1199,6 +1217,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "lady-and-the-tramp-wordfind",
+    code: "CK1",
+    setId: "lady-and-the-tramp",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Lady and the Tramp Word Find",
+    blurb: "From a hatbox on Christmas morning to a plate of spaghetti \u2014 hunt down 10 names from Disney's dog's-eye romance.",
+    badgeSeries: "Bella Notte Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CINEMASCOPE", "SPAGHETTI", "BELLANOTTE", "AUNTSARAH", "MUZZLE", "TRUSTY", "SCAMP", "POUND", "JOCK", "TONY"],
+    factDrops: [
+      "Lady and the Tramp was the first full-length animated feature filmed in CinemaScope \u2014 and Disney issued a second, reframed Academy-ratio version for theaters that could not show it.",
+      "Walt Disney wanted to cut the spaghetti scene, thinking dogs eating pasta would look silly. Animator Frank Thomas animated it anyway, and Walt kept it."
+    ]
+  },
+  {
+    id: "lady-and-the-tramp-crossword",
+    code: "CK2",
+    setId: "lady-and-the-tramp",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Lady and the Tramp Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a hatbox puppy to a courtroom victory\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Bella Notte Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Peggy Lee co-wrote the songs and voiced four characters \u2014 Darling, Peg, and both Siamese cats. Decades later she won $2.3 million from Disney over videocassette royalties.",
+    entries: [
+      { dir: "A", row: 5, col: 2, answer: "GRANT", clue: "Joe ___, story artist whose spaniel inspired Lady" },
+      { dir: "D", row: 3, col: 3, answer: "BURKE", clue: "Sonny ___, Peggy Lee's songwriting partner" },
+      { dir: "D", row: 1, col: 4, answer: "WALLACE", clue: "Oliver ___, composer of the score" },
+      { dir: "A", row: 7, col: 1, answer: "GREENE", clue: "Ward ___, author of Happy Dan, the Cynical Dog" },
+      { dir: "A", row: 3, col: 4, answer: "LUDDY", clue: "Barbara ___, voice of Lady" },
+      { dir: "D", row: 6, col: 6, answer: "FELTON", clue: "Verna ___, voice of Aunt Sarah" },
+      { dir: "A", row: 9, col: 6, answer: "THOMAS", clue: "Frank ___, animator who saved the spaghetti scene" },
+      { dir: "D", row: 7, col: 10, answer: "COATS", clue: "Claude ___, art director of the gingerbread town" },
+      { dir: "D", row: 1, col: 1, answer: "FREBERG", clue: "Stan ___, voice of the beaver" },
+      { dir: "A", row: 10, col: 5, answer: "ROBERTS", clue: "Larry ___, voice of Tramp" }
+    ]
+  },
+  {
+    id: "lady-and-the-tramp-quiz",
+    code: "CK3",
+    setId: "lady-and-the-tramp",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Lady and the Tramp Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a hatbox to a landmark lawsuit. Beat all three for your free PDF!",
+    badgeSeries: "Bella Notte Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What first did the film achieve in 1955?",
+        options: ["First animated feature in CinemaScope", "First animated feature in color", "First animated feature with songs"],
+        answer: 0,
+        fact: "Midway through production Walt ordered the film into the new widescreen process, making it the first full-length animated feature filmed in CinemaScope \u2014 and pushing the budget from $2.5 million to $4 million."
+      },
+      {
+        q: "Why were two versions of the film released?",
+        options: ["One was censored for television", "Many theaters could not yet project CinemaScope", "Walt preferred the shorter cut"],
+        answer: 1,
+        fact: "Disney issued the widescreen original plus a second edition recomposed for the standard Academy ratio, with layout artists restructuring scenes so edge characters were not lost. It was an alternate composition, not a crop."
+      },
+      {
+        q: "How many characters did Peggy Lee voice?",
+        options: ["One: Darling", "Two: Darling and Peg", "Four: Darling, Peg, and both Siamese cats"],
+        answer: 2,
+        fact: "Lee also co-wrote the songs with Sonny Burke, including Bella Notte and He's a Tramp. Peg was renamed for her after Walt dropped the original name, Mame, a nod to First Lady Mamie Eisenhower."
+      },
+      {
+        q: "What did Walt Disney think of the spaghetti scene?",
+        options: ["He storyboarded it himself", "He wanted it cut, thinking it would look silly", "He demanded a second helping scene"],
+        answer: 1,
+        fact: "Animator Frank Thomas found the discarded story reel and animated the whole sequence himself without layouts. Walt saw the finished scene \u2014 meatball, shared strand, accidental kiss \u2014 and kept it."
+      },
+      {
+        q: "Where did Lady's story come from?",
+        options: ["A Grimms' fairy tale", "An original story, Disney's first for an animated feature", "A bestselling children's novel"],
+        answer: 1,
+        fact: "Joe Grant's spaniel, pushed aside by a new baby, met Ward Greene's cynical stray from a magazine story. Greene novelized the film in 1953, two years before release, at Walt's insistence."
+      },
+      {
+        q: "Why did Peggy Lee sue Disney in 1988?",
+        options: ["Over videocassette royalties her contract reserved", "Over a remake she disliked", "Over billing on the poster"],
+        answer: 0,
+        fact: "Lee, originally paid $3,500, argued her 1952 contract barred Disney from selling transcriptions of her work \u2014 and a cassette was one. A jury awarded her $2.3 million in 1991, upheld on appeal."
+      }
+    ]
+  },
   {
     id: "rear-window-wordfind",
     code: "CJ1",
@@ -10050,6 +10163,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-lady-and-the-tramp",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "The Scene Walt Wanted to Cut.",
+    teaser: "A puppy in a hatbox, the widest cartoon ever made, Peggy Lee four times over, and one plate of spaghetti.",
+    relatedGameId: "lady-and-the-tramp-quiz",
+    body: [
+      "Everybody knows the image: two dogs at a checkered tablecloth behind Tony's restaurant, a meatball pushed gallantly across the plate, one strand of spaghetti shared until the accidental kiss. What fewer people know is that Walt Disney wanted the scene gone. Dogs eating pasta, he thought, could never look graceful, and the sequence was dropped at the storyboard stage. Animator Frank Thomas found the discarded reel, decided the replacement business gave the audience nothing, and animated the whole scene himself without layouts. Walt saw it finished \u2014 and kept the most famous romantic moment in animation history.",
+      "The film began as two half-stories. In 1937 story artist Joe Grant drew Lady from his own springer spaniel, pushed aside when the family's baby arrived; Walt found her too sweet and the story short on action. The engine arrived with Ward Greene's magazine tale of Happy Dan, the cynical dog, whose stray became Tramp. Greene novelized the film in 1953, two years before release, at Walt's insistence. It was Disney's first animated feature built on an original story rather than a fairy tale or a book, told from eighteen inches off the floor, where the humans are only ever Jim Dear and Darling.",
+      "Then Walt widened it. Midway through production he ordered the film into CinemaScope, the first animated feature shot in the widescreen process, and the budget climbed to $4 million across two million drawings. When it turned out many theaters could not project CinemaScope, the studio recomposed the entire film a second time for the standard screen. Peggy Lee co-wrote the songs with Sonny Burke and voiced four characters herself \u2014 Darling, Peg, and both Siamese cats \u2014 for $3,500.",
+      "The film opened June 22, 1955, weeks before Disneyland, and outgrossed every Disney animated feature since Snow White. Its long life even made legal history: when videocassettes arrived in 1987, Lee argued her 1952 contract reserved transcription rights, sued, and won $2.3 million, upheld on appeal. In 2023 the Library of Congress entered the film in the National Film Registry. That is why our badge set is the Bella Notte Series.",
+      "Beat all three Lady and the Tramp games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Lady and the Tramp Compendium: the hatbox, the wide screen, Peggy Lee, and the spaghetti in full."
+    ]
+  },
   {
     id: "story-rear-window",
     category: "Classic Movies",
