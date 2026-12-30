@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "celine-dion",
+    category: "Classic Music",
+    decade: "1990s",
+    displayName: "Céline Dion",
+    title: "The Céline Dion Collection",
+    subtitle: "Classic Music (1981–present) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["celine-dion-wordfind", "celine-dion-crossword", "celine-dion-quiz"],
+    giftTitle: "Céline Dion: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/celine-dion-highlights.pdf",
+    shop: { label: "Céline Dion — greatest hits on vinyl (the Falling Into You and Let's Talk About Love years)", query: "Celine Dion greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "titanic", note: "James Horner and Will Jennings wrote “My Heart Will Go On” from the film's love theme, and Céline sang it over the closing credits — the best-selling single of 1998 and an Oscar winner. The movie on our Classic Movies shelf." }
+    ]
+  },
+  {
     id: "titanic",
     category: "Classic Movies",
     decade: "1990s",
@@ -894,6 +909,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "celine-dion-wordfind",
+    code: "BQ1",
+    setId: "celine-dion",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Céline Dion Word Find",
+    blurb: "The voice from Charlemagne is hiding in the grid — hunt down 10 names from Québec to the Colosseum.",
+    badgeSeries: "Heart Will Go On Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CHARLEMAGNE", "COLOSSEUM", "PAVAROTTI", "STREISAND", "ANGELIL", "GOLDMAN", "TITANIC", "QUEBEC", "UNISON", "DEUX"],
+    factDrops: [
+      "Céline Dion was the youngest of fourteen children in Charlemagne, Québec, and sang in her parents' piano bar as a small child.",
+      "Her manager René Angélil believed in the twelve-year-old's demo tape so completely that he mortgaged his house to finance her first album."
+    ]
+  },
+  {
+    id: "celine-dion-crossword",
+    code: "BQ2",
+    setId: "celine-dion",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Céline Dion Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Eurovision to the Eiffel Tower—100% fresh words, different from the word find!",
+    badgeSeries: "Heart Will Go On Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Céline Dion won the Eurovision Song Contest for Switzerland in 1988, a decade before “My Heart Will Go On” made her the voice of Titanic.",
+    entries: [
+      { dir: "A", row: 1, col: 4, answer: "DRAGONE", clue: "Franco ___, the Cirque du Soleil director who staged A New Day..." },
+      { dir: "D", row: 1, col: 3, answer: "CAESARS", clue: "___ Palace, home of the Colosseum built for her residency" },
+      { dir: "D", row: 1, col: 8, answer: "OLYMPICS", clue: "She closed the Paris ___ opening ceremony from the Eiffel Tower in 2024" },
+      { dir: "D", row: 2, col: 10, answer: "STEINMAN", clue: "Jim ___, writer of “It's All Coming Back to Me Now”" },
+      { dir: "A", row: 4, col: 1, answer: "FOSTER", clue: "David ___, producer behind “The Power of Love” and “All by Myself”" },
+      { dir: "D", row: 5, col: 1, answer: "JENNINGS", clue: "Will ___, who wrote the words to “My Heart Will Go On”" },
+      { dir: "D", row: 5, col: 9, answer: "MONTREAL", clue: "The city near Charlemagne where she married René in Notre-Dame Basilica" },
+      { dir: "A", row: 6, col: 1, answer: "EUROVISION", clue: "The song contest she won for Switzerland in 1988" },
+      { dir: "D", row: 7, col: 12, answer: "WARREN", clue: "Diane ___, songwriter of “Because You Loved Me”" },
+      { dir: "A", row: 9, col: 7, answer: "HORNER", clue: "James ___, composer of the Titanic love theme" }
+    ]
+  },
+  {
+    id: "celine-dion-quiz",
+    code: "BQ3",
+    setId: "celine-dion",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Céline Dion Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a Québec piano bar to the Colosseum. Beat all three for your free PDF!",
+    badgeSeries: "Heart Will Go On Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did manager René Angélil finance Céline's first album?",
+        options: ["He mortgaged his house", "He won a radio contest", "A record label paid in advance"],
+        answer: 0,
+        fact: "Céline was twelve when her family sent Angélil a demo of a song she had co-written with her mother and brother. He heard a star, signed her, and mortgaged his own home to pay for her 1981 debut album."
+      },
+      {
+        q: "Which country did Céline represent when she won Eurovision in 1988?",
+        options: ["Switzerland", "Canada", "France"],
+        answer: 0,
+        fact: "The French-speaking Canadian sang “Ne partez pas sans moi” for Switzerland and won the contest in Dublin by a single point — years before her English-language breakthrough."
+      },
+      {
+        q: "What is D'eux (1995) famous for?",
+        options: ["It is the best-selling French-language album in history", "It was recorded in one night", "It contains no singing"],
+        answer: 0,
+        fact: "Written with Jean-Jacques Goldman, D'eux sold some ten million copies worldwide and remains the biggest-selling French album ever — proof her French career was never a warm-up act."
+      },
+      {
+        q: "Which album won the Grammy for Album of the Year?",
+        options: ["Falling Into You", "Unison", "Miracle"],
+        answer: 0,
+        fact: "Falling Into You (1996), carrying “Because You Loved Me” and “It's All Coming Back to Me Now,” was the biggest-selling album of 1996 worldwide, sold more than 30 million copies, and won Album of the Year."
+      },
+      {
+        q: "Who wrote “My Heart Will Go On”?",
+        options: ["James Horner and Will Jennings", "Céline Dion alone", "Jim Steinman"],
+        answer: 0,
+        fact: "Horner shaped his Titanic love theme into a song with lyricist Will Jennings. Céline's closing-credits recording became the best-selling single of 1998 and won the Oscar and the Grammys for Record and Song of the Year."
+      },
+      {
+        q: "What did Céline change about Las Vegas?",
+        options: ["She made the long-term artist residency the city's biggest draw", "She banned slot machines", "She performed only on weekends"],
+        answer: 0,
+        fact: "A New Day... opened in 2003 in the 4,000-seat Colosseum at Caesars Palace, built for her show. Across two residencies she played 1,141 shows to more than 4.5 million fans — the template every modern Vegas residency follows."
+      }
+    ]
+  },
   {
     id: "titanic-wordfind",
     code: "BP1",
@@ -7845,6 +7955,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-celine-dion",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "He Mortgaged the House.",
+    teaser: "A piano-bar kid from Charlemagne, a manager's gamble, and the voice that carried a sinking ship to number one.",
+    relatedGameId: "celine-dion-quiz",
+    body: [
+      "Céline Marie Claudette Dion was born on March 30, 1968, in Charlemagne, Québec, the youngest of fourteen children. Her parents ran a small piano bar, and Céline was singing there as a small child. At twelve she co-wrote a song with her mother and one of her brothers, recorded a demo, and the family sent the tape to René Angélil, a Montréal manager who had guided the career of their idol, Ginette Reno. Angélil heard something extraordinary. He signed the girl and mortgaged his own house to finance her first album, released in 1981. It is still the most famous bet in Canadian music — and the beginning of a partnership that would last thirty-five years.",
+      "Through the eighties Céline became a star in French, and in 1988 she won the Eurovision Song Contest singing for Switzerland. Then she learned English and crossed over: Unison in 1990, a duet with Peabo Bryson on “Beauty and the Beast” that won the Oscar, and “The Power of Love” at number one. In December 1994 she married Angélil in Montréal's Notre-Dame Basilica. A year later her French album D'eux, written with Jean-Jacques Goldman, became the best-selling French-language album in history. Falling Into You followed in 1996 — the biggest-selling album of that year worldwide, more than 30 million copies, and the Grammy for Album of the Year.",
+      "Then came the ship. James Horner and Will Jennings turned the Titanic love theme into “My Heart Will Go On,” and Céline sang it over the closing credits. It became the best-selling single of 1998, won the Academy Award, and carried her album Let's Talk About Love — with Barbra Streisand, Luciano Pavarotti, and the Bee Gees among the guests — past 30 million copies. Titanic holds its own set on our Classic Movies shelf; this is the other half of that crossover. By the end of the nineties she had sold well over a hundred million records in two languages.",
+      "In 2003 she gambled again, this time on Las Vegas. A New Day... opened in the Colosseum at Caesars Palace, a 4,000-seat theatre built for her show, and ran for years; a second residency followed. Across sixteen years she played 1,141 shows to more than 4.5 million fans and made the artist residency the center of modern Vegas. René Angélil died in January 2016. In December 2022 Céline told the world she had been diagnosed with stiff-person syndrome, a rare neurological disorder, and cancelled her tour to focus on her health. Then, in July 2024, she stood on the Eiffel Tower in the rain and closed the Paris Olympics opening ceremony singing Édith Piaf — her first live performance since the diagnosis. That is why our badge set is the Heart Will Go On Series: the title turned out to be a promise.",
+      "Beat all three Céline Dion games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Céline Dion Compendium: Charlemagne, the mortgage, Eurovision, the ship, and the Colosseum in full."
+    ]
+  },
   {
     id: "story-titanic",
     category: "Classic Movies",
