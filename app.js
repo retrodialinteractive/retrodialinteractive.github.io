@@ -530,11 +530,12 @@
     });
   });
 
-  // ---------- JUMP TO A SHOW ----------
-  // The dropdown builds itself from each set's explicit category + decade +
-  // displayName fields (its permanent shelf), so every future set appears
-  // automatically under "Category · Decade". Game-derived values are only a
-  // fallback if a future set forgets its fields.
+  // ---------- JUMP DROPDOWNS ----------
+  // Three dropdowns — TV Show / Movie / Artist — each build themselves from
+  // each set's explicit category + decade + displayName fields (its permanent
+  // shelf), so every future set appears automatically in its category's
+  // dropdown under its decade. Game-derived values are only a fallback if a
+  // future set forgets its fields.
   const JUMP_SHOW_NAMES = {
     "mayberry": "The Andy Griffith Show (Mayberry)",
     "lucy-desilu": "I Love Lucy & Desilu",
@@ -606,15 +607,18 @@
     });
 
     document.querySelectorAll(".jump-show-select").forEach((select) => {
+      const wantedCategory = select.dataset.jumpCategory || "";
       select.innerHTML = "";
       const placeholder = document.createElement("option");
       placeholder.value = "";
-      placeholder.textContent = "Pick a show…";
+      placeholder.textContent = select.dataset.jumpPlaceholder || "Pick a show…";
       select.appendChild(placeholder);
 
-      orderedGroups.forEach((group) => {
+      orderedGroups
+        .filter((group) => !wantedCategory || group.category === wantedCategory)
+        .forEach((group) => {
         const optgroup = document.createElement("optgroup");
-        optgroup.label = `${group.label} (${group.shows.length})`;
+        optgroup.label = `${group.decade} (${group.shows.length})`;
         group.shows
           .slice()
           .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name)))
@@ -634,10 +638,11 @@
   function jumpToShow(setId) {
     if (!setId) return;
 
-    // Keep both selects in sync, then reset to the placeholder so the
-    // same show can be picked again right away.
+    // Keep the matching category's selects in sync, then reset every
+    // dropdown to its placeholder so the same pick can be made again.
     document.querySelectorAll(".jump-show-select").forEach((select) => {
-      select.value = setId;
+      const hasOption = [...select.options].some((option) => option.value === setId);
+      select.value = hasOption ? setId : "";
     });
 
     // Reset channel, decade, and game-type filters so the show's cards

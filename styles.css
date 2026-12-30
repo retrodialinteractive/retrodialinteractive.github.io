@@ -1184,14 +1184,17 @@ body {
   font-family: var(--font-mono);
   padding: 2rem 1rem;
 }
-/* JUMP TO A SHOW DROPDOWN */
-.jump-show-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+/* JUMP DROPDOWNS (TV Show / Movie / Artist) */
+.jump-field { margin-bottom: 0.6rem; }
+.jump-field:last-child { margin-bottom: 0; }
+.jump-field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
 }
 .jump-show-select {
   display: block;
@@ -1237,6 +1240,8 @@ body {
   font-size: 1rem;
   padding: 0.65rem 0.7rem;
 }
+.jump-show-mobile .jump-field { margin-bottom: 0.85rem; }
+.jump-show-mobile .jump-field:last-child { margin-bottom: 0; }
 @media (min-width: 1280px) {
   /* Sidebar rail carries the dropdown on wide screens */
   .jump-show-mobile { display: none; }

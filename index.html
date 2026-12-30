@@ -106,11 +106,25 @@
       <button type="button" data-rail-era="1980s">1980s</button>
       <button type="button" data-rail-era="1990s">1990s</button>
     </nav>
-    <p class="guide-subtitle">JUMP TO A SHOW</p>
-    <label class="jump-show-label" for="jumpToShowRail">Jump to a show</label>
-    <select id="jumpToShowRail" class="jump-show-select" aria-label="Jump to a show">
-      <option value="">Pick a show…</option>
-    </select>
+    <p class="guide-subtitle">JUMP TO</p>
+    <div class="jump-field">
+      <label class="jump-field-label" for="jumpToTvRail">📺 Jump to a TV Show</label>
+      <select id="jumpToTvRail" class="jump-show-select" data-jump-category="Classic TV" data-jump-placeholder="Pick a TV show…" aria-label="Jump to a TV show">
+        <option value="">Pick a TV show…</option>
+      </select>
+    </div>
+    <div class="jump-field">
+      <label class="jump-field-label" for="jumpToMovieRail">🎬 Jump to a Movie</label>
+      <select id="jumpToMovieRail" class="jump-show-select" data-jump-category="Classic Movies" data-jump-placeholder="Pick a movie…" aria-label="Jump to a movie">
+        <option value="">Pick a movie…</option>
+      </select>
+    </div>
+    <div class="jump-field">
+      <label class="jump-field-label" for="jumpToArtistRail">♫ Jump to an Artist</label>
+      <select id="jumpToArtistRail" class="jump-show-select" data-jump-category="Classic Music" data-jump-placeholder="Pick an artist…" aria-label="Jump to an artist">
+        <option value="">Pick an artist…</option>
+      </select>
+    </div>
     <p class="guide-subtitle">MORE CHANNELS</p>
     <nav class="guide-nav">
       <a href="badges.html">🏅 My Badge Case</a>
@@ -168,10 +182,24 @@
         </div>
 
         <div class="jump-show-mobile">
-          <label for="jumpToShowMobile">📺 Jump to a Show</label>
-          <select id="jumpToShowMobile" class="jump-show-select" aria-label="Jump to a show">
-            <option value="">Pick a show…</option>
-          </select>
+          <div class="jump-field">
+            <label for="jumpToTvMobile">📺 Jump to a TV Show</label>
+            <select id="jumpToTvMobile" class="jump-show-select" data-jump-category="Classic TV" data-jump-placeholder="Pick a TV show…" aria-label="Jump to a TV show">
+              <option value="">Pick a TV show…</option>
+            </select>
+          </div>
+          <div class="jump-field">
+            <label for="jumpToMovieMobile">🎬 Jump to a Movie</label>
+            <select id="jumpToMovieMobile" class="jump-show-select" data-jump-category="Classic Movies" data-jump-placeholder="Pick a movie…" aria-label="Jump to a movie">
+              <option value="">Pick a movie…</option>
+            </select>
+          </div>
+          <div class="jump-field">
+            <label for="jumpToArtistMobile">♫ Jump to an Artist</label>
+            <select id="jumpToArtistMobile" class="jump-show-select" data-jump-category="Classic Music" data-jump-placeholder="Pick an artist…" aria-label="Jump to an artist">
+              <option value="">Pick an artist…</option>
+            </select>
+          </div>
         </div>
 
         <div class="filter-rows">
