@@ -34,6 +34,22 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "elvis-presley",
+    category: "Classic Music",
+    decade: "1950s",
+    displayName: "Elvis Presley",
+    title: "The Elvis Presley Collection",
+    subtitle: "Classic Music (1954\u20131977) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["elvis-presley-wordfind", "elvis-presley-crossword", "elvis-presley-quiz"],
+    giftTitle: "Elvis Presley: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/elvis-presley-highlights.pdf",
+    shop: { label: "Elvis Presley \u2014 greatest hits on vinyl (the Sun, RCA and comeback years)", query: "Elvis Presley greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "jailhouse-rock", note: "Elvis's third film and his best \u2014 the 1957 prison musical whose title-song number turned a cell block into a stage. The King on the Classic Movies shelf." },
+      { setId: "buddy-holly", note: "In Lubbock in 1955, a high-school senior named Buddy Holly opened for Elvis three times and shifted from country to rock and roll. Holly later said that without Elvis Presley, none of them would have made it." }
+    ]
+  },
+  {
     id: "kenny-loggins",
     category: "Classic Music",
     decade: "1980s",
@@ -151,7 +167,8 @@ const THEMED_SETS = [
     giftFile: "guides/buddy-holly-highlights.pdf",
     shop: { label: "Buddy Holly — greatest-hits collection on vinyl/CD (the Crickets and solo Coral sides together)", query: "Buddy Holly greatest hits vinyl CD Crickets", url: "" },
     crossovers: [
-      { setId: "la-bamba", note: "Ritchie Valens won the last seat on Holly's chartered plane on a coin toss — and in the 1987 film La Bamba, Marshall Crenshaw plays Holly at the Surf Ballroom and sings his song on the soundtrack." }
+      { setId: "la-bamba", note: "Ritchie Valens won the last seat on Holly's chartered plane on a coin toss — and in the 1987 film La Bamba, Marshall Crenshaw plays Holly at the Surf Ballroom and sings his song on the soundtrack." },
+      { setId: "elvis-presley", note: "Holly opened for Elvis in Lubbock three times in 1955 and shifted from country to rock and roll on the spot. He later said that without Elvis Presley, none of them would have made it." }
     ]
   },
   {
@@ -579,6 +596,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "elvis-presley-wordfind",
+    code: "AV1",
+    setId: "elvis-presley",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Elvis Presley Word Find",
+    blurb: "The King is hiding in the grid \u2014 hunt down 10 names from Tupelo to Graceland.",
+    badgeSeries: "Graceland Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["GRACELAND", "TUPELO", "MEMPHIS", "PARKER", "SCOTTY", "FONTANA", "HAWAII", "VEGAS", "SUN", "ARMY"],
+    factDrops: [
+      "\"Heartbreak Hotel\" topped the chart for seven weeks in 1956 \u2014 Elvis's first million-seller and the biggest-selling single of the year.",
+      "Buddy Holly opened for Elvis in Lubbock three times in 1955 \u2014 Holly holds his own set on this same Classic Music \u00b7 1950s shelf."
+    ]
+  },
+  {
+    id: "elvis-presley-crossword",
+    code: "AV2",
+    setId: "elvis-presley",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Elvis Presley Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a four-dollar acetate to a satellite concert\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Graceland Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Elvis's competitive Grammy Awards all came for gospel recordings \u2014 the music he grew up singing in church.",
+    entries: [
+      { dir: "A", row: 6, col: 1, answer: "CRUDUP", clue: "Arthur ___, who wrote \"That's All Right\" before Elvis sped it up" },
+      { dir: "D", row: 4, col: 3, answer: "HOUNDDOG", clue: "The flip side that shared eleven weeks at number one with \"Don't Be Cruel\"" },
+      { dir: "D", row: 4, col: 2, answer: "GERMANY", clue: "Where Sergeant Presley served with the 3rd Armored Division" },
+      { dir: "D", row: 0, col: 6, answer: "PHILLIPS", clue: "Sam ___, the Sun Studio owner who rolled tape on July 5, 1954" },
+      { dir: "A", row: 8, col: 0, answer: "GLADYS", clue: "Elvis's beloved mother, who died while he was in basic training" },
+      { dir: "A", row: 2, col: 4, answer: "KEISKER", clue: "Marion ___, the Sun office manager who remembered the truck driver" },
+      { dir: "D", row: 1, col: 9, answer: "LEATHER", clue: "The black suit Elvis wore for the 1968 comeback special" },
+      { dir: "A", row: 0, col: 3, answer: "SUSPICIOUS", clue: "___ Minds, his 18th and final American number-one single" },
+      { dir: "A", row: 3, col: 5, answer: "ALOHA", clue: "___ from Hawaii, the 1973 satellite concert seen around the world" },
+      { dir: "A", row: 9, col: 0, answer: "BINDER", clue: "Steve ___, who directed the '68 Comeback Special against the Christmas-show plan" }
+    ]
+  },
+  {
+    id: "elvis-presley-quiz",
+    code: "AV3",
+    setId: "elvis-presley",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Elvis Presley Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Sun Studio to the satellite. Beat all three for your free PDF!",
+    badgeSeries: "Graceland Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did Elvis make his first record in 1953?",
+        options: ["He won a talent contest", "He paid about four dollars to cut an acetate", "Sam Phillips scouted him at a fair"],
+        answer: 1,
+        fact: "Elvis walked into Sam Phillips's Memphis Recording Service and paid to record two songs, reportedly as a gift for his mother. Marion Keisker noted his name."
+      },
+      {
+        q: "What happened during the break on July 5, 1954?",
+        options: ["Elvis quit the session", "He fooled around with \"That's All Right\" at double speed", "The tape machine broke"],
+        answer: 1,
+        fact: "After hours of ballads went nowhere, Elvis launched into Arthur Crudup's blues song fast, Scotty Moore and Bill Black fell in, and Phillips rolled tape."
+      },
+      {
+        q: "Who opened for Elvis in Lubbock in 1955?",
+        options: ["Roy Orbison", "Buddy Holly", "Jerry Lee Lewis"],
+        answer: 1,
+        fact: "Buddy Holly opened for Elvis three times that year and shifted from country to rock and roll. He later said without Elvis, none of them would have made it."
+      },
+      {
+        q: "What did RCA pay for Elvis's Sun contract in 1955?",
+        options: ["$3,500", "$35,000 plus $5,000 to Elvis", "$1 million"],
+        answer: 1,
+        fact: "The November 21, 1955 deal was unprecedented for so new a singer. \"Heartbreak Hotel\" followed in January 1956 and topped the chart for seven weeks."
+      },
+      {
+        q: "How did CBS film Elvis on his third Ed Sullivan appearance?",
+        options: ["In color only", "From the waist up", "Behind a curtain"],
+        answer: 1,
+        fact: "Sullivan had called Elvis unfit, then booked him for a record $50,000. The first show drew about 60 million viewers; by the third, CBS censored the hips."
+      },
+      {
+        q: "What was Elvis's final American number-one single?",
+        options: ["Heartbreak Hotel", "Suspicious Minds", "Hound Dog"],
+        answer: 1,
+        fact: "\"Suspicious Minds\" topped the Hot 100 in November 1969 \u2014 his 18th U.S. number one, thirteen years after \"Heartbreak Hotel.\""
+      }
+    ]
+  },
   {
     id: "kenny-loggins-wordfind",
     code: "AU1",
@@ -5535,6 +5647,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-elvis-presley",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Buddy Holly Opened for Him.",
+    teaser: "A four-dollar acetate, a break-time blues song, 60 million television viewers \u2014 and the Lubbock kid on the same bill.",
+    relatedGameId: "elvis-presley-quiz",
+    body: [
+      "In the summer of 1953, an eighteen-year-old truck driver walked into Sam Phillips's Memphis Recording Service and paid about four dollars to cut a two-sided acetate, reportedly as a gift for his mother. Office manager Marion Keisker noted his name as a promising ballad singer. A second acetate went nowhere. But Keisker remembered Elvis Presley, and on July 5, 1954, Phillips paired him with guitarist Scotty Moore and bassist Bill Black. Hours of ballads went nowhere \u2014 until a break, when Elvis started fooling around with Arthur Crudup's \"That's All Right\" at twice its usual speed and the other two fell in. Phillips told them to start again so he could roll tape. The single, backed with a sped-up Bill Monroe bluegrass song, put blues and country on the same record by the same three men, and Memphis caught fire.",
+      "The fire spread in person. In Lubbock, Texas, in 1955, a high-school senior named Buddy Holly opened for Elvis three times, watched the screaming crowds, and shifted his band from country and western to rock and roll. Holly later said that without Elvis Presley, none of them would have made it. That is why these two sets sit side by side on our Classic Music \u00b7 1950s shelf, with crossover links between them: the King and the kid who opened for him, on a bill they actually shared. In November 1955 RCA Victor bought Elvis's Sun contract for $35,000 plus $5,000 to Elvis, an unprecedented sum, and \"Heartbreak Hotel\" topped the chart for seven weeks in early 1956. His debut album was the first rock and roll album to top the Billboard chart. \"Hound Dog\" and \"Don't Be Cruel\" shared eleven weeks at number one. Within a year RCA had sold ten million Elvis singles.",
+      "Television finished the conquest. Ed Sullivan had declared Elvis unfit for family viewing, then booked three appearances for a record $50,000; the first, on September 9, 1956, drew an estimated 60 million viewers, about 82.6 percent of the audience, and by the third CBS filmed him only from the waist up. It did not matter. In March 1957 he bought Graceland for $102,500. He made 31 feature films, Jailhouse Rock the standout \u2014 it is coming to our Classic Movies shelf, the other half of his two careers. Drafted in 1958, he served as a regular soldier in Germany and rose to sergeant, losing his mother Gladys that August while in basic training. The sixties narrowed him into formula films and soundtrack albums, until December 3, 1968, when the NBC comeback special put him in black leather before a live audience for the first time in seven years and became the network's highest-rated show of the season.",
+      "Las Vegas followed in July 1969, 57 shows at the new International Hotel, and \"Suspicious Minds\" became his 18th and final American number one. In January 1973 Aloha from Hawaii aired live via satellite, the first solo concert broadcast around the world. Elvis died at Graceland on August 16, 1977, at 42, having sold an estimated 500 million records. In 1986 he entered the Rock and Roll Hall of Fame in its first class \u2014 the same first class as Buddy Holly. The shelf arranged itself.",
+      "Beat all three Elvis Presley games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Elvis Presley Compendium: Sun Studio, the films, the Army, the comeback, and the Buddy Holly crossover in full."
+    ]
+  },
   {
     id: "story-kenny-loggins",
     category: "Classic Music",
