@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "aretha-franklin",
+    category: "Classic Music",
+    decade: "1960s",
+    displayName: "Aretha Franklin",
+    title: "The Aretha Franklin Collection",
+    subtitle: "Classic Music (1956\u20132018) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["aretha-franklin-wordfind", "aretha-franklin-crossword", "aretha-franklin-quiz"],
+    giftTitle: "Aretha Franklin: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/aretha-franklin-highlights.pdf",
+    shop: { label: "Aretha Franklin \u2014 greatest hits on vinyl (the Atlantic years)", query: "Aretha Franklin greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "whitney-houston", note: "Whitney's mother, Cissy Houston, sang backup behind Aretha on the Atlantic sessions \u2014 and Clive Davis, who revived Aretha at Arista in 1980, signed Whitney three years later. The heir on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "the-bodyguard",
     category: "Classic Movies",
     decade: "1990s",
@@ -60,6 +75,7 @@ const THEMED_SETS = [
     giftFile: "guides/whitney-houston-highlights.pdf",
     shop: { label: "Whitney Houston \u2014 greatest hits on vinyl (the Arista years)", query: "Whitney Houston greatest hits vinyl LP", url: "" },
     crossovers: [
+      { setId: "aretha-franklin", note: "Whitney's mother, Cissy Houston, sang backup behind Aretha Franklin on the Atlantic sessions, and Aretha was close enough to the family to be called Aunt Ree. The Queen on our Classic Music shelf." },
       { setId: "the-bodyguard", note: "Kevin Costner picked Dolly Parton's farewell song and insisted Whitney open it with her voice completely unaccompanied \u2014 nearly a minute with no band at all. Fourteen weeks at number one later, it was the best-selling single by a female artist in history. The movie holds its own set on our Classic Movies shelf." }
     ]
   },
@@ -1011,6 +1027,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "aretha-franklin-wordfind",
+    code: "BY1",
+    setId: "aretha-franklin",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1960s",
+    title: "Aretha Franklin Word Find",
+    blurb: "From a Detroit choir loft to the Queen of Soul \u2014 hunt down 10 names from Memphis to Lady Soul.",
+    badgeSeries: "Queen of Soul Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["ATLANTIC", "LADYSOUL", "MEMPHIS", "DETROIT", "RESPECT", "GOSPEL", "NATURAL", "PIANO", "THINK", "CHAIN"],
+    factDrops: [
+      "Columbia had Aretha for six years and managed one Top 40 single. Atlantic put her at the piano \u2014 and her first single there sold a million.",
+      "Her best-selling album was not a soul record. It was Amazing Grace, recorded live in a Los Angeles church in 1972."
+    ]
+  },
+  {
+    id: "aretha-franklin-crossword",
+    code: "BY2",
+    setId: "aretha-franklin",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1960s",
+    title: "Aretha Franklin Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Chicago DJ to an opera stand-in\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Queen of Soul Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Aretha won Best Female R&B Vocal Performance the first eight times the Grammy was given, 1968 through 1975 \u2014 18 Grammys in all.",
+    entries: [
+      { dir: "D", row: 4, col: 8, answer: "VANDROSS", clue: "Luther ___, who produced her 1982 comeback album Jump to It" },
+      { dir: "A", row: 7, col: 2, answer: "HAMMOND", clue: "John ___, the Columbia scout who signed her at eighteen" },
+      { dir: "A", row: 5, col: 2, answer: "CLEVELAND", clue: "James ___, the gospel great whose choir backed Amazing Grace" },
+      { dir: "A", row: 9, col: 3, answer: "PAVAROTTI", clue: "The opera star she replaced at the 1998 Grammys, singing Nessun dorma" },
+      { dir: "A", row: 4, col: 6, answer: "COVAY", clue: "Don ___, who wrote Chain of Fools" },
+      { dir: "D", row: 2, col: 9, answer: "SPANN", clue: "Pervis ___, the Chicago DJ who introduced her as Queen of Soul" },
+      { dir: "D", row: 1, col: 7, answer: "CAROLYN", clue: "Her sister ___, who helped rework Respect and wrote Ain't No Way" },
+      { dir: "A", row: 3, col: 2, answer: "WEXLER", clue: "Jerry ___, the Atlantic producer who sat her at the piano" },
+      { dir: "A", row: 11, col: 2, answer: "CLEMONS", clue: "Clarence ___, the saxophonist on Freeway of Love" },
+      { dir: "D", row: 5, col: 11, answer: "REDDING", clue: "Otis ___, who wrote and first recorded Respect" }
+    ]
+  },
+  {
+    id: "aretha-franklin-quiz",
+    code: "BY3",
+    setId: "aretha-franklin",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1960s",
+    title: "Aretha Franklin Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Muscle Shoals to the Kennedy Center. Beat all three for your free PDF!",
+    badgeSeries: "Queen of Soul Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What did Columbia Records get wrong for six years?",
+        options: ["They dressed her in standards and show tunes instead of gospel-rooted soul", "They never released her albums", "They made her sing only duets"],
+        answer: 0,
+        fact: "John Hammond signed her at eighteen in 1960, but Columbia kept her away from the piano and the church. Only one single cracked the pop Top 40, and she owed the label money when she left in 1966."
+      },
+      {
+        q: "Where was her Atlantic breakthrough recorded?",
+        options: ["FAME Studios in Muscle Shoals, Alabama", "Sun Studio in Memphis", "Abbey Road in London"],
+        answer: 0,
+        fact: "Producer Jerry Wexler took her to Muscle Shoals in January 1967. The first song cut, I Never Loved a Man (The Way I Love You), sold a million and topped the R&B chart. The session broke up after one day; the album was finished in New York."
+      },
+      {
+        q: "What did Aretha add to Otis Redding's Respect?",
+        options: ["The spelled-out chorus and call-and-response with her sisters", "A guitar solo", "A spoken introduction"],
+        answer: 0,
+        fact: "Reworked at the piano with Carolyn and Erma, Redding's plea became a demand. It spent two weeks at number one in 1967, eight atop the R&B chart, and won two Grammys."
+      },
+      {
+        q: "How was A Natural Woman written?",
+        options: ["Overnight, after Wexler asked King and Goffin for the title on a Broadway sidewalk", "Over two years in Nashville", "Aretha wrote it alone at fourteen"],
+        answer: 0,
+        fact: "Wexler spotted Carole King and Gerry Goffin walking on Broadway in 1967 and asked for a song called A Natural Woman. They wrote it that night; it anchored Lady Soul."
+      },
+      {
+        q: "What is her best-selling album?",
+        options: ["Amazing Grace, the 1972 live gospel album", "Lady Soul", "Who's Zoomin' Who?"],
+        answer: 0,
+        fact: "Recorded over two nights at New Temple Missionary Baptist Church in Los Angeles with James Cleveland's choir, Amazing Grace sold more than two million copies."
+      },
+      {
+        q: "What happened in 1987?",
+        options: ["First woman in the Rock Hall \u2014 and back at number one with George Michael", "She retired from recording", "She moved to London"],
+        answer: 0,
+        fact: "In January 1987 she became the first woman inducted into the Rock and Roll Hall of Fame. Three months later I Knew You Were Waiting (For Me) topped the chart, twenty years after Respect."
+      }
+    ]
+  },
   {
     id: "the-bodyguard-wordfind",
     code: "BX1",
@@ -8722,6 +8833,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-aretha-franklin",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "One Day in Muscle Shoals.",
+    teaser: "Six years a flop at Columbia, one day in Alabama, and the greatest voice of the century was suddenly undeniable.",
+    relatedGameId: "aretha-franklin-quiz",
+    body: [
+      "Aretha Louise Franklin was born on March 25, 1942, in Memphis and raised in Detroit, where her father, the Reverend C. L. Franklin, pastored New Bethel Baptist Church and became one of the most famous preachers in America. Her mother Barbara was a gospel singer and pianist; she died before Aretha turned ten. Aretha sang solos in her father's church, taught herself piano, made her first album at fourteen, and toured the gospel circuit with Mahalia Jackson and James Cleveland passing through the family home. At eighteen, following Sam Cooke's road from gospel to pop, she signed with Columbia Records in New York, championed by John Hammond, the scout who had signed Billie Holiday.",
+      "Columbia then spent six years proving it did not know what it had. The label dressed her in standards, show tunes, and polite jazz, kept her away from the piano, and watched album after album sell quietly. Only one single cracked the pop Top 40. A Chicago disc jockey, Pervis Spann, introduced her at the Regal Theater as the Queen of Soul, but on paper she was a magnificent flop: when her contract expired in November 1966, she owed Columbia money. Atlantic producer Jerry Wexler had wanted her for years and had a simple theory of the mistake. He signed her, sat her at the piano, and told her to sing the way she had in church.",
+      "In January 1967 Wexler took her to FAME Studios in Muscle Shoals, Alabama, to record with its famous rhythm section. The first song cut, I Never Loved a Man (The Way I Love You), sold a million copies and topped the R&B chart. The session collapsed after one day in an argument, and the album was finished in New York, but the sound was found: Aretha's piano driving the band, her sisters Carolyn and Erma in the backing voices, gospel phrasing at the center of pop. The second single was Otis Redding's Respect, reworked at the piano with her sisters until a man's plea became a woman's demand \u2014 two weeks at number one, eight atop the R&B chart, and an anthem for 1967. Lady Soul followed with Chain of Fools and A Natural Woman, written overnight by Carole King and Gerry Goffin after Wexler asked for the title on a Broadway sidewalk. Among the backing singers was Cissy Houston, whose daughter Whitney holds her own set on our Classic Music shelf.",
+      "She won the Grammy for Best Female R&B Vocal Performance the first eight times it was given, and 18 Grammys in all. Her best-selling album was a return home: Amazing Grace, recorded live over two nights in a Los Angeles church in 1972. When the Atlantic run cooled she reinvented herself \u2014 stealing The Blues Brothers with Think in 1980, signing with Clive Davis at Arista, and returning to number one in 1987 with George Michael, the same year she became the first woman inducted into the Rock and Roll Hall of Fame. She sang at President Obama's inauguration in a hat that ended up in the Smithsonian, and at 73 she dropped her fur coat at the Kennedy Center and sang A Natural Woman for Carole King until the President wept. Aretha Franklin died in Detroit on August 16, 2018, at 76. That is why our badge set is the Queen of Soul Series.",
+      "Beat all three Aretha Franklin games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Aretha Franklin Compendium: Detroit, Columbia, Muscle Shoals, and the crown in full."
+    ]
+  },
   {
     id: "story-the-bodyguard",
     category: "Classic Movies",
