@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "some-like-it-hot",
+    category: "Classic Movies",
+    decade: "1950s",
+    displayName: "Some Like It Hot",
+    title: "The Some Like It Hot Collection",
+    subtitle: "Classic Movies (1959) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["some-like-it-hot-wordfind", "some-like-it-hot-crossword", "some-like-it-hot-quiz"],
+    giftTitle: "Some Like It Hot: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/some-like-it-hot-highlights.pdf",
+    shop: { label: "Some Like It Hot \u2014 on Blu-ray (original soundtrack album sold separately)", query: "Some Like It Hot 1959 Blu-ray", url: "" },
+    crossovers: [
+      { setId: "frank-sinatra", note: "Wilder first wanted Frank Sinatra to play Jerry, the bass player who becomes Daphne \u2014 Sinatra stood him up at lunch, so Jack Lemmon got the role of a lifetime. The Chairman on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "little-richard",
     category: "Classic Music",
     decade: "1950s",
@@ -420,7 +435,8 @@ const THEMED_SETS = [
     giftFile: "guides/frank-sinatra-highlights.pdf",
     shop: { label: "Frank Sinatra \u2014 greatest hits on vinyl (the Capitol and Reprise years)", query: "Frank Sinatra greatest hits vinyl LP", url: "" },
     crossovers: [
-      { setId: "nat-king-cole", note: "Capitol labelmates in the 1950s, both arranged by Nelson Riddle \u2014 and Capitol's Hollywood tower was called the house that Nat built, on the strength of Cole's sales. The King on our Classic Music shelf." }
+      { setId: "nat-king-cole", note: "Capitol labelmates in the 1950s, both arranged by Nelson Riddle \u2014 and Capitol's Hollywood tower was called the house that Nat built, on the strength of Cole's sales. The King on our Classic Music shelf." },
+      { setId: "some-like-it-hot", note: "Billy Wilder wanted Sinatra to play Jerry/Daphne in Some Like It Hot \u2014 Sinatra never showed for their lunch, and Jack Lemmon took the role instead. The farce on our Classic Movies shelf." }
     ]
   },
   {
@@ -1167,6 +1183,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "some-like-it-hot-wordfind",
+    code: "CI1",
+    setId: "some-like-it-hot",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Some Like It Hot Word Find",
+    blurb: "From a Chicago garage to the Seminole Ritz \u2014 hunt down 10 names from the greatest comedy ever made.",
+    badgeSeries: "Seminole Ritz Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["JOSEPHINE", "SUGARKANE", "SEMINOLE", "MOBSTERS", "UKULELE", "DAPHNE", "OSGOOD", "SPATS", "TANGO", "CHICAGO"],
+    factDrops: [
+      "The Seminole Ritz Hotel in Miami was really the Hotel del Coronado near San Diego \u2014 it still claims the film today.",
+      "In 2000 the American Film Institute named Some Like It Hot the greatest American comedy of all time."
+    ]
+  },
+  {
+    id: "some-like-it-hot-crossword",
+    code: "CI2",
+    setId: "some-like-it-hot",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Some Like It Hot Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a French farce to a green-faced color test\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Seminole Ritz Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The film was released without Production Code approval because of its cross-dressing \u2014 and became a hit anyway, helping loosen the censors' grip.",
+    entries: [
+      { dir: "A", row: 0, col: 4, answer: "DEUTSCH", clue: "Adolph ___, composer of the score" },
+      { dir: "D", row: 0, col: 4, answer: "DIAMOND", clue: "I. A. L. ___, Wilder's co-writer" },
+      { dir: "D", row: 0, col: 8, answer: "SHAWLEE", clue: "Joan ___, bandleader Sweet Sue" },
+      { dir: "D", row: 0, col: 9, answer: "CORONADO", clue: "Hotel del ___, the real Seminole Ritz" },
+      { dir: "A", row: 6, col: 1, answer: "WILDER", clue: "Billy ___, director and co-writer" },
+      { dir: "D", row: 4, col: 6, answer: "BARBETTE", clue: "Female impersonator hired to coach the actors' walk" },
+      { dir: "D", row: 3, col: 1, answer: "BROWN", clue: "Joe E. ___, millionaire Osgood Fielding III" },
+      { dir: "A", row: 5, col: 2, answer: "FANFARE", clue: "___ of Love, the 1935 French original" },
+      { dir: "A", row: 2, col: 3, answer: "RAFT", clue: "George ___, gangster Spats Colombo" },
+      { dir: "D", row: 3, col: 7, answer: "ORRYKELLY", clue: "Costume designer who won the film's only Oscar" }
+    ]
+  },
+  {
+    id: "some-like-it-hot-quiz",
+    code: "CI3",
+    setId: "some-like-it-hot",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Some Like It Hot Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a stood-up lunch to the greatest comedy ever made. Beat all three for your free PDF!",
+    badgeSeries: "Seminole Ritz Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Why do Joe and Jerry disguise themselves as women?",
+        options: ["To win a talent contest", "They witnessed a mob massacre in Chicago and join an all-girl band to escape", "They lost a bet"],
+        answer: 1,
+        fact: "Working a one-night job in a garage, the saxophone and bass players witness Spats Colombo's gang execute a rival crew. The only train out of Chicago belongs to Sweet Sue's all-girl band, so Joe becomes Josephine and Jerry becomes Daphne."
+      },
+      {
+        q: "Who did Billy Wilder first want to play Jerry?",
+        options: ["Frank Sinatra", "Dean Martin", "Bob Hope"],
+        answer: 0,
+        fact: "Sinatra never showed up for their lunch meeting, so Wilder moved on. Jerry Lewis refused to dress as a woman on screen \u2014 later calling it his biggest regret \u2014 and Jack Lemmon got the role."
+      },
+      {
+        q: "Why was the film shot in black and white?",
+        options: ["The budget ran out", "Color tests made Curtis and Lemmon's makeup look sickly green and grotesque", "Monroe demanded it"],
+        answer: 1,
+        fact: "Monroe's contract favored color, but the heavy makeup hiding the men's beard stubble photographed terribly in Technicolor. Wilder showed her the tests, she agreed, and black and white also suited 1929 and the gangster parody."
+      },
+      {
+        q: "Where was the Seminole Ritz Hotel really?",
+        options: ["Miami Beach", "The Hotel del Coronado near San Diego", "A studio backlot only"],
+        answer: 1,
+        fact: "The Victorian Hotel del Coronado in Coronado, California, played the Miami hotel during the autumn 1958 location shoot. It still proudly claims the film today."
+      },
+      {
+        q: "How did the censors treat the film?",
+        options: ["They gave it their seal proudly", "It was released without Production Code approval, and became a hit anyway", "It was banned for a decade"],
+        answer: 1,
+        fact: "The Code office objected to the cross-dressing and the playful treatment of homosexuality, above all the final exchange with Osgood. United Artists released it without the seal, audiences came, and the Code's grip loosened."
+      },
+      {
+        q: "What honor did the film receive in 2000?",
+        options: ["Best Picture, retroactively", "The AFI named it the greatest American comedy of all time", "A second Oscar for Monroe"],
+        answer: 1,
+        fact: "The American Film Institute ranked it number one on its 100 Years... 100 Laughs list. It had already entered the National Film Registry in its first year, 1989, and won six Oscar nominations with Orry-Kelly's costumes taking the prize."
+      }
+    ]
+  },
   {
     id: "little-richard-wordfind",
     code: "CH1",
@@ -9828,6 +9939,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-some-like-it-hot",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Nobody's Perfect.",
+    teaser: "A stood-up lunch, two green faces, a San Diego hotel playing Miami, and Marilyn at her funniest.",
+    relatedGameId: "some-like-it-hot-quiz",
+    body: [
+      "Billy Wilder wanted Frank Sinatra. The role was Jerry, a Chicago bass player who, having witnessed a mob massacre, escapes town disguised as Daphne in an all-girl band. Sinatra never showed up for their lunch meeting, and Wilder did not forgive being stood up. Jerry Lewis was offered the part and refused to dress as a woman on screen \u2014 later calling it the biggest regret of his career. So Daphne went to Jack Lemmon, Josephine to Tony Curtis, and Frank Sinatra holds his own set on our Classic Music shelf, the ghost at the feast.",
+      "The story came from a 1935 French film, Fanfare of Love, by way of its 1951 German remake; Wilder and I. A. L. Diamond added Prohibition, gangsters, and Florida. Wilder first pictured Mitzi Gaynor as Sugar Kane, the band's singer and ukulele player. Then Marilyn Monroe wanted the part, and the production reorganized around her \u2014 including a deal paying her 10 percent of the gross above $4 million. Color tests were shot to honor her contract, but the makeup hiding Curtis's and Lemmon's stubble photographed sickly green. Wilder showed Monroe the tests, she agreed to black and white, and the film gained its period glow. Orry-Kelly's costumes won its only Oscar; Barbette, a celebrated female impersonator, coached the men's walk until Lemmon's cheerful clumsiness drove him to quit.",
+      "Miami was San Diego: the Seminole Ritz is the Hotel del Coronado, where the company lodged in the autumn of 1958. The shoot was famously hard. Monroe was chronically late, struggled with lines, was dependent on pills, and was pregnant with a child she would lose. Curtis and Lemmon reportedly bet on her memory. And yet Sugar Kane is luminous \u2014 funny, vulnerable, and smarter than both men pursuing her. Monroe won the Golden Globe; Lemmon won the Globe and the BAFTA and took the film's Best Actor Oscar nomination.",
+      "The censors refused the film their seal over its cross-dressing and its final shrug of acceptance. United Artists released it anyway in March 1959; it grossed some $25 million in North America on a $2.9 million budget, entered the National Film Registry in 1989, and in 2000 the American Film Institute named it the greatest American comedy of all time. That is why our badge set is the Seminole Ritz Series.",
+      "Beat all three Some Like It Hot games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Some Like It Hot Compendium: the French farce, the green faces, the Del, and Marilyn in full."
+    ]
+  },
   {
     id: "story-little-richard",
     category: "Classic Music",
