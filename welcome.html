@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Welcome VIP Collector — Retro Dial Interactive</title>
+  <title>Welcome, Member — Retro Dial Interactive</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,6 +18,14 @@
   gtag('js', new Date());
   gtag('config', 'G-DVZVTSDQDG');
 </script>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Retro Dial Interactive" />
+  <meta property="og:title" content="Welcome, Member — Retro Dial Interactive" />
+  <meta property="og:image" content="https://retrodialinteractive.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://retrodialinteractive.com/images/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
@@ -27,7 +35,7 @@
       <a href="index.html" class="brand-lockup">
         <span class="brand-words">
           <span class="brand-main">RETRO DIAL</span>
-          <span class="brand-sub">VIP COLLECTOR'S BOX</span>
+          <span class="brand-sub">MEMBER WELCOME</span>
         </span>
       </a>
       <a href="members.html" class="btn btn-gold btn-sm">★ Enter VIP Lounge</a>
@@ -55,10 +63,10 @@
           <a href="members.html" class="btn btn-neon-red btn-sm" style="margin-top:0.4rem;">★ Enter the Member Lounge Now →</a>
         </div>
 
-        <div id="vipBadgeBox" style="background:#161321; color:#f4efe4; border:2.5px solid #ffb32c; border-radius:10px; padding:1.35rem; margin:1.25rem auto; max-width:600px; text-align:left;">
+        <div id="vipBadgeBox" style="display:none; background:#161321; color:#f4efe4; border:2.5px solid #ffb32c; border-radius:10px; padding:1.35rem; margin:1.25rem auto; max-width:600px; text-align:left;">
           <span class="mono-tag">★ CLAIM YOUR VIP COLLECTOR'S BADGE</span>
           <h2 style="font-family:var(--font-marquee); font-size:1.7rem; margin:0.25rem 0 0.5rem;">
-            Engrave Card #08: 1984 Midnight Neon Vault Master
+            Engrave Card #02: 1984 Midnight Neon Vault Master
           </h2>
           <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
             <input id="vipNameInput" type="text" maxlength="24" placeholder="Enter your name or handle..." style="flex:1 1 200px; padding:0.65rem 0.85rem; border-radius:6px; border:1.5px solid #18e6dc; background:#09080e; color:#fff; font-family:var(--font-mono);" />
@@ -70,7 +78,7 @@
         <div style="background:rgba(26,23,21,0.08); border:2px dashed #8a7f68; border-radius:8px; padding:1.1rem 1.3rem; margin:1.25rem auto; max-width:600px; text-align:left; font-size:0.93rem;">
           <ul style="margin:0; padding-left:1.2rem; color:#2f2923;">
             <li><strong>Bookmark:</strong> <code>retrodialinteractive.com/members.html</code> for VIP games &amp; shelves.</li>
-            <li><strong>Added the $5 Word Find Book or $4 Cheat Sheet?</strong> Check your Stripe checkout email for delivery.</li>
+            <li><strong>Added the $5 Word Find Book or $4 Cheat Sheet?</strong> We'll email your PDF to your checkout address within 24 hours.</li>
             <li><strong>Manage or cancel anytime:</strong> Use the link inside your Stripe receipt email.</li>
           </ul>
         </div>
@@ -87,6 +95,7 @@
       <div class="footer-links">
         <a href="contact.html">Contact</a>
         <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
       </div>
       <p class="footer-copy">© <span id="welcomeYear"></span> RetroDialInteractive.com</p>
     </div>
@@ -96,8 +105,6 @@
     document.getElementById("welcomeYear").textContent = new Date().getFullYear();
 
     // Member verification endpoint (Google Apps Script web app).
-    // STAGED: replace the placeholder with the /exec URL after Larry deploys
-    // member-verify.gs — see member-lock-larry-steps.md. Do not push before then.
     const MEMBER_VERIFY_URL = "https://script.google.com/macros/s/AKfycbyZBjioGUBHTxuuOywBmXwf-iwBYFp0AoEfi4ppM1UTFfguYrLYFF-LgWAmq4Ib2ktE/exec";
 
     (async () => {
@@ -128,8 +135,9 @@
         status.innerHTML = "You're verified — your <strong>" +
           (data.tier === "vip" ? "VIP Collector's Box" : "Backstage Pass") +
           "</strong> is unlocked on this device.";
-        if (data.tier !== "vip") {
-          document.getElementById("vipBadgeBox").style.display = "none";
+        if (data.tier === "vip") {
+          window.__rdiVerifiedVip = true;
+          document.getElementById("vipBadgeBox").style.display = "";
         }
       } catch (err) {
         status.innerHTML = "We couldn't verify automatically. Don't worry — " +
@@ -146,6 +154,7 @@
     if (savedName) nameInput.value = savedName;
 
     document.getElementById("claimVipBadgeBtn").addEventListener("click", () => {
+      if (!window.__rdiVerifiedVip) return; // only after Stripe verification resolves as VIP
       const playerName = nameInput.value.trim() || "VIP Legend";
       localStorage.setItem("rdi_collector_name", playerName);
 
@@ -154,7 +163,7 @@
         id: "vip-secret-80s",
         title: "1984 Midnight Neon Vault Master",
         series: "Secret Vault Limited",
-        card: "Card #08 of 08",
+        card: "Card #02 of 02",
         tier: "gold",
         stat: "OFFICIAL VIP MEMBER",
         seal: "★ SECRET VAULT ★",

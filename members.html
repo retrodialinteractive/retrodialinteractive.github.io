@@ -18,6 +18,14 @@
   gtag('js', new Date());
   gtag('config', 'G-DVZVTSDQDG');
 </script>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Retro Dial Interactive" />
+  <meta property="og:title" content="Backstage &amp; VIP Lounge — Retro Dial Interactive" />
+  <meta property="og:image" content="https://retrodialinteractive.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://retrodialinteractive.com/images/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
@@ -1254,7 +1262,7 @@
           <span class="mono-tag">🔒 VIP COLLECTOR'S BOX ONLY ($49 / YEAR)</span>
           <h2 style="font-family:var(--font-marquee); font-size:2.1rem; margin:0.35rem 0;">Unlock Printable Books, Host Kits &amp; Secret Vault Games</h2>
           <p style="max-width:580px; margin:0 auto 1.25rem; color:var(--text-muted);">
-            You are signed in with a <strong>$7/mo Backstage Pass</strong>. Upgrade to the <strong>VIP Collector's Box ($49/yr)</strong> to unlock The Complete Collector's Book (all 90 compendiums in one volume), the Trivia Night Host Kit, five decade Printable Puzzle Packs, Early Releases, and Rare Secret Vault Gold Badges!
+            You are signed in with a <strong>$7/mo Backstage Pass</strong>. Upgrade to the <strong>VIP Collector's Box ($49/yr)</strong> to unlock The Complete Collector's Book (all 90 compendiums in one volume), the Trivia Night Host Kit, five decade Printable Puzzle Packs, first word on every new collector set before it's announced, and Rare Secret Vault Gold Badges!
           </p>
           <a href="https://buy.stripe.com/dRmfZjeny1u3eyW6CIew801" target="_blank" rel="noopener" class="btn btn-gold">★ Upgrade to VIP Collector's Box via Stripe</a>
         </div>
@@ -1278,7 +1286,7 @@
                     <span class="strip-cat">VIP Exclusive · Trivia Quiz</span>
                   </div>
                   <h3 class="strip-title">1984 Midnight Neon Vault Showdown</h3>
-                  <p class="strip-blurb">Four multi-decade VIP questions across 1950–1999 TV, movies, music, and gaming. Beat it to claim Card #08 of 08!</p>
+                  <p class="strip-blurb">Four multi-decade VIP questions across 1950–1999 TV, movies, music, and gaming. Beat it to claim Card #02 of 02!</p>
                 </div>
                 <button id="playVipQuizBtn" class="btn btn-gold btn-sm btn-block">★ Play &amp; Claim Secret Vault Badge</button>
               </article>
@@ -1391,6 +1399,7 @@
       <div class="footer-links">
         <a href="contact.html">Contact</a>
         <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
       </div>
       <p class="footer-copy">© <span id="mYear"></span> RetroDialInteractive.com</p>
     </div>
@@ -1401,8 +1410,6 @@
       document.getElementById("mYear").textContent = new Date().getFullYear();
 
       // Member verification endpoint (Google Apps Script web app).
-      // STAGED: replace the placeholder with the /exec URL after Larry deploys
-      // member-verify.gs — see member-lock-larry-steps.md. Do not push before then.
       const MEMBER_VERIFY_URL = "https://script.google.com/macros/s/AKfycbyZBjioGUBHTxuuOywBmXwf-iwBYFp0AoEfi4ppM1UTFfguYrLYFF-LgWAmq4Ib2ktE/exec";
 
       function getTier() {
@@ -1680,7 +1687,7 @@
               else { b.classList.add("wrong"); wrap.querySelectorAll(".quiz-opt")[q.answer].classList.add("correct"); }
               const fb = body.querySelector("#vqFact");
               fb.classList.remove("hidden");
-              fb.innerHTML = `<strong>✦ VAULT FACT:</strong> ${q.fact}<div style="margin-top:0.8rem;"><button id="vqNext" class="btn btn-gold btn-sm">${idx + 1 < questions.length ? "Next Question →" : "★ Unlock Card #08 Badge"}</button></div>`;
+              fb.innerHTML = `<strong>✦ VAULT FACT:</strong> ${q.fact}<div style="margin-top:0.8rem;"><button id="vqNext" class="btn btn-gold btn-sm">${idx + 1 < questions.length ? "Next Question →" : "★ Unlock Card #02 Badge"}</button></div>`;
               body.querySelector("#vqNext").addEventListener("click", () => {
                 idx++;
                 if (idx < questions.length) drawQ();
@@ -1698,7 +1705,7 @@
             id: "vip-secret-80s",
             title: "1984 Midnight Neon Vault Master",
             series: "Secret Vault Limited",
-            card: "Card #08 of 08",
+            card: "Card #02 of 02",
             tier: "gold",
             stat: `Scored ${score}/${questions.length}`,
             seal: "★ SECRET VAULT ★",
@@ -1710,7 +1717,7 @@
           body.innerHTML = `
             <div class="fact-unlock-box">
               <strong>★ SECRET VAULT COMPLETE (${score}/${questions.length})!</strong><br/>
-              Card #08 of 08 (<em>1984 Midnight Neon Vault Master</em>) is now unlocked in your Collector's Case on the main page!
+              Card #02 of 02 (<em>1984 Midnight Neon Vault Master</em>) is now unlocked in your Collector's Case on the main page!
               <div style="margin-top:0.9rem;">
                 <a href="badges.html" class="btn btn-gold btn-sm">🏆 Open My Badge Case →</a>
               </div>

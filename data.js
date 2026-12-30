@@ -6290,7 +6290,7 @@ const JUKEBOX_GAMES = [
       { dir: "D", row: 0, col: 6, answer: "STOLTZ", clue: "Eric ___, the first Marty, replaced after five weeks" },
       { dir: "A", row: 1, col: 2, answer: "LIGHTNING", clue: "What strikes the clock tower at 10:04 p.m. in 1955" },
       { dir: "D", row: 1, col: 4, answer: "GALE", clue: "Bob ___, co-writer who found the idea in his father's yearbook" },
-      { dir: "D", row: 2, col: 11, answer: "BERRY", clue: "Chuck ___, who hears his future song by telephone in 1955" },
+      { dir: "D", row: 2, col: 7, answer: "BERRY", clue: "Chuck ___, who hears his future song by telephone in 1955" },
       { dir: "D", row: 3, col: 8, answer: "PINHEADS", clue: "Marty's band, rejected as just too darn loud" },
       { dir: "D", row: 3, col: 2, answer: "FLUX", clue: "The ___ capacitor, which makes time travel possible" },
       { dir: "A", row: 4, col: 0, answer: "SILVESTRI", clue: "Alan ___, whose fanfare gave a teen comedy an epic's brass" },
@@ -6676,7 +6676,7 @@ const JUKEBOX_GAMES = [
       { dir: "D", row: 5, col: 10, answer: "SETZER", clue: "Brian ___, who plays Eddie Cochran and sings \"Summertime Blues\"" },
       { dir: "D", row: 5, col: 7, answer: "KEANE", clue: "Bob ___, the Del-Fi Records owner who shortened Valenzuela to Valens" },
       { dir: "D", row: 4, col: 8, answer: "COIN", clue: "The toss that decided the last seat on the plane" },
-      { dir: "A", row: 2, col: 0, answer: "SURF", clue: "The ___ Ballroom in Clear Lake, Iowa, site of the last show" }
+      { dir: "D", row: 2, col: 2, answer: "DONNA", clue: "Valens hit named for his high-school girlfriend" }
     ]
   },
   {
@@ -6961,7 +6961,7 @@ const JUKEBOX_GAMES = [
       { dir: "A", row: 6, col: 1, answer: "GRUNT", clue: "Tim's signature sound" },
       { dir: "D", row: 7, col: 7, answer: "FENCE", clue: "Wilson was always hidden behind the backyard ___" },
       { dir: "A", row: 11, col: 3, answer: "HAMMER", clue: "Tool Tim should probably not be trusted with" },
-      { dir: "D", row: 5, col: 9, answer: "KEPPERT", clue: "Heidi's surname" }
+      { dir: "A", row: 2, col: 5, answer: "WILSON", clue: "Tim's fence-hidden neighbor" }
     ]
   },
   {
@@ -12040,7 +12040,7 @@ const STORY_ARTICLES = [
   {
     id: "story-danny-thomas",
     category: "Classic TV",
-    readTime: "4 Min Read",
+    readTime: "1 Min Read",
     title: "The Man Who Made Room for Mayberry—and St. Jude",
     teaser: "An eleven-season sitcom, a stop-sign arrest that launched Andy Griffith, and a seven-dollar vow that built a hospital.",
     relatedGameId: "danny-thomas-quiz",
@@ -12096,7 +12096,7 @@ const STORY_ARTICLES = [
   {
     id: "story-all-in-the-family",
     category: "Classic TV",
-    readTime: "5 Min Read",
+    readTime: "1 Min Read",
     title: "Why CBS Hired Extra Switchboard Operators Before 'All in the Family' Aired",
     teaser: "Two failed ABC pilots, TV's first flushing toilet, and how Norman Lear taped every episode twice in one night.",
     relatedGameId: "all-in-the-family-quiz",
@@ -12110,7 +12110,7 @@ const STORY_ARTICLES = [
   {
     id: "story-huey-lewis",
     category: "Classic Music",
-    readTime: "5 Min Read",
+    readTime: "1 Min Read",
     title: "Why Huey Lewis Hid the 'Sports' Master Tapes Under His Bed",
     teaser: "Before selling 10 million copies, the band survived 15,000 booing fans, a 24-hour trademark scare, and a record label buyout.",
     relatedGameId: "huey-quiz",
@@ -12124,7 +12124,7 @@ const STORY_ARTICLES = [
   {
     id: "story-lucy-desilu",
     category: "Classic TV",
-    readTime: "5 Min Read",
+    readTime: "1 Min Read",
     title: "How Lucille Ball & Desi Arnaz Took a Pay Cut and Invented Modern Reruns",
     teaser: "In 1951, live TV disappeared forever after airing once—until Ball and Arnaz gambled on 35mm film and built a Hollywood studio empire.",
     relatedGameId: "lucy-quiz",
@@ -12138,7 +12138,7 @@ const STORY_ARTICLES = [
   {
     id: "story-mayberry-secrets",
     category: "Classic TV",
-    readTime: "4 Min Read",
+    readTime: "1 Min Read",
     title: "How Barney Fife's One-Bullet Gag & Ford Squad Cars Made Mayberry Real",
     teaser: "Before becoming Sheriff Andy Taylor, Andy Griffith played a speed-trap hustler—and Don Knotts wasn't even in the original pilot.",
     relatedGameId: "mayberry-quiz",
@@ -12152,7 +12152,7 @@ const STORY_ARTICLES = [
   {
     id: "story-torn-speaker",
     category: "Classic Music",
-    readTime: "4 Min Read",
+    readTime: "1 Min Read",
     title: "How a Broken Amplifier Gave Rock & Roll Its Signature Growl",
     teaser: "Before massive digital rigs, a torn speaker cone in a small studio room changed every 45 RPM record that followed.",
     relatedGameId: "vinyl-hitmakers-quiz",
