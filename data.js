@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "jurassic-park",
+    category: "Classic Movies",
+    decade: "1990s",
+    displayName: "Jurassic Park",
+    title: "The Jurassic Park Collection",
+    subtitle: "Classic Movies (1993) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["jurassic-park-wordfind", "jurassic-park-crossword", "jurassic-park-quiz"],
+    giftTitle: "Jurassic Park: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/jurassic-park-highlights.pdf",
+    shop: { label: "Jurassic Park — on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "Jurassic Park 1993 4K Ultra HD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "star-wars", note: "John Williams wrote both scores — the London Symphony fanfare that launched that galaxy in 1977 and the dinosaur wonder of 1993. One composer, two shelves, sixteen years apart." }
+    ]
+  },
+  {
     id: "elton-john",
     category: "Classic Music",
     decade: "1970s",
@@ -939,6 +954,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "jurassic-park-wordfind",
+    code: "BT1",
+    setId: "jurassic-park",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "Jurassic Park Word Find",
+    blurb: "Isla Nublar is hiding in the grid — hunt down 10 names from the amber mine to the raptor pen.",
+    badgeSeries: "Isla Nublar Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["ISLANUBLAR", "HAMMOND", "MALCOLM", "SATTLER", "GRANT", "RAPTORS", "AMBER", "MOSQUITO", "GENNARO", "MULDOON"],
+    factDrops: [
+      "The whole film contains only about fifteen minutes of dinosaurs — nine minutes of animatronics and six minutes of computer imagery.",
+      "Hurricane Iniki hit the Hawaii shoot on its last scheduled day; some real storm footage is in the finished film."
+    ]
+  },
+  {
+    id: "jurassic-park-crossword",
+    code: "BT2",
+    setId: "jurassic-park",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "Jurassic Park Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from the bidding war to the hurricane—100% fresh words, different from the word find!",
+    badgeSeries: "Isla Nublar Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Jurassic Park won all three Oscars it was nominated for — visual effects and both sound categories.",
+    entries: [
+      { dir: "D", row: 0, col: 3, answer: "RYDSTROM", clue: "Gary ___, sound designer who voiced dinosaurs with a zoo" },
+      { dir: "D", row: 3, col: 1, answer: "SPIELBERG", clue: "Director who bought the rights before the novel was published" },
+      { dir: "D", row: 4, col: 5, answer: "TIPPETT", clue: "Phil ___, the stop-motion master who joked he was extinct" },
+      { dir: "D", row: 4, col: 7, answer: "WINSTON", clue: "Stan ___, builder of the life-sized animatronic dinosaurs" },
+      { dir: "D", row: 4, col: 9, answer: "WILLIAMS", clue: "John ___, composer of this score and the Star Wars fanfare" },
+      { dir: "A", row: 5, col: 5, answer: "INIKI", clue: "Hurricane that struck the Hawaii shoot in September 1992" },
+      { dir: "D", row: 6, col: 2, answer: "KAUAI", clue: "Hawaiian island that played Isla Nublar" },
+      { dir: "A", row: 6, col: 2, answer: "KOEPP", clue: "David ___, who reworked Crichton's screenplay" },
+      { dir: "A", row: 10, col: 0, answer: "CRICHTON", clue: "Michael ___, author of the 1990 novel" },
+      { dir: "A", row: 11, col: 1, answer: "GOLDBLUM", clue: "Jeff ___, the chaos mathematician Ian Malcolm" }
+    ]
+  },
+  {
+    id: "jurassic-park-quiz",
+    code: "BT3",
+    setId: "jurassic-park",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "Jurassic Park Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the extinct craftsman to the billion-dollar gate. Beat all three for your free PDF!",
+    badgeSeries: "Isla Nublar Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did Spielberg get the film rights?",
+        options: ["Universal bought them before the novel was published", "He won them in a poker game", "Crichton gave them away free"],
+        answer: 0,
+        fact: "Universal paid $1.5 million for the rights in 1990, before Michael Crichton's novel reached stores, plus $500,000 for Crichton to adapt it. Four studios wanted it; Crichton chose Spielberg."
+      },
+      {
+        q: "What replaced Phil Tippett's go-motion dinosaurs?",
+        options: ["Computer-generated imagery from ILM", "Men in dinosaur suits only", "Clay animation"],
+        answer: 0,
+        fact: "Two young ILM artists secretly built a walking CGI T. rex. Spielberg scrapped go-motion on the spot; Tippett joked he was extinct, stayed on as dinosaur supervisor, and heard his line given to Ian Malcolm."
+      },
+      {
+        q: "How much dinosaur is actually in the film?",
+        options: ["About fifteen minutes total", "Nearly an hour", "Every scene"],
+        answer: 0,
+        fact: "Roughly nine minutes of Stan Winston animatronics and six minutes of ILM computer imagery, across just 52 CGI shots. The restraint is why the reveals still land."
+      },
+      {
+        q: "What struck the Hawaii location shoot?",
+        options: ["Hurricane Iniki", "An earthquake", "A volcanic eruption"],
+        answer: 0,
+        fact: "Iniki, the most destructive hurricane in Hawaii's recorded history, hit Kauai on the last scheduled day, September 11, 1992. Sets were destroyed, a death scene was scrapped, and real storm footage reached the film."
+      },
+      {
+        q: "How was the rippling glass of water done?",
+        options: ["Guitar strings rigged inside the car", "A tiny earthquake machine", "Computer animation"],
+        answer: 0,
+        fact: "Effects supervisor Michael Lantieri solved it at home with a glass of water on his guitar. On set, strings inside the car were plucked from below to make those perfect concentric ripples."
+      },
+      {
+        q: "What box-office record did the film set?",
+        options: ["Highest-grossing film of all time, until Titanic", "First film to earn a billion in a weekend", "Biggest opening in Hawaii"],
+        answer: 0,
+        fact: "Over $914 million in its original run passed Spielberg's own E.T. as the all-time champion, a title held until Titanic in 1997. Re-releases pushed it past a billion, and it entered the National Film Registry in 2018."
+      }
+    ]
+  },
   {
     id: "elton-john-wordfind",
     code: "BS1",
@@ -8175,6 +8285,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-jurassic-park",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Six Minutes That Changed Movies.",
+    teaser: "A stop-motion master, two young computer artists, a hurricane, and the dinosaurs that were barely there.",
+    relatedGameId: "jurassic-park-quiz",
+    body: [
+      "Michael Crichton's novel was not even published when Hollywood came calling in 1990. Four studios wanted it, each with a director attached — Tim Burton, Joe Dante, Richard Donner, Steven Spielberg. Crichton chose Spielberg, and Universal paid $1.5 million for the rights plus $500,000 for Crichton to adapt his own book. David Koepp reworked the script, warming John Hammond into a misguided grandfather and keeping the wonder ahead of the horror. Sam Neill, Laura Dern, and Jeff Goldblum were cast for credibility, not stardom, and Richard Attenborough came out of acting retirement to play Hammond. For the first Brachiosaurus reveal, they all stared at an X taped on a pole. Their wonder is acting. It still works.",
+      "The dinosaurs were supposed to be made the old way. Stan Winston's studio built life-sized animatronics for close-ups — a Triceratops, a spitting Dilophosaurus, raptors part puppet and part performer, and a forty-foot Tyrannosaurus worked by hydraulics. For full-body shots, Phil Tippett, the stop-motion master of The Empire Strikes Back, would use go-motion. Then two young ILM artists, Steve Williams and Mark Dippé, went beyond their brief and built a computer-generated T. rex that walked, then chased a herd. Spielberg watched the test and scrapped go-motion on the spot. Tippett joked that he was extinct — and stayed on as dinosaur supervisor, teaching the digital animals how to move. His line went to Ian Malcolm.",
+      "Filming began on Kauai, Hawaii, in August 1992, and ran fast until September 11, when Hurricane Iniki — the most destructive storm in Hawaii's recorded history — hit the island on the last scheduled day. Cast and crew sheltered in a hotel ballroom; sets were destroyed, Samuel L. Jackson's death scene was scrapped, and real storm footage ended up in the film. In California, the animatronic T. rex performed beautifully until the rain machines soaked its foam skin and it began to shudder; the crew dried it with towels and moved the set around it. Sound designer Gary Rydstrom voiced the extinct from the living — elephant, alligator, tiger, and lion in the T. rex roar — and Spielberg invested in DTS digital sound so theaters could hear it. John Williams wrote the hymn of a theme while Spielberg filmed Schindler's List in Poland. Sixteen years earlier Williams had launched Star Wars; that film holds its own set on our Classic Movies shelf.",
+      "Here is the secret the whole film rests on: there are only about fifteen minutes of dinosaurs in it. Nine minutes of puppets, six minutes of computer imagery, fifty-two CGI shots. The audience waits, and waiting makes the wonder and the terror enormous. Jurassic Park opened June 11, 1993, grossed over $914 million in its original run — passing Spielberg's own E.T. as the highest-grossing film of all time until Titanic — won all three of its Oscars, and entered the National Film Registry in 2018. That is why our badge set is the Isla Nublar Series: six minutes of computer dinosaurs, and movies were never the same again.",
+      "Beat all three Jurassic Park games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Jurassic Park Compendium: the bidding war, the extinct craftsman, the hurricane, and the billion-dollar gate in full."
+    ]
+  },
   {
     id: "story-elton-john",
     category: "Classic Music",
