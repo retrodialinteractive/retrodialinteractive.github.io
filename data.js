@@ -34,6 +34,22 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "saturday-night-fever",
+    category: "Classic Movies",
+    decade: "1970s",
+    displayName: "Saturday Night Fever",
+    title: "The Saturday Night Fever Collection",
+    subtitle: "Classic Movies (1977) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["saturday-night-fever-wordfind", "saturday-night-fever-crossword", "saturday-night-fever-quiz"],
+    giftTitle: "Saturday Night Fever: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/saturday-night-fever-highlights.pdf",
+    shop: { label: "Saturday Night Fever \u2014 on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "Saturday Night Fever 1977 4K Ultra HD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "bee-gees", note: "The Bee Gees wrote the Fever songs in a French chateau without ever visiting the set \u2014 and the soundtrack spent 24 weeks at number one. The brothers on our Classic Music shelf." },
+      { setId: "grease", note: "Paramount later paired the PG Fever with Grease as a Travolta double feature, and Barry Gibb wrote the Grease title song for Frankie Valli. One star, one songwriter, two dance floors." }
+    ]
+  },
+  {
     id: "bee-gees",
     category: "Classic Music",
     decade: "1970s",
@@ -627,6 +643,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "saturday-night-fever-wordfind",
+    code: "AY1",
+    setId: "saturday-night-fever",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Saturday Night Fever Word Find",
+    blurb: "The dance floor is hiding in the grid \u2014 hunt down 10 names from Bay Ridge to the white suit.",
+    badgeSeries: "Disco Floor Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["VERRAZANO", "WHITESUIT", "STEPHANIE", "BROOKLYN", "BAYRIDGE", "ODYSSEY", "ANNETTE", "MANERO", "BOBBY", "DISCO"],
+    factDrops: [
+      "The Bee Gees wrote the Fever songs in France without ever visiting the set \u2014 the soundtrack spent 24 weeks at number one.",
+      "The Bee Gees hold their own set on our Classic Music \u00b7 1970s shelf \u2014 the crossover links walk you between the brothers and the dance floor."
+    ]
+  },
+  {
+    id: "saturday-night-fever-crossword",
+    code: "AY2",
+    setId: "saturday-night-fever",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Saturday Night Fever Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from an invented article to an off-the-rack white suit\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Disco Floor Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Nik Cohn later admitted he fabricated most of the magazine article the film was based on \u2014 Tony Manero began as an English mod he knew.",
+    entries: [
+      { dir: "A", row: 5, col: 0, answer: "BRANDENSTEIN", clue: "Patrizia von ___, the costume designer who insisted the suit be white" },
+      { dir: "D", row: 5, col: 5, answer: "ELLIMAN", clue: "Yvonne ___, whose \"If I Can't Have You\" was a Gibb-written number one" },
+      { dir: "D", row: 3, col: 7, answer: "PESCOW", clue: "Donna ___, who played Annette" },
+      { dir: "A", row: 7, col: 3, answer: "WILSON", clue: "Lester ___, the choreographer who shaped the dance numbers" },
+      { dir: "A", row: 4, col: 3, answer: "WEXLER", clue: "Norman ___, the Serpico writer who adapted the article" },
+      { dir: "A", row: 10, col: 1, answer: "BADHAM", clue: "John ___, the director who shot Bay Ridge on location" },
+      { dir: "A", row: 11, col: 2, answer: "COHN", clue: "Nik ___, whose mostly invented article started it all" },
+      { dir: "A", row: 8, col: 3, answer: "STIGWOOD", clue: "Robert ___, producer of the film and manager of the Bee Gees" },
+      { dir: "D", row: 1, col: 9, answer: "GORNEY", clue: "Karen Lynn ___, who played Stephanie" },
+      { dir: "D", row: 3, col: 2, answer: "TRAVOLTA", clue: "John ___, who rehearsed three hours a day and refused a dance double" }
+    ]
+  },
+  {
+    id: "saturday-night-fever-quiz",
+    code: "AY3",
+    setId: "saturday-night-fever",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Saturday Night Fever Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from an invented article to 24 weeks at number one. Beat all three for your free PDF!",
+    badgeSeries: "Disco Floor Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What did Nik Cohn later admit about the article behind the film?",
+        options: ["He wrote it in one night", "He fabricated most of it", "He based it on his brother"],
+        answer: 1,
+        fact: "Cohn's 1976 New York magazine piece was presented as reporting, but he later admitted inventing most of it, modeling his dancer on an English mod he knew."
+      },
+      {
+        q: "Where did the Bee Gees write the Fever songs?",
+        options: ["On the Brooklyn set", "In a French chateau", "In a Miami disco"],
+        answer: 1,
+        fact: "The brothers were recording in France when Robert Stigwood commissioned the songs. They never visited the set, and the soundtrack spent 24 weeks at number one."
+      },
+      {
+        q: "What color was Tony's contest suit originally supposed to be?",
+        options: ["Black", "Red", "Silver"],
+        answer: 0,
+        fact: "Costume designer Patrizia von Brandenstein argued for white, partly because a dark suit vanishes in a dark club. She bought three identical suits off the rack."
+      },
+      {
+        q: "How did Travolta prepare for the dancing?",
+        options: ["A body double did it", "Three hours of rehearsal a day", "He improvised every number"],
+        answer: 1,
+        fact: "Travolta rehearsed with choreographer Lester Wilson and coach Deney Terrio, lost about twenty pounds, and insisted on wide shots that showed his feet."
+      },
+      {
+        q: "What happened in 1979 so teenagers could see the film?",
+        options: ["It was re-released in a PG version", "The rating was abolished", "It became a stage musical"],
+        answer: 0,
+        fact: "Paramount released an edited PG version in 1979 and later paired it with Grease as a Travolta double feature."
+      },
+      {
+        q: "Which honor did the film receive in 2010?",
+        options: ["A Best Picture Oscar", "National Film Registry selection", "A Grammy for Album of the Year"],
+        answer: 1,
+        fact: "The Library of Congress selected Saturday Night Fever for the National Film Registry in 2010. The Grammy Album of the Year belonged to its soundtrack."
+      }
+    ]
+  },
   {
     id: "bee-gees-wordfind",
     code: "AX1",
@@ -5868,6 +5979,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-saturday-night-fever",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "The Article Was Invented. The Fever Was Real.",
+    teaser: "A fabricated magazine piece, an off-the-rack white suit, three brothers in France \u2014 and 24 weeks at number one.",
+    relatedGameId: "saturday-night-fever-quiz",
+    body: [
+      "Saturday Night Fever begins with a confession. Nik Cohn's 1976 New York magazine article \"Tribal Rites of the New Saturday Night\" claimed to report from Brooklyn's disco world, following a young dancer who ruled the 2001 Odyssey in Bay Ridge. Years later Cohn admitted he had fabricated most of it: new to America and baffled by the scene, he based his hero on an English mod he knew. Producer Robert Stigwood optioned the piece anyway, Norman Wexler wrote the screenplay, John Badham directed on Brooklyn locations, and the invented kid became Tony Manero \u2014 a paint-store clerk who is nobody all week and king every Saturday night.",
+      "John Travolta, 23 and famous from Welcome Back, Kotter, refused a dance double and rehearsed about three hours a day with choreographer Lester Wilson and coach Deney Terrio, losing roughly twenty pounds. He fought for wide shots that showed his feet. Costume designer Patrizia von Brandenstein talked him out of a black suit and into white \u2014 a dark suit vanishes in a dark club \u2014 and bought three identical suits off the rack in Brooklyn. Karen Lynn Gorney, nine years his senior, played Stephanie, the partner with a Manhattan job and a plan to leave, while Donna Pescow's Annette and Barry Miller's Bobby carried the film's shadows. The poster promises joy; the R-rated film underneath is about dead-end work, a rigged contest, and a friend lost at the bridge.",
+      "The other half of the phenomenon never visited the set. The Bee Gees were recording in a French chateau when Stigwood, who also managed them, commissioned the songs. \"Stayin' Alive,\" \"Night Fever,\" and \"How Deep Is Your Love\" all reached number one, Yvonne Elliman took \"If I Can't Have You\" there too, and the double album spent 24 consecutive weeks atop the American chart, won five Grammys including Album of the Year, and sold more than 40 million copies. The brothers hold their own set on our Classic Music \u00b7 1970s shelf, and the crossover links walk you between them and this floor \u2014 one songwriting family, one white suit.",
+      "Made for about $3.5 million, the film grossed roughly $237 million worldwide, third in America for 1977 behind only Star Wars and Close Encounters, and Travolta earned its sole Oscar nomination. A PG version followed in 1979 for the teenagers who had made the soundtrack a monster, later double-billed with Grease \u2014 next on this shelf, its title song written by Barry Gibb. In 2010 the Library of Congress placed the film in the National Film Registry. The article was invented. The fever was real.",
+      "Beat all three Saturday Night Fever games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Saturday Night Fever Compendium: the invented article, the white suit, and the Bee Gees in full."
+    ]
+  },
   {
     id: "story-bee-gees",
     category: "Classic Music",
