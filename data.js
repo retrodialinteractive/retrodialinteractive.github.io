@@ -34,6 +34,22 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "chuck-berry",
+    category: "Classic Music",
+    decade: "1950s",
+    displayName: "Chuck Berry",
+    title: "The Chuck Berry Collection",
+    subtitle: "Classic Music (1955\u20132017) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["chuck-berry-wordfind", "chuck-berry-crossword", "chuck-berry-quiz"],
+    giftTitle: "Chuck Berry: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/chuck-berry-highlights.pdf",
+    shop: { label: "Chuck Berry \u2014 greatest hits on vinyl (the Chess Records years)", query: "Chuck Berry greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "back-to-the-future", note: "At the 1955 school dance, Marty McFly plays \"Johnny B. Goode\" three years early while Marvin Berry phones his cousin Chuck to hear that new sound. The movie on our Classic Movies shelf, built on this man's song." },
+      { setId: "the-beatles", note: "The Beatles covered Berry more than any other writer \u2014 \"Roll Over Beethoven,\" \"Rock and Roll Music,\" and a stack more. Lennon said if you gave rock and roll another name, you might call it Chuck Berry. The students on our 1960s shelf." }
+    ]
+  },
+  {
     id: "mary-poppins",
     category: "Classic Movies",
     decade: "1960s",
@@ -103,7 +119,8 @@ const THEMED_SETS = [
     giftFile: "guides/the-beatles-highlights.pdf",
     shop: { label: "The Beatles \u2014 studio albums vinyl box set (the UK catalogue, mono and stereo editions sold separately)", query: "The Beatles vinyl box set studio albums", url: "" },
     crossovers: [
-      { setId: "a-hard-days-night", note: "Their first film, shot in black and white in a matter of weeks in 1964, captured Beatlemania at full scream \u2014 the band on our Classic Movies shelf, playing themselves. Play the records, then watch the day in the life." }
+      { setId: "a-hard-days-night", note: "Their first film, shot in black and white in a matter of weeks in 1964, captured Beatlemania at full scream \u2014 the band on our Classic Movies shelf, playing themselves. Play the records, then watch the day in the life." },
+      { setId: "chuck-berry", note: "The Beatles covered Berry more than any other writer \u2014 \"Roll Over Beethoven,\" \"Rock and Roll Music,\" and a stack more. The teacher on our Classic Music \u00b7 1950s shelf." }
     ]
   },
   {
@@ -258,7 +275,8 @@ const THEMED_SETS = [
     giftFile: "guides/back-to-the-future-highlights.pdf",
     shop: { label: "Back to the Future — The Ultimate Trilogy on 4K Ultra HD/Blu-ray (all three films; original soundtrack album sold separately)", query: "Back to the Future ultimate trilogy 4K Ultra HD Blu-ray", url: "" },
     crossovers: [
-      { setId: "huey-lewis", note: "Huey Lewis and the News wrote two songs for this film — \"The Power of Love,\" their first number one, and \"Back in Time\" — and Lewis himself plays the audition judge who tells Marty's band they are just too darn loud." }
+      { setId: "huey-lewis", note: "Huey Lewis and the News wrote two songs for this film — \"The Power of Love,\" their first number one, and \"Back in Time\" — and Lewis himself plays the audition judge who tells Marty's band they are just too darn loud." },
+      { setId: "chuck-berry", note: "Marty plays \"Johnny B. Goode\" at the 1955 dance while Marvin Berry phones his cousin Chuck \u2014 the guitarist on our Classic Music shelf whose 1958 song the whole joke is built on." }
     ]
   },
   {
@@ -735,6 +753,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "chuck-berry-wordfind",
+    code: "BF1",
+    setId: "chuck-berry",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Chuck Berry Word Find",
+    blurb: "The duckwalk is hiding in the grid \u2014 hunt down 10 names from Maybellene to Memphis.",
+    badgeSeries: "Duckwalk Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["MAYBELLENE", "BEETHOVEN", "DUCKWALK", "CADILLAC", "MEMPHIS", "STLOUIS", "GUITAR", "NADINE", "CAROL", "CHESS"],
+    factDrops: [
+      "Muddy Waters sent Berry to Leonard Chess in Chicago in May 1955. Chess liked the country reworking \"Ida Red\" best \u2014 renamed \"Maybellene,\" it topped the R&B chart and reached number five pop.",
+      "\"Johnny B. Goode\" is the only rock and roll song on the Voyager Golden Record, launched in 1977 \u2014 still traveling into interstellar space aboard both Voyager spacecraft."
+    ]
+  },
+  {
+    id: "chuck-berry-crossword",
+    code: "BF2",
+    setId: "chuck-berry",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Chuck Berry Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Chicago audition to a record in space\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Duckwalk Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "John Lennon said that if you had to give rock and roll another name, you might call it Chuck Berry \u2014 and the Beatles covered him more than any other songwriter.",
+    entries: [
+      { dir: "A", row: 5, col: 2, answer: "JOHNSON", clue: "Johnnie ___, the pianist whose trio Berry joined in East St. Louis" },
+      { dir: "D", row: 0, col: 6, answer: "WATERS", clue: "Muddy ___, who sent Berry to Leonard Chess" },
+      { dir: "A", row: 3, col: 3, answer: "BLUEBERRY", clue: "___ Hill, the St. Louis club where Berry played into his late eighties" },
+      { dir: "D", row: 5, col: 4, answer: "HACKFORD", clue: "Taylor ___, director of Hail! Hail! Rock 'n' Roll" },
+      { dir: "D", row: 3, col: 10, answer: "RICHARDS", clue: "Keith ___, musical director of Berry's 60th-birthday concert film" },
+      { dir: "A", row: 10, col: 3, answer: "VOYAGER", clue: "The spacecraft carrying \"Johnny B. Goode\" on its Golden Record" },
+      { dir: "A", row: 1, col: 5, answer: "SAGAN", clue: "Carl ___, who led the team that assembled the Golden Record" },
+      { dir: "A", row: 12, col: 3, answer: "IDARED", clue: "The country tune Berry reworked into \"Maybellene\" (two words)" },
+      { dir: "D", row: 2, col: 8, answer: "LENNON", clue: "John ___, who said rock and roll's other name might be Chuck Berry" },
+      { dir: "D", row: 8, col: 8, answer: "FREED", clue: "Alan ___, the disc jockey who shared the \"Maybellene\" writing credit" }
+    ]
+  },
+  {
+    id: "chuck-berry-quiz",
+    code: "BF3",
+    setId: "chuck-berry",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Chuck Berry Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a country fiddle tune to a record in interstellar space. Beat all three for your free PDF!",
+    badgeSeries: "Duckwalk Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who pointed Chuck Berry to Chess Records in Chicago in 1955?",
+        options: ["Elvis Presley", "Muddy Waters", "Alan Freed"],
+        answer: 1,
+        fact: "Berry traveled to Chicago in May 1955, watched his idol Muddy Waters, and asked whom to see about making records. Waters sent him to Leonard Chess."
+      },
+      {
+        q: "\"Maybellene\" began as a reworking of which country tune?",
+        options: ["Ida Red", "Blue Moon of Kentucky", "Wabash Cannonball"],
+        answer: 0,
+        fact: "Chess liked Berry's version of the western-swing song \"Ida Red\" best. Renamed \"Maybellene,\" it topped the R&B chart and reached number five on the pop chart in 1955."
+      },
+      {
+        q: "What happened to Berry's career in the early 1960s?",
+        options: ["He retired to run a nightclub", "He served about twenty months in federal prison under the Mann Act", "He moved to England"],
+        answer: 1,
+        fact: "Charged in 1959 for transporting a 14-year-old girl across state lines, Berry's first conviction was overturned over the judge's racist remarks; convicted at retrial, he served from early 1962 to October 1963."
+      },
+      {
+        q: "Which song was Chuck Berry's only number-one pop single?",
+        options: ["Johnny B. Goode", "Sweet Little Sixteen", "My Ding-a-Ling"],
+        answer: 2,
+        fact: "The 1972 novelty, first written and recorded by Dave Bartholomew in 1952, topped the chart in America and Britain \u2014 the classics never did."
+      },
+      {
+        q: "In Back to the Future, who phones Chuck Berry during the school dance?",
+        options: ["His cousin Marvin Berry", "Doc Brown", "Principal Strickland"],
+        answer: 0,
+        fact: "Bandleader Marvin Berry calls his cousin Chuck and holds the phone toward Marty McFly playing \"Johnny B. Goode\" \u2014 three years before the song's 1958 release."
+      },
+      {
+        q: "Where is \"Johnny B. Goode\" traveling today?",
+        options: ["On the Voyager Golden Record, into interstellar space", "In a time capsule in St. Louis", "Aboard the International Space Station"],
+        answer: 0,
+        fact: "Placed on the Golden Record in 1977, it is the only rock and roll song aboard both Voyager spacecraft \u2014 the farthest-traveled music in human history."
+      }
+    ]
+  },
   {
     id: "mary-poppins-wordfind",
     code: "BE1",
@@ -6641,6 +6754,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-chuck-berry",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "His Cousin Invented It in a Movie.",
+    teaser: "A country fiddle tune, a duckwalk, a prison term \u2014 and the only rock song in interstellar space.",
+    relatedGameId: "chuck-berry-quiz",
+    body: [
+      "In May 1955, a St. Louis guitarist named Chuck Berry drove to Chicago, watched his idol Muddy Waters, and asked whom to see about making records. Waters sent him to Leonard Chess. Berry had been fronting pianist Johnnie Johnson's trio in East St. Louis, mixing blues with the country songs white audiences liked, and the demo Chess wanted most was the least bluesy of the lot: a reworking of the western-swing tune \"Ida Red.\" Renamed \"Maybellene\" and cut on May 21, 1955, it turned the old song into a car chase, topped the R&B chart, reached number five pop, and sold a million copies. The songwriting credit was shared with disc jockey Alan Freed and another man \u2014 Berry lost two-thirds of his first hit before it was pressed, and he never forgot it.",
+      "What followed was the blueprint. \"Roll Over Beethoven,\" \"School Day,\" \"Rock and Roll Music,\" \"Sweet Little Sixteen,\" \"Johnny B. Goode\" \u2014 songs about cars, school, dances, and teenage freedom, written with a poet's precision and played with guitar introductions every rock guitarist since has had to learn. Onstage came the duckwalk, a crouching glide from a childhood game. The Beatles, who hold their own set on our 1960s shelf, covered him more than any other writer; John Lennon said that if you had to give rock and roll another name, you might call it Chuck Berry.",
+      "The record has a darker ledger, and an honest shelf keeps both. Berry served about three years in a reformatory as a teenager after armed-robbery convictions. In 1959 he was charged under the federal Mann Act for transporting a 14-year-old girl across state lines; his first conviction was overturned because of the trial judge's racist remarks, but he was convicted at retrial and served about twenty months in federal prison from early 1962 to October 1963 \u2014 his peak years, spent inside, while the British Invasion learned his songs. A tax-evasion term followed in 1979, and civil settlements in 1990. He answered the sixties with \"Nadine\" and \"You Never Can Tell,\" and in 1972 scored his only number-one single with a novelty, \"My Ding-a-Ling.\"",
+      "Hollywood gave him the most affectionate joke in rock history: in Back to the Future, at the 1955 school dance, Marty McFly plays \"Johnny B. Goode\" three years early while Marvin Berry phones his cousin Chuck to hear that new sound. That film sits on our Classic Movies shelf, and the crossover link walks you to the dance floor. A year after the film, Keith Richards led the band for Berry's 60th-birthday concert movie, Hail! Hail! Rock 'n' Roll. Berry played St. Louis's Blueberry Hill into his late eighties and died on March 18, 2017, at age 90, months before his final album appeared.",
+      "Beat all three Chuck Berry games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Chuck Berry Compendium: Chess Records, the duckwalk, the Beatles, and \"Johnny B. Goode\" aboard the Voyager Golden Record, the only rock song in interstellar space, in full."
+    ]
+  },
   {
     id: "story-mary-poppins",
     category: "Classic Movies",
