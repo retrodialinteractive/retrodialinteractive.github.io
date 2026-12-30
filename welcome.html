@@ -123,7 +123,7 @@
         localStorage.setItem("rdi_member_tier", data.tier);
         localStorage.setItem("rdi_member_code", data.code);
         localStorage.setItem("rdi_member_revalidate_by",
-          String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+          String(Date.now() + 24 * 60 * 60 * 1000));
         codeEl.textContent = data.code;
         status.innerHTML = "You're verified — your <strong>" +
           (data.tier === "vip" ? "VIP Collector's Box" : "Backstage Pass") +
