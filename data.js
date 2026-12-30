@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "garth-brooks",
+    category: "Classic Music",
+    decade: "1990s",
+    displayName: "Garth Brooks",
+    title: "The Garth Brooks Collection",
+    subtitle: "Classic Music (1989\u2013present) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["garth-brooks-wordfind", "garth-brooks-crossword", "garth-brooks-quiz"],
+    giftTitle: "Garth Brooks: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/garth-brooks-highlights.pdf",
+    shop: { label: "Garth Brooks \u2014 greatest hits on vinyl (the Capitol years)", query: "Garth Brooks greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "shania-twain", note: "The two faces of 1990s country crossover \u2014 Shania brought pop polish, Garth brought arena scale, and between them country became America's best-selling genre. The Come On Over singer on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "tlc",
     category: "Classic Music",
     decade: "1990s",
@@ -60,7 +75,8 @@ const THEMED_SETS = [
     giftFile: "guides/shania-twain-highlights.pdf",
     shop: { label: "Shania Twain \u2014 greatest hits on vinyl (the Mercury years)", query: "Shania Twain greatest hits vinyl LP", url: "" },
     crossovers: [
-      { setId: "celine-dion", note: "Two Canadians conquered the 1990s from opposite sides \u2014 C\u00e9line with the ballad, Shania with country-pop \u2014 and both later headlined residencies at the Colosseum at Caesars Palace in Las Vegas. The Heart Will Go On singer on our Classic Music shelf." }
+      { setId: "celine-dion", note: "Two Canadians conquered the 1990s from opposite sides \u2014 C\u00e9line with the ballad, Shania with country-pop \u2014 and both later headlined residencies at the Colosseum at Caesars Palace in Las Vegas. The Heart Will Go On singer on our Classic Music shelf." },
+      { setId: "garth-brooks", note: "The two faces of 1990s country crossover \u2014 Shania brought pop polish, Garth brought arena scale, and between them country became America's best-selling genre. The Low Places singer on our Classic Music shelf." },
     ]
   },
   {
@@ -1283,6 +1299,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "garth-brooks-wordfind",
+    code: "CP1",
+    setId: "garth-brooks",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Garth Brooks Word Find",
+    blurb: "From a Yukon talent night to a million people in Central Park \u2014 hunt down 10 names from the Low Places singer.",
+    badgeSeries: "Low Places Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["OKLAHOMA", "NOFENCES", "THEDANCE", "LOWPLACES", "CENTRALPARK", "DOUBLELIVE", "SEVENS", "YEARWOOD", "NASHVILLE", "CAPITOL"],
+    factDrops: [
+      "Ropin' the Wind (1991) was the first album in history to debut at number one on both the Billboard 200 and the country albums chart.",
+      "On August 7, 1997, an estimated 980,000 people filled Central Park for Brooks's free concert \u2014 the largest crowd in the park's history."
+    ]
+  },
+  {
+    id: "garth-brooks-crossword",
+    code: "CP2",
+    setId: "garth-brooks",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Garth Brooks Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Stillwater bouncer to nine diamond albums\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Low Places Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Brooks is the only artist with nine RIAA diamond albums, passing the Beatles' former record of six \u2014 though multi-disc sets count each disc as a unit.",
+    entries: [
+      { dir: "D", row: 5, col: 4, answer: "DIAMOND", clue: "Certification nine of his albums have earned" },
+      { dir: "A", row: 7, col: 0, answer: "TROYAL", clue: "His first name; Garth is the middle one" },
+      { dir: "D", row: 4, col: 5, answer: "ENGLAND", clue: "Bob ___, songwriter and publisher who helped open Nashville doors" },
+      { dir: "A", row: 9, col: 1, answer: "YUKON", clue: "Oklahoma town where he was raised" },
+      { dir: "A", row: 4, col: 1, answer: "SHAMELESS", clue: "Billy Joel song he took to country number one" },
+      { dir: "D", row: 0, col: 6, answer: "STILLWATER", clue: "Home of Oklahoma State, where he threw the javelin" },
+      { dir: "D", row: 1, col: 5, answer: "ALLEN", clue: "___ Reynolds, his longtime producer" },
+      { dir: "A", row: 6, col: 5, answer: "GAINES", clue: "Chris ___, the fictional rocker he became in 1999" },
+      { dir: "D", row: 2, col: 3, answer: "GRAMMY", clue: "He won his first of these for Ropin' the Wind" },
+      { dir: "D", row: 1, col: 7, answer: "JAVELIN", clue: "Track event he competed in at Oklahoma State" }
+    ]
+  },
+  {
+    id: "garth-brooks-quiz",
+    code: "CP3",
+    setId: "garth-brooks",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Garth Brooks Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Yukon to Central Park. Beat all three for your free PDF!",
+    badgeSeries: "Low Places Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where was Garth Brooks raised?",
+        options: ["Yukon, Oklahoma", "Nashville, Tennessee", "Austin, Texas"],
+        answer: 0,
+        fact: "Born Troyal Garth Brooks in Tulsa in 1962, he was raised in Yukon, Oklahoma, the youngest of six. His mother Colleen had recorded for Capitol in the 1950s, and the family held weekly talent nights."
+      },
+      {
+        q: "What did Ropin' the Wind do in 1991 that no album had done before?",
+        options: ["Sold a million copies in a day", "Debuted at number one on both the pop and country charts", "Won Album of the Year"],
+        answer: 1,
+        fact: "Ropin' the Wind was the first album to debut at number one on both the Billboard 200 and the country albums chart. It has been certified for more than 14 million U.S. units."
+      },
+      {
+        q: "How many people came to his free Central Park concert in 1997?",
+        options: ["About 50,000", "About 250,000", "An estimated 980,000"],
+        answer: 2,
+        fact: "The fire department estimated 980,000 people on the North Meadow on August 7, 1997 \u2014 the largest concert crowd in Central Park history. HBO's broadcast drew 14.6 million viewers."
+      },
+      {
+        q: "Who was Chris Gaines?",
+        options: ["His first producer", "A fictional rock singer Brooks recorded as in 1999", "His brother"],
+        answer: 1,
+        fact: "Chris Gaines was an invented goateed rocker created for a film that was never made. The album sold below expectations, but Lost in You reached number five on the Hot 100 \u2014 his only top-ten pop single."
+      },
+      {
+        q: "How many diamond albums does Brooks have?",
+        options: ["Three", "Six", "Nine"],
+        answer: 2,
+        fact: "He is the only artist with nine RIAA diamond albums, passing the Beatles' former record of six. The honest footnote: multi-disc sets count each disc as a unit."
+      },
+      {
+        q: "Why did he step away from touring in 2000?",
+        options: ["To raise his daughters", "A vocal injury", "To run for office"],
+        answer: 0,
+        fact: "He announced his retirement from touring in October 2000 to raise his three daughters, married Trisha Yearwood in 2005, and returned years later with a Las Vegas residency and a record-breaking comeback tour."
+      }
+    ]
+  },
   {
     id: "tlc-wordfind",
     code: "CO1",
@@ -10609,6 +10720,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-garth-brooks",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "A Million People in Central Park.",
+    teaser: "A Yukon bouncer, nine diamond albums, a fictional rocker \u2014 and the night Manhattan sang country.",
+    relatedGameId: "garth-brooks-quiz",
+    body: [
+      "Troyal Garth Brooks was born in Tulsa, Oklahoma, in 1962 and raised in Yukon, west of Oklahoma City, the youngest of six children. His mother Colleen had recorded for Capitol in the 1950s, and the family held weekly talent nights where every child had to perform. At Oklahoma State he threw the javelin, studied advertising, worked nights as a bouncer, and sang in clubs. A first trip to Nashville failed; the second stuck, and with producer Allen Reynolds he made a 1989 debut that closed with The Dance.",
+      "Then the scale changed. No Fences (1990) carried Friends in Low Places and spent 23 weeks atop the country chart, eventually certified for more than 17 million U.S. units. Ropin' the Wind (1991) became the first album to debut at number one on both the Billboard 200 and the country chart. For eleven weeks in 1992 he held the top three country album spots at once. Alongside Shania Twain, who holds her own set on our Classic Music shelf, he made country the best-selling genre in America.",
+      "On August 7, 1997, he played a free concert in Central Park and an estimated 980,000 people came \u2014 the largest crowd in the park's history \u2014 with Billy Joel and Don McLean as guests and 14.6 million watching on HBO. Double Live sold a million copies in a week. He is the only artist with nine diamond albums, though the honest footnote is that the RIAA counts each disc of a multi-disc set as a unit.",
+      "In 1999 he became Chris Gaines, a fictional rock singer invented for a film never made; the album stumbled, though Lost in You became his only top-ten pop single. He stepped away in 2000 to raise his daughters, married Trisha Yearwood, and returned to record-breaking tours and the Country Music Hall of Fame. That is why our badge set is the Low Places Series.",
+      "Beat all three Garth Brooks games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Garth Brooks Compendium: Yukon, No Fences, Central Park, and Chris Gaines in full."
+    ]
+  },
   {
     id: "story-tlc",
     category: "Classic Music",
