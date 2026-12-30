@@ -34,6 +34,22 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "kenny-loggins",
+    category: "Classic Music",
+    decade: "1980s",
+    displayName: "Kenny Loggins",
+    title: "The Kenny Loggins Collection",
+    subtitle: "Classic Music (1971\u2013present) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["kenny-loggins-wordfind", "kenny-loggins-crossword", "kenny-loggins-quiz"],
+    giftTitle: "Kenny Loggins: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/kenny-loggins-highlights.pdf",
+    shop: { label: "Kenny Loggins \u2014 greatest hits on vinyl (the solo and soundtrack years)", query: "Kenny Loggins greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "footloose", note: "Loggins co-wrote and sang the Footloose title song \u2014 his only number-one single, recorded around broken ribs \u2014 plus \"I'm Free (Heaven Helps the Man).\" The film that crowned the king of the movie soundtrack." },
+      { setId: "top-gun", note: "Two years after Footloose, Loggins sang \"Danger Zone\" over Top Gun's carrier launches and \"Playing with the Boys\" over the volleyball game \u2014 and sang it again into Maverick in 2022. One singer, two shelves." }
+    ]
+  },
+  {
     id: "footloose",
     category: "Classic Movies",
     decade: "1980s",
@@ -563,6 +579,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "kenny-loggins-wordfind",
+    code: "AU1",
+    setId: "kenny-loggins",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Kenny Loggins Word Find",
+    blurb: "The soundtrack king is hiding in the grid \u2014 hunt down 10 names from Sittin' In to the Danger Zone.",
+    badgeSeries: "Danger Zone Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CADDYSHACK", "NIGHTWATCH", "POOHCORNER", "FOOTLOOSE", "CELEBRATE", "SITTININ", "MESSINA", "EVERETT", "AVALON", "GRAMMY"],
+    factDrops: [
+      "\"Footloose\" spent three weeks at number one in 1984 \u2014 Kenny Loggins' only chart-topping single, and an Oscar nominee.",
+      "Loggins sings on both our Footloose and Top Gun sets \u2014 one voice welding two Classic Movies shelves together."
+    ]
+  },
+  {
+    id: "kenny-loggins-crossword",
+    code: "AU2",
+    setId: "kenny-loggins",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Kenny Loggins Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from the accidental duo to the carrier deck\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Danger Zone Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Loggins won two Grammys \u2014 Song of the Year as co-writer of \"What a Fool Believes\" and Best Male Pop Vocal for \"This Is It.\"",
+    entries: [
+      { dir: "D", row: 2, col: 10, answer: "MANCHESTER", clue: "Melissa ___, who co-wrote \"Whenever I Call You Friend\"" },
+      { dir: "A", row: 11, col: 3, answer: "PITCHFORD", clue: "Dean ___, who co-wrote the Footloose title song with Loggins" },
+      { dir: "A", row: 3, col: 3, answer: "COLUMBIA", clue: "The label that signed Loggins solo and paired him with Jim Messina" },
+      { dir: "D", row: 4, col: 11, answer: "MCDONALD", clue: "Michael ___, co-writer of \"What a Fool Believes\" and \"This Is It\"" },
+      { dir: "D", row: 1, col: 9, answer: "WHITLOCK", clue: "Tom ___, who co-wrote \"Danger Zone\" with Giorgio Moroder" },
+      { dir: "D", row: 0, col: 4, answer: "MORODER", clue: "Giorgio ___, the Top Gun soundtrack maestro behind \"Danger Zone\"" },
+      { dir: "A", row: 6, col: 2, answer: "MURRAY", clue: "Anne ___, whose \"Danny's Song\" cover reached number seven" },
+      { dir: "A", row: 8, col: 6, answer: "NICKS", clue: "Stevie ___, Loggins' duet partner on \"Whenever I Call You Friend\"" },
+      { dir: "A", row: 3, col: 1, answer: "POCO", clue: "Jim Messina's country-rock band before the duo" },
+      { dir: "D", row: 1, col: 7, answer: "EMMY", clue: "Loggins won a Daytime one in 1993 for \"This Island Earth\"" }
+    ]
+  },
+  {
+    id: "kenny-loggins-quiz",
+    code: "AU3",
+    setId: "kenny-loggins",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1980s",
+    title: "Kenny Loggins Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the accidental duo to the Danger Zone. Beat all three for your free PDF!",
+    badgeSeries: "Danger Zone Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did Loggins and Messina become a duo?",
+        options: ["They met at a talent show", "Messina was hired to produce Loggins' solo album", "A label executive forced them together"],
+        answer: 1,
+        fact: "Columbia paired solo signee Loggins with producer Jim Messina in 1971; their voices blended so well the debut became a duo album, Sittin' In."
+      },
+      {
+        q: "Who sang \"Whenever I Call You Friend\" with Loggins?",
+        options: ["Melissa Manchester", "Stevie Nicks", "Anne Murray"],
+        answer: 1,
+        fact: "The 1978 duet with Stevie Nicks reached number five; Loggins credits Nicks with kickstarting his solo career. Manchester co-wrote it."
+      },
+      {
+        q: "Which Grammy did Loggins win for a song another band made famous?",
+        options: ["Record of the Year", "Song of the Year for \"What a Fool Believes\"", "Album of the Year"],
+        answer: 1,
+        fact: "Loggins co-wrote \"What a Fool Believes\" with Michael McDonald and recorded it first; the Doobie Brothers' version hit number one and won Song of the Year."
+      },
+      {
+        q: "What is Loggins' only number-one single?",
+        options: ["Danger Zone", "I'm Alright", "Footloose"],
+        answer: 2,
+        fact: "\"Footloose\" spent three weeks at number one in 1984 and was Oscar-nominated. \"Danger Zone\" peaked at number two; \"I'm Alright\" at number seven."
+      },
+      {
+        q: "What injury did Loggins work through on the Footloose title song?",
+        options: ["A sprained ankle", "Several broken ribs", "Laryngitis"],
+        answer: 1,
+        fact: "He walked off a darkened stage in Provo, Utah, broke several ribs, and kept writing with Dean Pitchford, who was running a 103-degree fever."
+      },
+      {
+        q: "Which film brought \"Danger Zone\" back to theaters in 2022?",
+        options: ["Top Gun: Maverick", "Footloose (remake)", "Caddyshack II"],
+        answer: 0,
+        fact: "Top Gun: Maverick opened with \"Danger Zone\" over the carrier deck, thirty-six years after the original \u2014 a new generation met the soundtrack king."
+      }
+    ]
+  },
   {
     id: "footloose-wordfind",
     code: "AT1",
@@ -5424,6 +5535,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-kenny-loggins",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "The Producer Became the Partner, the Singer Became the Soundtrack.",
+    teaser: "An accidental duo, a Grammy for somebody else's hit, broken ribs \u2014 and one voice welding Footloose to Top Gun.",
+    relatedGameId: "kenny-loggins-quiz",
+    body: [
+      "Kenny Loggins' first business manager warned him that most acts last three or four years, so he should save his money. He has now been proving her wrong for more than fifty. It started by accident: in 1971 Columbia Records signed the young staff songwriter as a solo act and assigned producer Jim Messina, a veteran of Buffalo Springfield and Poco, to make his debut. Messina meant to produce and perhaps add some guitar. Instead the two voices locked together, the album was credited to Loggins and Messina, and Sittin' In launched one of the defining soft-rock duos of the seventies \u2014 seven albums, hits like \"Your Mama Don't Dance\" and \"House at Pooh Corner,\" and a song Loggins had written as a teenager for his brother Danny that Anne Murray took to number seven.",
+      "Solo, he needed friends, and he had the right ones. \"Whenever I Call You Friend,\" co-written with Melissa Manchester and duetted with Stevie Nicks, reached number five in 1978; Loggins credits Nicks with kickstarting his solo career. With Michael McDonald he co-wrote \"What a Fool Believes\" \u2014 recorded it first, watched the Doobie Brothers take it to number one, and collected the Song of the Year Grammy as its co-writer. Then the two wrote \"This Is It\" while Loggins' father faced heart surgery, and Loggins won Best Male Pop Vocal. By 1980 he was a Platinum solo artist with two Grammys. Hollywood was about to make him something else entirely.",
+      "Producer Jon Peters had used Loggins in A Star Is Born, so when Peters started a golf comedy called Caddyshack, he asked for a theme. \"I'm Alright\" reached number seven and founded a kingdom: for the next decade, a Loggins vocal over the opening credits told audiences exactly what kind of good time was coming. For Footloose in 1984 he co-wrote the title song with Dean Pitchford, broke several ribs walking off a darkened stage in Provo, and kept working \u2014 the song spent three weeks at number one, his only chart-topper, and earned an Oscar nomination, while the soundtrack album deposed Thriller and eventually went Diamond. Two years later he sang \"Danger Zone\" over Top Gun's carrier launches and \"Playing with the Boys\" over its volleyball game; \"Danger Zone\" reached number two, the album went nine-times Platinum, and in 2022 Maverick brought the song back to theaters for a generation not yet born in 1986. Footloose and Top Gun both hold their own sets on our Classic Movies shelf, and the crossover links on this page walk you between the films and the voice that carried them both \u2014 one singer, two shelves, the whole Retro Dial idea in a single career.",
+      "The reign kept its receipts: \"Meet Me Half Way\" for Over the Top, \"Nobody's Fool\" back at the Caddyshack golf course, a second Oscar nomination for One Fine Day in 1996, a Daytime Emmy, a Tony nomination for the Broadway Footloose. And at home, Return to Pooh Corner turned the young man's farewell-to-childhood song into a Platinum children's album. Duo, solo star, soundtrack king, dad \u2014 four audiences, one voice, and a business manager's three-year warning still unfulfilled.",
+      "Beat all three Kenny Loggins games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete Compendium, with the duo, the solo years, and the Footloose/Top Gun crossover story!"
+    ]
+  },
   {
     id: "story-footloose",
     category: "Classic Movies",
