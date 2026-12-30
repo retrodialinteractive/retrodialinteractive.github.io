@@ -34,6 +34,18 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "rocky",
+    category: "Classic Movies",
+    decade: "1970s",
+    displayName: "Rocky",
+    title: "The Rocky Collection",
+    subtitle: "Classic Movies (1976) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["rocky-wordfind", "rocky-crossword", "rocky-quiz"],
+    giftTitle: "Rocky: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/rocky-highlights.pdf",
+    shop: { label: "Rocky \u2014 on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "Rocky 1976 4K Ultra HD Blu-ray", url: "" }
+  },
+  {
     id: "queen",
     category: "Classic Music",
     decade: "1970s",
@@ -1069,6 +1081,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "rocky-wordfind",
+    code: "CC1",
+    setId: "rocky",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Rocky Word Find",
+    blurb: "From a debt collector's turtles to the top of the museum steps \u2014 hunt down 10 names from Philadelphia to Butkus.",
+    badgeSeries: "Philadelphia Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["PHILADELPHIA", "STALLONE", "BALBOA", "ADRIAN", "APOLLO", "MICKEY", "PAULIE", "BUTKUS", "CREED", "TURTLES"],
+    factDrops: [
+      "Stallone wrote Rocky in about three days after watching Chuck Wepner go fifteen rounds with Muhammad Ali in March 1975.",
+      "The empty ice rink was a budget cut: the production could not afford extras, so Rocky and Adrian skated alone."
+    ]
+  },
+  {
+    id: "rocky-crossword",
+    code: "CC2",
+    setId: "rocky",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Rocky Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Bayonne liquor salesman to a brand-new camera\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Philadelphia Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Rocky cost about one million dollars, shot in 28 days, and became the highest-grossing film of 1976.",
+    entries: [
+      { dir: "D", row: 7, col: 7, answer: "CONTI", clue: "Bill ___, composer of Gonna Fly Now" },
+      { dir: "A", row: 9, col: 0, answer: "AVILDSEN", clue: "John G. ___, the Oscar-winning director" },
+      { dir: "D", row: 5, col: 3, answer: "WINKLER", clue: "Irwin ___, producer who bet on Stallone" },
+      { dir: "D", row: 0, col: 2, answer: "BICENTENNIAL", clue: "America's 200th birthday, the year of the Creed fight" },
+      { dir: "A", row: 10, col: 4, answer: "WEATHERS", clue: "Carl ___, the ex-Raider who played Apollo" },
+      { dir: "D", row: 6, col: 9, answer: "SHIRE", clue: "Talia ___, who played Adrian" },
+      { dir: "A", row: 3, col: 0, answer: "STEADICAM", clue: "Garrett Brown's new camera rig that ran with Rocky" },
+      { dir: "A", row: 5, col: 3, answer: "WEPNER", clue: "Chuck ___, the real underdog who inspired the script" },
+      { dir: "D", row: 3, col: 8, answer: "MEREDITH", clue: "Burgess ___, who played Mickey" },
+      { dir: "A", row: 2, col: 2, answer: "CHARTOFF", clue: "Robert ___, Winkler's producing partner" }
+    ]
+  },
+  {
+    id: "rocky-quiz",
+    code: "CC3",
+    setId: "rocky",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Rocky Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a three-day script to Best Picture. Beat all three for your free PDF!",
+    badgeSeries: "Philadelphia Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What inspired Stallone to write Rocky?",
+        options: ["Chuck Wepner lasting fifteen rounds against Muhammad Ali", "A newspaper story about a Philadelphia gym", "His own amateur boxing career"],
+        answer: 0,
+        fact: "On March 24, 1975, liquor salesman Chuck Wepner knocked Ali down and survived into the fifteenth round. Stallone went home and wrote the screenplay in about three days."
+      },
+      {
+        q: "Why was the budget only about one million dollars?",
+        options: ["The studio hedged because Stallone insisted on starring", "Boxing films were out of fashion", "It was shot entirely on location for free"],
+        answer: 0,
+        fact: "United Artists wanted a proven star and offered Stallone six figures for the script alone. He refused unless he played Rocky, so the studio agreed \u2014 with a shoestring budget and a 28-day schedule."
+      },
+      {
+        q: "Why is the ice rink empty on Rocky and Adrian's first date?",
+        options: ["The production could not afford extras", "It was filmed at 4 a.m. for the light", "Adrian asked Rocky to rent the whole rink"],
+        answer: 0,
+        fact: "The scene was written for a crowded public rink. With no money for hundreds of extras, it became ten stolen minutes alone after closing \u2014 the film's tenderest scene."
+      },
+      {
+        q: "Who was Butkus?",
+        options: ["Stallone's own bullmastiff", "A studio dog rented by the day", "Carl Weathers' dog"],
+        answer: 0,
+        fact: "Butkus belonged to Stallone, who has said he once sold the dog for about forty dollars to buy food, then bought him back when the script sold. The turtles Cuff and Link were his too."
+      },
+      {
+        q: "How did Gonna Fly Now do on the charts?",
+        options: ["Number one on the Billboard Hot 100 in July 1977", "It never charted", "Number one only in Philadelphia"],
+        answer: 0,
+        fact: "Bill Conti's theme, with barely thirty words of lyric, was Oscar-nominated, then topped the Hot 100 on July 2, 1977. Four different versions charted that year."
+      },
+      {
+        q: "What did Rocky win at the Oscars?",
+        options: ["Best Picture, Director, and Film Editing", "Best Actor for Stallone", "Nothing \u2014 it was a box-office hit only"],
+        answer: 0,
+        fact: "Ten nominations, three wins, beating Network, All the President's Men, Bound for Glory, and Taxi Driver. Stallone was nominated as both actor and writer \u2014 only the third person ever, after Chaplin and Welles."
+      }
+    ]
+  },
   {
     id: "queen-wordfind",
     code: "CB1",
@@ -9160,6 +9267,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-rocky",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Three Days, One Million Dollars.",
+    teaser: "A liquor salesman lasted fifteen rounds with Ali, and a broke actor refused to sell the script it inspired.",
+    relatedGameId: "rocky-quiz",
+    body: [
+      "On March 24, 1975, Muhammad Ali defended his title against Chuck Wepner, a liquor salesman from Bayonne, New Jersey, who was supposed to be a formality. Wepner knocked Ali down in the ninth round and lasted into the fifteenth. Watching that night was Sylvester Stallone, a 28-year-old actor with a few small roles and almost no money. He went home and wrote a screenplay in about three days: Rocky Balboa, a 30-year-old Philadelphia club fighter and debt collector who talks to his pet turtles, courts a shy pet-shop clerk named Adrian, and is handed a Bicentennial title shot against the undefeated Apollo Creed. Rocky's goal is not the belt. It is to go the distance \u2014 to still be standing at the final bell.",
+      "Producers Robert Chartoff and Irwin Winkler wanted the script, and United Artists wanted it too, with a proven star. The offers for the screenplay alone reached six figures. Stallone refused them all: he would sell Rocky only if he played Rocky. The studio finally agreed, and hedged \u2014 a budget of roughly one million dollars, a 28-day schedule, and director John G. Avildsen, who knew how to shoot fast. Only about five days were filmed in Philadelphia itself; the rest was Southern California. Poverty kept becoming production design: the first date moved to an empty ice rink because extras were unaffordable, the corner crew's sweaters came back pink from the laundry and stayed pink, and the dog Butkus was Stallone's own, bought back after he had once sold him for grocery money.",
+      "Two inventions carried the film. Cameraman Garrett Brown's brand-new Steadicam let the camera run beside Rocky through the Italian Market and up the 72 steps of the Philadelphia Museum of Art without bouncing, and the training montage it made possible became a template every sports film since has borrowed. And composer Bill Conti, working with about $25,000 for the whole score, built Gonna Fly Now with lyricists Carol Connors and Ayn Robbins \u2014 barely thirty words over a brass fanfare. It was Oscar-nominated, then reached number one on the Billboard Hot 100 in July 1977, with four versions charting that year.",
+      "Rocky loses the fight, on a split decision, and calls Adrian's name over the crowd instead of mourning the belt. Audiences understood: the victory was lasting. The film became the highest-grossing release of 1976, some $225 million worldwide, and won three Academy Awards \u2014 Best Picture, Best Director, and Best Film Editing \u2014 over Network, All the President's Men, Bound for Glory, and Taxi Driver. Five sequels and the Creed films followed, a bronze Rocky statue now stands at the museum steps, and the Library of Congress put the film in the National Film Registry in 2006. That is why our badge set is the Philadelphia Series.",
+      "Beat all three Rocky games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Rocky Compendium: Wepner, the refusal, the 28 days, and Best Picture in full."
+    ]
+  },
   {
     id: "story-queen",
     category: "Classic Music",
