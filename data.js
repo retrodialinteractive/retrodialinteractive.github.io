@@ -34,6 +34,18 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "toy-story",
+    category: "Classic Movies",
+    decade: "1990s",
+    displayName: "Toy Story",
+    title: "The Toy Story Collection",
+    subtitle: "Classic Movies (1995) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["toy-story-wordfind", "toy-story-crossword", "toy-story-quiz"],
+    giftTitle: "Toy Story: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/toy-story-highlights.pdf",
+    shop: { label: "Toy Story — on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "Toy Story 1995 4K Ultra HD Blu-ray", url: "" }
+  },
+  {
     id: "forrest-gump",
     category: "Classic Movies",
     decade: "1990s",
@@ -969,6 +981,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "toy-story-wordfind",
+    code: "BV1",
+    setId: "toy-story",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "Toy Story Word Find",
+    blurb: "Andy's room is hiding in the grid — hunt down 10 names from the toy box to Pizza Planet.",
+    badgeSeries: "Andy's Room Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["PIZZAPLANET", "LIGHTYEAR", "BOPEEP", "SLINKY", "WOODY", "ARMYMEN", "BUZZ", "ANDY", "HAMM", "SID"],
+    factDrops: [
+      "Toy Story was the first entirely computer-animated feature film ever made — no photographed frames at all.",
+      "To learn how plastic army men walk, Pixar animators nailed planks to their own shoes for a day."
+    ]
+  },
+  {
+    id: "toy-story-crossword",
+    code: "BV2",
+    setId: "toy-story",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "Toy Story Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a tin toy to Black Friday—100% fresh words, different from the word find!",
+    badgeSeries: "Andy's Room Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Toy Story was the first animated film ever nominated for the Academy Award for Best Original Screenplay.",
+    entries: [
+      { dir: "A", row: 9, col: 3, answer: "LASSETER", clue: "John ___, director who got a Special Achievement Oscar" },
+      { dir: "D", row: 5, col: 4, answer: "NEWMAN", clue: "Randy ___, who wrote You've Got a Friend in Me" },
+      { dir: "D", row: 5, col: 10, answer: "PIXAR", clue: "The little studio that bet everything on computers" },
+      { dir: "A", row: 7, col: 4, answer: "WHEDON", clue: "Joss ___, one of the screenwriters" },
+      { dir: "D", row: 5, col: 3, answer: "RICKLES", clue: "Don ___, the voice of Mr. Potato Head" },
+      { dir: "A", row: 5, col: 1, answer: "VARNEY", clue: "Jim ___, Slinky Dog's drawl" },
+      { dir: "D", row: 6, col: 8, answer: "POTTS", clue: "Annie ___, the porcelain Bo Peep" },
+      { dir: "D", row: 1, col: 4, answer: "SHAWN", clue: "Wallace ___, the anxious Rex" },
+      { dir: "D", row: 0, col: 6, answer: "TINTOY", clue: "The 1988 Oscar-winning short that started it all" },
+      { dir: "D", row: 2, col: 9, answer: "KATZENBERG", clue: "Jeffrey ___, Disney chief who demanded edge" }
+    ]
+  },
+  {
+    id: "toy-story-quiz",
+    code: "BV3",
+    setId: "toy-story",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "Toy Story Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Black Friday to the Special Oscar. Beat all three for your free PDF!",
+    badgeSeries: "Andy's Room Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What was Toy Story the first film ever to be?",
+        options: ["The first entirely computer-animated feature film", "The first animated film in color", "The first film with a G rating"],
+        answer: 0,
+        fact: "Released November 22, 1995, it was Pixar's first feature and the first feature made entirely with computer animation — not one photographed frame."
+      },
+      {
+        q: "What happened at the Black Friday screening in November 1993?",
+        options: ["Disney halted production because Woody had become unlikable", "The computers all crashed", "Tom Hanks quit the film"],
+        answer: 0,
+        fact: "Disney's push for edge had turned Woody cruel — bullying toys and deliberately knocking Buzz out the window. Executives shut production down; Pixar got about two weeks to rewrite him around fear instead of cruelty."
+      },
+      {
+        q: "Who voices Woody and Buzz Lightyear?",
+        options: ["Tom Hanks and Tim Allen", "Robin Williams and Billy Crystal", "Mel Gibson and Danny Glover"],
+        answer: 0,
+        fact: "Hanks gave Woody warmth with a crack in it; Allen, then starring on Home Improvement, played Buzz with total sincerity. They recorded their lines separately."
+      },
+      {
+        q: "How did Randy Newman's songs work in the film?",
+        options: ["They play over the action — no toy ever stops to sing", "Woody and Buzz sing a duet", "There are no songs, only score"],
+        answer: 0,
+        fact: "Lasseter refused the Disney musical format. Newman's three songs — including You've Got a Friend in Me — comment on the action like a friend narrating, and earned him two Oscar nominations."
+      },
+      {
+        q: "Where did the idea for the film come from?",
+        options: ["Pixar's 1988 Oscar-winning short Tin Toy", "A comic book", "A theme park ride"],
+        answer: 0,
+        fact: "John Lasseter's Tin Toy, about a wind-up toy terrified of a baby, won the Oscar for Best Animated Short and proved a toy's-eye view of a child's room could carry a story."
+      },
+      {
+        q: "How did the film finish at the box office and Oscars?",
+        options: ["Over $360 million worldwide, three nominations and a Special Achievement Oscar", "A modest hit with no nominations", "It lost money until the sequel"],
+        answer: 0,
+        fact: "Made for about $30 million, it was among 1995's top films, became the first animated film nominated for Best Original Screenplay, and Lasseter received a Special Achievement Oscar for the techniques that made it possible."
+      }
+    ]
+  },
   {
     id: "forrest-gump-wordfind",
     code: "BU1",
@@ -8395,6 +8502,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-toy-story",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "The Cowboy Who Learned to Share.",
+    teaser: "A tin toy, a Black Friday shutdown, and two weeks to save the film that invented an industry.",
+    relatedGameId: "toy-story-quiz",
+    body: [
+      "It began with five minutes and a baby. In 1988, John Lasseter — fired from Disney years earlier for pushing computer animation too hard — made Tin Toy at a small company called Pixar, which mostly sold computers and made commercials. A wind-up toy, delighted to be played with, meets the drooling giant who owns him, and the short won the Academy Award. It proved a computer could make an audience care, and that a toy's-eye view of a child's room was a world. When Disney signed Pixar to make features, the first would grow from that short: a buddy picture about an old favorite toy and a flashy newcomer, lost and trying to get home to their kid. Woody began as a ventriloquist's dummy before becoming a pull-string cowboy; Buzz passed through names like Lunar Larry before borrowing Buzz Aldrin's. The budget was about $30 million, and nobody had ever rendered a feature film on computers before.",
+      "Then the patron nearly killed it. Disney chief Jeffrey Katzenberg wanted edge — adult, cynical bite — and Pixar, young and eager, complied reel by reel until Woody curdled into a bully who terrorized Slinky Dog and deliberately knocked Buzz out the window. Tom Hanks, recording the dialogue, reportedly called this Woody a real jerk. On November 19, 1993, the reels screened for Disney executives, the room went cold, and production was halted. Pixar still calls it Black Friday. Lasseter begged for a chance to fix the film and got roughly two weeks. The rewrite kept Woody's jealousy and changed its source: not cruelty, but fear of losing Andy's love. Buzz became a sincere innocent who truly believes he is a space ranger. Almost everything beloved about the film was born in that emergency fortnight.",
+      "The craft matched the heart. Some 300 computers, each named for an animal, ground for hours on single frames. Animators nailed planks to their shoes to learn how plastic army men walk, and made every toy move like its material — porcelain Bo Peep, hollow Rex, ceramic Hamm. Hanks and Tim Allen recorded separately yet play like a classic double act, surrounded by Don Rickles, Jim Varney, Wallace Shawn, John Ratzenberger, and Annie Potts. Randy Newman wrote three songs that play over the action — no toy ever stops to sing — and You've Got a Friend in Me became the friendship anthem of a generation.",
+      "Toy Story opened November 22, 1995, earned more than $360 million worldwide on that $30 million budget, and finished among the year's top films. It became the first animated film nominated for the Best Original Screenplay Oscar, Newman was nominated twice, and Lasseter received a Special Achievement Oscar for the techniques that made the first computer-animated feature possible. Pixar went public a week after opening; Disney bought the studio outright a decade later. The sequels became landmarks, but the miracle is the first one — a film nearly cancelled for being mean, saved by deciding its hero was not cruel, just afraid. That is why our badge set is the Andy's Room Series: a tin toy, a Black Friday, and a cowboy who learned there is room on the bed for two.",
+      "Beat all three Toy Story games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Toy Story Compendium: the tin toy, Black Friday, the voices, and Randy Newman in full."
+    ]
+  },
   {
     id: "story-forrest-gump",
     category: "Classic Movies",
