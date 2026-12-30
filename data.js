@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "whitney-houston",
+    category: "Classic Music",
+    decade: "1990s",
+    displayName: "Whitney Houston",
+    title: "The Whitney Houston Collection",
+    subtitle: "Classic Music (1985\u20132012) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["whitney-houston-wordfind", "whitney-houston-crossword", "whitney-houston-quiz"],
+    giftTitle: "Whitney Houston: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/whitney-houston-highlights.pdf",
+    shop: { label: "Whitney Houston \u2014 greatest hits on vinyl (the Arista years)", query: "Whitney Houston greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "the-bodyguard", note: "Kevin Costner picked Dolly Parton's farewell song and insisted Whitney open it with her voice completely unaccompanied \u2014 nearly a minute with no band at all. Fourteen weeks at number one later, it was the best-selling single by a female artist in history. The movie joins our Classic Movies shelf next." }
+    ]
+  },
+  {
     id: "toy-story",
     category: "Classic Movies",
     decade: "1990s",
@@ -981,6 +996,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "whitney-houston-wordfind",
+    code: "BW1",
+    setId: "whitney-houston",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Whitney Houston Word Find",
+    blurb: "From the Newark choir loft to the Bodyguard peak \u2014 hunt down 10 names from gospel royalty to the anthem.",
+    badgeSeries: "Voice Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["BODYGUARD", "NEWARK", "ARISTA", "COSTNER", "PARTON", "GOSPEL", "EXHALE", "ANTHEM", "RACHEL", "CISSY"],
+    factDrops: [
+      "Whitney's debut remains the best-selling debut album by a solo artist \u2014 more than 25 million copies worldwide.",
+      "Her seven consecutive number-one singles broke a record held by the Beatles and shared by the Bee Gees. It still stands."
+    ]
+  },
+  {
+    id: "whitney-houston-crossword",
+    code: "BW2",
+    setId: "whitney-houston",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Whitney Houston Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a nightclub audition to a country goodbye\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Voice Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The Bodyguard soundtrack is the best-selling soundtrack album of all time \u2014 more than 45 million copies, ahead of Saturday Night Fever and Titanic.",
+    entries: [
+      { dir: "A", row: 5, col: 1, answer: "SWEETWATERS", clue: "The New York nightclub where Clive Davis heard her sing" },
+      { dir: "D", row: 4, col: 10, answer: "GRIFFITH", clue: "Gerry ___, the A&R man who brought Davis to hear her" },
+      { dir: "A", row: 10, col: 3, answer: "RONSTADT", clue: "Linda ___, whose 1975 cover was the Bodyguard blueprint" },
+      { dir: "D", row: 0, col: 7, answer: "BABYFACE", clue: "He wrote Exhale (Shoop Shoop) for Waiting to Exhale" },
+      { dir: "A", row: 1, col: 1, answer: "SAVANNAH", clue: "Her character's name in Waiting to Exhale" },
+      { dir: "D", row: 0, col: 4, answer: "WAGONER", clue: "Porter ___, the mentor Dolly Parton wrote her farewell to" },
+      { dir: "A", row: 6, col: 2, answer: "WARWICK", clue: "Dionne ___, her famous cousin" },
+      { dir: "D", row: 1, col: 9, answer: "FOSTER", clue: "David ___, who produced I Will Always Love You" },
+      { dir: "D", row: 6, col: 2, answer: "WHALUM", clue: "Kirk ___, the saxophonist on the Bodyguard hit" },
+      { dir: "D", row: 1, col: 11, answer: "DAVIS", clue: "Clive ___, the Arista chief who signed her at nineteen" }
+    ]
+  },
+  {
+    id: "whitney-houston-quiz",
+    code: "BW3",
+    setId: "whitney-houston",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Whitney Houston Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Sweetwaters to the best-selling soundtrack ever. Beat all three for your free PDF!",
+    badgeSeries: "Voice Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How was Whitney discovered?",
+        options: ["Clive Davis heard her at the Sweetwaters nightclub and signed her at nineteen", "She won a televised talent show", "She mailed a demo tape to Arista"],
+        answer: 0,
+        fact: "A&R man Gerry Griffith persuaded Davis to hear her at Sweetwaters in 1983. She signed on April 10, 1983 \u2014 then Davis waited two years to assemble the right debut."
+      },
+      {
+        q: "What record did her first two albums set?",
+        options: ["Seven consecutive number-one singles, breaking the Beatles' record", "Five number-one albums in one year", "The longest song ever to top the chart"],
+        answer: 0,
+        fact: "Three straight number ones from the debut plus four from Whitney made seven in a row \u2014 a Hot 100 record no artist has matched since."
+      },
+      {
+        q: "What was historic about the album Whitney (1987)?",
+        options: ["It was the first album by a female artist to debut at number one", "It was recorded in a single day", "It had no singles"],
+        answer: 0,
+        fact: "It entered the Billboard 200 at number one in June 1987 \u2014 and topped the British chart the same week \u2014 then stayed on top for eleven consecutive weeks."
+      },
+      {
+        q: "Who wrote I Will Always Love You, and why?",
+        options: ["Dolly Parton, as a farewell to her mentor Porter Wagoner", "David Foster, for the film", "Kevin Costner, on the set"],
+        answer: 0,
+        fact: "Parton wrote it in 1973, the same day as Jolene, and took it to country number one twice before Costner suggested it for The Bodyguard."
+      },
+      {
+        q: "What did Kevin Costner insist on for the recording?",
+        options: ["That Whitney open completely unaccompanied, with no band", "That it be recorded live in a stadium", "That Dolly Parton sing harmony"],
+        answer: 0,
+        fact: "Nearly a minute of a cappella singing before the band enters. Producer David Foster and Clive Davis feared radio would refuse it; it spent 14 weeks at number one."
+      },
+      {
+        q: "How did The Bodyguard soundtrack finish?",
+        options: ["The best-selling soundtrack of all time, over 45 million copies", "A modest seller carried by the film", "It was never released as an album"],
+        answer: 0,
+        fact: "Twenty weeks at number one, Grammy Album of the Year, and sales ahead of Saturday Night Fever and Titanic. The film itself earned $411 million worldwide."
+      }
+    ]
+  },
   {
     id: "toy-story-wordfind",
     code: "BV1",
@@ -8502,6 +8612,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-whitney-houston",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Seven in a Row, Then the Anthem.",
+    teaser: "A Newark choir loft, a nightclub audition, and a country goodbye sung with no band at all.",
+    relatedGameId: "whitney-houston-quiz",
+    body: [
+      "Whitney Elizabeth Houston was born on August 9, 1963, in Newark, New Jersey, into gospel royalty. Her mother, Cissy Houston, founded the Sweet Inspirations, the session group that sang behind Aretha Franklin and Elvis Presley; her cousins were Dionne and Dee Dee Warwick; Aretha was close enough to be called Aunt Ree. Whitney sang solos as a child at New Hope Baptist Church in Newark, worked professionally while still in her teens, and in 1981 became one of the first Black women on the cover of Seventeen magazine. In 1983, Arista A&R man Gerry Griffith persuaded label chief Clive Davis to hear the nineteen-year-old at the Sweetwaters nightclub in New York. Davis offered a contract that night. She signed on April 10, 1983 \u2014 and then Davis waited two full years, assembling the right songs and producers rather than rushing a debut.",
+      "The patience produced the biggest debut in history. Whitney Houston, released February 14, 1985, took 55 weeks to reach number one, spent 14 non-consecutive weeks there, and sold more than 25 million copies \u2014 still the best-selling debut album by a solo artist. Three of its singles reached number one, a first for a woman. Then Whitney, in June 1987, became the first album by a female artist ever to debut at number one, in America and Britain the same week, and its first four singles all topped the chart. Seven consecutive number-one singles: a record taken from the Beatles and the Bee Gees, and one no artist has matched since. On January 27, 1991, ten days after the Gulf War began, she sang the national anthem before Super Bowl XXV in Tampa, slowed down and gospel-inflected, in a performance still called the gold standard.",
+      "The peak came with a movie. In The Bodyguard (1992) Whitney played singer Rachel Marron opposite Kevin Costner, and the showpiece song arrived by accident: the planned Jimmy Ruffin cover turned out to be earmarked for another film, so Costner suggested Dolly Parton's I Will Always Love You \u2014 written in 1973, the same day as Jolene, as a farewell to her mentor Porter Wagoner. Costner insisted Whitney open it completely unaccompanied, nearly a minute of voice with no band beneath it, over the fears of producer David Foster and Clive Davis that radio would never touch it. Parton herself called Foster to make sure her closing verse, cut from the Linda Ronstadt cover they were using as a blueprint, was restored. The single spent 14 weeks at number one and became the best-selling single by a female artist in history. The soundtrack sold more than 45 million copies \u2014 the best-selling soundtrack album of all time, ahead of Saturday Night Fever and Titanic \u2014 and won the Grammy for Album of the Year. That film joins our Classic Movies shelf next; this set is the other half of the crossover, and it is why Whitney files in the 1990s.",
+      "Waiting to Exhale, The Preacher's Wife \u2014 the best-selling gospel album ever \u2014 and My Love Is Your Love carried her through the decade, and her first two albums plus The Bodyguard made her the first Black artist with three RIAA Diamond albums. She won six Grammy Awards and sold more than 220 million records. Whitney Houston died on February 11, 2012, at age 48; she entered the Rock and Roll Hall of Fame in 2020. Singers from Mariah Carey to Beyonc\u00e9 have named her the blueprint. That is why our badge set is the Voice Series: a choir loft, a nightclub, seven in a row, an anthem, and a goodbye the world still hears in her voice first.",
+      "Beat all three Whitney Houston games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Whitney Houston Compendium: Newark, Sweetwaters, the anthem, and the Bodyguard peak in full."
+    ]
+  },
   {
     id: "story-toy-story",
     category: "Classic Movies",
