@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "little-richard",
+    category: "Classic Music",
+    decade: "1950s",
+    displayName: "Little Richard",
+    title: "The Little Richard Collection",
+    subtitle: "Classic Music (1947–2020) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["little-richard-wordfind", "little-richard-crossword", "little-richard-quiz"],
+    giftTitle: "Little Richard: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/little-richard-highlights.pdf",
+    shop: { label: "Little Richard — greatest hits on vinyl (the Specialty years)", query: "Little Richard greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "the-beatles", note: "The Beatles opened for Little Richard in Hamburg and Britain in 1962, and Paul McCartney's whooping vocal style is a direct tribute — they recorded Long Tall Sally in 1964. The Fab Four on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "nat-king-cole",
     category: "Classic Music",
     decade: "1950s",
@@ -508,6 +523,7 @@ const THEMED_SETS = [
     giftFile: "guides/the-beatles-highlights.pdf",
     shop: { label: "The Beatles \u2014 studio albums vinyl box set (the UK catalogue, mono and stereo editions sold separately)", query: "The Beatles vinyl box set studio albums", url: "" },
     crossovers: [
+      { setId: "little-richard", note: "Before Beatlemania, the Beatles opened for Little Richard in Hamburg and Britain in 1962, and Paul McCartney copied his whooping scream — they cut Long Tall Sally in 1964. The architect on our Classic Music shelf." },
       { setId: "a-hard-days-night", note: "Their first film, shot in black and white in a matter of weeks in 1964, captured Beatlemania at full scream \u2014 the band on our Classic Movies shelf, playing themselves. Play the records, then watch the day in the life." },
       { setId: "chuck-berry", note: "The Beatles covered Berry more than any other writer \u2014 \"Roll Over Beethoven,\" \"Rock and Roll Music,\" and a stack more. The teacher on our Classic Music \u00b7 1950s shelf." },
       { setId: "the-rolling-stones", note: "Lennon and McCartney gave the Stones \"I Wanna Be Your Man,\" their first British Top 20 hit \u2014 the rivalry was always part friendship, and McCartney played bass on their 2023 album. The anti-Beatles on this same shelf." },
@@ -1151,6 +1167,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "little-richard-wordfind",
+    code: "CH1",
+    setId: "little-richard",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Little Richard Word Find",
+    blurb: "From Macon to New Orleans — hunt down 10 names from the architect of rock and roll.",
+    badgeSeries: "Tutti Frutti Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["PENNIMAN", "SPECIALTY", "READYTEDDY", "JENNYJENNY", "RIPITUP", "LUCILLE", "GOSPEL", "PIANO", "MOLLY", "MACON"],
+    factDrops: [
+      "Tutti Frutti was recorded in New Orleans on September 14, 1955, after Dorothy LaBostrie cleaned up the lyrics during the session.",
+      "In 1962 the Beatles opened for Little Richard in Hamburg and Britain — Paul McCartney's whoops are a direct tribute."
+    ]
+  },
+  {
+    id: "little-richard-crossword",
+    code: "CH2",
+    setId: "little-richard",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Little Richard Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Sydney Harbour ring to a Hamburg opening act—100% fresh words, different from the word find!",
+    badgeSeries: "Tutti Frutti Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "At the peak of his fame in October 1957, Little Richard quit rock and roll on tour in Australia to study for the ministry.",
+    entries: [
+      { dir: "D", row: 3, col: 4, answer: "LABOSTRIE", clue: "Dorothy ___, who cleaned up the Tutti Frutti lyrics during the session" },
+      { dir: "A", row: 5, col: 1, answer: "HAMBURG", clue: "German city where the Beatles opened for Richard in 1962" },
+      { dir: "D", row: 5, col: 3, answer: "MATASSA", clue: "Cosimo ___, owner of the New Orleans studio where Tutti Frutti was cut" },
+      { dir: "D", row: 5, col: 1, answer: "HENDRIX", clue: "Jimi ___, guitarist in Richard's band before he was famous" },
+      { dir: "D", row: 3, col: 2, answer: "THARPE", clue: "Sister Rosetta ___, who gave 14-year-old Richard his first paid gig" },
+      { dir: "A", row: 6, col: 4, answer: "OAKWOOD", clue: "Alabama college where Richard studied for the ministry" },
+      { dir: "D", row: 4, col: 10, answer: "SYDNEY", clue: "Australian city whose harbour received his thrown ring" },
+      { dir: "A", row: 9, col: 4, answer: "RUPE", clue: "Art ___, founder of Specialty Records" },
+      { dir: "D", row: 5, col: 8, answer: "BOONE", clue: "Pat ___, whose polite Tutti Frutti cover outsold the original" },
+      { dir: "A", row: 3, col: 3, answer: "BLACKWELL", clue: "Robert Bumps ___, producer of the New Orleans session" }
+    ]
+  },
+  {
+    id: "little-richard-quiz",
+    code: "CH3",
+    setId: "little-richard",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Little Richard Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a Macon dish pit to the first Hall of Fame class. Beat all three for your free PDF!",
+    badgeSeries: "Tutti Frutti Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where was Little Richard born, and what was his real name?",
+        options: ["Richard Wayne Penniman, born in Macon, Georgia", "Richard Penniman, born in New Orleans", "Wayne Richard, born in Atlanta"],
+        answer: 0,
+        fact: "Born December 5, 1932, in Macon, the third of twelve children, he grew up singing in Baptist and Pentecostal churches — the shouting gospel style became his rock and roll engine."
+      },
+      {
+        q: "Who gave him his first paid performance, at age fourteen?",
+        options: ["Elvis Presley", "Sister Rosetta Tharpe", "Fats Domino"],
+        answer: 1,
+        fact: "Selling refreshments at the Macon City Auditorium in 1947, he befriended gospel pioneer Sister Rosetta Tharpe, who let him open her show."
+      },
+      {
+        q: "What happened at the September 1955 New Orleans session?",
+        options: ["He recorded an album of gospel songs", "The session was going nowhere until he tore into Tutti Frutti on a break, and Dorothy LaBostrie cleaned up the lyrics on the spot", "He quit music"],
+        answer: 1,
+        fact: "Producer Bumps Blackwell recognized the ribald club number as a hit, LaBostrie rewrote the words during the session, and the record cut on September 14, 1955, sold 200,000 copies in about ten days."
+      },
+      {
+        q: "How did he answer Pat Boone's cover outselling Tutti Frutti?",
+        options: ["He sued Boone", "He wrote faster — Long Tall Sally reached number six pop and beat Boone's cover", "He stopped recording"],
+        answer: 1,
+        fact: "Boone's polite Tutti Frutti reached number 12 pop to Richard's 17. Long Tall Sally topped the R&B chart and hit number six pop, ahead of Boone's version."
+      },
+      {
+        q: "What did he do at the peak of his fame in October 1957?",
+        options: ["Retired to Las Vegas", "Quit rock and roll on tour in Australia to study for the ministry", "Joined the Army"],
+        answer: 1,
+        fact: "Touring Australia with Gene Vincent and Eddie Cochran, he announced he was following a life in the ministry, later telling of a vision and a ring thrown into Sydney Harbour. He studied at Oakwood College and recorded gospel for five years."
+      },
+      {
+        q: "Which unknown group opened for him on his 1962 European comeback?",
+        options: ["The Rolling Stones only", "The Beatles", "The Beach Boys"],
+        answer: 1,
+        fact: "The Beatles opened in Hamburg and Britain in 1962; the Rolling Stones did the same a year later. Paul McCartney's whooping style is a direct tribute, and the Beatles recorded Long Tall Sally in 1964."
+      }
+    ]
+  },
   {
     id: "nat-king-cole-wordfind",
     code: "CG1",
@@ -9717,6 +9828,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-little-richard",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "The Dishwasher Who Shouted.",
+    teaser: "A Macon church kid, a cleaned-up club song, and a ring thrown into Sydney Harbour.",
+    relatedGameId: "little-richard-quiz",
+    body: [
+      "Richard Wayne Penniman was born in Macon, Georgia, on December 5, 1932, the third of twelve children, and raised in churches where the music would not sit still — Baptist, Pentecostal, Seventh-day Adventist. He wanted to be a singing evangelist. At fourteen, selling refreshments at the Macon City Auditorium, he befriended Sister Rosetta Tharpe, who let him open her show: his first paid performance. Medicine shows and revues taught him showmanship and gave him his name, Little Richard. Early records for RCA Victor and Peacock went nowhere, and after his father was shot and killed outside his club in 1952, Richard washed dishes at the Macon bus station to help the family, singing in clubs at night.",
+      "Singer Lloyd Price urged him to send a demo to Specialty Records. In September 1955 producer Bumps Blackwell took him to Cosimo Matassa's J&M Studio in New Orleans with a crack rhythm-and-blues band — and the session was tame and going nowhere, until a break, when Richard sat at the piano and tore into a ribald club number: Tutti Frutti. Blackwell knew it was a hit and knew the lyrics could never be broadcast, so songwriter Dorothy LaBostrie was drafted to clean them up during the session. Richard sang the original facing the wall; she returned with innocent verses about Daisy and Sue. Cut on September 14, 1955, the record sold 200,000 copies in about ten days and reached number 17 pop. Pat Boone's polite cover reached number 12, so Richard answered with speed: Long Tall Sally hit number six and beat Boone's cover, and Rip It Up, Lucille, Jenny, Jenny, Keep A-Knockin', and Good Golly, Miss Molly followed in a two-year torrent. Elvis Presley, Buddy Holly, and Jerry Lee Lewis all covered his songs — Elvis and Buddy hold their own sets on this shelf.",
+      "At the very peak, touring Australia in October 1957 with Gene Vincent and Eddie Cochran, he announced he was quitting rock and roll for God — later telling of a vision of fire in the sky and a ring thrown into Sydney Harbour. Exhaustion, tax trouble, and a royalty of half a cent a record were pressing too. He studied at Oakwood College in Alabama, was ordained a minister, and recorded gospel for five years while Specialty released his vault sides without him.",
+      "In 1962 he returned to European stages, and the opening act in Hamburg and Britain was an unknown group called the Beatles; a year later it was the Rolling Stones. Paul McCartney's whoops are a direct tribute. A young Jimi Hendrix played guitar in his band. He swung between rock and religion for the rest of his life, entered the Rock and Roll Hall of Fame in its first class in 1986 alongside Elvis, Chuck Berry, and Buddy Holly, and died on May 9, 2020, aged 87. I am the architect of rock and roll, he liked to say. That is why our badge set is the Tutti Frutti Series.",
+      "Beat all three Little Richard games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Little Richard Compendium: Macon, New Orleans, Sydney Harbour, and Hamburg in full."
+    ]
+  },
   {
     id: "story-nat-king-cole",
     category: "Classic Music",
