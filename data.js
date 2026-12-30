@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "the-graduate",
+    category: "Classic Movies",
+    decade: "1960s",
+    displayName: "The Graduate",
+    title: "The Graduate Collection",
+    subtitle: "Classic Movies (1967) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["the-graduate-wordfind", "the-graduate-crossword", "the-graduate-quiz"],
+    giftTitle: "The Graduate: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/the-graduate-highlights.pdf",
+    shop: { label: "The Graduate \u2014 on Blu-ray (original soundtrack album sold separately)", query: "The Graduate 1967 Blu-ray", url: "" },
+    crossovers: [
+      { setId: "simon-and-garfunkel", note: "Mike Nichols licensed Simon & Garfunkel's records as Benjamin's inner voice, and Paul Simon finished \u201cMrs. Robinson\u201d for the film \u2014 it became the first rock song to win the Grammy for Record of the Year. The duo on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "the-beach-boys",
     category: "Classic Music",
     decade: "1960s",
@@ -813,6 +828,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "the-graduate-wordfind",
+    code: "BK1",
+    setId: "the-graduate",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "The Graduate Word Find",
+    blurb: "One word is hiding in the grid \u2014 hunt down 10 names from the graduation party to the bus ride.",
+    badgeSeries: "Plastics Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["ALFAROMEO", "BRADDOCK", "BENJAMIN", "ROBINSON", "PLASTICS", "BERKELEY", "GRADUATE", "WEDDING", "ELAINE", "SCUBA"],
+    factDrops: [
+      "The most quoted word in the film is one piece of career advice: \u201cplastics.\u201d It became shorthand for a generation's suspicion that the adult world was synthetic.",
+      "Anne Bancroft was only about six or seven years older than Dustin Hoffman. Makeup, hair, and costume supplied the generational gap the story implies."
+    ]
+  },
+  {
+    id: "the-graduate-crossword",
+    code: "BK2",
+    setId: "the-graduate",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "The Graduate Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Charles Webb's novel to the Grammy podium\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Plastics Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Paul Simon's unfinished song was called \u201cMrs. Roosevelt\u201d before Mike Nichols asked the duo to rename it for the character. Only fragments are heard in the film; the finished version came later.",
+    entries: [
+      { dir: "A", row: 6, col: 1, answer: "DIMAGGIO", clue: "Joe ___, the baseball hero name-checked in \u201cMrs. Robinson\u201d" },
+      { dir: "D", row: 5, col: 2, answer: "NICHOLS", clue: "Mike ___, the stage director who won the Oscar for this, his second film" },
+      { dir: "D", row: 1, col: 8, answer: "BANCROFT", clue: "Anne ___, Mrs. Robinson herself" },
+      { dir: "A", row: 11, col: 2, answer: "SIMON", clue: "Paul ___, who finished \u201cMrs. Robinson\u201d for the film" },
+      { dir: "A", row: 8, col: 5, answer: "SURTEES", clue: "Robert ___, the Oscar-nominated cinematographer" },
+      { dir: "D", row: 6, col: 6, answer: "GRUSIN", clue: "Dave ___, composer of the instrumental score" },
+      { dir: "A", row: 2, col: 3, answer: "HOFFMAN", clue: "Dustin ___, the unknown cast as Benjamin" },
+      { dir: "A", row: 5, col: 6, answer: "TURMAN", clue: "Lawrence ___, the producer who optioned the novel" },
+      { dir: "D", row: 7, col: 10, answer: "HENRY", clue: "Buck ___, co-writer who also plays the hotel desk clerk" },
+      { dir: "A", row: 1, col: 5, answer: "WEBB", clue: "Charles ___, who wrote the 1963 novel just out of college" }
+    ]
+  },
+  {
+    id: "the-graduate-quiz",
+    code: "BK3",
+    setId: "the-graduate",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "The Graduate Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the plastics party to the bus ride. Beat all three for your free PDF!",
+    badgeSeries: "Plastics Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who was Mike Nichols's early idea for Benjamin?",
+        options: ["Robert Redford", "Dustin Hoffman", "Warren Beatty"],
+        answer: 0,
+        fact: "Webb's Benjamin was a handsome California type, but Nichols concluded Redford could not convincingly play a young man crippled by insecurity. The unknown Hoffman, thirty playing twenty-one, got the role instead."
+      },
+      {
+        q: "Which star turned down Mrs. Robinson first?",
+        options: ["Anne Bancroft", "Doris Day", "Patricia Neal"],
+        answer: 1,
+        fact: "Nichols first approached Doris Day, America's 1950s sweetheart. She was horrified by the subject matter and feared for her clean-cut image. Bancroft, only a few years older than Hoffman, took the role and earned an Oscar nomination."
+      },
+      {
+        q: "What one word of career advice does Benjamin get?",
+        options: ["Computers", "Plastics", "Real estate"],
+        answer: 1,
+        fact: "Mr. McGuire's flat \u201cplastics\u201d became shorthand for a generation's suspicion that the adult world was synthetic \u2014 its jobs, its manners, its marriages. It is the whole movie in one word."
+      },
+      {
+        q: "What was \u201cMrs. Robinson\u201d originally called?",
+        options: ["Mrs. Roosevelt", "Mrs. Braddock", "Mrs. Elaine"],
+        answer: 0,
+        fact: "Paul Simon's unfinished song used a placeholder three-syllable name. Nichols asked the duo to rename it for the character; only fragments are heard in the film, and the finished version was completed afterward."
+      },
+      {
+        q: "How did the soundtrack album do?",
+        options: ["It barely charted", "It reached number one and sold over two million U.S. copies", "It was never released"],
+        answer: 1,
+        fact: "Mixing five Simon & Garfunkel songs with Dave Grusin's instrumentals, the album topped the Billboard 200 in April 1968. \u201cMrs. Robinson\u201d spent three weeks at number one and became the first rock song to win the Grammy for Record of the Year."
+      },
+      {
+        q: "What happened at the Academy Awards?",
+        options: ["It won Best Picture", "Seven nominations, with Nichols winning Best Director", "It was not nominated"],
+        answer: 1,
+        fact: "The film earned seven nominations including Best Picture and acting nods for Hoffman, Bancroft, and Katharine Ross. Nichols won Best Director, its sole Oscar \u2014 for the highest-grossing film of 1967 in North America."
+      }
+    ]
+  },
   {
     id: "the-beach-boys-wordfind",
     code: "BJ1",
@@ -7194,6 +7304,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-the-graduate",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "One Word: Plastics.",
+    teaser: "A three-million-dollar film, an unknown leading man, and a folk duo's records as its inner voice \u2014 the highest-grossing film of 1967.",
+    relatedGameId: "the-graduate-quiz",
+    body: [
+      "Charles Webb wrote The Graduate shortly after graduating from Williams College, and producer Lawrence Turman spent years trying to get the short 1963 novel made. Major studios were wary of the story \u2014 a new graduate drifting into a secret affair with a family friend, then falling for her daughter \u2014 so it was financed independently for roughly three million dollars. Director Mike Nichols, making only his second feature, cast Dustin Hoffman, a thirty-year-old off-Broadway actor with almost no screen credits, as twenty-one-year-old Benjamin Braddock, after concluding that Robert Redford could not convincingly play a young man crippled by insecurity.",
+      "For Mrs. Robinson, Nichols first approached Doris Day, who was horrified by the subject and feared for her clean-cut image. Anne Bancroft, only about six or seven years older than Hoffman, played her instead \u2014 not as a cartoon villain but as a bored, unhappy woman armored in cool cynicism. Katharine Ross played Elaine, the daughter Benjamin genuinely falls for. At the graduation party, family friend Mr. McGuire offers Benjamin one word for his future: \u201cplastics.\u201d It became shorthand for a generation's suspicion that the adult world was synthetic, and it names our Plastics Series badge set.",
+      "Nichols spent the shoot listening to Simon & Garfunkel and licensed their records as Benjamin's inner voice \u2014 a new idea in 1967. Paul Simon finished an unfinished song, originally \u201cMrs. Roosevelt,\u201d as \u201cMrs. Robinson\u201d; only fragments are heard in the film. The soundtrack album reached number one in April 1968, the single spent three weeks at number one, and it became the first rock song to win the Grammy for Record of the Year. Simon & Garfunkel hold their own set on our Classic Music shelf, the other half of this crossover.",
+      "The Graduate grossed about $104.9 million in the United States and Canada, the highest-grossing film of 1967 in North America, and earned seven Academy Award nominations, with Nichols winning Best Director. Its final shot \u2014 Benjamin and Elaine on the back of a bus, elation draining into uncertainty \u2014 was not scripted that way; Nichols kept the camera rolling and the smiles faded on their own. The rebellion worked. Now what?",
+      "Beat all three Graduate games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Graduate Compendium: the novel, the casting gamble, and the soundtrack in full."
+    ]
+  },
   {
     id: "story-the-beach-boys",
     category: "Classic Music",
