@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "nat-king-cole",
+    category: "Classic Music",
+    decade: "1950s",
+    displayName: "Nat King Cole",
+    title: "The Nat King Cole Collection",
+    subtitle: "Classic Music (1937–1965) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["nat-king-cole-wordfind", "nat-king-cole-crossword", "nat-king-cole-quiz"],
+    giftTitle: "Nat King Cole: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/nat-king-cole-highlights.pdf",
+    shop: { label: "Nat King Cole — greatest hits on vinyl (the Capitol years)", query: "Nat King Cole greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "frank-sinatra", note: "Capitol labelmates in the 1950s, both arranged by Nelson Riddle — Cole's Unforgettable in 1951, then Sinatra's great Capitol albums. The Chairman on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "goldfinger",
     category: "Classic Movies",
     decade: "1960s",
@@ -388,7 +403,10 @@ const THEMED_SETS = [
     requiredGameIds: ["frank-sinatra-wordfind", "frank-sinatra-crossword", "frank-sinatra-quiz"],
     giftTitle: "Frank Sinatra: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
     giftFile: "guides/frank-sinatra-highlights.pdf",
-    shop: { label: "Frank Sinatra \u2014 greatest hits on vinyl (the Capitol and Reprise years)", query: "Frank Sinatra greatest hits vinyl LP", url: "" }
+    shop: { label: "Frank Sinatra \u2014 greatest hits on vinyl (the Capitol and Reprise years)", query: "Frank Sinatra greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "nat-king-cole", note: "Capitol labelmates in the 1950s, both arranged by Nelson Riddle \u2014 and Capitol's Hollywood tower was called the house that Nat built, on the strength of Cole's sales. The King on our Classic Music shelf." }
+    ]
   },
   {
     id: "singin-in-the-rain",
@@ -1133,6 +1151,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "nat-king-cole-wordfind",
+    code: "CG1",
+    setId: "nat-king-cole",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Nat King Cole Word Find",
+    blurb: "From Montgomery to the Capitol tower — hunt down 10 names from a minister's son who became a King.",
+    badgeSeries: "Unforgettable Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["MONTGOMERY", "NATUREBOY", "CHRISTMAS", "MONALISA", "TOOYOUNG", "STARDUST", "CAPITOL", "CHICAGO", "NATALIE", "PIANO"],
+    factDrops: [
+      "Capitol Records' round Hollywood tower was called the house that Nat built — his sales paid for it.",
+      "In 1991 Natalie Cole sang Unforgettable as a duet with her father's 1951 vocal, and won Album, Record, and Song of the Year."
+    ]
+  },
+  {
+    id: "nat-king-cole-crossword",
+    code: "CG2",
+    setId: "nat-king-cole",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Nat King Cole Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a trio with no drummer to a television show no sponsor would touch—100% fresh words, different from the word find!",
+    badgeSeries: "Unforgettable Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The Nat King Cole Show, which debuted on NBC on November 5, 1956, was the first nationally broadcast television variety show hosted by a Black American — and no national sponsor would sign.",
+    entries: [
+      { dir: "A", row: 1, col: 3, answer: "JENKINS", clue: "Gordon ___, arranger who shared the TV show's music with Nelson Riddle" },
+      { dir: "D", row: 0, col: 4, answer: "MERCER", clue: "Johnny ___, songwriter who co-founded Capitol Records" },
+      { dir: "A", row: 5, col: 4, answer: "RIDDLE", clue: "Nelson ___, arranger of Unforgettable and Sinatra's Capitol albums" },
+      { dir: "D", row: 3, col: 8, answer: "MILLER", clue: "Johnny ___, the trio's bassist from 1943" },
+      { dir: "A", row: 3, col: 0, answer: "PRINCE", clue: "Wesley ___, the trio's original bassist" },
+      { dir: "A", row: 7, col: 5, answer: "AHBEZ", clue: "eden ___, lowercase-signed writer of Nature Boy who lived outdoors" },
+      { dir: "D", row: 7, col: 5, answer: "ASHBY", clue: "Irving ___, guitarist who replaced Oscar Moore in the trio" },
+      { dir: "D", row: 0, col: 1, answer: "MOORE", clue: "Oscar ___, the trio's original guitarist" },
+      { dir: "A", row: 11, col: 1, answer: "HANDY", clue: "W. C. ___, blues pioneer Cole played in St. Louis Blues" },
+      { dir: "D", row: 7, col: 2, answer: "MARIA", clue: "___ Hawkins Ellington, the Duke Ellington singer Cole married" }
+    ]
+  },
+  {
+    id: "nat-king-cole-quiz",
+    code: "CG3",
+    setId: "nat-king-cole",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Nat King Cole Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a father's sermon to a duet across time. Beat all three for your free PDF!",
+    badgeSeries: "Unforgettable Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where was Nat King Cole born, and where was he raised?",
+        options: ["Born in Chicago, raised in Los Angeles", "Born in Montgomery, Alabama, raised in Chicago", "Born in New Orleans, raised in Harlem"],
+        answer: 1,
+        fact: "Nathaniel Adams Coles was born March 17, 1919, in Montgomery. At four he moved to Chicago's Bronzeville, where his father pastored a Baptist church and his mother played the organ he learned on."
+      },
+      {
+        q: "What was unusual about the King Cole Trio?",
+        options: ["It had no drummer — piano, guitar, and bass only", "It had three pianos", "Nobody sang"],
+        answer: 0,
+        fact: "Cole, guitarist Oscar Moore, and bassist Wesley Prince (later Johnny Miller) swung without drums, piano and guitar voicing lines like one instrument. The trio became the model for small jazz groups that followed."
+      },
+      {
+        q: "Where did Straighten Up and Fly Right come from?",
+        options: ["A Broadway musical", "One of his father's sermons — a buzzard and a monkey who talks too much", "A Johnny Mercer lyric"],
+        answer: 1,
+        fact: "Recorded at the trio's first Capitol session on November 30, 1943, it topped the Black music charts, crossed to pop, and sold half a million copies — Capitol's first great star was born."
+      },
+      {
+        q: "Why was Capitol's Hollywood tower called the house that Nat built?",
+        options: ["Cole designed it", "His record sales paid for it — he was Capitol's top-selling artist of the 1940s", "He lived in it"],
+        answer: 1,
+        fact: "The round tower at Hollywood and Vine, shaped like a stack of records, rose on the strength of Cole's hits, from The Christmas Song to Mona Lisa and Unforgettable."
+      },
+      {
+        q: "What happened to The Nat King Cole Show on NBC?",
+        options: ["It ran for a decade", "It was cancelled after one episode", "No national sponsor would sign, so Cole ended it himself after thirteen months"],
+        answer: 2,
+        fact: "Debuting November 5, 1956, it was the first nationally broadcast TV variety show hosted by a Black American. Ella Fitzgerald and Tony Bennett guested, some for scale or nothing, but sponsors feared boycotts. Cole's verdict: Madison Avenue was afraid of the dark."
+      },
+      {
+        q: "How did Unforgettable return in 1991?",
+        options: ["Natalie Cole sang it as a duet with her father's 1951 vocal", "It was re-recorded by Frank Sinatra", "It topped the charts as an instrumental"],
+        answer: 0,
+        fact: "Natalie's album Unforgettable... with Love spent five weeks at number one and won Album of the Year at the 1992 Grammys, making her the first Black woman to win it. The duet won Record and Song of the Year."
+      }
+    ]
+  },
   {
     id: "goldfinger-wordfind",
     code: "CF1",
@@ -9604,6 +9717,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-nat-king-cole",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "The House That Nat Built.",
+    teaser: "A minister's son, a trio with no drummer, and a television show no sponsor would touch.",
+    relatedGameId: "nat-king-cole-quiz",
+    body: [
+      "Nathaniel Adams Coles was born in Montgomery, Alabama, on March 17, 1919, and raised from age four in Chicago's Bronzeville, where his father pastored a Baptist church and his mother played the organ he learned on. At night the boy slipped out to stand outside clubs, listening to Louis Armstrong and Earl Hines through the walls. He left high school to play in his brother Eddie's band, toured with a musical revue, and when it folded in Long Beach in 1937, he stayed on the West Coast. In Los Angeles he was crowned King — after the nursery rhyme, and for what he could do at a piano.",
+      "The King Cole Trio had no drummer: Cole, guitarist Oscar Moore, and bassist Wesley Prince, later Johnny Miller, voicing piano and guitar like one instrument over a walking bass. It became the model for small jazz groups, and audiences kept asking the pianist to sing. In 1943 the trio signed to Capitol Records, founded the year before by Johnny Mercer, and their first session produced Straighten Up and Fly Right, built from one of his father's sermons about a buzzard and a monkey who talks too much. It sold half a million copies. Cole became Capitol's top-selling artist of the 1940s, and when the label raised its round Hollywood tower, the trade called it the house that Nat built.",
+      "The voice took over. The Christmas Song in 1946, Nature Boy in 1948, Mona Lisa at number one in 1950, Unforgettable in 1951 with Nelson Riddle arranging — Riddle would soon build Frank Sinatra's Capitol sound too, and Sinatra holds his own set on our Classic Music shelf. On November 5, 1956, The Nat King Cole Show debuted on NBC, the first nationally broadcast television variety show hosted by a Black American, with Ella Fitzgerald, Tony Bennett, and Peggy Lee among the guests. No national sponsor would sign, fearing boycotts. NBC carried it, Cole put back part of his salary, and after thirteen months he ended it himself. Madison Avenue, he said, was afraid of the dark.",
+      "He kept recording — Ramblin' Rose, Those Lazy-Hazy-Crazy Days of Summer, the album L-O-V-E — until lung cancer, diagnosed in December 1964, took him on February 15, 1965, aged 45. Twenty-six years later his daughter Natalie sang Unforgettable as a duet with his 1951 vocal, and won Album, Record, and Song of the Year. Every December The Christmas Song climbs the charts again; in 2022 it reached the Hot 100 top ten, 62 years after first charting. That is why our badge set is the Unforgettable Series.",
+      "Beat all three Nat King Cole games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Nat King Cole Compendium: Montgomery, the trio, the tower, and the television show in full."
+    ]
+  },
   {
     id: "story-goldfinger",
     category: "Classic Movies",
