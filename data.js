@@ -34,6 +34,18 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "eagles",
+    category: "Classic Music",
+    decade: "1970s",
+    displayName: "Eagles",
+    title: "The Eagles Collection",
+    subtitle: "Classic Music (1971\u2013present) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["eagles-wordfind", "eagles-crossword", "eagles-quiz"],
+    giftTitle: "Eagles: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/eagles-highlights.pdf",
+    shop: { label: "Eagles \u2014 greatest hits on vinyl (the Asylum years)", query: "Eagles greatest hits vinyl LP", url: "" }
+  },
+  {
     id: "aretha-franklin",
     category: "Classic Music",
     decade: "1960s",
@@ -1027,6 +1039,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "eagles-wordfind",
+    code: "BZ1",
+    setId: "eagles",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Eagles Word Find",
+    blurb: "From Linda Ronstadt's backing band to the best-selling album in American history \u2014 hunt down 10 names from Winslow to the Hotel California.",
+    badgeSeries: "Hotel California Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CALIFORNIA", "TAKEITEASY", "DESPERADO", "MEISNER", "WINSLOW", "TEQUILA", "WITCHY", "HENLEY", "WALSH", "FREY"],
+    factDrops: [
+      "Their Greatest Hits (1971-1975) was a stopgap the band did not want. It is now the best-selling album in United States history, over 40 million units.",
+      "The four founding Eagles first played together as Linda Ronstadt's backing band \u2014 once, at Disneyland."
+    ]
+  },
+  {
+    id: "eagles-crossword",
+    code: "BZ2",
+    setId: "eagles",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Eagles Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Disneyland gig to a Mexican Reggae demo\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Hotel California Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Hotel California lost the Album of the Year Grammy to Fleetwood Mac's Rumours \u2014 both bands sit on our Classic Music shelf.",
+    entries: [
+      { dir: "A", row: 5, col: 2, answer: "TROUBADOUR", clue: "The Los Angeles club where Frey and Henley first crossed paths" },
+      { dir: "D", row: 1, col: 2, answer: "RONSTADT", clue: "Linda ___, whose backing band became the Eagles" },
+      { dir: "A", row: 4, col: 2, answer: "SZYMCZYK", clue: "Bill ___, the producer who brought in Don Felder and Joe Walsh's sound" },
+      { dir: "A", row: 2, col: 1, answer: "SOUTHER", clue: "J.D. ___, songwriter friend who pointed Ronstadt to Frey" },
+      { dir: "D", row: 5, col: 6, answer: "BROWNE", clue: "Jackson ___, who co-wrote Take It Easy with Frey" },
+      { dir: "A", row: 10, col: 2, answer: "GEFFEN", clue: "David ___, who signed them to his brand-new label" },
+      { dir: "A", row: 9, col: 1, answer: "LEADON", clue: "Bernie ___, founding guitarist who quit in 1975" },
+      { dir: "D", row: 0, col: 11, answer: "FELDER", clue: "Don ___, hired mid-album, co-wrote Hotel California" },
+      { dir: "D", row: 2, col: 1, answer: "SCHMIT", clue: "Timothy B. ___, bassist who replaced Meisner in 1977" },
+      { dir: "D", row: 1, col: 10, answer: "ASYLUM", clue: "The Geffen label that released their seventies albums" }
+    ]
+  },
+  {
+    id: "eagles-quiz",
+    code: "BZ3",
+    setId: "eagles",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Eagles Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Disneyland to Hell Freezes Over. Beat all three for your free PDF!",
+    badgeSeries: "Hotel California Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did the founding Eagles first play together?",
+        options: ["As Linda Ronstadt's backing band", "As a high-school band in Detroit", "As session men at Abbey Road"],
+        answer: 0,
+        fact: "Frey, Henley, Leadon, and Meisner were recruited for Ronstadt's band in 1971. They played live behind her once, at Disneyland, all appear on her 1972 album, then signed to Geffen's new Asylum label as the Eagles."
+      },
+      {
+        q: "What did Glenn Frey add to Take It Easy?",
+        options: ["The Winslow, Arizona corner and the flatbed Ford", "The guitar solo", "The title"],
+        answer: 0,
+        fact: "Jackson Browne had written most of the song but stalled on verse two. Frey, his neighbor, supplied the famous corner and earned a co-writing credit. It reached number 12 in 1972."
+      },
+      {
+        q: "What is the best-selling album in United States history?",
+        options: ["Their Greatest Hits (1971-1975)", "Hotel California", "Thriller"],
+        answer: 0,
+        fact: "Released in February 1976 as a stopgap, it was the first album ever certified Platinum and in January 2026 became the first certified Quadruple Diamond \u2014 over 40 million American units."
+      },
+      {
+        q: "Who replaced Bernie Leadon in 1975?",
+        options: ["Joe Walsh", "Don Felder", "Timothy B. Schmit"],
+        answer: 0,
+        fact: "Leadon, the country conscience, quit in December 1975. Walsh, from the James Gang, brought the harder edge \u2014 and the Life in the Fast Lane riff. Felder had already joined in 1974; Schmit replaced Meisner in 1977."
+      },
+      {
+        q: "What was Hotel California's working nickname?",
+        options: ["Mexican Reggae", "Desert Rose", "The Beverly Hills Song"],
+        answer: 0,
+        fact: "It began as one of Don Felder's instrumental demos. Henley wrote the lyric of the beautiful trap, and the Felder-Walsh guitar duel closed it. Record of the Year at the 1978 Grammys."
+      },
+      {
+        q: "What happened in 1994?",
+        options: ["Hell froze over \u2014 the band reunited", "They entered the Rock Hall", "Glenn Frey left the band"],
+        answer: 0,
+        fact: "After the 1980 breakup Henley said a reunion would come when hell froze over. The 1994 Hell Freezes Over album topped the charts; the Hall of Fame followed in 1998, with all seven Eagles playing together."
+      }
+    ]
+  },
   {
     id: "aretha-franklin-wordfind",
     code: "BY1",
@@ -8833,6 +8940,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-eagles",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "The Backing Band That Outsold America.",
+    teaser: "Four hired hands behind Linda Ronstadt, a compilation nobody wanted, and a hotel you can never leave.",
+    relatedGameId: "eagles-quiz",
+    body: [
+      "None of the founding Eagles was from California. Glenn Frey came from Detroit, Don Henley from Texas, Bernie Leadon from Minneapolis by way of the Flying Burrito Brothers, and Randy Meisner from Nebraska by way of Ricky Nelson's band. In 1971 all four were recruited into Linda Ronstadt's touring band in Los Angeles. They played live behind her exactly once, at Disneyland, and all four appear on her self-titled 1972 album. The chemistry was obvious to everyone, including Ronstadt. Frey and Henley formed their own band, talked Leadon and Meisner into it, and signed to David Geffen's brand-new Asylum Records.",
+      "The debut, recorded in England with Glyn Johns, gave them Take It Easy \u2014 Jackson Browne's unfinished song, completed by Frey with a corner in Winslow, Arizona \u2014 plus Witchy Woman and Peaceful Easy Feeling. Then came Desperado, an outlaw concept album that peaked at number 41 and forged the Henley-Frey partnership. Don Felder joined mid-album in 1974, Best of My Love became their first number one, and One of These Nights made them superstars in 1975. Leadon, the country conscience, quit that December; Joe Walsh replaced him and sharpened the sound.",
+      "In February 1976, while the band labored over its next record, Asylum issued Their Greatest Hits (1971-1975). The band was lukewarm. It spent five weeks at number one, became the first album ever certified Platinum, and never stopped: in January 2026 it became the first album in American history certified Quadruple Diamond, over 40 million units at home \u2014 the best-selling album in the country's history. That December came Hotel California, built from Felder's Mexican Reggae demo, Henley's lyric of a beautiful trap, and a guitar duel every kid since has tried to copy. It won Record of the Year and stands third on the all-time American list, behind Thriller and their own Greatest Hits. It lost Album of the Year to Fleetwood Mac's Rumours, their shelf-mates here.",
+      "Success curdled into The Long Run, an eighteen-month argument with a number one inside it, and by the Long Night at Wrong Beach in 1980 Frey and Felder were threatening each other onstage. The band stopped. Henley said a reunion would come when hell froze over \u2014 and in 1994 it did, topping the charts again. All seven Eagles played together once, at their 1998 Hall of Fame induction. Glenn Frey, the spark plug who started it all, died on January 18, 2016, at 67; in 2017 his son Deacon and Vince Gill joined Henley to sing Glenn's songs. That is why our badge set is the Hotel California Series.",
+      "Beat all three Eagles games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Eagles Compendium: Ronstadt's band, the outlaw flop, the compilation, and the hotel in full."
+    ]
+  },
   {
     id: "story-aretha-franklin",
     category: "Classic Music",
