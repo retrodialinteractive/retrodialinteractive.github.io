@@ -34,6 +34,22 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "grease",
+    category: "Classic Movies",
+    decade: "1970s",
+    displayName: "Grease",
+    title: "The Grease Collection",
+    subtitle: "Classic Movies (1978) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["grease-wordfind", "grease-crossword", "grease-quiz"],
+    giftTitle: "Grease: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/grease-highlights.pdf",
+    shop: { label: "Grease \u2014 on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "Grease 1978 4K Ultra HD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "bee-gees", note: "Barry Gibb wrote the Grease title song for Frankie Valli, a number one in the summer of 1978. The brothers on our Classic Music shelf, one songwriting family behind two giant soundtracks." },
+      { setId: "saturday-night-fever", note: "Travolta danced from Tony Manero to Danny Zuko in six months, and Paramount later paired the PG Fever with Grease as a double feature. Two dance floors, one star." }
+    ]
+  },
+  {
     id: "saturday-night-fever",
     category: "Classic Movies",
     decade: "1970s",
@@ -643,6 +659,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "grease-wordfind",
+    code: "AZ1",
+    setId: "grease",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Grease Word Find",
+    blurb: "Rydell is hiding in the grid \u2014 hunt down 10 names from the Pink Ladies to the carnival.",
+    badgeSeries: "Rydell Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["PINKLADIES", "KENICKIE", "FRENCHY", "CARNIVAL", "RYDELL", "RIZZO", "SANDY", "DANNY", "DOODY", "MARTY"],
+    factDrops: [
+      "Barry Gibb wrote the Grease title song for Frankie Valli \u2014 it spent two weeks at number one in August 1978.",
+      "The Bee Gees and Saturday Night Fever hold their own sets on our shelves \u2014 the crossover links walk the triangle between the brothers, Brooklyn, and Rydell."
+    ]
+  },
+  {
+    id: "grease-crossword",
+    code: "AZ2",
+    setId: "grease",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Grease Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Chicago nightclub to a sewn-in pair of pants\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Rydell Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "John Travolta had played Doody in stage productions of Grease years before he became Danny Zuko on film.",
+    entries: [
+      { dir: "A", row: 5, col: 2, answer: "VALLI", clue: "Frankie ___, who sang Barry Gibb's title song to number one" },
+      { dir: "D", row: 3, col: 3, answer: "CHANNING", clue: "Stockard ___, 33 when she played Rizzo" },
+      { dir: "D", row: 2, col: 5, answer: "AVALON", clue: "Frankie ___, Frenchy's Teen Angel" },
+      { dir: "A", row: 2, col: 1, answer: "FARRAR", clue: "John ___, who wrote the film's two defining new songs" },
+      { dir: "A", row: 4, col: 4, answer: "JACOBS", clue: "Jim ___, co-creator of the stage musical" },
+      { dir: "A", row: 8, col: 0, answer: "KLEISER", clue: "Randal ___, directing his first feature film" },
+      { dir: "A", row: 7, col: 0, answer: "SHANANA", clue: "The revival group who played Johnny Casino and the Gamblers" },
+      { dir: "A", row: 6, col: 4, answer: "CONAWAY", clue: "Jeff ___, Kenickie on film after playing Danny on stage" },
+      { dir: "D", row: 0, col: 3, answer: "BIRCH", clue: "Patricia ___, choreographer of stage show and film alike" },
+      { dir: "D", row: 6, col: 4, answer: "CASEY", clue: "Warren ___, Jacobs's writing partner" }
+    ]
+  },
+  {
+    id: "grease-quiz",
+    code: "AZ3",
+    setId: "grease",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1970s",
+    title: "Grease Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a Chicago nightclub to 30 million records. Beat all three for your free PDF!",
+    badgeSeries: "Rydell Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where did Grease first open in 1971?",
+        options: ["A Chicago nightclub", "Broadway", "A London theater"],
+        answer: 0,
+        fact: "Jim Jacobs and Warren Casey's musical premiered at Chicago's Kingston Mines nightclub in February 1971, drawn from Jacobs's own high-school years. Broadway followed in 1972."
+      },
+      {
+        q: "Which role had Travolta played in stage productions of Grease?",
+        options: ["Danny", "Kenickie", "Doody"],
+        answer: 2,
+        fact: "Travolta played Doody, the guitar-playing T-Bird, and watched Danny from the edge of the gang before becoming Danny on film."
+      },
+      {
+        q: "What did Olivia Newton-John insist on before accepting Sandy?",
+        options: ["A screen test with Travolta", "Top billing", "A rewritten ending"],
+        answer: 0,
+        fact: "Worried she was too old at 28 and unsure of her accent, Newton-John asked for a screen test. Sandy was rewritten as an Australian transfer student for her."
+      },
+      {
+        q: "Who wrote the Grease title song Frankie Valli sang?",
+        options: ["John Farrar", "Barry Gibb", "Jim Jacobs"],
+        answer: 1,
+        fact: "Barry Gibb wrote and produced it, with Peter Frampton on guitar. It spent two weeks at number one in August 1978 \u2014 the Bee Gees crossover in one song."
+      },
+      {
+        q: "Which Grease song earned the film's only Oscar nomination?",
+        options: ["Summer Nights", "You're the One That I Want", "Hopelessly Devoted to You"],
+        answer: 2,
+        fact: "John Farrar wrote it new for the film. It reached number three, while his duet \u201cYou're the One That I Want\u201d topped the chart."
+      },
+      {
+        q: "How long was Grease the highest-grossing movie musical ever?",
+        options: ["Five years", "Thirty years", "It still is"],
+        answer: 1,
+        fact: "It passed The Sound of Music in 1978 and held the title until Mamma Mia! in 2008, grossing roughly $396 million worldwide with re-releases."
+      }
+    ]
+  },
   {
     id: "saturday-night-fever-wordfind",
     code: "AY1",
@@ -5979,6 +6090,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-grease",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Doody Grew Up to Be Danny.",
+    teaser: "A Chicago nightclub, a screen test, sewn-in pants \u2014 and Barry Gibb writing the title song.",
+    relatedGameId: "grease-quiz",
+    body: [
+      "Before John Travolta was Danny Zuko, he was Doody. In stage productions of Grease in the early 1970s, the young Travolta played the guitar-carrying T-Bird at the edge of the gang, watching Danny night after night. Jim Jacobs and Warren Casey had created the show from Jacobs's memories of Taft High School in Chicago; it premiered in a Lincoln Avenue nightclub in February 1971, reached New York in 1972, and ran 3,388 performances \u2014 then the longest run in Broadway history. Rydell High, named for Bobby Rydell, was already an institution before a camera ever saw it.",
+      "Producer Robert Stigwood brought the film together as the second half of an astonishing double. Saturday Night Fever, filmed first, opened in December 1977 while Grease was still in production; by the time Grease opened on June 16, 1978, Travolta had gone from television Sweathog to the biggest movie star in the world. Director Randal Kleiser, making his feature debut, moved the story from Chicago to sunlit California \u2014 Venice High School's facade, Huntington Park's gym, John Marshall's carnival field. Olivia Newton-John, 28 and worried she was too old for a high-school senior, insisted on a screen test with Travolta before signing; Sandy Dumbrowski became Australian Sandy Olsson to fit her voice, and the chemistry did the rest. Stockard Channing was 33 as Rizzo. Nobody cared. The film's 1959 is a remembered 1959, and memory casts adults.",
+      "The songs tell the crossover story. Jacobs and Casey supplied \u201cSummer Nights\u201d and \u201cGreased Lightnin'.\u201d John Farrar, Newton-John's longtime collaborator, wrote the film's two defining new numbers: \u201cYou're the One That I Want,\u201d a number one in America and Britain, and \u201cHopelessly Devoted to You,\u201d number three and the film's only Oscar nomination. And the title song came from Barry Gibb, at the peak of the Fever phenomenon, who chose Frankie Valli to sing it with Peter Frampton on guitar; it spent two weeks at number one in August 1978. The Bee Gees hold their own set on our Classic Music shelf and Saturday Night Fever sits beside Grease on this one \u2014 the crossover links form a triangle, which is simply the shape of American pop in 1978.",
+      "Made for about $6 million, Grease became the top film of 1978 in America, passed The Sound of Music as the highest-grossing movie musical ever, and held that title for thirty years. The soundtrack spent 12 weeks at number one and sold more than 30 million copies. Newton-John, sewn into her vintage pants for the carnival finale after the zipper broke, died in August 2022 at 73, mourned as Sandy by a world that had grown up with her. Doody grew up to be Danny; the summer never ended.",
+      "Beat all three Grease games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 10-page Grease Compendium: Chicago, Rydell, and the Bee Gees crossover in full."
+    ]
+  },
   {
     id: "story-saturday-night-fever",
     category: "Classic Movies",
