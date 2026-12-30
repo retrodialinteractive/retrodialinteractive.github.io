@@ -34,6 +34,22 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "the-beach-boys",
+    category: "Classic Music",
+    decade: "1960s",
+    displayName: "The Beach Boys",
+    title: "The Beach Boys Collection",
+    subtitle: "Classic Music (1961\u2013present) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["the-beach-boys-wordfind", "the-beach-boys-crossword", "the-beach-boys-quiz"],
+    giftTitle: "The Beach Boys: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/the-beach-boys-highlights.pdf",
+    shop: { label: "The Beach Boys \u2014 greatest hits on vinyl (the surf years and Pet Sounds)", query: "The Beach Boys greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "the-beatles", note: "Brian Wilson made Pet Sounds to beat Rubber Soul; Paul McCartney said Pet Sounds inspired Sgt. Pepper and called \u201cGod Only Knows\u201d the greatest song ever written. The rivals on this same shelf." },
+      { setId: "full-house", note: "In November 1988 the Beach Boys sang \u201cKokomo\u201d in the Tanner living room, in the Full House episode \u201cBeach Boy Bingo\u201d \u2014 John Stamos, their longtime onstage guest, brought them on. The sitcom on our Classic TV shelf." }
+    ]
+  },
+  {
     id: "the-rolling-stones",
     category: "Classic Music",
     decade: "1960s",
@@ -160,7 +176,8 @@ const THEMED_SETS = [
     crossovers: [
       { setId: "a-hard-days-night", note: "Their first film, shot in black and white in a matter of weeks in 1964, captured Beatlemania at full scream \u2014 the band on our Classic Movies shelf, playing themselves. Play the records, then watch the day in the life." },
       { setId: "chuck-berry", note: "The Beatles covered Berry more than any other writer \u2014 \"Roll Over Beethoven,\" \"Rock and Roll Music,\" and a stack more. The teacher on our Classic Music \u00b7 1950s shelf." },
-      { setId: "the-rolling-stones", note: "Lennon and McCartney gave the Stones \"I Wanna Be Your Man,\" their first British Top 20 hit \u2014 the rivalry was always part friendship, and McCartney played bass on their 2023 album. The anti-Beatles on this same shelf." }
+      { setId: "the-rolling-stones", note: "Lennon and McCartney gave the Stones \"I Wanna Be Your Man,\" their first British Top 20 hit \u2014 the rivalry was always part friendship, and McCartney played bass on their 2023 album. The anti-Beatles on this same shelf." },
+      { setId: "the-beach-boys", note: "Brian Wilson made Pet Sounds to beat Rubber Soul; McCartney said Pet Sounds inspired Sgt. Pepper and called \u201cGod Only Knows\u201d the greatest song ever written. The California rivals on this same shelf." }
     ]
   },
   {
@@ -429,7 +446,10 @@ const THEMED_SETS = [
     requiredGameIds: ["full-house-wordfind", "full-house-crossword", "full-house-quiz"],
     giftTitle: "Full House: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
     giftFile: "guides/full-house-highlights.pdf",
-    shop: { label: "Full House — The Complete Series on DVD", query: "Full House complete series DVD", url: "" }
+    shop: { label: "Full House — The Complete Series on DVD", query: "Full House complete series DVD", url: "" },
+    crossovers: [
+      { setId: "the-beach-boys", note: "In the November 1988 episode \u201cBeach Boy Bingo,\u201d the Beach Boys sang \u201cKokomo\u201d and \u201cBarbara Ann\u201d with the Tanners \u2014 John Stamos had played onstage with the group for years. The harmonies on our Classic Music shelf." }
+    ]
   },
   {
     id: "fresh-prince",
@@ -793,6 +813,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "the-beach-boys-wordfind",
+    code: "BJ1",
+    setId: "the-beach-boys",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1960s",
+    title: "The Beach Boys Word Find",
+    blurb: "The harmonies are hiding in the grid \u2014 hunt down 10 names from Hawthorne to Kokomo.",
+    badgeSeries: "Pet Sounds Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CALIFORNIA", "SURFERGIRL", "PETSOUNDS", "HAWTHORNE", "SURFBOARD", "MIKELOVE", "JARDINE", "DENNIS", "KOKOMO", "BRIAN"],
+    factDrops: [
+      "Only one Beach Boy actually surfed: Dennis Wilson, the drummer. It was Dennis who suggested surfing as a song subject in 1961, and Brian and Mike Love who turned it into \u201cSurfin'.\u201d",
+      "Paul McCartney has called \u201cGod Only Knows\u201d the greatest song ever written, and said Pet Sounds inspired the Beatles to make Sgt. Pepper."
+    ]
+  },
+  {
+    id: "the-beach-boys-crossword",
+    code: "BJ2",
+    setId: "the-beach-boys",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1960s",
+    title: "The Beach Boys Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from the Pendletones to the lost album\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Pet Sounds Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The group started as the Pendletones, after the plaid shirts surfers wore. Their first label renamed them the Beach Boys without asking \u2014 and the name stuck.",
+    entries: [
+      { dir: "A", row: 5, col: 0, answer: "PENDLETONES", clue: "The group's original name, after the plaid shirts surfers wore" },
+      { dir: "D", row: 2, col: 10, answer: "FRESHMEN", clue: "The Four ___, the harmony group Brian studied record by record" },
+      { dir: "D", row: 0, col: 6, answer: "JOHNSTON", clue: "Bruce ___, who joined in 1965 when Brian quit touring" },
+      { dir: "A", row: 1, col: 1, answer: "CAPITOL", clue: "The label that signed them in 1962" },
+      { dir: "D", row: 1, col: 5, answer: "TANNER", clue: "Paul ___, inventor-player of the electro-theremin on \u201cGood Vibrations\u201d" },
+      { dir: "A", row: 4, col: 6, answer: "SMILE", clue: "The lost album, shelved in 1967 and finished in 2004" },
+      { dir: "D", row: 0, col: 2, answer: "MARKS", clue: "David ___, guitarist on the earliest records" },
+      { dir: "D", row: 2, col: 1, answer: "ASHER", clue: "Tony ___, the advertising copywriter who wrote Pet Sounds lyrics with Brian" },
+      { dir: "A", row: 2, col: 0, answer: "PARKS", clue: "Van Dyke ___, Brian's Smile lyricist" },
+      { dir: "A", row: 3, col: 7, answer: "MURRY", clue: "___ Wilson, father of the brothers and the group's first manager" }
+    ]
+  },
+  {
+    id: "the-beach-boys-quiz",
+    code: "BJ3",
+    setId: "the-beach-boys",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1960s",
+    title: "The Beach Boys Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a Hawthorne bedroom to the Tanner living room. Beat all three for your free PDF!",
+    badgeSeries: "Pet Sounds Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Which Beach Boy actually surfed?",
+        options: ["Brian Wilson", "Dennis Wilson", "Mike Love"],
+        answer: 1,
+        fact: "Dennis, the drummer, was the only real surfer in the founding five \u2014 and it was his idea in 1961 to write songs about surfing. Brian rarely touched a board except for publicity photos."
+      },
+      {
+        q: "What spurred Brian Wilson to make Pet Sounds?",
+        options: ["A Capitol Records deadline", "Hearing the Beatles' Rubber Soul and resolving to beat it", "A surfing accident"],
+        answer: 1,
+        fact: "Brian heard Rubber Soul as an album with no filler. Working with lyricist Tony Asher and the Wrecking Crew, he answered with Pet Sounds in May 1966."
+      },
+      {
+        q: "What did Paul McCartney say Pet Sounds inspired?",
+        options: ["Sgt. Pepper's Lonely Hearts Club Band", "The White Album", "Abbey Road"],
+        answer: 0,
+        fact: "McCartney has said Pet Sounds pushed the Beatles toward Sgt. Pepper, and he calls \u201cGod Only Knows,\u201d sung by Carl Wilson, the greatest song ever written."
+      },
+      {
+        q: "What makes the sliding line in \u201cGood Vibrations\u201d?",
+        options: ["A slide guitar", "An electro-theremin played by its inventor, Paul Tanner", "A synthesizer Brian built"],
+        answer: 1,
+        fact: "The 1966 single was assembled from modular sections recorded over seven months in four studios, at a cost estimated from fifty thousand dollars upward \u2014 then the most expensive single ever made."
+      },
+      {
+        q: "What happened to the album Smile?",
+        options: ["It topped the charts in 1967", "It was shelved in 1967 and finished by Brian in 2004", "Capitol released it under another name"],
+        answer: 1,
+        fact: "Band resistance, a Capitol lawsuit, and Brian's deteriorating health killed Smile in 1967. Brian Wilson Presents Smile completed it in 2004, and The Smile Sessions assembled the original tapes in 2011."
+      },
+      {
+        q: "How did \u201cKokomo\u201d reach the Tanner living room?",
+        options: ["The group guest-starred on Full House in 1988", "It was the show's theme song", "Bob Saget co-wrote it"],
+        answer: 0,
+        fact: "\u201cKokomo\u201d was their first number one in twenty-two years. John Stamos, a longtime onstage guest of the band, brought them onto Full House for the November 1988 episode \u201cBeach Boy Bingo.\u201d"
+      }
+    ]
+  },
   {
     id: "the-rolling-stones-wordfind",
     code: "BI1",
@@ -7079,6 +7194,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-the-beach-boys",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Only One of Them Surfed.",
+    teaser: "A Hawthorne bedroom, an album made to beat the Beatles \u2014 and the harmonies that outlived all three brothers.",
+    relatedGameId: "the-beach-boys-quiz",
+    body: [
+      "The Beach Boys sold America a surfing life most of them never lived. Of the founding five \u2014 brothers Brian, Dennis, and Carl Wilson, their cousin Mike Love, and friend Al Jardine \u2014 only Dennis, the drummer, was a real surfer. It was Dennis who suggested the subject in 1961, and Brian and Love who turned it into \u201cSurfin'.\u201d They had started as the Pendletones, after the plaid shirts surfers wore; their first label renamed them the Beach Boys without asking, and the name stuck. What was real was the harmony: three brothers who had sung together in their Hawthorne bedroom, steeped in the Four Freshmen, with Brian's falsetto floating over the top.",
+      "By 1964 \u201cI Get Around\u201d had given them their first American number one, but the pace of writing, producing, and touring broke Brian, who suffered a breakdown that December and quit the road to concentrate on records. Then he heard the Beatles' Rubber Soul \u2014 an album with no filler \u2014 and resolved to beat it. With lyricist Tony Asher and the Wrecking Crew, he built Pet Sounds in early 1966: French horns, harpsichords, bicycle bells, and \u201cGod Only Knows,\u201d sung by Carl. America shrugged and it peaked at number ten; Paul McCartney called that song the greatest ever written and said Pet Sounds inspired Sgt. Pepper. The Beatles set sits on this same shelf, the other side of the rivalry.",
+      "Flush with \u201cGood Vibrations\u201d \u2014 assembled from modular sections over seven months, electro-theremin wailing, the most expensive single yet made \u2014 Brian tried to scale the method to a whole album. Smile, written with Van Dyke Parks, collapsed in 1967 under band resistance, a Capitol lawsuit, and his deteriorating health, and became the most famous unfinished album in rock. He finished it as a solo work in 2004, and the original tapes, issued as The Smile Sessions in 2011, won a Grammy of their own. The shelved record was honored in two centuries.",
+      "The losses came one by one. Dennis drowned at Marina del Rey in 1983, aged thirty-nine. Carl, the group's anchor and the voice of \u201cGod Only Knows,\u201d died of lung cancer in 1998, aged fifty-one. In between, improbably, \u201cKokomo\u201d took them to number one in 1988, twenty-two years after \u201cGood Vibrations\u201d \u2014 and John Stamos brought them into the Tanner living room on Full House, which holds its own set on our Classic TV shelf. Brian, the last of the brothers, died on June 11, 2025, aged eighty-two. The harmonies outlived them all.",
+      "Beat all three Beach Boys games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Beach Boys Compendium: Hawthorne, Pet Sounds, Smile, and Kokomo in full."
+    ]
+  },
   {
     id: "story-the-rolling-stones",
     category: "Classic Music",
