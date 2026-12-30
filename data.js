@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "the-bodyguard",
+    category: "Classic Movies",
+    decade: "1990s",
+    displayName: "The Bodyguard",
+    title: "The Bodyguard Collection",
+    subtitle: "Classic Movies (1992) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["the-bodyguard-wordfind", "the-bodyguard-crossword", "the-bodyguard-quiz"],
+    giftTitle: "The Bodyguard: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/the-bodyguard-highlights.pdf",
+    shop: { label: "The Bodyguard — on Blu-ray (original soundtrack album sold separately)", query: "The Bodyguard 1992 Blu-ray", url: "" },
+    crossovers: [
+      { setId: "whitney-houston", note: "Whitney's first film role and her peak: six soundtrack performances, a 14-week number one, and the best-selling soundtrack album of all time. The singer on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "whitney-houston",
     category: "Classic Music",
     decade: "1990s",
@@ -45,7 +60,7 @@ const THEMED_SETS = [
     giftFile: "guides/whitney-houston-highlights.pdf",
     shop: { label: "Whitney Houston \u2014 greatest hits on vinyl (the Arista years)", query: "Whitney Houston greatest hits vinyl LP", url: "" },
     crossovers: [
-      { setId: "the-bodyguard", note: "Kevin Costner picked Dolly Parton's farewell song and insisted Whitney open it with her voice completely unaccompanied \u2014 nearly a minute with no band at all. Fourteen weeks at number one later, it was the best-selling single by a female artist in history. The movie joins our Classic Movies shelf next." }
+      { setId: "the-bodyguard", note: "Kevin Costner picked Dolly Parton's farewell song and insisted Whitney open it with her voice completely unaccompanied \u2014 nearly a minute with no band at all. Fourteen weeks at number one later, it was the best-selling single by a female artist in history. The movie holds its own set on our Classic Movies shelf." }
     ]
   },
   {
@@ -996,6 +1011,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "the-bodyguard-wordfind",
+    code: "BX1",
+    setId: "the-bodyguard",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "The Bodyguard Word Find",
+    blurb: "From a script rejected 67 times to the best-selling soundtrack ever — hunt down 10 names from Rachel to the Oscars.",
+    badgeSeries: "Rachel Marron Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["WHITNEY", "COSTNER", "RACHEL", "FARMER", "STALKER", "PARTON", "FOSTER", "KASDAN", "TAHOE", "OSCARS"],
+    factDrops: [
+      "Lawrence Kasdan finished the script in 1975 for Steve McQueen and Diana Ross. It waited seventeen years to be filmed.",
+      "The soundtrack sold more than 45 million copies — the best-selling soundtrack album of all time."
+    ]
+  },
+  {
+    id: "the-bodyguard-crossword",
+    code: "BX2",
+    setId: "the-bodyguard",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "The Bodyguard Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Kurosawa inspiration to the only film that out-grossed it—100% fresh words, different from the word find!",
+    badgeSeries: "Rachel Marron Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "I Will Always Love You could not win the Oscar — it predated the film. The nominations went to I Have Nothing and Run to You.",
+    entries: [
+      { dir: "A", row: 5, col: 1, answer: "DEBECKER", clue: "Gavin ___, the celebrity-protection expert Costner consulted" },
+      { dir: "D", row: 1, col: 7, answer: "SILVERADO", clue: "The 1985 Kasdan western on whose set Costner read the script" },
+      { dir: "A", row: 2, col: 4, answer: "YOJIMBO", clue: "The 1961 Kurosawa film that partly inspired Kasdan" },
+      { dir: "A", row: 9, col: 2, answer: "JACKSON", clue: "Mick ___, the film's director" },
+      { dir: "A", row: 8, col: 1, answer: "RONSTADT", clue: "Linda ___, whose 1975 cover was the blueprint for the big song" },
+      { dir: "D", row: 1, col: 2, answer: "MCQUEEN", clue: "Steve ___, the star Kasdan originally wrote Frank Farmer for" },
+      { dir: "A", row: 7, col: 5, answer: "ALADDIN", clue: "The only 1992 film that out-grossed The Bodyguard" },
+      { dir: "A", row: 6, col: 6, answer: "GRAMMY", clue: "The soundtrack won this award for Album of the Year" },
+      { dir: "A", row: 4, col: 1, answer: "RUFFIN", clue: "Jimmy ___, whose Motown classic was the planned showpiece" },
+      { dir: "D", row: 0, col: 9, answer: "COBBS", clue: "Bill ___, who played Rachel's loyal aide Devaney" }
+    ]
+  },
+  {
+    id: "the-bodyguard-quiz",
+    code: "BX3",
+    setId: "the-bodyguard",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "The Bodyguard Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a 1975 script to the best-selling soundtrack ever. Beat all three for your free PDF!",
+    badgeSeries: "Rachel Marron Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Who did Lawrence Kasdan originally write the film for in 1975?",
+        options: ["Steve McQueen and Diana Ross", "Kevin Costner and Whitney Houston", "Ryan O'Neal and Barbra Streisand"],
+        answer: 0,
+        fact: "Kasdan, then a Detroit advertising copywriter, finished the script by 1975. It was reportedly rejected 67 times and waited seventeen years to be filmed."
+      },
+      {
+        q: "Where did Kevin Costner first read the script?",
+        options: ["On a break from shooting the western Silverado in 1985", "In a studio slush pile in 1990", "Diana Ross mailed it to him"],
+        answer: 0,
+        fact: "Costner had met Kasdan on The Big Chill. He later based Frank Farmer on Steve McQueen, even cutting his hair like McQueen's."
+      },
+      {
+        q: "How experienced an actress was Whitney Houston?",
+        options: ["It was her feature-film debut; she had wanted smaller roles first", "She had starred in three films", "She was a Broadway veteran"],
+        answer: 0,
+        fact: "Costner contacted her in 1989 and assured her he would help her through production. The film waited for her world tour to finish."
+      },
+      {
+        q: "What was the planned closing showpiece song?",
+        options: ["Jimmy Ruffin's What Becomes of the Brokenhearted", "Dolly Parton's Jolene", "A song written by Costner"],
+        answer: 0,
+        fact: "The Ruffin song turned out to be earmarked for another film, so Costner suggested Parton's I Will Always Love You, known from Linda Ronstadt's cover."
+      },
+      {
+        q: "Which songs received the film's Oscar nominations?",
+        options: ["I Have Nothing and Run to You", "I Will Always Love You and Queen of the Night", "I'm Every Woman and Jesus Loves Me"],
+        answer: 0,
+        fact: "I Will Always Love You predated the film, so it was ineligible for Best Original Song. The two new ballads took the nominations."
+      },
+      {
+        q: "How did the soundtrack finish?",
+        options: ["Over 45 million copies — the best-selling soundtrack of all time", "A modest seller behind the film's gross", "It was released only on cassette"],
+        answer: 0,
+        fact: "Twenty weeks at number one, a SoundScan-era first million-copy week, Grammy Album of the Year — ahead of Saturday Night Fever and Titanic."
+      }
+    ]
+  },
   {
     id: "whitney-houston-wordfind",
     code: "BW1",
@@ -8613,6 +8723,21 @@ const MEMORY_SCRAMBLES = [
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
   {
+    id: "story-the-bodyguard",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Seventeen Years, Sixty-Seven No's.",
+    teaser: "A script written for Steve McQueen, a singer who had to be talked into acting, and a minute of unaccompanied voice.",
+    relatedGameId: "the-bodyguard-quiz",
+    body: [
+      "Lawrence Kasdan was a Detroit advertising copywriter who wrote screenplays on the side. By 1975 he had finished one about a former Secret Service agent hired to protect a famous singer from a stalker, inspired in part by Kurosawa's Yojimbo, and he pictured Steve McQueen and Diana Ross. It got him an agent. Then it was reportedly rejected 67 times. Warner Bros. bought it in 1977, pairings came and went — McQueen out, Ryan O'Neal in, Ross gone by 1979 after disputes over the script — and McQueen died in 1980. Kasdan stopped waiting and became Kasdan: The Empire Strikes Back, Raiders of the Lost Ark, Body Heat, The Big Chill. On The Big Chill he met a young actor named Kevin Costner, and in 1985, on a break from shooting Kasdan's western Silverado, Costner read the old script and fell for it.",
+      "By the time Costner could make it, he was one of the biggest stars in the world, fresh off directing the Oscar-winning Dances with Wolves. He produced The Bodyguard with Kasdan and Jim Wilson, based Frank Farmer openly on McQueen — down to the haircut — and set his sights on one Rachel Marron. Whitney Houston's name had been attached since the mid-1980s; Costner contacted her in 1989, and she hesitated. Her acting experience was a few sitcom cameos; she wanted smaller roles first. Costner assured her he would help her through it, and production waited for her world tour. Director Mick Jackson shot the film from November 1991 to March 1992 for about $25 million, with Costner training alongside real bodyguards and protection specialist Gavin de Becker, Gary Kemp and Bill Cobbs around the stars, and a Beverly Hills mansion that had once belonged to William Randolph Hearst.",
+      "Then the showpiece fell through. The closing number was supposed to be Jimmy Ruffin's What Becomes of the Brokenhearted, until the production learned it was earmarked for another film. Costner suggested Dolly Parton's I Will Always Love You — written in 1973 as a farewell to Porter Wagoner, known to him from Linda Ronstadt's cover. Parton called producer David Foster to make sure her closing verse, cut from Ronstadt's version, was restored. And Costner insisted Houston open it completely unaccompanied, nearly a minute of voice with no band beneath it, over Foster's and Clive Davis's fears that radio would never touch it. She sang it live in the scene. The single spent 14 weeks at number one and became the best-selling single by a female artist in history. Whitney holds her own set on our Classic Music shelf; this film is the other half of the crossover.",
+      "Critics shrugged — seven Razzie nominations, though no wins — and audiences did not care. The film grossed $411 million worldwide, second in 1992 only to Aladdin, and launched Houston's film career. The soundtrack, out a week before the film with six Houston performances up front, spent 20 weeks at number one, sold a million copies in a single week — a first in the SoundScan era — won the Grammy for Album of the Year, and passed 45 million copies: the best-selling soundtrack album of all time, ahead of Saturday Night Fever and Titanic. Ironically its biggest song could not win the Oscar, being older than the film; the nominations went to I Have Nothing and Run to You. That is why our badge set is the Rachel Marron Series: seventeen years, sixty-seven no's, and one perfect match.",
+      "Beat all three Bodyguard games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Bodyguard Compendium: the seventeen-year script, the reluctant superstar, the song, and the record in full."
+    ]
+  },
+  {
     id: "story-whitney-houston",
     category: "Classic Music",
     readTime: "5 Min Read",
@@ -8622,7 +8747,7 @@ const STORY_ARTICLES = [
     body: [
       "Whitney Elizabeth Houston was born on August 9, 1963, in Newark, New Jersey, into gospel royalty. Her mother, Cissy Houston, founded the Sweet Inspirations, the session group that sang behind Aretha Franklin and Elvis Presley; her cousins were Dionne and Dee Dee Warwick; Aretha was close enough to be called Aunt Ree. Whitney sang solos as a child at New Hope Baptist Church in Newark, worked professionally while still in her teens, and in 1981 became one of the first Black women on the cover of Seventeen magazine. In 1983, Arista A&R man Gerry Griffith persuaded label chief Clive Davis to hear the nineteen-year-old at the Sweetwaters nightclub in New York. Davis offered a contract that night. She signed on April 10, 1983 \u2014 and then Davis waited two full years, assembling the right songs and producers rather than rushing a debut.",
       "The patience produced the biggest debut in history. Whitney Houston, released February 14, 1985, took 55 weeks to reach number one, spent 14 non-consecutive weeks there, and sold more than 25 million copies \u2014 still the best-selling debut album by a solo artist. Three of its singles reached number one, a first for a woman. Then Whitney, in June 1987, became the first album by a female artist ever to debut at number one, in America and Britain the same week, and its first four singles all topped the chart. Seven consecutive number-one singles: a record taken from the Beatles and the Bee Gees, and one no artist has matched since. On January 27, 1991, ten days after the Gulf War began, she sang the national anthem before Super Bowl XXV in Tampa, slowed down and gospel-inflected, in a performance still called the gold standard.",
-      "The peak came with a movie. In The Bodyguard (1992) Whitney played singer Rachel Marron opposite Kevin Costner, and the showpiece song arrived by accident: the planned Jimmy Ruffin cover turned out to be earmarked for another film, so Costner suggested Dolly Parton's I Will Always Love You \u2014 written in 1973, the same day as Jolene, as a farewell to her mentor Porter Wagoner. Costner insisted Whitney open it completely unaccompanied, nearly a minute of voice with no band beneath it, over the fears of producer David Foster and Clive Davis that radio would never touch it. Parton herself called Foster to make sure her closing verse, cut from the Linda Ronstadt cover they were using as a blueprint, was restored. The single spent 14 weeks at number one and became the best-selling single by a female artist in history. The soundtrack sold more than 45 million copies \u2014 the best-selling soundtrack album of all time, ahead of Saturday Night Fever and Titanic \u2014 and won the Grammy for Album of the Year. That film joins our Classic Movies shelf next; this set is the other half of the crossover, and it is why Whitney files in the 1990s.",
+      "The peak came with a movie. In The Bodyguard (1992) Whitney played singer Rachel Marron opposite Kevin Costner, and the showpiece song arrived by accident: the planned Jimmy Ruffin cover turned out to be earmarked for another film, so Costner suggested Dolly Parton's I Will Always Love You \u2014 written in 1973, the same day as Jolene, as a farewell to her mentor Porter Wagoner. Costner insisted Whitney open it completely unaccompanied, nearly a minute of voice with no band beneath it, over the fears of producer David Foster and Clive Davis that radio would never touch it. Parton herself called Foster to make sure her closing verse, cut from the Linda Ronstadt cover they were using as a blueprint, was restored. The single spent 14 weeks at number one and became the best-selling single by a female artist in history. The soundtrack sold more than 45 million copies \u2014 the best-selling soundtrack album of all time, ahead of Saturday Night Fever and Titanic \u2014 and won the Grammy for Album of the Year. That film holds its own set on our Classic Movies shelf; this set is the other half of the crossover, and it is why Whitney files in the 1990s.",
       "Waiting to Exhale, The Preacher's Wife \u2014 the best-selling gospel album ever \u2014 and My Love Is Your Love carried her through the decade, and her first two albums plus The Bodyguard made her the first Black artist with three RIAA Diamond albums. She won six Grammy Awards and sold more than 220 million records. Whitney Houston died on February 11, 2012, at age 48; she entered the Rock and Roll Hall of Fame in 2020. Singers from Mariah Carey to Beyonc\u00e9 have named her the blueprint. That is why our badge set is the Voice Series: a choir loft, a nightclub, seven in a row, an anthem, and a goodbye the world still hears in her voice first.",
       "Beat all three Whitney Houston games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Whitney Houston Compendium: Newark, Sweetwaters, the anthem, and the Bodyguard peak in full."
     ]
