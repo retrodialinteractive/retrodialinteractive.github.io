@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "simon-and-garfunkel",
+    category: "Classic Music",
+    decade: "1960s",
+    displayName: "Simon & Garfunkel",
+    title: "The Simon & Garfunkel Collection",
+    subtitle: "Classic Music (1957\u20131970) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["simon-and-garfunkel-wordfind", "simon-and-garfunkel-crossword", "simon-and-garfunkel-quiz"],
+    giftTitle: "Simon & Garfunkel: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/simon-and-garfunkel-highlights.pdf",
+    shop: { label: "Simon & Garfunkel \u2014 greatest hits on vinyl (the five studio albums and Central Park)", query: "Simon and Garfunkel greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "the-graduate", note: "Mike Nichols licensed their records as Benjamin Braddock's inner voice, and Paul Simon finished \u201cMrs. Robinson\u201d for the film \u2014 the first rock song to win the Grammy for Record of the Year. The movie on our Classic Movies shelf." }
+    ]
+  },
+  {
     id: "the-graduate",
     category: "Classic Movies",
     decade: "1960s",
@@ -828,6 +843,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "simon-and-garfunkel-wordfind",
+    code: "BL1",
+    setId: "simon-and-garfunkel",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1960s",
+    title: "Simon & Garfunkel Word Find",
+    blurb: "The harmonies are hiding in the grid \u2014 hunt down 10 names from Queens to Central Park.",
+    badgeSeries: "Central Park Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CENTRALPARK", "SCARBOROUGH", "GARFUNKEL", "BOOKENDS", "THEBOXER", "PARSLEY", "SILENCE", "AMERICA", "QUEENS", "BRIDGE"],
+    factDrops: [
+      "Paul Simon and Art Garfunkel grew up a few blocks apart in Kew Gardens Hills, Queens, and became friends in a sixth-grade school play in 1953.",
+      "Their 1981 free concert on Central Park's Great Lawn drew an estimated 400,000 to more than 500,000 people \u2014 eleven years after they split."
+    ]
+  },
+  {
+    id: "simon-and-garfunkel-crossword",
+    code: "BL2",
+    setId: "simon-and-garfunkel",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1960s",
+    title: "Simon & Garfunkel Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Tom & Jerry to the Great Lawn\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Central Park Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Producer Tom Wilson overdubbed an electric rhythm section onto \u201cThe Sound of Silence\u201d without the singers' knowledge. The remix they never asked for reached number one in January 1966.",
+    entries: [
+      { dir: "D", row: 0, col: 9, answer: "GRAMMY", clue: "Award \u201cMrs. Robinson\u201d won for Record of the Year \u2014 a first for a rock song" },
+      { dir: "A", row: 1, col: 6, answer: "EVERLY", clue: "The ___ Brothers, the harmony duo the schoolboys copied" },
+      { dir: "D", row: 2, col: 2, answer: "HALEE", clue: "Roy ___, the engineer who helped shape their studio sound" },
+      { dir: "A", row: 2, col: 4, answer: "FREEMAN", clue: "Ernie ___, arranger on \u201cBridge Over Troubled Water\u201d" },
+      { dir: "A", row: 4, col: 0, answer: "COLUMBIA", clue: "The record label that signed them in 1963" },
+      { dir: "A", row: 5, col: 1, answer: "WEDNESDAY", clue: "___ Morning, 3 A.M., their flop 1964 debut album" },
+      { dir: "D", row: 5, col: 4, answer: "NICHOLS", clue: "Mike ___, who put their records in The Graduate" },
+      { dir: "A", row: 8, col: 0, answer: "KNECHTEL", clue: "Larry ___, pianist on \u201cBridge Over Troubled Water\u201d" },
+      { dir: "A", row: 9, col: 2, answer: "ROOSEVELT", clue: "\u201cMrs. ___\u201d was the unfinished song renamed for The Graduate" },
+      { dir: "A", row: 11, col: 1, answer: "WILSON", clue: "Tom ___, the producer who remixed \u201cThe Sound of Silence\u201d behind their backs" }
+    ]
+  },
+  {
+    id: "simon-and-garfunkel-quiz",
+    code: "BL3",
+    setId: "simon-and-garfunkel",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1960s",
+    title: "Simon & Garfunkel Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Tom & Jerry to Central Park. Beat all three for your free PDF!",
+    badgeSeries: "Central Park Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What name did the teenage duo record under in 1957?",
+        options: ["Tom & Jerry", "Kane & Garr", "The Peptones"],
+        answer: 0,
+        fact: "Modeling themselves on the Everly Brothers, fifteen-year-olds Paul Simon and Art Garfunkel had a Top 50 hit with \u201cHey Schoolgirl\u201d as Tom & Jerry and appeared on American Bandstand. The follow-ups failed and they split for college."
+      },
+      {
+        q: "How did \u201cThe Sound of Silence\u201d become a hit?",
+        options: ["A movie featured it", "A producer overdubbed electric instruments without telling them", "They re-recorded it in England"],
+        answer: 1,
+        fact: "Their 1964 debut album flopped and Simon moved to England. When the acoustic track caught on with some radio stations, producer Tom Wilson overdubbed an electric rhythm section behind their backs. The remix reached number one in January 1966."
+      },
+      {
+        q: "What was \u201cMrs. Robinson\u201d originally called?",
+        options: ["Mrs. Roosevelt", "Mrs. Braddock", "Mrs. Elaine"],
+        answer: 0,
+        fact: "Paul Simon's unfinished song used a placeholder three-syllable name. Mike Nichols asked the duo to rename it for The Graduate; only fragments are heard in the film. The finished single spent three weeks at number one and became the first rock song to win the Grammy for Record of the Year."
+      },
+      {
+        q: "Who sings the lead on \u201cBridge Over Troubled Water\u201d?",
+        options: ["Paul Simon", "Art Garfunkel", "They trade every line"],
+        answer: 1,
+        fact: "Simon wrote it for Garfunkel's voice, over Larry Knechtel's piano. It spent six weeks at number one and won Record and Song of the Year. Simon later admitted a twinge of jealousy that audiences thought of it as Garfunkel's song."
+      },
+      {
+        q: "When did the duo split for good as a recording act?",
+        options: ["After their debut flopped in 1964", "At their peak in 1970, after Bridge Over Troubled Water", "After Central Park in 1981"],
+        answer: 1,
+        fact: "Their fifth album won Album of the Year and became one of the best-selling albums ever. That summer they played final concerts at Forest Hills Tennis Stadium in Queens, near where they grew up, and went their separate ways."
+      },
+      {
+        q: "How many people came to their 1981 Central Park concert?",
+        options: ["About 50,000", "An estimated 400,000 to more than 500,000", "It was cancelled for rain"],
+        answer: 1,
+        fact: "The free Great Lawn concert on September 19, 1981, eleven years after the split, drew one of the largest concert audiences in history despite afternoon rain. The live album became a hit of its own."
+      }
+    ]
+  },
   {
     id: "the-graduate-wordfind",
     code: "BK1",
@@ -7304,6 +7414,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-simon-and-garfunkel",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "The Remix They Never Asked For.",
+    teaser: "A flop debut, a producer's secret overdub, and half a million people on the Great Lawn.",
+    relatedGameId: "simon-and-garfunkel-quiz",
+    body: [
+      "Paul Simon and Art Garfunkel grew up a few blocks apart in Kew Gardens Hills, Queens, and became friends in 1953 in a sixth-grade school play. They learned to harmonize copying the Everly Brothers, and as teenagers recording as Tom & Jerry they had a Top 50 hit, \u201cHey Schoolgirl,\u201d in 1957. Then the follow-ups failed, they split for college, and the most famous partnership in folk-rock ceased to exist \u2014 the first of several endings.",
+      "Reunited in the Greenwich Village folk scene, they signed to Columbia Records and released Wednesday Morning, 3 A.M. in 1964. It flopped. Simon moved to England; Garfunkel went back to his studies. But \u201cThe Sound of Silence\u201d began catching on with radio listeners back home, and producer Tom Wilson, without asking the singers, overdubbed an electric rhythm section onto the acoustic recording. The remix reached number one in January 1966. Simon came home to a hit he had not made, and the duo made four more albums in four years.",
+      "In 1967 Mike Nichols licensed their records as Benjamin Braddock's inner voice in The Graduate \u2014 a new idea when film scores were orchestral \u2014 and Simon finished an unfinished song, \u201cMrs. Roosevelt,\u201d as \u201cMrs. Robinson.\u201d It became the first rock song to win the Grammy for Record of the Year. The Graduate holds its own set on our Classic Movies shelf, the other half of this crossover. Then came Bookends, \u201cAmerica,\u201d \u201cThe Boxer,\u201d and in January 1970 Bridge Over Troubled Water: Album of the Year, one of the best-selling albums ever, and their last. That summer they played their final concerts at Forest Hills in Queens and split at the absolute peak.",
+      "Eleven years later, on September 19, 1981, they played a free concert on Central Park's Great Lawn to benefit the park. An estimated 400,000 to more than 500,000 people came \u2014 one of the largest concert audiences in history. Five studio albums, three number-one singles, more than 100 million records, and a harmony two schoolboys worked out in Queens. That is why our badge set is the Central Park Series.",
+      "Beat all three Simon & Garfunkel games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Simon & Garfunkel Compendium: Queens, the remix, The Graduate, and the Bridge in full."
+    ]
+  },
   {
     id: "story-the-graduate",
     category: "Classic Movies",
