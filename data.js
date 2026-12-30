@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "elton-john",
+    category: "Classic Music",
+    decade: "1970s",
+    displayName: "Elton John",
+    title: "The Elton John Collection",
+    subtitle: "Classic Music (1969–present) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["elton-john-wordfind", "elton-john-crossword", "elton-john-quiz"],
+    giftTitle: "Elton John: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/elton-john-highlights.pdf",
+    shop: { label: "Elton John — greatest hits on vinyl (the DJM and Rocket years)", query: "Elton John greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "the-lion-king", note: "Tim Rice brought Elton to Disney's Pride Lands, and together they wrote “Circle of Life,” “Hakuna Matata,” and the Oscar-winning “Can You Feel the Love Tonight.” The film on our Classic Movies shelf." }
+    ]
+  },
+  {
     id: "the-lion-king",
     category: "Classic Movies",
     decade: "1990s",
@@ -45,7 +60,7 @@ const THEMED_SETS = [
     giftFile: "guides/the-lion-king-highlights.pdf",
     shop: { label: "The Lion King — on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "The Lion King 1994 4K Ultra HD Blu-ray", url: "" },
     crossovers: [
-      { setId: "elton-john", note: "Elton John wrote the songs with lyricist Tim Rice — “Circle of Life,” “Hakuna Matata,” and the Oscar-winning “Can You Feel the Love Tonight.” The singer joins our Classic Music shelf next." }
+      { setId: "elton-john", note: "Elton John wrote the songs with lyricist Tim Rice — “Circle of Life,” “Hakuna Matata,” and the Oscar-winning “Can You Feel the Love Tonight.” The singer on our Classic Music shelf." }
     ]
   },
   {
@@ -925,6 +940,101 @@ const THEMED_SETS = [
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
   {
+    id: "elton-john-wordfind",
+    code: "BS1",
+    setId: "elton-john",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Elton John Word Find",
+    blurb: "The Rocket Man is hiding in the grid — hunt down 10 names from Pinner to the Pride Lands.",
+    badgeSeries: "Rocket Man Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["ROCKETMAN", "CROCODILE", "GLASSES", "WATFORD", "TAUPIN", "PINNER", "CANDLE", "DANIEL", "BENNIE", "PIANO"],
+    factDrops: [
+      "Elton and Bernie Taupin were paired by a record-company advertisement in 1967 and have rarely written in the same room since — Taupin writes the words alone, Elton sets them at the piano.",
+      "Between 1972 and 1975 Elton placed seven consecutive albums at number one in America, a run nobody had ever managed."
+    ]
+  },
+  {
+    id: "elton-john-crossword",
+    code: "BS2",
+    setId: "elton-john",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Elton John Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from the Troubadour to Stockholm—100% fresh words, different from the word find!",
+    badgeSeries: "Rocket Man Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "“Candle in the Wind 1997” has sold some 33 million copies — the best-selling physical single since charts began.",
+    entries: [
+      { dir: "D", row: 0, col: 0, answer: "HERCULES", clue: "The middle name Elton added by deed poll, after a sitcom horse" },
+      { dir: "D", row: 0, col: 2, answer: "TROUBADOUR", clue: "Los Angeles club where his American debut made him a star in 1970" },
+      { dir: "D", row: 1, col: 7, answer: "DIANA", clue: "Princess whose funeral he sang “Candle in the Wind” at in 1997" },
+      { dir: "A", row: 3, col: 5, answer: "CHATEAU", clue: "Honky ___, the French studio album that began seven straight number ones" },
+      { dir: "D", row: 3, col: 5, answer: "COLDHEART", clue: "2021 Dua Lipa duet that gave him Top 10 hits in six decades (two words)" },
+      { dir: "D", row: 3, col: 9, answer: "EGOT", clue: "Emmy-Grammy-Oscar-Tony sweep he completed in 2024" },
+      { dir: "D", row: 5, col: 11, answer: "KIKIDEE", clue: "His “Don't Go Breaking My Heart” duet partner (two words)" },
+      { dir: "A", row: 7, col: 0, answer: "STOCKHOLM", clue: "City where the Farewell tour ended in July 2023" },
+      { dir: "A", row: 9, col: 4, answer: "BALDRY", clue: "Long John ___, the singer who lent Elton half his stage name" },
+      { dir: "A", row: 11, col: 5, answer: "TIMRICE", clue: "The lyricist who brought Elton to The Lion King (two words)" }
+    ]
+  },
+  {
+    id: "elton-john-quiz",
+    code: "BS3",
+    setId: "elton-john",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1970s",
+    title: "Elton John Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a magazine advertisement to the EGOT. Beat all three for your free PDF!",
+    badgeSeries: "Rocket Man Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did Elton John meet lyricist Bernie Taupin?",
+        options: ["They both answered a record-company talent advertisement", "They were school friends in Pinner", "They met backing a soul singer on tour"],
+        answer: 0,
+        fact: "In June 1967 both answered Liberty Records' “Liberty Wants Talent” ad in the New Musical Express. A&R man Ray Williams paired them, and the partnership has lasted nearly sixty years — writing, famously, in separate rooms."
+      },
+      {
+        q: "Where did the name Elton John come from?",
+        options: ["Two bandmates: Elton Dean and Long John Baldry", "A character in a musical", "His grandfather and his father"],
+        answer: 0,
+        fact: "Reg Dwight borrowed the names of Bluesology saxophonist Elton Dean and singer Long John Baldry. In 1972 he made it legal, adding Hercules — after the horse in the sitcom Steptoe and Son."
+      },
+      {
+        q: "What chart run did Elton achieve between 1972 and 1975?",
+        options: ["Seven consecutive number-one albums in America", "Seven number-one singles in one year", "Seven years without leaving the Top 10"],
+        answer: 0,
+        fact: "From Honky Château through Rock of the Westies, seven straight albums topped the Billboard 200 — thirty-nine weeks at number one. Captain Fantastic even entered the chart at the top, a first in chart history."
+      },
+      {
+        q: "Which song did Elton and Tim Rice win the Oscar for?",
+        options: ["Can You Feel the Love Tonight", "Hakuna Matata", "Circle of Life"],
+        answer: 0,
+        fact: "Three of the five Best Original Song nominees that year came from The Lion King. “Can You Feel the Love Tonight” won. The film holds its own set on our Classic Movies shelf."
+      },
+      {
+        q: "What record does “Candle in the Wind 1997” hold?",
+        options: ["Best-selling physical single since charts began", "Longest song ever to top the charts", "First single released on the internet"],
+        answer: 0,
+        fact: "Rewritten for Diana, Princess of Wales, and sung at her funeral, it sold some 33 million copies, spent fourteen weeks atop the Billboard Hot 100, and sent every penny of royalties to her charities."
+      },
+      {
+        q: "How did the Farewell Yellow Brick Road tour end?",
+        options: ["330 shows, $939 million, finishing in Stockholm in 2023", "Cancelled after the pandemic", "A single final show at Wembley"],
+        answer: 0,
+        fact: "The tour ran from Allentown in 2018 to Stockholm on July 8, 2023 — then the highest-grossing tour in history. Its Dodger Stadium special won him an Emmy, completing the EGOT."
+      }
+    ]
+  },
+  {
     id: "the-lion-king-wordfind",
     code: "BR1",
     setId: "the-lion-king",
@@ -991,7 +1101,7 @@ const JUKEBOX_GAMES = [
         q: "Who wrote the songs for The Lion King?",
         options: ["Elton John and Tim Rice", "Alan Menken and Howard Ashman", "Randy Newman"],
         answer: 0,
-        fact: "Lyricist Tim Rice first approached ABBA's Benny Andersson, who was unavailable, then suggested Elton John. Together they wrote five songs, including “Circle of Life” and “Hakuna Matata.” Elton John joins our Classic Music shelf next."
+        fact: "Lyricist Tim Rice first approached ABBA's Benny Andersson, who was unavailable, then suggested Elton John. Together they wrote five songs, including “Circle of Life” and “Hakuna Matata.” Elton John holds his own set on our Classic Music shelf."
       },
       {
         q: "How did Nathan Lane and Ernie Sabella become Timon and Pumbaa?",
@@ -8066,6 +8176,21 @@ const MEMORY_SCRAMBLES = [
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
   {
+    id: "story-elton-john",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Seven Crowns in a Row.",
+    teaser: "A Pinner pub pianist answered a magazine advertisement, borrowed a name, and ruled the seventies from a piano stool.",
+    relatedGameId: "elton-john-quiz",
+    body: [
+      "Reginald Kenneth Dwight was born on March 25, 1947, in Pinner, Middlesex, played piano by ear as a small child, and was working weekend nights in a local pub while still in his teens. In 1962 he formed the blues band Bluesology, backing American soul singers on British tours. Then, in June 1967, he answered a Liberty Records advertisement in the New Musical Express — “Liberty Wants Talent.” So did a seventeen-year-old Lincolnshire farm boy named Bernie Taupin. A&R man Ray Williams noticed their dovetailing talents, handed Dwight an envelope of Taupin's lyrics, and launched one of the most successful songwriting partnerships in history. They have rarely written in the same room since: Taupin writes the words alone, Elton sets them at the piano, often in under an hour. The name came from two Bluesology bandmates — saxophonist Elton Dean and singer Long John Baldry — and in 1972 he made it legal: Elton Hercules John, the middle name after a sitcom horse.",
+      "One morning in 1969, in his mother's Northwood Hills flat, Taupin scribbled a lyric at the breakfast table on a tea-stained sheet of exercise paper, and Elton had the melody in about twenty minutes. “Your Song” opened his 1970 album, and that August, at the Troubadour in Los Angeles — introduced by Neil Diamond, kicking away the piano stool — the shy Englishman with the Buddy Holly glasses became an American sensation overnight. In January 1972 the band decamped to a château studio outside Paris, and Honky Château began a run nobody had ever managed: seven consecutive number-one albums in America, from Honky Château through Goodbye Yellow Brick Road to Rock of the Westies, thirty-nine weeks at the summit between 1972 and 1975. Captain Fantastic entered the chart at number one, something no album had ever done; Rock of the Westies did it again five months later. Three number-one albums in a single year.",
+      "The spectacle matched the songs — oversized glasses, platform boots, feathered costumes, handstands on the piano. “Rocket Man,” “Crocodile Rock,” “Daniel,” “Bennie and the Jets,” a first British number one duetting with Kiki Dee in 1976. The long middle brought addiction and uneven records, then recovery: clean and sober since 1990, he founded the Elton John AIDS Foundation in 1992 after losing Ryan White and Freddie Mercury within a year. Then Tim Rice brought him to Disney's Pride Lands. Rice insisted on choosing his Lion King partner, and Elton wrote five songs with him, three Oscar-nominated the same year, “Can You Feel the Love Tonight” the winner. The film holds its own set on our Classic Movies shelf; this is the other half of that crossover.",
+      "In 1997 he rewrote “Candle in the Wind” for his friend Diana, Princess of Wales, sang it at her funeral in Westminster Abbey — the only time he ever performed that version live — and watched the charity single sell some 33 million copies, the best-selling physical single since charts began, every penny of royalties to her charities. He was knighted the following year. In 2021 “Cold Heart,” a duet with Dua Lipa built from his own old records, made him the first solo artist with British Top 10 singles in six consecutive decades. And the Farewell Yellow Brick Road tour — 330 shows from Allentown in 2018 to Stockholm in July 2023, $939 million, then the highest-grossing tour in history — ended with an Emmy for its Dodger Stadium special, completing the EGOT. That is why our badge set is the Rocket Man Series: Reg Dwight answered an advertisement, and burned brighter than anyone for fifty years.",
+      "Beat all three Elton John games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Elton John Compendium: Pinner, the advertisement, the seven crowns, the lion, the rose, and the long goodbye in full."
+    ]
+  },
+  {
     id: "story-the-lion-king",
     category: "Classic Movies",
     readTime: "5 Min Read",
@@ -8075,7 +8200,7 @@ const STORY_ARTICLES = [
     body: [
       "In the early 1990s Disney had two animated features in production, and everyone at the studio knew which one mattered. Pocahontas was the prestige picture — human characters, historical romance, a possible Best Picture nomination. Most of the top animators chose it. The other film, about talking lions, with no fairy tale behind it, went to the so-called B-team: directors Roger Allers and Rob Minkoff, producer Don Hahn, and a crew of younger artists. The idea had begun in 1988 as, essentially, Bambi in Africa. Early titles included King of the Kalahari and King of the Jungle — dropped once someone noted that lions do not live in jungles. As Scar became Mufasa's brother, the writers saw Hamlet on the savanna; screenwriter Irene Mecchi called the pitch Bamblet.",
       "Being underestimated turned out to be freedom. The team opened the film with a near-wordless sunrise ceremony, let the villain's song be a rally in a graveyard, and killed the father on screen, staying with the cub's grief. James Earl Jones gave Mufasa warmth as well as authority; Jeremy Irons made Scar silky rather than snarling. Nathan Lane and Ernie Sabella auditioned for hyenas, were found funnier together, and were recast as Timon and Pumbaa. The wildebeest stampede, two and a half minutes on screen, took the computer-animation team more than two years and brand-new herd software. Disney was so confident in the opening that it released Circle of Life itself as the teaser trailer.",
-      "The music was its own gamble. Lyricist Tim Rice, fresh from Aladdin, insisted on choosing his partner; Alan Menken was unavailable, ABBA's Benny Andersson could not do it, so Rice suggested Elton John — and Disney said yes. John and Rice wrote five songs, Hans Zimmer composed the score with African choral elements arranged by Lebo M, and at the Academy Awards three of the five Best Original Song nominees came from this one film. Can You Feel the Love Tonight won; Zimmer won Best Original Score. The soundtrack spent nine weeks at number one, was America's best-selling album of 1994, and became the only animated-film soundtrack certified Diamond. Elton John joins our Classic Music shelf next; this is the film that started his second career.",
+      "The music was its own gamble. Lyricist Tim Rice, fresh from Aladdin, insisted on choosing his partner; Alan Menken was unavailable, ABBA's Benny Andersson could not do it, so Rice suggested Elton John — and Disney said yes. John and Rice wrote five songs, Hans Zimmer composed the score with African choral elements arranged by Lebo M, and at the Academy Awards three of the five Best Original Song nominees came from this one film. Can You Feel the Love Tonight won; Zimmer won Best Original Score. The soundtrack spent nine weeks at number one, was America's best-selling album of 1994, and became the only animated-film soundtrack certified Diamond. Elton John holds his own set on our Classic Music shelf; this is the film that started his second career.",
       "On a budget of about $45 million, The Lion King earned $763 million in its initial run — the highest-grossing film of 1994 and, then, the second-biggest film of all time behind Jurassic Park. Re-releases pushed it to roughly $980 million, still the highest-grossing hand-drawn animated film in history, with more than 55 million home-video copies sold. Then Julie Taymor's 1997 Broadway version, all masks and giant puppets, won six Tony Awards and went on to gross more than eleven billion dollars worldwide — the highest-grossing stage musical ever, bigger than any single movie. James Earl Jones died in September 2024 at 93. That is why our badge set is the Pride Rock Series: the B-team took the throne, and they have not given it back.",
       "Beat all three Lion King games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Lion King Compendium: the B-team, the songs, the stampede, and Broadway in full."
     ]
