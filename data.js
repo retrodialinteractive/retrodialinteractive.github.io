@@ -34,6 +34,18 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "the-supremes",
+    category: "Classic Music",
+    decade: "1960s",
+    displayName: "The Supremes",
+    title: "The Supremes Collection",
+    subtitle: "Classic Music (1959–1977) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["the-supremes-wordfind", "the-supremes-crossword", "the-supremes-quiz"],
+    giftTitle: "The Supremes: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/the-supremes-highlights.pdf",
+    shop: { label: "The Supremes — greatest hits on vinyl (the Holland-Dozier-Holland years)", query: "The Supremes greatest hits vinyl", url: "" }
+  },
+  {
     id: "a-hard-days-night",
     category: "Classic Movies",
     decade: "1960s",
@@ -689,6 +701,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "the-supremes-wordfind",
+    code: "BC1",
+    setId: "the-supremes",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1960s",
+    title: "The Supremes Word Find",
+    blurb: "Detroit is hiding in the grid — hunt down 10 names from the Brewster projects to the Copacabana.",
+    badgeSeries: "Motown Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["COPACABANA", "PRIMETTES", "FLORENCE", "SULLIVAN", "BREWSTER", "DETROIT", "HOLLAND", "BALLARD", "MOTOWN", "WILSON"],
+    factDrops: [
+      "The Supremes scored twelve number-one singles — among groups, only the Beatles topped the Hot 100 more often.",
+      "In October 1966 their album The Supremes A' Go-Go knocked the Beatles' Revolver off the top of the American chart."
+    ]
+  },
+  {
+    id: "the-supremes-crossword",
+    code: "BC2",
+    setId: "the-supremes",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1960s",
+    title: "The Supremes Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Hitsville to a farewell in Las Vegas—100% fresh words, different from the word find!",
+    badgeSeries: "Motown Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Florence Ballard chose the name the Supremes from a list Berry Gordy offered when he signed the group in January 1961.",
+    entries: [
+      { dir: "A", row: 5, col: 4, answer: "BIRDSONG", clue: "Cindy ___, who replaced Florence Ballard in 1967" },
+      { dir: "D", row: 3, col: 6, answer: "TERRELL", clue: "Jean ___, who succeeded Diana Ross in 1970" },
+      { dir: "A", row: 3, col: 5, answer: "ATKINS", clue: "Cholly ___, the choreographer who drilled their stage moves" },
+      { dir: "D", row: 0, col: 7, answer: "FUNK", clue: "The ___ Brothers, Motown's legendary house band" },
+      { dir: "A", row: 8, col: 0, answer: "HITSVILLE", clue: "Motown's Detroit headquarters, ___ U.S.A." },
+      { dir: "D", row: 5, col: 8, answer: "SOMEDAY", clue: "“___ We'll Be Together,” their twelfth and final number one" },
+      { dir: "D", row: 3, col: 2, answer: "ANDANTES", clue: "The background singers behind many Motown sessions" },
+      { dir: "A", row: 11, col: 3, answer: "SMOKEY", clue: "___ Robinson, the neighbor who got them their audition" },
+      { dir: "A", row: 1, col: 4, answer: "SEQUINS", clue: "What covered the famous matching evening gowns" },
+      { dir: "D", row: 3, col: 0, answer: "LOVECHILD", clue: "The 1968 hit that returned them to number one" }
+    ]
+  },
+  {
+    id: "the-supremes-quiz",
+    code: "BC3",
+    setId: "the-supremes",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1960s",
+    title: "The Supremes Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the Primettes to twelve number ones. Beat all three for your free PDF!",
+    badgeSeries: "Motown Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What was the group called before Motown signed them?",
+        options: ["The Primettes", "The Marvelettes", "The Vandellas"],
+        answer: 0,
+        fact: "Florence Ballard, Mary Wilson, Diana Ross, and Betty McGlown formed the Primettes in Detroit in 1959, a sister act to the Primes."
+      },
+      {
+        q: "Who chose the name the Supremes?",
+        options: ["Berry Gordy", "Florence Ballard", "Diana Ross"],
+        answer: 1,
+        fact: "When Gordy signed them in January 1961 he required a new name, and Ballard picked the Supremes from a list he offered."
+      },
+      {
+        q: "What was their first number-one single in 1964?",
+        options: ["Baby Love", "Stop! In the Name of Love", "Where Did Our Love Go"],
+        answer: 2,
+        fact: "The Marvelettes had rejected the song and the Supremes did not care for it either — but it reached number one in August 1964, first of five in a row."
+      },
+      {
+        q: "Which songwriting team powered the classic hits?",
+        options: ["Holland-Dozier-Holland", "Leiber and Stoller", "Goffin and King"],
+        answer: 0,
+        fact: "Brian Holland, Lamont Dozier, and Eddie Holland wrote and produced ten of the group's twelve number-one singles."
+      },
+      {
+        q: "Which Beatles album did The Supremes A' Go-Go knock off the top in 1966?",
+        options: ["Rubber Soul", "Revolver", "Sgt. Pepper"],
+        answer: 1,
+        fact: "In October 1966 it became the first album by an all-female group to top the American chart, displacing Revolver."
+      },
+      {
+        q: "Who replaced Florence Ballard in 1967?",
+        options: ["Jean Terrell", "Cindy Birdsong", "Scherrie Payne"],
+        answer: 1,
+        fact: "Birdsong, formerly of Patti LaBelle and the Bluebelles, stepped in that July as the billing became Diana Ross & the Supremes."
+      }
+    ]
+  },
   {
     id: "a-hard-days-night-wordfind",
     code: "BB1",
@@ -6310,6 +6417,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-the-supremes",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Five in a Row, Mid-Invasion.",
+    teaser: "A sister act from the Brewster projects, a song nobody wanted — and twelve number ones.",
+    relatedGameId: "the-supremes-quiz",
+    body: [
+      "In 1959, four teenagers from Detroit's Brewster-Douglass public housing project formed a singing group called the Primettes — Florence Ballard, Mary Wilson, Diana Ross, and Betty McGlown, a sister act to the Primes, whose Paul Williams and Eddie Kendricks would help found the Temptations. Ballard recruited her best friend Wilson; Ross lived in the same project. When they auditioned for Motown founder Berry Gordy, he told them they were too young and to finish school first. They refused to disappear, haunting Hitsville U.S.A. to clap hands and sing backup, until Gordy signed them on January 15, 1961 — on condition of a new name. Ballard chose it from his list: the Supremes.",
+      "For three years the name looked like a joke. Barbara Martin replaced McGlown, then left in 1962, leaving the classic trio, and single after single missed — around the studio they were teased as the no-hit Supremes. Gordy named Ross lead singer in late 1963 and handed the trio to his newest writing-production team, Holland-Dozier-Holland. The team brought them a song the Marvelettes had rejected and the Supremes did not much like either. The producers insisted. In August 1964, “Where Did Our Love Go” reached number one.",
+      "What followed was five consecutive number-one singles across 1964 and 1965 — “Baby Love,” “Come See About Me,” “Stop! In the Name of Love,” “Back in My Arms Again” — achieved in the teeth of the British Invasion. The Beatles, who hold their own set on this shelf, were the other half of the decade's great chart rivalry. Sequined gowns, Cholly Atkins choreography, some twenty Ed Sullivan appearances, and a triumphant Copacabana debut in July 1965 made three project kids into American royalty. In October 1966, The Supremes A' Go-Go became the first album by an all-female group to top the American chart, knocking the Beatles' Revolver off the top.",
+      "The fracture came in 1967: the billing became Diana Ross & the Supremes, and that July in Las Vegas, founding member Florence Ballard — who had named the group and anchored its harmonies — was dismissed and replaced by Cindy Birdsong. She died in 1976 at only 32. Holland-Dozier-Holland left Motown soon after, yet “Love Child” and “Someday We'll Be Together” still reached number one, the latter the final chart-topper of the 1960s. Ross left in January 1970, Jean Terrell succeeded her, and Mary Wilson — the one constant from 1959 — carried the Supremes until 1977. Twelve number ones in all; among groups, only the Beatles topped the chart more often.",
+      "Beat all three Supremes games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Supremes Compendium: the Primettes, Holland-Dozier-Holland, the Copacabana, and the farewell in full."
+    ]
+  },
   {
     id: "story-a-hard-days-night",
     category: "Classic Movies",
