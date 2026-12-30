@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "shania-twain",
+    category: "Classic Music",
+    decade: "1990s",
+    displayName: "Shania Twain",
+    title: "The Shania Twain Collection",
+    subtitle: "Classic Music (1993\u2013present) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["shania-twain-wordfind", "shania-twain-crossword", "shania-twain-quiz"],
+    giftTitle: "Shania Twain: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/shania-twain-highlights.pdf",
+    shop: { label: "Shania Twain \u2014 greatest hits on vinyl (the Mercury years)", query: "Shania Twain greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "celine-dion", note: "Two Canadians conquered the 1990s from opposite sides \u2014 C\u00e9line with the ballad, Shania with country-pop \u2014 and both later headlined residencies at the Colosseum at Caesars Palace in Las Vegas. The Heart Will Go On singer on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "mariah-carey",
     category: "Classic Music",
     decade: "1990s",
@@ -373,7 +388,8 @@ const THEMED_SETS = [
     giftFile: "guides/celine-dion-highlights.pdf",
     shop: { label: "Céline Dion — greatest hits on vinyl (the Falling Into You and Let's Talk About Love years)", query: "Celine Dion greatest hits vinyl LP", url: "" },
     crossovers: [
-      { setId: "titanic", note: "James Horner and Will Jennings wrote “My Heart Will Go On” from the film's love theme, and Céline sang it over the closing credits — the best-selling single of 1998 and an Oscar winner. The movie on our Classic Movies shelf." }
+      { setId: "titanic", note: "James Horner and Will Jennings wrote “My Heart Will Go On” from the film's love theme, and Céline sang it over the closing credits — the best-selling single of 1998 and an Oscar winner. The movie on our Classic Movies shelf." },
+      { setId: "shania-twain", note: "Two Canadians conquered the 1990s from opposite sides — Céline with the ballad, Shania with country-pop — and both later headlined residencies at the Colosseum at Caesars Palace in Las Vegas. The Come On Over singer on our Classic Music shelf." }
     ]
   },
   {
@@ -1249,6 +1265,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "shania-twain-wordfind",
+    code: "CN1",
+    setId: "shania-twain",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Shania Twain Word Find",
+    blurb: "From a Timmins club at age eight to forty million albums \u2014 hunt down 10 names from the Queen of Country Pop.",
+    badgeSeries: "Come On Over Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["COMEONOVER", "WOMANINME", "STILLTHEONE", "TIMMINS", "WINDSOR", "MERCURY", "EILLEEN", "ANYMAN", "FOREVER", "LEOPARD"],
+    factDrops: [
+      "Come On Over (1997) has sold roughly 40 million copies worldwide \u2014 estimates cluster just under to just over \u2014 making it the best-selling country album ever and the best-selling studio album by a female solo artist.",
+      "Shania Twain is the only female artist in history with three consecutive diamond-certified albums in the United States: The Woman in Me, Come On Over, and Up!"
+    ]
+  },
+  {
+    id: "shania-twain-crossword",
+    code: "CN2",
+    setId: "shania-twain",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Shania Twain Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Deerhurst resort revue to a Las Vegas residency\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Come On Over Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Mutt Lange, the rock producer behind AC/DC and Def Leppard, heard Shania's quiet 1993 debut, contacted her wanting to try country music, and married her that December.",
+    entries: [
+      { dir: "D", row: 3, col: 7, answer: "OJIBWE", clue: "Her stepfather Jerry's heritage; her stage name nods to it" },
+      { dir: "A", row: 8, col: 6, answer: "VEGAS", clue: "City of her 2012 Colosseum residency" },
+      { dir: "D", row: 1, col: 10, answer: "DEERHURST", clue: "Ontario resort where she sang to support her siblings" },
+      { dir: "A", row: 3, col: 3, answer: "WILSON", clue: "Norro ___, producer who helped bring her to Nashville" },
+      { dir: "D", row: 6, col: 9, answer: "GRAMMY", clue: "She has won five of these awards" },
+      { dir: "D", row: 2, col: 4, answer: "DIAMOND", clue: "Certification three of her albums earned in a row" },
+      { dir: "D", row: 1, col: 8, answer: "CANADA", clue: "Her home country; Windsor and Timmins are there" },
+      { dir: "A", row: 1, col: 1, answer: "FREDERIC", clue: "___ Thiebaud, her husband since 2011" },
+      { dir: "A", row: 4, col: 6, answer: "EJA", clue: "Her son, born in 2001" },
+      { dir: "D", row: 3, col: 5, answer: "LYME", clue: "Disease that damaged the nerves of her vocal cords" }
+    ]
+  },
+  {
+    id: "shania-twain-quiz",
+    code: "CN3",
+    setId: "shania-twain",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Shania Twain Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Timmins to three diamonds. Beat all three for your free PDF!",
+    badgeSeries: "Come On Over Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where was Shania Twain raised?",
+        options: ["Timmins, Ontario", "Nashville, Tennessee", "Toronto, Ontario"],
+        answer: 0,
+        fact: "Born Eilleen Regina Edwards in Windsor, Ontario, in 1965, she was raised in the northern mining town of Timmins, singing in local clubs by about age eight. Her stepfather Jerry Twain, an Ojibwe man, gave her the surname she kept."
+      },
+      {
+        q: "Why did her career wait until she was in her late twenties?",
+        options: ["She was finishing a college degree", "Her parents died and she raised her younger siblings", "Nashville banned Canadian singers"],
+        answer: 1,
+        fact: "Her mother and stepfather were killed in a car crash in November 1987. Twain came home from Toronto, raised her sister and two brothers, and supported them singing at the Deerhurst Resort in Huntsville, Ontario."
+      },
+      {
+        q: "Who produced her breakthrough albums?",
+        options: ["Quincy Jones", "Mutt Lange, the AC/DC and Def Leppard producer", "George Martin"],
+        answer: 1,
+        fact: "Robert John \u201cMutt\u201d Lange heard her quiet 1993 debut, contacted her wanting to try country, and married her that December. Together they made The Woman in Me and Come On Over."
+      },
+      {
+        q: "How many copies has Come On Over sold worldwide?",
+        options: ["About 4 million", "Roughly 40 million, estimates vary slightly", "Over 100 million"],
+        answer: 1,
+        fact: "Sales are commonly reported around 40 million copies, some estimates just under, some just over. Either way it is the best-selling country album ever and the best-selling studio album by a female solo artist."
+      },
+      {
+        q: "What record do The Woman in Me, Come On Over, and Up! hold together?",
+        options: ["Three consecutive diamond albums, a first for a female artist", "All recorded in one week", "All banned from country radio"],
+        answer: 0,
+        fact: "Each earned diamond certification in the United States, making Twain the only female artist in history with three consecutive diamond albums, per the RIAA."
+      },
+      {
+        q: "What nearly ended her singing career in the 2000s?",
+        options: ["A lost record contract", "Lyme disease damaging her vocal cords", "A broken jaw"],
+        answer: 1,
+        fact: "Lyme disease damaged the nerves controlling her vocal cords. After years away and vocal therapy, she returned with a Las Vegas residency in 2012 and the number-one album Now in 2017."
+      }
+    ]
+  },
   {
     id: "mariah-carey-wordfind",
     code: "CM1",
@@ -10385,6 +10496,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-shania-twain",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "The Girl Who Raised Her Family First.",
+    teaser: "A Timmins club singer, a rock producer's phone call, forty million albums \u2014 and a voice she had to win back.",
+    relatedGameId: "shania-twain-quiz",
+    body: [
+      "Shania Twain was born Eilleen Regina Edwards in Windsor, Ontario, in 1965 and raised in Timmins, a mining town in the northern Ontario bush, by her mother Sharon and her stepfather Jerry Twain, an Ojibwe man whose surname she kept. Money was scarce and home could be turbulent, so the gifted child went to work: singing in local clubs by about age eight, sometimes in the small hours, helping supplement the family income. Her stage name, chosen years later, is commonly explained as an Ojibwe phrase meaning \u201cI'm on my way.\u201d",
+      "The way was not straight. At 21 she moved to Toronto to sing and write, and in November 1987 her mother and stepfather were killed in a car crash. She came home and raised her younger sister and two brothers, supporting them by singing in a revue at the Deerhurst Resort in Huntsville. Only when her siblings were grown did she chase Nashville, signing with Mercury in the early 1990s. Her 1993 debut sold quietly \u2014 but it reached Robert John \u201cMutt\u201d Lange, the producer behind AC/DC and Def Leppard, who wanted to try country music. They wrote together, fell in love, and married that December.",
+      "The partnership rewired the genre. The Woman in Me (1995) paired her writing with Lange's rock-sized production, won the Grammy for Best Country Album, and sold more than 18 million copies. Come On Over (1997) went further: twelve singles, country mixes and pop mixes for different markets, You're Still the One at number two on the Hot 100, and worldwide sales commonly reported around 40 million copies \u2014 the best-selling country album ever and the best-selling studio album by a female solo artist. Up! made her the only female artist with three consecutive diamond albums in America.",
+      "Then Lyme disease damaged the nerves of her vocal cords, her marriage ended, and the Queen of Country Pop fell silent for years, unsure she would sing again. She rebuilt her voice and returned with a Las Vegas residency at the Colosseum at Caesars Palace in 2012 \u2014 the room C\u00e9line Dion, her fellow Canadian superstar, made famous, and C\u00e9line holds her own set on our Classic Music shelf \u2014 then the number-one album Now in 2017. That is why our badge set is the Come On Over Series.",
+      "Beat all three Shania Twain games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Shania Twain Compendium: Timmins, Mutt Lange, forty million copies, and the comeback in full."
+    ]
+  },
   {
     id: "story-mariah-carey",
     category: "Classic Music",
