@@ -34,6 +34,22 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "mary-poppins",
+    category: "Classic Movies",
+    decade: "1960s",
+    displayName: "Mary Poppins",
+    title: "The Mary Poppins Collection",
+    subtitle: "Classic Movies (1964) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["mary-poppins-wordfind", "mary-poppins-crossword", "mary-poppins-quiz"],
+    giftTitle: "Mary Poppins: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/mary-poppins-highlights.pdf",
+    shop: { label: "Mary Poppins — on Blu-ray (original soundtrack album sold separately)", query: "Mary Poppins 1964 Blu-ray", url: "" },
+    crossovers: [
+      { setId: "the-sound-of-music", note: "Julie Andrews won her Oscar as Mary Poppins the same year she filmed Maria — two governesses, one voice, back to back. The abbey and the Alps are on this same shelf." },
+      { setId: "dick-van-dyke", note: "Bert the chimney sweep was Rob Petrie the rest of the week — Dick Van Dyke holds his own set on our Classic TV shelf, ottoman trip and all." }
+    ]
+  },
+  {
     id: "the-sound-of-music",
     category: "Classic Movies",
     decade: "1960s",
@@ -583,7 +599,10 @@ const THEMED_SETS = [
     requiredGameIds: ["dick-van-dyke-wordfind", "dick-van-dyke-crossword", "dick-van-dyke-quiz"],
     giftTitle: "The Dick Van Dyke Show: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
     giftFile: "guides/dick-van-dyke-highlights.pdf",
-    shop: { label: "The Dick Van Dyke Show — The Complete Series on DVD/Blu-ray", query: "The Dick Van Dyke Show complete series DVD Blu-ray", url: "" }
+    shop: { label: "The Dick Van Dyke Show — The Complete Series on DVD/Blu-ray", query: "The Dick Van Dyke Show complete series DVD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "mary-poppins", note: "Rob Petrie spent his 1963 summer break as Bert the chimney sweep — and, under old-age makeup, as Mr. Dawes Sr. The nanny holds her own set on our Classic Movies shelf." }
+    ]
   },
   {
     id: "beverly-hillbillies",
@@ -717,6 +736,101 @@ const THEMED_SETS = [
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
   {
+    id: "mary-poppins-wordfind",
+    code: "BE1",
+    setId: "mary-poppins",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "Mary Poppins Word Find",
+    blurb: "Cherry Tree Lane is hiding in the grid — hunt down 10 names from the umbrella to the kite.",
+    badgeSeries: "Cherry Tree Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["PENGUINS", "CAROUSEL", "UMBRELLA", "WINIFRED", "MICHAEL", "GEORGE", "BANKS", "SWEEP", "BERT", "KITE"],
+    factDrops: [
+      "Walt Disney chased the rights for more than twenty years, starting in 1938, after his daughters made him promise to film the books. P. L. Travers finally agreed in 1961 — with script approval.",
+      "The soundtrack album spent 14 weeks at number one in 1965, dislodging the Beatles, and finished as the best-selling album of the year."
+    ]
+  },
+  {
+    id: "mary-poppins-crossword",
+    code: "BE2",
+    setId: "mary-poppins",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "Mary Poppins Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a twenty-year pursuit to a Burbank London—100% fresh words, different from the word find!",
+    badgeSeries: "Cherry Tree Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Dick Van Dyke played two roles: Bert, and the ancient bank chairman Mr. Dawes Sr. — billed in the credits as \u201cNavckid Keyd,\u201d an anagram that unscrambles on screen.",
+    entries: [
+      { dir: "A", row: 0, col: 0, answer: "ANDREWS", clue: "Julie ___, who played Mary Poppins in her film debut" },
+      { dir: "D", row: 0, col: 2, answer: "DOTRICE", clue: "Karen ___, who played Jane Banks" },
+      { dir: "D", row: 1, col: 8, answer: "TOMLINSON", clue: "David ___, who played Mr. Banks" },
+      { dir: "A", row: 2, col: 1, answer: "STEVENSON", clue: "Robert ___, the director" },
+      { dir: "A", row: 4, col: 6, answer: "WALSH", clue: "Bill ___, co-writer of the screenplay" },
+      { dir: "D", row: 5, col: 4, answer: "TRAVERS", clue: "P. L. ___, author of the books" },
+      { dir: "D", row: 6, col: 10, answer: "GARBER", clue: "Matthew ___, who played Michael Banks" },
+      { dir: "A", row: 7, col: 6, answer: "KOSTAL", clue: "Irwin ___, who arranged and conducted the score" },
+      { dir: "A", row: 9, col: 2, answer: "SHERMAN", clue: "Richard and Robert ___, the songwriting brothers" },
+      { dir: "A", row: 11, col: 0, answer: "JOHNS", clue: "Glynis ___, who played Mrs. Banks" }
+    ]
+  },
+  {
+    id: "mary-poppins-quiz",
+    code: "BE3",
+    setId: "mary-poppins",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "Mary Poppins Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a twenty-year pursuit to fourteen weeks at number one. Beat all three for your free PDF!",
+    badgeSeries: "Cherry Tree Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How long did Walt Disney pursue the film rights before P. L. Travers agreed?",
+        options: ["About a year", "More than twenty years", "He never asked; she offered"],
+        answer: 1,
+        fact: "Disney first tried in 1938, after his daughters Diane and Sharon fell in love with the books. Travers refused for over two decades before agreeing in 1961, with script approval."
+      },
+      {
+        q: "Julie Andrews had originated which stage role before being passed over for its film version?",
+        options: ["Maria in The Sound of Music", "Eliza Doolittle in My Fair Lady", "Annie Oakley in Annie Get Your Gun"],
+        answer: 1,
+        fact: "Jack Warner cast Audrey Hepburn as Eliza instead. Andrews made her film debut as Mary Poppins and won the Best Actress Oscar — Hepburn was not nominated."
+      },
+      {
+        q: "Besides Bert, who else does Dick Van Dyke play in the film?",
+        options: ["Admiral Boom", "Mr. Dawes Sr., the bank chairman", "Uncle Albert"],
+        answer: 1,
+        fact: "Van Dyke lobbied for the ancient chairman, offered to play him for free, and is billed in the credits as \u201cNavckid Keyd\u201d — an anagram of his name."
+      },
+      {
+        q: "Which Sherman brothers song won the Academy Award for Best Original Song?",
+        options: ["A Spoonful of Sugar", "Supercalifragilisticexpialidocious", "Chim Chim Cher-ee"],
+        answer: 2,
+        fact: "It began as a chimney-sweep sketch co-screenwriter Don DaGradi drew during a song session. The brothers also won Best Original Music Score."
+      },
+      {
+        q: "What did the soundtrack album do on the Billboard chart in 1965?",
+        options: ["It never charted", "14 weeks at number one, the year's best-seller", "One week at number ten"],
+        answer: 1,
+        fact: "It dislodged the Beatles' Beatles '65 in March 1965, survived a three-week interruption by Goldfinger, and finished as the best-selling album of the year."
+      },
+      {
+        q: "How many Academy Awards did the film win, from how many nominations?",
+        options: ["Five wins from thirteen nominations", "Thirteen wins from thirteen nominations", "Two wins from five nominations"],
+        answer: 0,
+        fact: "Thirteen nominations is still a record for a Disney studio release, and it was the only Disney film nominated for Best Picture in Walt's lifetime."
+      }
+    ]
+  },
+  {
     id: "the-sound-of-music-wordfind",
     code: "BD1",
     setId: "the-sound-of-music",
@@ -731,7 +845,7 @@ const JUKEBOX_GAMES = [
     words: ["GOVERNESS", "EDELWEISS", "VONTRAPP", "MIRABELL", "SALZBURG", "WHISTLE", "GRETL", "LIESL", "MARIA", "ROLF"],
     factDrops: [
       "The film passed Gone with the Wind in 1966 to become the highest-grossing movie of all time, and is credited with saving 20th Century-Fox after Cleopatra.",
-      "Julie Andrews filmed Maria the same year she won the Oscar as Mary Poppins — her set joins this shelf next, and the crossover link will walk you from the abbey to Cherry Tree Lane."
+      "Julie Andrews filmed Maria the same year she won the Oscar as Mary Poppins — her set sits beside this one on the shelf, and the crossover link walks you from the abbey to Cherry Tree Lane."
     ]
   },
   {
@@ -6527,6 +6641,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-mary-poppins",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Twenty Years to Cherry Tree Lane.",
+    teaser: "An author who said no for two decades, a debutante nanny — and the album that out-charted the Beatles.",
+    relatedGameId: "mary-poppins-quiz",
+    body: [
+      "Walt Disney made a promise to his daughters. Diane and Sharon had fallen in love with P. L. Travers's Mary Poppins books, and in 1938 Walt first tried to buy the film rights. Travers said no, and kept saying it for more than twenty years, certain that Hollywood would sweeten her stern, vain, unexplaining nanny into something she would not recognize. When she finally agreed in 1961, it was with script approval, a consultant's credit, and a seat in the story conferences — where she objected to the songs, the sentiment, and above all the animation, while a tape recorder preserved every round. Disney made his film anyway. The tapes later helped inspire Saving Mr. Banks.",
+      "His Mary was a debutante. Disney saw Julie Andrews on Broadway in Camelot, went backstage to talk her into it, and delayed production while she was pregnant with her first child. Andrews had originated Eliza Doolittle in My Fair Lady on stage, but Jack Warner cast Audrey Hepburn in the film; so Andrews's first motion picture was this one, and it won her the Academy Award for Best Actress, in a category where Hepburn was not nominated. The next year she filmed Maria in The Sound of Music — cast from unreleased Poppins footage — and that set sits beside this one on our Classic Movies shelf: two governesses, back to back, one voice.",
+      "Her partner was television's favorite husband. Dick Van Dyke, cast as Bert after Disney saw The Dick Van Dyke Show — his own set lives on our Classic TV shelf — then begged for a second role, the ancient bank chairman Mr. Dawes Sr., offering to play him for free and ending up donating $4,000 to CalArts for the privilege. The credits bill the old man as Navckid Keyd, an anagram that unscrambles on screen. Bert's Cockney accent, coached by an Irishman, has been lovingly mocked ever since; Van Dyke apologized for it to BAFTA in 2017, and nobody would change a vowel. London, meanwhile, was Burbank: every street a soundstage, every rooftop a matte painting, the penguins courtesy of the sodium-vapor process.",
+      "The film premiered in August 1964 and became the year's highest-grossing picture in America and Disney's biggest hit to that date, with thirteen Oscar nominations — still a studio record — and five wins. Then the record went to war with the British Invasion. The Sherman brothers' soundtrack reached number one in March 1965, dislodging the Beatles, and logged fourteen weeks on top, the best-selling album of the year; that autumn The Sound of Music bumped the Beatles again. Travers, uninvited to the premiere, got herself a ticket anyway and told Walt at the party that the animated sequence had to go. It stayed. Sixty years on, the wind still changes over Cherry Tree Lane.",
+      "Beat all three Mary Poppins games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Mary Poppins Compendium: the twenty-year pursuit, the Sherman brothers, and the Burbank London in full."
+    ]
+  },
   {
     id: "story-the-sound-of-music",
     category: "Classic Movies",
