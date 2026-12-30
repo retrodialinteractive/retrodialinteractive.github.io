@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "a-hard-days-night",
+    category: "Classic Movies",
+    decade: "1960s",
+    displayName: "A Hard Day's Night",
+    title: "The A Hard Day's Night Collection",
+    subtitle: "Classic Movies (1964) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["a-hard-days-night-wordfind", "a-hard-days-night-crossword", "a-hard-days-night-quiz"],
+    giftTitle: "A Hard Day's Night: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/a-hard-days-night-highlights.pdf",
+    shop: { label: "A Hard Day's Night — on Blu-ray (Criterion restoration; original soundtrack album sold separately)", query: "A Hard Day's Night 1964 Criterion Blu-ray", url: "" },
+    crossovers: [
+      { setId: "the-beatles", note: "The band on our Classic Music shelf, playing themselves at the height of Beatlemania — Liverpool, Hamburg, Sullivan, and the rooftop. Watch the day in the life, then play the records." }
+    ]
+  },
+  {
     id: "the-beatles",
     category: "Classic Music",
     decade: "1960s",
@@ -674,6 +689,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "a-hard-days-night-wordfind",
+    code: "BB1",
+    setId: "a-hard-days-night",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "A Hard Day's Night Word Find",
+    blurb: "Marylebone is hiding in the grid — hunt down 10 names from the train to the television studio.",
+    badgeSeries: "Train Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["GRANDFATHER", "MARYLEBONE", "TELEVISION", "CASINO", "PATTIE", "LONDON", "TRAIN", "SCALA", "FIELD", "CHORD"],
+    factDrops: [
+      "The film was shot in under seven weeks for about $500,000 — and grossed roughly $14 million.",
+      "The Beatles hold their own set on our Classic Music shelf — the crossover link walks you from this train back to the band."
+    ]
+  },
+  {
+    id: "a-hard-days-night-crossword",
+    code: "BB2",
+    setId: "a-hard-days-night",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "A Hard Day's Night Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Ringoism to a very clean old man—100% fresh words, different from the word find!",
+    badgeSeries: "Train Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "John Lennon wrote the title song overnight after the title was settled, and it was recorded on April 16, 1964.",
+    entries: [
+      { dir: "A", row: 5, col: 2, answer: "SPINETTI", clue: "Victor ___, the harassed television director in the garish sweater" },
+      { dir: "D", row: 2, col: 8, answer: "LESTER", clue: "Richard ___, who directed the film in under seven weeks" },
+      { dir: "D", row: 5, col: 2, answer: "SHENSON", clue: "Walter ___, the producer who brought the film together" },
+      { dir: "A", row: 8, col: 0, answer: "MONKEES", clue: "The television band this film helped inspire two years later" },
+      { dir: "D", row: 1, col: 4, answer: "SARRIS", clue: "Critic Andrew ___, who called it the Citizen Kane of jukebox musicals" },
+      { dir: "A", row: 6, col: 6, answer: "OWEN", clue: "Alun ___, the screenwriter who rode along with the band first" },
+      { dir: "A", row: 10, col: 1, answer: "BOYD", clue: "Pattie ___, the train schoolgirl George Harrison later married" },
+      { dir: "A", row: 2, col: 5, answer: "TAYLOR", clue: "Gilbert ___, the cinematographer who shot hand-held on real streets" },
+      { dir: "D", row: 1, col: 9, answer: "COLLINS", clue: "Phil ___, the schoolboy extra in the concert audience" },
+      { dir: "A", row: 3, col: 3, answer: "BRAMBELL", clue: "Wilfrid ___, Paul's very clean grandfather" }
+    ]
+  },
+  {
+    id: "a-hard-days-night-quiz",
+    code: "BB3",
+    setId: "a-hard-days-night",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1960s",
+    title: "A Hard Day's Night Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a Ringoism to 14 weeks at number one. Beat all three for your free PDF!",
+    badgeSeries: "Train Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where did the film's title come from?",
+        options: ["A Lennon poem", "A Ringo malapropism", "A studio executive"],
+        answer: 1,
+        fact: "Ringo came out after working all day and into the night, said it had been a hard day, noticed the dark, and added “…night.” Lennon loved the accidental poetry."
+      },
+      {
+        q: "How long did filming take in 1964?",
+        options: ["Under seven weeks", "Six months", "A full year"],
+        answer: 0,
+        fact: "Filming began March 2, 1964 at Marylebone station and wrapped in under seven weeks, shot in near-sequential order for about $500,000."
+      },
+      {
+        q: "Who played Paul's grandfather?",
+        options: ["Victor Spinetti", "Norman Rossington", "Wilfrid Brambell"],
+        answer: 2,
+        fact: "Brambell was known to British audiences as Albert Steptoe, forever called a dirty old man — so the film keeps insisting this grandfather is very clean."
+      },
+      {
+        q: "How fast did Lennon write the title song?",
+        options: ["Overnight", "Over a month", "It was an old song"],
+        answer: 0,
+        fact: "Once the title was settled in April 1964, Lennon wrote the song that evening and brought it in the next morning. It was recorded on April 16."
+      },
+      {
+        q: "How long did the American soundtrack album top the chart?",
+        options: ["Two weeks", "14 weeks", "40 weeks"],
+        answer: 1,
+        fact: "Released June 26, 1964 with George Martin's orchestral pieces beside the seven film songs, it spent 14 weeks at number one — the longest run of any album that year."
+      },
+      {
+        q: "What did critic Andrew Sarris call the film?",
+        options: ["A disposable pop picture", "The Citizen Kane of jukebox musicals", "A British Elvis film"],
+        answer: 1,
+        fact: "Sarris's verdict stuck. The film earned two Oscar nominations, for Alun Owen's screenplay and George Martin's score, and helped inspire the Monkees and the music video."
+      }
+    ]
+  },
   {
     id: "the-beatles-wordfind",
     code: "BA1",
@@ -6200,6 +6310,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-a-hard-days-night",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Cheap, Black and White, and Finished by July.",
+    teaser: "A Ringoism, an overnight song, a very clean old man — and Beatlemania caught at full scream.",
+    relatedGameId: "a-hard-days-night-quiz",
+    body: [
+      "United Artists did not want a masterpiece. In early 1964 the studio wanted a Beatles film quickly, before the fad faded, mainly to sell soundtrack albums — cheap, black and white, and finished by July, as director Richard Lester later recalled the brief. The budget was roughly £200,000, about half a million dollars. What saved the picture was who made it: the Beatles themselves chose Lester, whose anarchic short films they admired, and screenwriter Alun Owen, whose Liverpool dialogue they trusted from his play No Trams to Lime Street. Owen travelled with the band first and saw the truth of their lives — a train, a room, a car, another room, screaming outside every door — and built the script from it: four young men who are prisoners of their own fame.",
+      "Filming began on March 2, 1964, at Marylebone station, the Beatles having joined the actors' union Equity that morning, and wrapped in under seven weeks, shot in near-sequential order to help four non-actors relax into themselves. A week on a real train between London and Minehead, interiors at Twickenham, the television concert at the Scala Theatre, the casino at a Mayfair club, and the “Can't Buy Me Love” romp on a playing field in Isleworth, cameras undercranked so the boys bounce across the grass. Lester and cinematographer Gilbert Taylor shot hand-held on real streets, fans never far away. Around the boys he placed seasoned comics: Wilfrid Brambell as Paul's trouble-making grandfather — television's dirty old man, here forever described as very clean — Norman Rossington as manager Norm, John Junkin as road manager Shake, and Victor Spinetti as the harassed television director.",
+      "The title was an accident, and so was the song. Ringo, coming out after working all day and into the night, said it had been a hard day, noticed the dark, and added “…night.” Lennon loved the malapropism; when the film needed a title in April 1964, the phrase won, and Lennon wrote the title song that evening, bringing it in the next morning. It opens with the most famous chord in rock — Harrison's 12-string, Lennon's acoustic, McCartney's bass, and George Martin's piano ringing together, a sonority mathematicians would still be unpicking forty years later. Seven songs appear in the film, and the American soundtrack album spent 14 weeks at number one, the longest run of any album that year. The Beatles hold their own set on our Classic Music shelf, and the crossover link walks you from this train back to the band — Liverpool, Hamburg, Sullivan, and the rooftop.",
+      "The film premiered at London's Pavilion Theatre on July 6, 1964, the eve of Ringo's 24th birthday, set records in its first week, and at its peak had more than 1,600 prints in circulation at once. Made for half a million dollars, it grossed roughly $14 million and earned two Academy Award nominations, for Owen's screenplay and Martin's score. Critic Andrew Sarris called it “the Citizen Kane of jukebox musicals,” and its quick-cut song sequences helped inspire the Monkees' television show and the pop music video itself. Cheap, black and white, and finished by July — and still the sound of 1964, running for a train.",
+      "Beat all three A Hard Day's Night games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page A Hard Day's Night Compendium: the shoot, the songs, and Beatlemania in full."
+    ]
+  },
   {
     id: "story-the-beatles",
     category: "Classic Music",
