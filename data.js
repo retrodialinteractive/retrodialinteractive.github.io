@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "ben-hur",
+    category: "Classic Movies",
+    decade: "1950s",
+    displayName: "Ben-Hur",
+    title: "The Ben-Hur Collection",
+    subtitle: "Classic Movies (1959) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["ben-hur-wordfind", "ben-hur-crossword", "ben-hur-quiz"],
+    giftTitle: "Ben-Hur: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/ben-hur-highlights.pdf",
+    shop: { label: "Ben-Hur \u2014 on Blu-ray (1959 original; original soundtrack album sold separately)", query: "Ben-Hur 1959 Blu-ray", url: "" },
+    crossovers: [
+      { setId: "titanic", note: "Ben-Hur won a record eleven Academy Awards in 1960, and the mark stood alone for 38 years until Titanic tied it in 1997. Cameron's ship on our Classic Movies shelf." }
+    ]
+  },
+  {
     id: "lady-and-the-tramp",
     category: "Classic Movies",
     decade: "1950s",
@@ -357,7 +372,8 @@ const THEMED_SETS = [
     giftFile: "guides/titanic-highlights.pdf",
     shop: { label: "Titanic — on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "Titanic 1997 4K Ultra HD Blu-ray", url: "" },
     crossovers: [
-      { setId: "celine-dion", note: "James Horner and Will Jennings turned the film's love theme into “My Heart Will Go On” for Céline Dion — the best-selling single of 1998, and the signature hit of her career. The singer on our Classic Music shelf." }
+      { setId: "celine-dion", note: "James Horner and Will Jennings turned the film's love theme into “My Heart Will Go On” for Céline Dion — the best-selling single of 1998, and the signature hit of her career. The singer on our Classic Music shelf." },
+      { setId: "ben-hur", note: "Titanic won eleven Academy Awards, tying the record Ben-Hur set in 1960 and held alone for 38 years. Wyler's epic on our Classic Movies shelf." }
     ]
   },
   {
@@ -1217,6 +1233,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "ben-hur-wordfind",
+    code: "CL1",
+    setId: "ben-hur",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Ben-Hur Word Find",
+    blurb: "From a Jerusalem rooftop to an eighteen-acre arena \u2014 hunt down 10 names from the epic that saved MGM.",
+    badgeSeries: "Chariot Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["JERUSALEM", "MESSALA", "GALLEY", "ESTHER", "TIRZAH", "MIRIAM", "LEPERS", "ARENA", "ARRIUS", "JUDEA"],
+    factDrops: [
+      "Ben-Hur cost about $15.2 million, the largest budget of any film made up to 1959, and its eighteen-acre chariot arena was the largest single set ever built.",
+      "The most famous moment of the chariot race was an accident: stuntman Joe Canutt was flipped over the tongue between the horses and clawed his way back aboard \u2014 and the take stayed in the film."
+    ]
+  },
+  {
+    id: "ben-hur-crossword",
+    code: "CL2",
+    setId: "ben-hur",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Ben-Hur Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Lew Wallace novel to eleven Oscars\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Chariot Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Producer Sam Zimbalist died of a heart attack in Rome during production in November 1958 \u2014 and won the Best Picture Oscar posthumously.",
+    entries: [
+      { dir: "D", row: 3, col: 7, answer: "ZIMBALIST", clue: "Sam ___, producer who died during production" },
+      { dir: "A", row: 4, col: 2, answer: "GRIFFITH", clue: "Hugh ___, Oscar-winning Sheik Ilderim" },
+      { dir: "D", row: 0, col: 4, answer: "HAWKINS", clue: "Jack ___, the consul Arrius" },
+      { dir: "A", row: 8, col: 5, answer: "WALLACE", clue: "Lew ___, author of the 1880 novel" },
+      { dir: "D", row: 4, col: 11, answer: "TUNBERG", clue: "Karl ___, credited screenwriter" },
+      { dir: "A", row: 11, col: 2, answer: "CANUTT", clue: "Yakima ___, stunt coordinator of the race" },
+      { dir: "A", row: 0, col: 4, answer: "HESTON", clue: "Charlton ___, Judah Ben-Hur" },
+      { dir: "A", row: 2, col: 4, answer: "WYLER", clue: "William ___, director" },
+      { dir: "A", row: 1, col: 0, answer: "ROZSA", clue: "Miklos ___, composer of the score" },
+      { dir: "D", row: 0, col: 1, answer: "BOYD", clue: "Stephen ___, Messala" }
+    ]
+  },
+  {
+    id: "ben-hur-quiz",
+    code: "CL3",
+    setId: "ben-hur",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Ben-Hur Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a bet-the-company budget to a record eleven Oscars. Beat all three for your free PDF!",
+    badgeSeries: "Chariot Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Why did MGM make Ben-Hur on such a huge scale?",
+        options: ["To use up a tax surplus", "Television was draining audiences and the studio was in trouble", "A rival studio dared them"],
+        answer: 1,
+        fact: "With TV emptying theaters and MGM's profits collapsed, producer Sam Zimbalist argued only an event film could bring audiences back. The $15.2 million budget was the largest ever spent on a film at the time \u2014 and it worked."
+      },
+      {
+        q: "Where was most of the film shot?",
+        options: ["On location in Jerusalem", "At Cinecitta Studios in Rome", "On the MGM back lot in California"],
+        answer: 1,
+        fact: "Italian craftsmen built Jerusalem and Antioch at Cinecitta. Filming ran from May 1958 to January 1959 with some 10,000 extras, 100,000 costumes, and 2,500 horses. Only the sea battle miniatures were shot in California."
+      },
+      {
+        q: "What happened to producer Sam Zimbalist?",
+        options: ["He quit halfway through", "He died during production and won Best Picture posthumously", "He directed the chariot race himself"],
+        answer: 1,
+        fact: "Zimbalist, who had shepherded the project for years, died of a heart attack in Rome in November 1958. The Best Picture Oscar went to him posthumously."
+      },
+      {
+        q: "What is special about Judah's chariot flip during the race?",
+        options: ["It was done with wires", "It was a real accident that stayed in the film", "It was filmed in reverse"],
+        answer: 1,
+        fact: "Stuntman Joe Canutt, doubling Heston, was thrown over the tongue between the galloping horses and hauled himself back aboard. He was not seriously hurt, and director William Wyler kept the take."
+      },
+      {
+        q: "How many Academy Awards did Ben-Hur win?",
+        options: ["Eight", "Eleven, a record that has only been tied", "Fourteen"],
+        answer: 1,
+        fact: "Eleven wins from twelve nominations, including Picture, Director, and Actor. The record stood alone until Titanic tied it in 1997, and The Lord of the Rings: The Return of the King tied it again in 2003."
+      },
+      {
+        q: "Which nomination did the film lose?",
+        options: ["Best Actor", "Best Adapted Screenplay", "Best Cinematography"],
+        answer: 1,
+        fact: "The screenplay credit had been disputed for years: Karl Tunberg was credited, while Gore Vidal, Christopher Fry, and others who contributed went uncredited. Many connected the loss to that controversy."
+      }
+    ]
+  },
   {
     id: "lady-and-the-tramp-wordfind",
     code: "CK1",
@@ -10163,6 +10274,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-ben-hur",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "The Flip They Kept.",
+    teaser: "A studio betting its life, an eighteen-acre arena, and an accident that became cinema history.",
+    relatedGameId: "ben-hur-quiz",
+    body: [
+      "By the mid-1950s, Metro-Goldwyn-Mayer was dying. Television had broken the studio system, profits had collapsed, and the grandest lot in Hollywood needed a miracle. Producer Sam Zimbalist offered one: a new version of Lew Wallace's 1880 novel Ben-Hur: A Tale of the Christ, shot in Rome at a cost of about $15.2 million \u2014 the largest budget in film history to that point. It was a bet-the-company picture, and everybody on the lot knew it.",
+      "At Cinecitta Studios, Italian craftsmen built Jerusalem and Antioch across the back lot: at least 300 sets, 100,000 costumes, some 10,000 extras, 2,500 horses. Charlton Heston, fresh from parting the Red Sea as Moses, played Judah, betrayed by his boyhood friend Messala, played by Stephen Boyd, condemned to row in the galleys, and returned to settle the account in the arena. Director William Wyler, a master of intimate drama, kept the camera on faces inside the spectacle. Zimbalist never saw it finished; he died of a heart attack in Rome in November 1958, and the Best Picture Oscar would come to him posthumously.",
+      "The chariot race is still the summit. The arena covered eighteen acres, the largest single set ever built, and nine four-horse teams raced before thousands of extras under stunt coordinator Yakima Canutt and his son Joe. The most famous moment was an accident: Joe, doubling Heston, was flipped over the tongue between the galloping horses and clawed his way back aboard, and Wyler kept the take. Miklos Rozsa, whose score was then the longest ever written for a film, largely withholds music during the race, letting hooves and wheels and crowd noise carry nine unbearable minutes.",
+      "Ben-Hur premiered in New York on November 18, 1959, as a roadshow attraction with overture and intermission. It was the highest-grossing film of the year, it rescued MGM, and it won eleven of its twelve Oscar nominations \u2014 a record that stood alone until Titanic tied it in 1997. Titanic holds its own set on our Classic Movies shelf. That is why our badge set is the Chariot Series.",
+      "Beat all three Ben-Hur games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Ben-Hur Compendium: the arena, the flip, and the eleven Oscars in full."
+    ]
+  },
   {
     id: "story-lady-and-the-tramp",
     category: "Classic Movies",
