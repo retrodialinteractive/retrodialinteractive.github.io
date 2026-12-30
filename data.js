@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "mariah-carey",
+    category: "Classic Music",
+    decade: "1990s",
+    displayName: "Mariah Carey",
+    title: "The Mariah Carey Collection",
+    subtitle: "Classic Music (1990\u2013present) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["mariah-carey-wordfind", "mariah-carey-crossword", "mariah-carey-quiz"],
+    giftTitle: "Mariah Carey: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/mariah-carey-highlights.pdf",
+    shop: { label: "Mariah Carey \u2014 greatest hits on vinyl (the Columbia years)", query: "Mariah Carey greatest hits vinyl LP", url: "" },
+    crossovers: [
+      { setId: "whitney-houston", note: "The industry cast Mariah as Columbia's answer to Whitney, but in 1998 the supposed rivals sang \u201cWhen You Believe\u201d together for The Prince of Egypt \u2014 and it won the Academy Award for Best Original Song. The Voice on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "ben-hur",
     category: "Classic Movies",
     decade: "1950s",
@@ -267,6 +282,7 @@ const THEMED_SETS = [
     shop: { label: "Whitney Houston \u2014 greatest hits on vinyl (the Arista years)", query: "Whitney Houston greatest hits vinyl LP", url: "" },
     crossovers: [
       { setId: "aretha-franklin", note: "Whitney's mother, Cissy Houston, sang backup behind Aretha Franklin on the Atlantic sessions, and Aretha was close enough to the family to be called Aunt Ree. The Queen on our Classic Music shelf." },
+      { setId: "mariah-carey", note: "Columbia signed Mariah Carey in 1988 as its answer to Whitney, but in 1998 the two supposed rivals sang \u201cWhen You Believe\u201d together for The Prince of Egypt \u2014 and it won the Academy Award for Best Original Song. The Butterfly on our Classic Music shelf." },
       { setId: "the-bodyguard", note: "Kevin Costner picked Dolly Parton's farewell song and insisted Whitney open it with her voice completely unaccompanied \u2014 nearly a minute with no band at all. Fourteen weeks at number one later, it was the best-selling single by a female artist in history. The movie holds its own set on our Classic Movies shelf." }
     ]
   },
@@ -1233,6 +1249,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "mariah-carey-wordfind",
+    code: "CM1",
+    setId: "mariah-carey",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Mariah Carey Word Find",
+    blurb: "From a Long Island demo tape to the song that owns December \u2014 hunt down 10 names from the Songbird Supreme.",
+    badgeSeries: "Butterfly Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["HUNTINGTON", "CHRISTMAS", "BUTTERFLY", "COLUMBIA", "DAYDREAM", "EMOTIONS", "FANTASY", "RAINBOW", "VISION", "HERO"],
+    factDrops: [
+      "Mariah Carey's first five singles all reached number one in America \u2014 Vision of Love through Emotions \u2014 a feat no other artist has matched.",
+      "All I Want for Christmas Is You was written in the summer of 1994 and recorded that August with Christmas decorations up in the studio. It reached number one twenty-five years later, in December 2019."
+    ]
+  },
+  {
+    id: "mariah-carey-crossword",
+    code: "CM2",
+    setId: "mariah-carey",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Mariah Carey Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a backup singer's demo tape to the Songwriters Hall of Fame\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Butterfly Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Tommy Mottola played Mariah's demo tape in his car, ordered the driver to turn around, and spent about two weeks tracking her down after she had left the party.",
+    entries: [
+      { dir: "A", row: 10, col: 0, answer: "AFANASIEFF", clue: "Walter ___, co-writer of the Christmas song" },
+      { dir: "A", row: 7, col: 2, answer: "MARGULIES", clue: "Ben ___, Long Island co-writer of her demo songs" },
+      { dir: "D", row: 4, col: 0, answer: "MOTTOLA", clue: "Tommy ___, Columbia chief who signed her" },
+      { dir: "D", row: 1, col: 4, answer: "GLITTER", clue: "Her 2001 film and soundtrack that stumbled" },
+      { dir: "A", row: 2, col: 2, answer: "WALDEN", clue: "Narada Michael ___, debut-album producer" },
+      { dir: "A", row: 4, col: 3, answer: "STARR", clue: "Brenda K. ___, the singer she backed up" },
+      { dir: "D", row: 6, col: 6, answer: "DUPRI", clue: "Jermaine ___, producer of We Belong Together" },
+      { dir: "D", row: 4, col: 9, answer: "HONEY", clue: "Butterfly's lead single, debuted at number one" },
+      { dir: "D", row: 5, col: 2, answer: "MIMI", clue: "The Emancipation of ___, her 2005 comeback" },
+      { dir: "D", row: 0, col: 7, answer: "MONARC", clue: "Her own record label, founded in 2002" }
+    ]
+  },
+  {
+    id: "mariah-carey-quiz",
+    code: "CM3",
+    setId: "mariah-carey",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1990s",
+    title: "Mariah Carey Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a demo tape in a car to nineteen number ones. Beat all three for your free PDF!",
+    badgeSeries: "Butterfly Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did Mariah Carey get signed to Columbia Records?",
+        options: ["She won a televised talent show", "Her demo tape reached label chief Tommy Mottola at a party", "She was discovered singing in a subway"],
+        answer: 1,
+        fact: "Carey was singing backup for Brenda K. Starr when she handed her demo tape to Mottola at an industry party in December 1988. He played it in his car, turned around to find her, and spent about two weeks tracking her down."
+      },
+      {
+        q: "What record did her first five singles set?",
+        options: ["They all reached number one in America", "They were all recorded in one day", "They all featured guest rappers"],
+        answer: 0,
+        fact: "Vision of Love, Love Takes Time, Someday, I Don't Wanna Cry, and Emotions all topped the Hot 100. No other artist has started a career with five consecutive American number ones."
+      },
+      {
+        q: "Which album is her best-selling worldwide?",
+        options: ["Daydream", "Music Box", "Butterfly"],
+        answer: 1,
+        fact: "Music Box (1993), powered by Dreamlover and Hero, has worldwide sales commonly estimated above 28 million copies. Daydream and Butterfly are the critics' favorites, but Music Box is the sales champion."
+      },
+      {
+        q: "When was All I Want for Christmas Is You written and recorded?",
+        options: ["In December 1994, just before release", "In the summer of 1994, months before Christmas", "In 1989, for her debut album"],
+        answer: 1,
+        fact: "Carey and Walter Afanasieff wrote it through the summer of 1994 and recorded it that August, decorations up in the studio. It finally reached number one in December 2019, twenty-five years after release."
+      },
+      {
+        q: "What did the Butterfly album mark in her life?",
+        options: ["Her retirement from recording", "Her separation from Mottola and a new R&B direction", "Her first Christmas album"],
+        answer: 1,
+        fact: "Released in September 1997 as she separated from husband and label chief Tommy Mottola, Butterfly leaned into R&B and hip-hop with Honey debuting at number one. Carey calls it her magnum opus."
+      },
+      {
+        q: "How many Billboard Hot 100 number ones does she have?",
+        options: ["Fourteen", "Nineteen, the most by a solo artist", "Twenty-five"],
+        answer: 1,
+        fact: "Nineteen, from Vision of Love in 1990 to the Christmas song in 2019, and she co-wrote eighteen of them. Sales totals are quoted in a range \u2014 over 200 million albums by her official biography, over 220 million records by reference estimates."
+      }
+    ]
+  },
   {
     id: "ben-hur-wordfind",
     code: "CL1",
@@ -10274,6 +10385,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-mariah-carey",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "The Tape in the Car.",
+    teaser: "A backup singer, a cassette, a record chief who turned his car around \u2014 and a Christmas song that waited twenty-five years.",
+    relatedGameId: "mariah-carey-quiz",
+    body: [
+      "In December 1988, a nineteen-year-old backup singer from Long Island went to a music-industry party on the arm of her boss, freestyle star Brenda K. Starr, and handed her demo tape to Tommy Mottola, the head of Columbia Records. Mottola played the cassette in his car on the ride home, told the driver to turn around, and arrived back at the party to find she had already left. It took him about two weeks to track her down. A rival label showed interest, a bidding war flickered, and Mariah Carey signed to Columbia.",
+      "She had been preparing for that room her whole life. Born in Huntington, Long Island, in 1969 to an Afro-Venezuelan engineer father and an Irish-American opera-singer mother, she grew up moving often, money tight, mimicking her mother's vocal exercises as a toddler and singing on demo sessions in Long Island studios while still in high school, co-writing with Ben Margulies. After graduation came Manhattan: a one-bedroom shared with four other young women, waitressing, coat-checking, 500 hours of beauty school as a fallback, and the backup gig with Starr that changed everything.",
+      "Columbia spent more than a million dollars launching her in 1990, and the launch worked beyond anyone's arithmetic. Vision of Love reached number one that August; so did her next four singles, making her the only artist ever to begin a career with five consecutive American number ones. Music Box became her best-selling album, Daydream fused pop and hip-hop on the Fantasy remix and held number one for sixteen weeks with One Sweet Day, and Billboard named her Artist of the Decade for the 1990s. In the summer of 1994 she and Walter Afanasieff wrote a Christmas song and recorded it in August, decorations up in the studio; twenty-five years later All I Want for Christmas Is You finally reached number one, her nineteenth, the most by any solo artist.",
+      "The personal story turned in 1997, when she separated from Mottola, by then her husband as well as her label chief, and released Butterfly \u2014 breathier, freer, fully R&B, and the album she calls her magnum opus. That is why our badge set is the Butterfly Series. Whitney Houston, the rival the industry invented for her, became her duet partner on the Oscar-winning When You Believe in 1998, and holds her own set on our Classic Music shelf.",
+      "Beat all three Mariah Carey games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Mariah Carey Compendium: the demo tape, five in a row, the Christmas song, and the butterfly in full."
+    ]
+  },
   {
     id: "story-ben-hur",
     category: "Classic Movies",
