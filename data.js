@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "the-beatles",
+    category: "Classic Music",
+    decade: "1960s",
+    displayName: "The Beatles",
+    title: "The Beatles Collection",
+    subtitle: "Classic Music (1960\u20131970) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["the-beatles-wordfind", "the-beatles-crossword", "the-beatles-quiz"],
+    giftTitle: "The Beatles: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/the-beatles-highlights.pdf",
+    shop: { label: "The Beatles \u2014 studio albums vinyl box set (the UK catalogue, mono and stereo editions sold separately)", query: "The Beatles vinyl box set studio albums", url: "" },
+    crossovers: [
+      { setId: "a-hard-days-night", note: "Their first film, shot in black and white in a matter of weeks in 1964, captured Beatlemania at full scream \u2014 the band on our Classic Movies shelf, playing themselves. Play the records, then watch the day in the life." }
+    ]
+  },
+  {
     id: "grease",
     category: "Classic Movies",
     decade: "1970s",
@@ -659,6 +674,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "the-beatles-wordfind",
+    code: "BA1",
+    setId: "the-beatles",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1960s",
+    title: "The Beatles Word Find",
+    blurb: "Liverpool is hiding in the grid \u2014 hunt down 10 names from the Cavern to Abbey Road.",
+    badgeSeries: "Abbey Road Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["LIVERPOOL", "MCCARTNEY", "ABBEYROAD", "HARRISON", "SULLIVAN", "HAMBURG", "LETITBE", "LENNON", "CAVERN", "PEPPER"],
+    factDrops: [
+      "On February 9, 1964, an estimated 73 million people watched the Beatles on The Ed Sullivan Show \u2014 then the largest American television audience ever.",
+      "Their first film, A Hard Day's Night, is next on our Classic Movies shelf \u2014 the crossover link walks you from the band to Beatlemania on screen."
+    ]
+  },
+  {
+    id: "the-beatles-crossword",
+    code: "BA2",
+    setId: "the-beatles",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1960s",
+    title: "The Beatles Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a church fete to a London rooftop\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Abbey Road Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Most of the debut album Please Please Me was recorded in a single day, February 11, 1963, with Lennon fighting a heavy cold.",
+    entries: [
+      { dir: "A", row: 5, col: 1, answer: "DECCA", clue: "The label that rejected them after a New Year's Day 1962 audition" },
+      { dir: "A", row: 5, col: 5, answer: "APPLE", clue: "Their own company, whose Savile Row roof hosted the last performance" },
+      { dir: "D", row: 3, col: 5, answer: "QUARRYMEN", clue: "Lennon's skiffle group, where McCartney and Harrison first joined him" },
+      { dir: "A", row: 7, col: 5, answer: "ROOFTOP", clue: "Where they played their final public set, January 30, 1969" },
+      { dir: "D", row: 4, col: 9, answer: "BEST", clue: "Pete ___, the drummer replaced by Ringo Starr in August 1962" },
+      { dir: "A", row: 10, col: 1, answer: "EPSTEIN", clue: "Brian ___, the record-shop owner who became their manager" },
+      { dir: "D", row: 1, col: 8, answer: "SUTCLIFFE", clue: "Stuart ___, the original bassist who stayed in Hamburg to paint" },
+      { dir: "A", row: 11, col: 0, answer: "MARTIN", clue: "George ___, the Parlophone producer called the fifth Beatle" },
+      { dir: "D", row: 0, col: 7, answer: "PARLOPHONE", clue: "The EMI label that signed them when others passed" },
+      { dir: "D", row: 8, col: 1, answer: "SHEA", clue: "The New York stadium where 55,000 fans screamed in August 1965" }
+    ]
+  },
+  {
+    id: "the-beatles-quiz",
+    code: "BA3",
+    setId: "the-beatles",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1960s",
+    title: "The Beatles Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a church fete to 600 million records. Beat all three for your free PDF!",
+    badgeSeries: "Abbey Road Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Where did Lennon and McCartney first meet in 1957?",
+        options: ["The Cavern Club", "A church fete in Woolton", "A Hamburg club"],
+        answer: 1,
+        fact: "McCartney watched Lennon's Quarrymen play the Woolton church fete on July 6, 1957, then showed Lennon how to tune a guitar. He was invited to join."
+      },
+      {
+        q: "Which city gave the Beatles their marathon club education?",
+        options: ["Hamburg", "Paris", "New York"],
+        answer: 0,
+        fact: "From 1960 they played Hamburg's Reeperbahn clubs for hours a night, seven nights a week. The schedule forged their live act and their haircut."
+      },
+      {
+        q: "Who replaced Pete Best on drums in August 1962?",
+        options: ["Andy White", "Ringo Starr", "Charlie Watts"],
+        answer: 1,
+        fact: "Starr left Rory Storm and the Hurricanes to join weeks before the first single, \u201cLove Me Do,\u201d completing the classic line-up."
+      },
+      {
+        q: "How many people watched their Ed Sullivan debut in 1964?",
+        options: ["About 7 million", "About 73 million", "About 20 million"],
+        answer: 1,
+        fact: "An estimated 73 million viewers tuned in on February 9, 1964 \u2014 more than 60 percent of that evening's American television audience."
+      },
+      {
+        q: "What did the Beatles hold in April 1964 that no act has matched?",
+        options: ["The top five Hot 100 places at once", "Five albums at number one", "The top ten in Britain"],
+        answer: 0,
+        fact: "In the week of April 4, 1964, they held the top five places on the Billboard Hot 100, with twelve songs on the chart in all."
+      },
+      {
+        q: "Where was their last public performance together?",
+        options: ["Shea Stadium", "Candlestick Park", "A London rooftop"],
+        answer: 2,
+        fact: "On January 30, 1969, they played an unannounced set on the Apple offices roof at 3 Savile Row until the police asked them to stop."
+      }
+    ]
+  },
   {
     id: "grease-wordfind",
     code: "AZ1",
@@ -6090,6 +6200,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-the-beatles",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "Seventy-Three Million People Watched.",
+    teaser: "A church fete, Hamburg marathons, a rejected audition \u2014 and one Sunday night that changed America.",
+    relatedGameId: "the-beatles-quiz",
+    body: [
+      "On July 6, 1957, a skiffle group called the Quarrymen played a church fete in Woolton, Liverpool. In the audience stood 15-year-old Paul McCartney, who afterward showed singer John Lennon how to tune a guitar and played a few songs of his own. Lennon invited him to join; George Harrison followed within the year. From 1960, as the Beatles, they served a brutal apprenticeship in Hamburg's Reeperbahn clubs \u2014 marathon sets, seven nights a week \u2014 and came home to Liverpool a ferocious live act, playing some 292 times in the brick cellar of the Cavern Club.",
+      "Record-shop owner Brian Epstein saw a Cavern lunchtime session in November 1961, became their manager, swapped the leather for matching suits, and kept knocking on London doors after Decca and others turned them down. Producer George Martin at Parlophone finally signed them; drummer Pete Best was replaced by Ringo Starr in August 1962, weeks before the first single. Most of the debut album was cut in a single day in February 1963, Lennon singing through a heavy cold, and by that autumn Beatlemania had a name.",
+      "America fell in one Sunday night. On February 9, 1964, an estimated 73 million people watched them on The Ed Sullivan Show, then the largest television audience in American history; two months later they held the top five places on the Billboard Hot 100 at once. Their first film, A Hard Day's Night, shot that same spring, is next on our Classic Movies shelf \u2014 the crossover captures the band at the exact moment of the scream. Shea Stadium's 55,000 fans followed in 1965; by 1966 touring had become impossible, and they retired to the studio.",
+      "What came next remade the album itself: Rubber Soul, Revolver, Sgt. Pepper \u2014 spurred in part by a friendly rivalry with the Beach Boys, whose Pet Sounds pushed McCartney to answer it. Epstein's death in 1967 loosened the structure that held them together, and after the White Album and Abbey Road, the end arrived in stages: the rooftop concert of January 30, 1969, their last public performance, then the public split in April 1970. An estimated 600 million records later, they remain the best-selling music act of all time, with a record 20 American number-one singles.",
+      "Beat all three Beatles games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Beatles Compendium: Liverpool, Hamburg, Sullivan, Pepper, and the rooftop in full."
+    ]
+  },
   {
     id: "story-grease",
     category: "Classic Movies",
