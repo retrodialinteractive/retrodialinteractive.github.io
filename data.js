@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "rear-window",
+    category: "Classic Movies",
+    decade: "1950s",
+    displayName: "Rear Window",
+    title: "The Rear Window Collection",
+    subtitle: "Classic Movies (1954) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["rear-window-wordfind", "rear-window-crossword", "rear-window-quiz"],
+    giftTitle: "Rear Window: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/rear-window-highlights.pdf",
+    shop: { label: "Rear Window \u2014 on Blu-ray (Hitchcock's courtyard thriller)", query: "Rear Window 1954 Blu-ray", url: "" },
+    crossovers: [
+      { setId: "nat-king-cole", note: "Nat King Cole's Mona Lisa drifts across Hitchcock's courtyard from an open window \u2014 the sound of a 1954 New York summer. The King on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "some-like-it-hot",
     category: "Classic Movies",
     decade: "1950s",
@@ -75,7 +90,8 @@ const THEMED_SETS = [
     giftFile: "guides/nat-king-cole-highlights.pdf",
     shop: { label: "Nat King Cole — greatest hits on vinyl (the Capitol years)", query: "Nat King Cole greatest hits vinyl LP", url: "" },
     crossovers: [
-      { setId: "frank-sinatra", note: "Capitol labelmates in the 1950s, both arranged by Nelson Riddle — Cole's Unforgettable in 1951, then Sinatra's great Capitol albums. The Chairman on our Classic Music shelf." }
+      { setId: "frank-sinatra", note: "Capitol labelmates in the 1950s, both arranged by Nelson Riddle — Cole's Unforgettable in 1951, then Sinatra's great Capitol albums. The Chairman on our Classic Music shelf." },
+      { setId: "rear-window", note: "Cole's Mona Lisa, a number one hit in 1950, drifts across the courtyard in Hitchcock's Rear Window \u2014 heard from an open window in the 1954 thriller. The courtyard on our Classic Movies shelf." }
     ]
   },
   {
@@ -1183,6 +1199,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "rear-window-wordfind",
+    code: "CJ1",
+    setId: "rear-window",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Rear Window Word Find",
+    blurb: "From a wheelchair in Greenwich Village \u2014 hunt down 10 names from Hitchcock's courtyard thriller.",
+    badgeSeries: "Courtyard Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["WHEELCHAIR", "COURTYARD", "JEFFERIES", "FLASHBULB", "TELEPHOTO", "NEWLYWEDS", "THORWALD", "STELLA", "LISA", "CAST"],
+    factDrops: [
+      "The courtyard was built indoors at Paramount: 31 apartments, 98 feet wide and 185 feet long, dug down into the basement so Jeff's second floor sat at street level.",
+      "Hitchcock directed the neighbors across the courtyard by short-wave radio to earpieces \u2014 and appears himself, winding a clock in the songwriter's apartment."
+    ]
+  },
+  {
+    id: "rear-window-crossword",
+    code: "CJ2",
+    setId: "rear-window",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Rear Window Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from a Woolrich story to a forbidden classic\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Courtyard Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Hitchcock owned the rights and withdrew Rear Window from circulation for nearly twenty years \u2014 one of the famous forbidden five, unseen until Universal re-released it in 1983.",
+    entries: [
+      { dir: "A", row: 5, col: 1, answer: "KELLY", clue: "Grace ___, Lisa Fremont" },
+      { dir: "D", row: 2, col: 4, answer: "WOOLRICH", clue: "Cornell ___, author of It Had to Be Murder" },
+      { dir: "A", row: 6, col: 2, answer: "BURR", clue: "Raymond ___, Lars Thorwald" },
+      { dir: "A", row: 3, col: 3, answer: "DOYLE", clue: "Detective Tom ___, played by Wendell Corey" },
+      { dir: "A", row: 9, col: 4, answer: "HAYES", clue: "John Michael ___, screenwriter" },
+      { dir: "D", row: 6, col: 2, answer: "BURKS", clue: "Robert ___, cinematographer" },
+      { dir: "A", row: 2, col: 4, answer: "WAXMAN", clue: "Franz ___, credited composer" },
+      { dir: "A", row: 7, col: 3, answer: "HITCHCOCK", clue: "Alfred ___, director" },
+      { dir: "D", row: 3, col: 7, answer: "EDITHHEAD", clue: "Designer of Lisa's dresses, first and last name" },
+      { dir: "A", row: 6, col: 5, answer: "RITTER", clue: "Thelma ___, nurse Stella" }
+    ]
+  },
+  {
+    id: "rear-window-quiz",
+    code: "CJ3",
+    setId: "rear-window",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1950s",
+    title: "Rear Window Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a broken leg to a forbidden classic. Beat all three for your free PDF!",
+    badgeSeries: "Courtyard Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "Why is Jeff confined to a wheelchair?",
+        options: ["He broke his leg photographing an auto race", "He fell off a fire escape", "He was wounded in the war"],
+        answer: 0,
+        fact: "Photojournalist L. B. Jefferies got too close to a crashing racing car. Hitchcock shows it without dialogue: a smashed camera and a framed photograph of the car flipping toward the lens."
+      },
+      {
+        q: "What story is the film based on?",
+        options: ["A Raymond Chandler novel", "Cornell Woolrich's It Had to Be Murder", "An original Hitchcock idea with no source"],
+        answer: 1,
+        fact: "Woolrich's 1942 short story gave Hitchcock the watching invalid and the suspected murder. Screenwriter John Michael Hayes invented Lisa and Stella, who do not exist in the story."
+      },
+      {
+        q: "Where was the Greenwich Village courtyard?",
+        options: ["On location in New York", "Built indoors on a Paramount soundstage", "A miniature with painted backings"],
+        answer: 1,
+        fact: "The set held 31 apartments across 98 by 185 feet. The stage floor was removed and the courtyard dug into the basement, so Jeff's second-floor apartment actually sat at street level."
+      },
+      {
+        q: "What role did Grace Kelly turn down to play Lisa?",
+        options: ["Edie Doyle in On the Waterfront", "The lead in Sabrina", "A Hitchcock role she had already played"],
+        answer: 0,
+        fact: "Kelly chose Hitchcock over Elia Kazan's On the Waterfront; Eva Marie Saint took that role and won an Oscar. Kelly won her own Oscar that year for The Country Girl."
+      },
+      {
+        q: "Where is Hitchcock's cameo?",
+        options: ["Delivering Jeff's dinner", "Winding a clock in the songwriter's apartment", "Walking a dog in the courtyard"],
+        answer: 1,
+        fact: "Hitchcock directed the neighbors by short-wave radio to earpieces from Jeff's room \u2014 and stepped across the courtyard himself to wind the songwriter's clock."
+      },
+      {
+        q: "Why was the film nearly impossible to see for twenty years?",
+        options: ["The negative was lost in a fire", "Hitchcock owned the rights and withdrew it from circulation", "Censors banned it"],
+        answer: 1,
+        fact: "Ownership reverted to Hitchcock under his Paramount deal, and Rear Window became one of the forbidden five. Universal bought the rights from his estate and re-released it in 1983."
+      }
+    ]
+  },
   {
     id: "some-like-it-hot-wordfind",
     code: "CI1",
@@ -9939,6 +10050,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-rear-window",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Thirty-One Windows, One Chair.",
+    teaser: "A broken leg, a built-indoors courtyard, Grace Kelly's entrance, and the thriller Hitchcock locked away.",
+    relatedGameId: "rear-window-quiz",
+    body: [
+      "L. B. Jefferies makes his living going places, and when Rear Window opens he cannot go anywhere: a wheelchair, a cast to the hip, a Greenwich Village apartment in a heat wave. Hitchcock tells us how he got there without a word \u2014 a smashed camera, a framed photograph of a racing car flipping toward the lens. Jeff stood too close to the action once. Now all he can do is watch, and the courtyard across from his rear window becomes his whole world: Miss Torso the dancer, Miss Lonelyhearts dining alone, a songwriter stuck on his melody, newlyweds behind a blind, and a traveling salesman named Lars Thorwald whose bedridden wife suddenly is not there anymore.",
+      "The courtyard never existed. Hitchcock sent photographers to New York, then rebuilt Greenwich Village on a Paramount soundstage: 31 apartments, 98 feet wide and 185 feet long, the stage floor torn out so the yard could be dug into the basement and Jeff's second floor could sit at street level. A thousand arc lights once set off the sprinklers. Hitchcock directed the neighbors by short-wave radio to earpieces, from inside Jeff's room \u2014 the same room the camera almost never leaves. Cornell Woolrich's 1942 story It Had to Be Murder gave him the watcher and the suspicion; screenwriter John Michael Hayes invented Lisa and Stella, the girlfriend and the nurse who turn watching into a love story.",
+      "Lisa's entrance may be the greatest in the movies: a shadow over the sleeping Jeff, a face descending into the lens, a slow-motion kiss, then Grace Kelly moving through the dark apartment turning on lamps and introducing herself a name at a time \u2014 Lisa, Carol, Fremont \u2014 until Edith Head's eleven-hundred-dollar black-and-white dress is fully lit. Kelly had turned down On the Waterfront to make this film. Thelma Ritter's Stella says what we are thinking, then gets hooked on the mystery herself. And drifting across the yard with the radios and the piano comes Nat King Cole singing Mona Lisa, the sound of a 1954 summer \u2014 Cole holds his own set on our Classic Music shelf.",
+      "Rear Window opened in August 1954, earned four Oscar nominations, and made many times its million-dollar budget. Then Hitchcock's ownership deal kicked in and he withdrew it, one of the forbidden five films almost nobody could see for nearly twenty years, until Universal bought the rights from his estate and brought it back in 1983. It entered the National Film Registry in 1997. That is why our badge set is the Courtyard Series.",
+      "Beat all three Rear Window games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 9-page Rear Window Compendium: the courtyard, the dress, the flashbulbs, and the forbidden years in full."
+    ]
+  },
   {
     id: "story-some-like-it-hot",
     category: "Classic Movies",
