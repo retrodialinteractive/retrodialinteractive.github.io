@@ -50,10 +50,15 @@
         </p>
 
         <form id="passcodeForm" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem; max-width:440px; margin:0 auto 1rem;">
-          <input id="passcodeInput" type="text" required placeholder="Enter Passcode (e.g. PLATTER-45)" style="flex:1 1 210px; padding:0.8rem 1rem; border-radius:6px; border:2px solid #353844; background:#14131d; color:#fff; font-family:var(--font-mono); text-transform:uppercase;" />
+          <input id="passcodeInput" type="text" required placeholder="Enter your member code (RD-XXXX-XXXX)" style="flex:1 1 210px; padding:0.8rem 1rem; border-radius:6px; border:2px solid #353844; background:#14131d; color:#fff; font-family:var(--font-mono); text-transform:uppercase;" />
           <button type="submit" class="btn btn-neon-red">🔓 Unlock Lounge</button>
         </form>
         <p id="gateError" class="saved-msg" style="color:#b01734; font-weight:700;"></p>
+        <form id="lostCodeForm" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem; max-width:440px; margin:0 auto 1rem;">
+          <input id="lostCodeEmail" type="email" placeholder="Checkout email for lost code" style="flex:1 1 210px; padding:0.8rem 1rem; border-radius:6px; border:2px solid #353844; background:#14131d; color:#fff; font-family:var(--font-mono);" />
+          <button type="submit" class="btn btn-chrome-outline">✉️ Email me my code</button>
+        </form>
+        <p id="lostCodeMsg" class="saved-msg"></p>
 
         <p style="margin:1rem 0 0; font-size:0.9rem; color:#4a4238;">
           Don't have a pass yet? <a href="box-office.html" style="color:#b01734; font-weight:700;">View Backstage &amp; VIP Box Office Passes →</a>
@@ -1258,7 +1263,7 @@
           <div class="lobby-frame" style="margin-bottom:2rem;">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1.1rem;">
               <div>
-                <span class="mono-tag">★ VIP COLLECTOR'S BOX EXCLUSIVE (JUKEBOX-88)</span>
+                <span class="mono-tag">★ VIP COLLECTOR'S BOX EXCLUSIVE</span>
                 <h2 style="font-family:var(--font-marquee); font-size:2rem; margin:0.15rem 0 0;">Secret Vault, Printable Books &amp; Party Host Kits</h2>
               </div>
               <span class="mono-tag" style="color:var(--gold);">Full Site-Wide VIP Active</span>
@@ -1395,13 +1400,38 @@
     (() => {
       document.getElementById("mYear").textContent = new Date().getFullYear();
 
-      const PASSCODES = {
-        "PLATTER-45": "backstage",
-        "JUKEBOX-88": "vip"
-      };
+      // Member verification endpoint (Google Apps Script web app).
+      // STAGED: replace the placeholder with the /exec URL after Larry deploys
+      // member-verify.gs — see member-lock-larry-steps.md. Do not push before then.
+      const MEMBER_VERIFY_URL = "https://script.google.com/macros/s/AKfycbyZBjioGUBHTxuuOywBmXwf-iwBYFp0AoEfi4ppM1UTFfguYrLYFF-LgWAmq4Ib2ktE/exec";
 
       function getTier() {
         return localStorage.getItem("rdi_member_tier") || "";
+      }
+
+      async function memberApi(payload) {
+        const resp = await fetch(MEMBER_VERIFY_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        return resp.json();
+      }
+
+      function grantAccess(tier, code) {
+        localStorage.setItem("rdi_member_tier", tier);
+        localStorage.setItem("rdi_member_code", code);
+        localStorage.setItem("rdi_member_revalidate_by",
+          String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+        renderLounge();
+      }
+
+      function revokeAccess(msg) {
+        localStorage.removeItem("rdi_member_tier");
+        localStorage.removeItem("rdi_member_code");
+        localStorage.removeItem("rdi_member_revalidate_by");
+        renderLounge();
+        if (msg) document.getElementById("gateError").textContent = msg;
       }
 
       function renderLounge() {
@@ -1409,12 +1439,10 @@
         const gate = document.getElementById("gateScreen");
         const area = document.getElementById("memberArea");
         const lockBtn = document.getElementById("lockPassBtn");
-
         if (tier === "backstage" || tier === "vip") {
           gate.classList.add("hidden");
           area.classList.remove("hidden");
           lockBtn.classList.remove("hidden");
-
           if (tier === "vip") {
             document.getElementById("memberBarSub").textContent = "VIP COLLECTOR'S BOX";
             document.getElementById("activeTierBadge").textContent = "★ VIP COLLECTOR'S BOX ACTIVE (ALL-ACCESS) ★";
@@ -1434,24 +1462,56 @@
         }
       }
 
-      document.getElementById("passcodeForm").addEventListener("submit", (e) => {
+      document.getElementById("passcodeForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const raw = document.getElementById("passcodeInput").value.trim().toUpperCase();
-        const matched = PASSCODES[raw];
-        if (!matched) {
-          document.getElementById("gateError").textContent = "Passcode not recognized—check your welcome confirmation and try again.";
-          return;
+        const code = document.getElementById("passcodeInput").value.trim().toUpperCase();
+        const err = document.getElementById("gateError");
+        err.textContent = "Checking your code…";
+        try {
+          const data = await memberApi({ action: "validateCode", code });
+          if (!data.ok) {
+            err.textContent = data.reason === "subscription_ended"
+              ? "That pass has ended — renew at the Box Office to come back in."
+              : "Code not recognized — check your welcome email and try again.";
+            return;
+          }
+          err.textContent = "";
+          e.target.reset();
+          grantAccess(data.tier, code);
+        } catch (ex) {
+          err.textContent = "Couldn't reach the verification service — try again in a moment.";
         }
-        localStorage.setItem("rdi_member_tier", matched);
-        document.getElementById("gateError").textContent = "";
+      });
+
+      document.getElementById("lostCodeForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("lostCodeEmail").value.trim();
+        const msg = document.getElementById("lostCodeMsg");
+        try { await memberApi({ action: "resendCode", email }); } catch (ex) {}
+        msg.textContent = "If that email has an active pass, your code is on its way.";
         e.target.reset();
-        renderLounge();
       });
 
       document.getElementById("lockPassBtn").addEventListener("click", () => {
-        localStorage.removeItem("rdi_member_tier");
-        renderLounge();
+        revokeAccess("");
       });
+
+      // Silent revalidation: tier without a personal code (old shared-code
+      // era / DevTools flag) or past the 7-day mark must re-prove itself.
+      (async () => {
+        renderLounge();
+        const tier = getTier();
+        if (!tier) return;
+        const code = localStorage.getItem("rdi_member_code");
+        const due = Number(localStorage.getItem("rdi_member_revalidate_by") || 0);
+        if (!code) { revokeAccess("Enter your personal member code to continue."); return; }
+        if (Date.now() < due) return;
+        try {
+          const data = await memberApi({ action: "validateCode", code });
+          if (data.ok) grantAccess(data.tier, code);
+          else revokeAccess("Your pass could not be revalidated — enter your code or renew at the Box Office.");
+        } catch (ex) { /* offline: keep access until next visit */ }
+      })();
 
       // --- MEMBER SAMPLE GAME 1: WORD FIND ---
       document.getElementById("playMemberWfBtn").addEventListener("click", () => {
