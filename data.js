@@ -34,6 +34,18 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "frank-sinatra",
+    category: "Classic Music",
+    decade: "1950s",
+    displayName: "Frank Sinatra",
+    title: "The Frank Sinatra Collection",
+    subtitle: "Classic Music (1935\u20131995) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["frank-sinatra-wordfind", "frank-sinatra-crossword", "frank-sinatra-quiz"],
+    giftTitle: "Frank Sinatra: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/frank-sinatra-highlights.pdf",
+    shop: { label: "Frank Sinatra \u2014 greatest hits on vinyl (the Capitol and Reprise years)", query: "Frank Sinatra greatest hits vinyl LP", url: "" }
+  },
+  {
     id: "singin-in-the-rain",
     category: "Classic Movies",
     decade: "1950s",
@@ -765,6 +777,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "frank-sinatra-wordfind",
+    code: "BH1",
+    setId: "frank-sinatra",
+    type: "wordfind",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Frank Sinatra Word Find",
+    blurb: "The Chairman is hiding in the grid \u2014 hunt down 10 names from Hoboken to the Sands.",
+    badgeSeries: "Chairman Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["CHAIRMAN", "HOBOKEN", "CAPITOL", "RATPACK", "FEDORA", "DORSEY", "RIDDLE", "MAGGIO", "VEGAS", "MYWAY"],
+    factDrops: [
+      "Sinatra never learned to read music. Everything was by ear \u2014 breath, phrasing, and an actor's sense of what a lyric meant, learned from Harry James's trumpet and Tommy Dorsey's trombone.",
+      "His 1956 album Songs for Swingin' Lovers! was the first album ever to top the UK Albums Chart, published for the first time that July."
+    ]
+  },
+  {
+    id: "frank-sinatra-crossword",
+    code: "BH2",
+    setId: "frank-sinatra",
+    type: "crossword",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Frank Sinatra Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from the Paramount screams to a label of his own\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Chairman Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Paul Anka bought the rights to a French song and rewrote it in English as \"My Way,\" tailored to Sinatra reportedly in a single night. It became his signature closer.",
+    entries: [
+      { dir: "A", row: 5, col: 1, answer: "JAMES", clue: "Harry ___, the bandleader who taught Sinatra to breathe" },
+      { dir: "D", row: 1, col: 4, answer: "ZINNEMANN", clue: "Fred ___, director of From Here to Eternity" },
+      { dir: "A", row: 4, col: 0, answer: "GARDNER", clue: "Ava ___, the great love whose marriage to Sinatra collapsed as his career did" },
+      { dir: "D", row: 0, col: 5, answer: "BASIE", clue: "Count ___, whose band backed Sinatra on two Reprise albums" },
+      { dir: "A", row: 7, col: 4, answer: "ANKA", clue: "Paul ___, who rewrote a French song into \"My Way\"" },
+      { dir: "A", row: 0, col: 1, answer: "CROSBY", clue: "Bing ___, the microphone crooner young Sinatra studied" },
+      { dir: "A", row: 2, col: 0, answer: "REPRISE", clue: "The record label Sinatra founded in 1960" },
+      { dir: "D", row: 2, col: 2, answer: "PARAMOUNT", clue: "The New York theatre where bobby-soxers screamed for him" },
+      { dir: "D", row: 5, col: 1, answer: "JOBIM", clue: "Antonio Carlos ___, his bossa nova partner on a 1967 album" },
+      { dir: "D", row: 0, col: 7, answer: "COLUMBIA", clue: "The label that signed him solo in 1943 \u2014 and later let him go" }
+    ]
+  },
+  {
+    id: "frank-sinatra-quiz",
+    code: "BH3",
+    setId: "frank-sinatra",
+    type: "quiz",
+    category: "Classic Music",
+    era: "1950s",
+    title: "Frank Sinatra Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from Hoboken to the Chairman's boardroom. Beat all three for your free PDF!",
+    badgeSeries: "Chairman Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did Sinatra learn music?",
+        options: ["At a conservatory in New Jersey", "Entirely by ear \u2014 he never learned to read music", "From his father, a bandleader"],
+        answer: 1,
+        fact: "Born in Hoboken in 1915 to Italian immigrants, Sinatra trained his voice by imitation, especially of Bing Crosby, and by studying Harry James's and Tommy Dorsey's horn phrasing."
+      },
+      {
+        q: "Who were the bobby-soxers?",
+        options: ["His backup singers", "Teenage fans whose Paramount Theatre screams invented teen-idol mania", "A Hoboken street gang"],
+        answer: 1,
+        fact: "Signed to Columbia in 1943, Sinatra became the first modern pop idol. The press called the hysteria Sinatramania, and his 1946 debut album reached number one."
+      },
+      {
+        q: "What relaunched his career in 1953?",
+        options: ["A hit single", "Winning the Best Supporting Actor Oscar as Maggio in From Here to Eternity", "A Las Vegas residency"],
+        answer: 1,
+        fact: "Nearly finished by the early fifties, Sinatra begged for the role of Private Angelo Maggio, worked for a fraction of his old salary, and won the Academy Award."
+      },
+      {
+        q: "Who arranged his great Capitol albums?",
+        options: ["Nelson Riddle", "Quincy Jones", "Phil Spector"],
+        answer: 0,
+        fact: "Riddle's settings framed In the Wee Small Hours (1955) and Songs for Swingin' Lovers! (1956) \u2014 the latter the first album ever to top the UK Albums Chart."
+      },
+      {
+        q: "What did Sinatra found in 1960?",
+        options: ["A film studio", "Reprise Records, his own label", "The Sands casino"],
+        answer: 1,
+        fact: "Leaving Capitol, he started Reprise and recorded with Count Basie, Duke Ellington, and Antonio Carlos Jobim, while the Rat Pack turned Las Vegas into their living room."
+      },
+      {
+        q: "Where did \"My Way\" come from?",
+        options: ["Sinatra wrote it himself", "Paul Anka rewrote a French song in English, tailored to Sinatra", "It was a Tommy Dorsey standard"],
+        answer: 1,
+        fact: "Anka bought the rights and rewrote the lyric reportedly in one night. Released in 1969, it became Sinatra's signature closer for the rest of his life."
+      }
+    ]
+  },
   {
     id: "singin-in-the-rain-wordfind",
     code: "BG1",
@@ -6861,6 +6968,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-frank-sinatra",
+    category: "Classic Music",
+    readTime: "5 Min Read",
+    title: "The Comeback That Invented the Album.",
+    teaser: "A teen idol, a career in ruins, one small soldier \u2014 and the Capitol records that taught pop how to sequence.",
+    relatedGameId: "frank-sinatra-quiz",
+    body: [
+      "Frank Sinatra had already been famous once. The Hoboken kid who never learned to read music learned phrasing from Harry James's trumpet and Tommy Dorsey's trombone, went solo in 1942, and became the idol of the bobby-soxers \u2014 teenage girls screaming at the Paramount Theatre in the first teen-idol mania the music business had ever seen. His 1946 debut album reached number one. Then the bobby-soxers grew up, tastes changed, and by the early 1950s the Voice was nearly finished: no label confidence, no film offers, a marriage to Ava Gardner collapsing in public.",
+      "What saved him was a small, wiry soldier. Director Fred Zinnemann was casting From Here to Eternity, and Sinatra wanted Private Angelo Maggio desperately enough to work for a fraction of his old salary. He played Maggio with a fury nobody expected from a crooner and won the Academy Award for Best Supporting Actor. The Oscar reclassified him \u2014 an actor who sang \u2014 and Capitol Records signed the new man. There, arranger Nelson Riddle gave the deeper, lived-in voice the settings it needed, and together they made the benchmark albums of the decade.",
+      "In the Wee Small Hours (1955) gathered sixteen ballads of loneliness into one sustained late-night mood, one of the first concept albums. Songs for Swingin' Lovers! (1956) flipped to exuberance and became the first album ever to top the UK Albums Chart. Come Fly with Me turned an LP into a world tour; Only the Lonely returned to the dark. While his shelf-mates Elvis Presley and Buddy Holly were inventing rock and roll as a singles weapon, Sinatra was teaching the industry that an album could be sequenced like a film \u2014 one mood, sustained, with weather.",
+      "In 1960 he founded his own label, Reprise, recorded with Basie, Ellington, and Jobim, and presided over the Rat Pack's Las Vegas as the Chairman of the Board. Paul Anka rewrote a French song into \"My Way\" for him in 1969, and it closed his shows for the rest of his life. He died on May 14, 1998, aged 82, with an estimated 150 million records sold. Teen idol, Oscar winner, album artist, chairman \u2014 most singers get one of those lives. Hoboken's kid collected them all.",
+      "Beat all three Frank Sinatra games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete 10-page Frank Sinatra Compendium: Hoboken, Maggio, Riddle, and the Rat Pack in full."
+    ]
+  },
   {
     id: "story-singin-in-the-rain",
     category: "Classic Movies",
