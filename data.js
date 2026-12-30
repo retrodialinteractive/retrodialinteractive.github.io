@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "titanic",
+    category: "Classic Movies",
+    decade: "1990s",
+    displayName: "Titanic",
+    title: "The Titanic Collection",
+    subtitle: "Classic Movies (1997) · Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["titanic-wordfind", "titanic-crossword", "titanic-quiz"],
+    giftTitle: "Titanic: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/titanic-highlights.pdf",
+    shop: { label: "Titanic — on 4K Ultra HD/Blu-ray (original soundtrack album sold separately)", query: "Titanic 1997 4K Ultra HD Blu-ray", url: "" },
+    crossovers: [
+      { setId: "celine-dion", note: "James Horner and Will Jennings turned the film's love theme into “My Heart Will Go On” for Céline Dion — the best-selling single of 1998, and the signature hit of her career. The singer on our Classic Music shelf." }
+    ]
+  },
+  {
     id: "bon-jovi",
     category: "Classic Music",
     decade: "1980s",
@@ -879,6 +894,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "titanic-wordfind",
+    code: "BP1",
+    setId: "titanic",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "Titanic Word Find",
+    blurb: "The ship of dreams is hiding in the grid — hunt down 10 names from Southampton to the Heart of the Ocean.",
+    badgeSeries: "Heart of Ocean Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["SOUTHAMPTON", "MOLLYBROWN", "STEERAGE", "LIFEBOAT", "ICEBERG", "WINSLET", "DICAPRIO", "HOCKLEY", "FABRIZIO", "ANDREWS"],
+    factDrops: [
+      "James Cameron made twelve dives to the real Titanic wreck in 1995 to film the footage that opens the movie.",
+      "The ship set at Rosarito Beach in Mexico was 775 feet long — about ninety percent of the real Titanic — sitting in a 17-million-gallon tank."
+    ]
+  },
+  {
+    id: "titanic-crossword",
+    code: "BP2",
+    setId: "titanic",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "Titanic Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from the wreck dives to eleven Oscars—100% fresh words, different from the word find!",
+    badgeSeries: "Heart of Ocean Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "Titanic stayed at number one at the North American box office for fifteen consecutive weekends, a record no film has matched since.",
+    entries: [
+      { dir: "D", row: 2, col: 1, answer: "ROSARITO", clue: "The Mexican beach town where Fox built a studio and a near-full-size ship" },
+      { dir: "A", row: 3, col: 4, answer: "CELINE", clue: "___ Dion, who sang the closing-credits theme" },
+      { dir: "D", row: 3, col: 6, answer: "LANDAU", clue: "Jon ___, Cameron's producing partner" },
+      { dir: "D", row: 4, col: 3, answer: "JENNINGS", clue: "Will ___, who wrote the words to the love theme" },
+      { dir: "A", row: 5, col: 0, answer: "CAMERON", clue: "James ___, who wrote, directed, and dived to the wreck" },
+      { dir: "D", row: 5, col: 8, answer: "BATES", clue: "Kathy ___, the unsinkable Molly Brown" },
+      { dir: "D", row: 5, col: 10, answer: "ZANE", clue: "Billy ___, who played Cal Hockley" },
+      { dir: "A", row: 7, col: 5, answer: "PAXTON", clue: "Bill ___, the modern-day treasure hunter Brock Lovett" },
+      { dir: "A", row: 9, col: 0, answer: "HORNER", clue: "James ___, composer of the Oscar-winning score" },
+      { dir: "A", row: 11, col: 3, answer: "STUART", clue: "Gloria ___, Oscar-nominated at eighty-seven as the elderly Rose" }
+    ]
+  },
+  {
+    id: "titanic-quiz",
+    code: "BP3",
+    setId: "titanic",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1990s",
+    title: "Titanic Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from the wreck dives to the eleven Oscars. Beat all three for your free PDF!",
+    badgeSeries: "Heart of Ocean Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "How did James Cameron film the wreck footage that opens the movie?",
+        options: ["He dived to the real wreck twelve times in 1995", "He used newsreel film from 1912", "It was all computer-generated"],
+        answer: 0,
+        fact: "Cameron made twelve dives to the wreck, some 12,500 feet down, working from the Russian research vessel Akademik Mstislav Keldysh. The modern-day scenes were filmed aboard that same ship."
+      },
+      {
+        q: "Where was the near-full-size ship set built?",
+        options: ["Rosarito Beach, Mexico", "A backlot in Hollywood", "Belfast, where the real ship was built"],
+        answer: 0,
+        fact: "Fox built a whole studio at Rosarito Beach around a 17-million-gallon tank holding a 775-foot replica — about ninety percent of the real ship's length, finished in detail on one side only."
+      },
+      {
+        q: "What did Cameron give up when the budget climbed to about $200 million?",
+        options: ["His director's fee and share of initial profits", "The final cut of the film", "His director's chair"],
+        answer: 0,
+        fact: "With Titanic the most expensive film ever made at the time, Cameron voluntarily surrendered his roughly eight-million-dollar director's fee and his share of the initial profits. Paramount also came in with $65 million for domestic rights."
+      },
+      {
+        q: "How long did Titanic stay at number one in North America?",
+        options: ["Fifteen consecutive weekends", "Three weekends", "One weekend"],
+        answer: 0,
+        fact: "Audiences returned again and again, and the film held the top spot for fifteen straight weekends — a record no film has matched. In March 1998 it became the first movie to gross a billion dollars worldwide."
+      },
+      {
+        q: "Who wrote “My Heart Will Go On”?",
+        options: ["James Horner and Will Jennings", "Céline Dion alone", "Andrew Lloyd Webber"],
+        answer: 0,
+        fact: "Composer James Horner shaped his love theme into a song with lyricist Will Jennings, and Céline Dion sang it over the closing credits. It became the best-selling single of 1998 and won the Oscar for Best Original Song."
+      },
+      {
+        q: "How many Academy Awards did Titanic win?",
+        options: ["Eleven, tying the record", "Four", "None — it was shut out"],
+        answer: 0,
+        fact: "Eleven wins from fourteen nominations, including Best Picture and Best Director, tying Ben-Hur's record. Kate Winslet and Gloria Stuart were both nominated for playing Rose; Leonardo DiCaprio was not nominated at all."
+      }
+    ]
+  },
   {
     id: "bon-jovi-wordfind",
     code: "BO1",
@@ -7735,6 +7845,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-titanic",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "Fifteen Weekends at Number One.",
+    teaser: "A director who dived to the wreck, a ship built to sink in Mexico, and the hit every expert said would flop.",
+    relatedGameId: "titanic-quiz",
+    body: [
+      "James Cameron began at the bottom of the Atlantic. In 1995 he made twelve dives to the real Titanic wreck, some 12,500 feet down, filming from submersibles based on the Russian research vessel Akademik Mstislav Keldysh. That footage opens the film. Behind the romance sits a real disaster: on her maiden voyage from Southampton to New York, RMS Titanic struck an iceberg late on April 14, 1912, and sank in the early hours of April 15. About 1,500 of the roughly 2,200 people aboard died. Cameron's pitch to the studio was a love story inside that history — Jack Dawson, a penniless artist who won his ticket in a poker game, and Rose DeWitt Bukater, a wealthy young woman trapped in an engagement. Jack and Rose are invented; the ship around them, from Captain Smith to Molly Brown, is researched down to the china.",
+      "Kate Winslet campaigned for Rose, sending Cameron notes from England until he brought her to Hollywood; Leonardo DiCaprio turned down Boogie Nights to play Jack. No studio could hold Cameron's ship, so Fox built one at Rosarito Beach in Mexico: a 17-million-gallon tank holding a 775-foot replica, about ninety percent of the real ship, finished in detail on one side only — Southampton was shot in mirror image and flipped. The budget climbed to about $200 million, the most expensive film ever made at the time. Paramount came in with $65 million for domestic rights, Cameron gave up his director's fee and his share of the initial profits, and the release slipped from summer to December 1997. The trade press wrote the obituaries in advance.",
+      "Then audiences simply refused to leave. Titanic stayed at number one in North America for fifteen consecutive weekends, a record no film has matched, and in March 1998 became the first movie ever to gross a billion dollars worldwide. The original release earned about $1.84 billion and held the all-time record for twelve years, until Cameron's own Avatar passed it. Re-releases have since pushed the total past $2.26 billion.",
+      "Composer James Horner shaped his love theme into a song with lyricist Will Jennings, and Céline Dion sang “My Heart Will Go On” over the closing credits. It became the best-selling single of 1998, the soundtrack spent sixteen weeks at number one, and at the Academy Awards the film won eleven Oscars from fourteen nominations, tying Ben-Hur's record. Winslet and Gloria Stuart were both nominated for playing Rose; DiCaprio was not nominated at all. That is why our badge set is the Heart of Ocean Series: a fictional necklace, thrown back into a real sea, for everyone who was actually lost.",
+      "Beat all three Titanic games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF—or join Backstage/VIP for the complete 9-page Titanic Compendium: the wreck, the ship they built to sink, the fifteen weekends, and the song in full."
+    ]
+  },
   {
     id: "story-bon-jovi",
     category: "Classic Music",
