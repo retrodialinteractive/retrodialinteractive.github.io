@@ -34,6 +34,21 @@ const SHOP_LINKS = {
 // and the target set should carry the reverse entry.
 const THEMED_SETS = [
   {
+    id: "footloose",
+    category: "Classic Movies",
+    decade: "1980s",
+    displayName: "Footloose",
+    title: "The Footloose Collection",
+    subtitle: "Classic Movies (1984) \u00b7 Beat the Word Find, Crossword, and Trivia Quiz to unlock your free 10 Wildest Secrets Highlights PDF!",
+    requiredGameIds: ["footloose-wordfind", "footloose-crossword", "footloose-quiz"],
+    giftTitle: "Footloose: 10 Wildest Behind-the-Scenes Secrets (Free Highlights PDF)",
+    giftFile: "guides/footloose-highlights.pdf",
+    shop: { label: "Footloose \u2014 on Blu-ray (original soundtrack album sold separately)", query: "Footloose 1984 Blu-ray", url: "" },
+    crossovers: [
+      { setId: "kenny-loggins", note: "Kenny Loggins co-wrote and sang this film's title song \u2014 his only number-one single \u2014 plus \"I'm Free (Heaven Helps the Man).\" Two years later he sang \"Danger Zone\" for Top Gun. One singer, two shelves." }
+    ]
+  },
+  {
     id: "ghostbusters",
     category: "Classic Movies",
     decade: "1980s",
@@ -548,6 +563,101 @@ const THEMED_SETS = [
 
 // 3. JUKEBOX GAMES (WORD FINDS, CROSSWORDS & TRIVIA QUIZZES)
 const JUKEBOX_GAMES = [
+  {
+    id: "footloose-wordfind",
+    code: "AT1",
+    setId: "footloose",
+    type: "wordfind",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Footloose Word Find",
+    blurb: "Bomont is hiding in the grid \u2014 hunt down 10 names from the Chicago kid to the town that banned dancing.",
+    badgeSeries: "Bomont Series",
+    badgeCard: "Card #01 of 03",
+    badgeTier: "gold",
+    words: ["MCCORMACK", "CHICAGO", "TRACTOR", "WILLARD", "BOMONT", "ARIEL", "RUSTY", "CHUCK", "ETHEL", "DANCE"],
+    factDrops: [
+      "Footloose opened February 17, 1984, and grossed about $80 million in North America \u2014 the seventh-highest-grossing film of the year.",
+      "Kenny Loggins co-wrote and sang the title song, his only number-one single \u2014 his own set is coming to our Classic Music \u00b7 1980s shelf."
+    ]
+  },
+  {
+    id: "footloose-crossword",
+    code: "AT2",
+    setId: "footloose",
+    type: "crossword",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Footloose Behind-the-Scenes Crossword",
+    blurb: "Ten intersecting clues from Elmore City to the Diamond soundtrack\u2014100% fresh words, different from the word find!",
+    badgeSeries: "Bomont Series",
+    badgeCard: "Card #02 of 03",
+    badgeTier: "gold",
+    fact: "The soundtrack album spent ten weeks at number one, deposing Michael Jackson's Thriller, and was certified Diamond in December 2024.",
+    entries: [
+      { dir: "A", row: 1, col: 1, answer: "PITCHFORD", clue: "Dean ___, who wrote the screenplay and the lyrics to nine original songs" },
+      { dir: "D", row: 0, col: 2, answer: "WILLIAMS", clue: "Deniece ___, who re-cut \"Let's Hear It for the Boy\" in about twenty minutes" },
+      { dir: "A", row: 3, col: 2, answer: "LOGGINS", clue: "Kenny ___, who co-wrote and sang the title song with broken ribs" },
+      { dir: "A", row: 7, col: 2, answer: "STEINMAN", clue: "Jim ___, who co-wrote \"Holding Out for a Hero\" with Pitchford" },
+      { dir: "D", row: 1, col: 8, answer: "ROSS", clue: "Herbert ___, the director who began as a Broadway dancer" },
+      { dir: "A", row: 5, col: 0, answer: "UTAH", clue: "Bomont was assembled from Payson, Lehi, American Fork, and Provo in this state" },
+      { dir: "D", row: 6, col: 8, answer: "BACON", clue: "Kevin ___, who gambled on the screen test over a Stephen King lead" },
+      { dir: "D", row: 6, col: 5, answer: "SINGER", clue: "Lori ___, who played Ariel Moore" },
+      { dir: "A", row: 10, col: 0, answer: "ELMORE", clue: "___ City, Oklahoma, which banned dancing from 1898 to 1980" },
+      { dir: "D", row: 7, col: 0, answer: "TYLER", clue: "Bonnie ___, who sang \"Holding Out for a Hero\"" }
+    ]
+  },
+  {
+    id: "footloose-quiz",
+    code: "AT3",
+    setId: "footloose",
+    type: "quiz",
+    category: "Classic Movies",
+    era: "1980s",
+    title: "Footloose Trivia Quiz",
+    blurb: "Six true behind-the-scenes questions from a real dance ban to a Diamond album. Beat all three for your free PDF!",
+    badgeSeries: "Bomont Series",
+    badgeCard: "Card #03 of 03",
+    badgeTier: "gold",
+    questions: [
+      {
+        q: "What real town inspired Bomont?",
+        options: ["Elmore City, Oklahoma", "Payson, Utah", "Bomont, Georgia"],
+        answer: 0,
+        fact: "Elmore City banned public dancing from its founding in 1898 until fourteen students won their prom in 1980. Dean Pitchford visited, interviewed students and parents, and wrote his first screenplay."
+      },
+      {
+        q: "What did Kevin Bacon turn down to screen-test for Footloose?",
+        options: ["The lead in Christine", "The lead in Risky Business", "A Broadway musical"],
+        answer: 0,
+        fact: "Bacon was offered the lead in Stephen King's Christine at the same moment. He gambled on the Footloose test, and director Herbert Ross persuaded the producers after seeing him in Diner."
+      },
+      {
+        q: "How many doubles did Bacon have for the warehouse dance?",
+        options: ["None \u2014 he did it all", "Two", "Four"],
+        answer: 2,
+        fact: "A stunt double, dance double Peter Tramm, and two gymnasts. About ten percent of Bacon's performance involved doubles."
+      },
+      {
+        q: "What album did the Footloose soundtrack depose at number one?",
+        options: ["Thriller", "Purple Rain", "Born in the U.S.A."],
+        answer: 0,
+        fact: "The album reached number one on April 21, 1984, replacing Michael Jackson's Thriller, and stayed ten consecutive weeks."
+      },
+      {
+        q: "Which two songs from the film were Oscar-nominated?",
+        options: ["Footloose and Let's Hear It for the Boy", "Holding Out for a Hero and Almost Paradise", "I'm Free and Dancing in the Sheets"],
+        answer: 0,
+        fact: "Kenny Loggins' title song and Deniece Williams' \"Let's Hear It for the Boy\" both topped the Hot 100 and both earned Best Original Song nominations."
+      },
+      {
+        q: "When was the soundtrack certified Diamond?",
+        options: ["1985", "1998", "December 2024"],
+        answer: 2,
+        fact: "Forty years after release, the RIAA certified the album Diamond for ten million U.S. units \u2014 the record outran the movie."
+      }
+    ]
+  },
   {
     id: "ghostbusters-wordfind",
     code: "AS1",
@@ -5314,6 +5424,21 @@ const MEMORY_SCRAMBLES = [
 
 // 5. ADD NEW BACKSTAGE STORY VAULT ARTICLES HERE
 const STORY_ARTICLES = [
+  {
+    id: "story-footloose",
+    category: "Classic Movies",
+    readTime: "5 Min Read",
+    title: "The Town That Banned Dancing, the Album That Dethroned Thriller.",
+    teaser: "Fourteen Oklahoma kids, nine original songs, two number ones \u2014 and Kenny Loggins with broken ribs.",
+    relatedGameId: "footloose-quiz",
+    body: [
+      "Elmore City, Oklahoma banned public dancing in 1898, the year it was founded, in an effort to curb heavy drinking. The ban outlived the horse-and-buggy era, two world wars, and the entire rise of rock and roll; the local high school had never held a prom. Then, in 1980, fourteen students petitioned the school board and won. Songwriter Dean Pitchford, fresh off an Academy Award for the title song of Fame, read the story, traveled to Elmore City, and interviewed the students and parents. He wrote his first screenplay around their fight \u2014 and, in a move almost without precedent, wrote the lyrics to nine original songs alongside it, matching each lyric to a different composer and singer.",
+      "The film that resulted nearly didn't. The project moved from Fox to Paramount; Michael Cimino was hired and fired within a month; Herbert Ross, a former Broadway dancer, finally directed. Kevin Bacon gambled on a screen test over an offered lead in Stephen King's Christine and won the role of Ren McCormack, the Chicago kid who lands in Bomont. John Lithgow played Reverend Shaw Moore not as a cartoon censor but as a father who lost his son in a car crash after a dance \u2014 the grief under the ordinance. Bomont was built from Payson, Lehi, American Fork, and Provo, Utah, and Ren's famous warehouse solo took four doubles: a stunt man, dance double Peter Tramm, and two gymnasts.",
+      "Then came the second career. Kenny Loggins co-wrote the title song with Pitchford, broke several ribs walking off a darkened stage in Provo, and kept working through Pitchford's own 103-degree fever; the song became Loggins' only number-one single. Deniece Williams re-recorded \"Let's Hear It for the Boy\" in about twenty minutes after the first take was judged too girlish, and it became her second career peak \u2014 the album's second number one. Bonnie Tyler and Jim Steinman contributed \"Holding Out for a Hero,\" a number-34 single that grew into a four-decade anthem. Six of the nine songs hit the Top 40. Two years later Loggins would sing \"Danger Zone\" for Top Gun, on this same shelf \u2014 one voice welding two films together, with his own Classic Music set on the way.",
+      "Footloose opened February 17, 1984, and grossed about $80 million in North America, seventh for the year. The soundtrack did better: ten consecutive weeks at number one on the Billboard 200, deposing Michael Jackson's Thriller, and a Diamond certification in December 2024, forty years on. A Broadway musical ran 709 performances from 1998; a remake followed in 2011. And in Elmore City, the town that started it all holds its dances in peace.",
+      "Beat all three Footloose games in the Chrome Jukebox to unlock your free 10 Wildest Secrets Highlights PDF\u2014or join Backstage/VIP for the complete Compendium, with the full film, Diamond soundtrack, and Kenny Loggins crossover story!"
+    ]
+  },
   {
     id: "story-ghostbusters",
     category: "Classic Movies",
