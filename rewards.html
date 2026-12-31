@@ -37,7 +37,7 @@
 
   <header class="channel-bar">
     <div class="container channel-inner">
-      <a href="index.html" class="brand-lockup" aria-label="Retro Dial Interactive Home">
+      <a href="./" class="brand-lockup" aria-label="Retro Dial Interactive Home">
         <span class="brand-words">
           <span class="brand-main">RETRO DIAL</span>
           <span class="brand-sub">FREE GIFT CLAIMS</span>
@@ -45,16 +45,16 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="index.html#jukebox">Jukebox Games</a>
-        <a href="index.html#scramble">Memory Scramble <span class="nav-pill">FREE</span></a>
-        <a href="index.html#stories">Story Vault</a>
-        <a href="index.html#collector-case">My Badge Case</a>
+        <a href="./#jukebox">Jukebox Games</a>
+        <a href="./#scramble">Memory Scramble <span class="nav-pill">FREE</span></a>
+        <a href="./#stories">Story Vault</a>
+        <a href="./#collector-case">My Badge Case</a>
         <a href="rewards.html" style="color:#fff;">🎁 Free Gifts</a>
-        <a href="index.html#box-office">Box Office</a>
+        <a href="./#box-office">Box Office</a>
       </nav>
 
       <div class="nav-actions">
-        <a id="rewardsNavCta" href="index.html#box-office" class="btn btn-gold btn-sm">★ Unlock All-Access</a>
+        <a id="rewardsNavCta" href="./#box-office" class="btn btn-gold btn-sm">★ Unlock All-Access</a>
         <button id="rewardsMobileBtn" class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
@@ -70,8 +70,8 @@
           Beat every game inside any themed set below to unlock its matching behind-the-scenes Collector's PDF—100% free. Members also get the complete uncut compendium for every set. Click any game button below to jump straight into play!
         </p>
         <div class="hero-ctas">
-          <a href="index.html#jukebox" class="btn btn-neon-red">▶ Back to Jukebox Games</a>
-          <a href="index.html#collector-case" class="btn btn-neon-teal">🏆 Open My Badge Case</a>
+          <a href="./#jukebox" class="btn btn-neon-red">▶ Back to Jukebox Games</a>
+          <a href="./#collector-case" class="btn btn-neon-teal">🏆 Open My Badge Case</a>
         </div>
         <div class="marquee-bulbs-bottom" aria-hidden="true"></div>
       </div>
@@ -110,10 +110,10 @@
         <p class="footer-tag">Classic Games. Real Legends. Neon Nights.</p>
       </div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#jukebox">Jukebox Games</a>
-        <a href="index.html#scramble">Memory Scramble</a>
-        <a href="index.html#stories">Story Vault</a>
+        <a href="./">Home</a>
+        <a href="./#jukebox">Jukebox Games</a>
+        <a href="./#scramble">Memory Scramble</a>
+        <a href="./#stories">Story Vault</a>
         <a href="members.html">Member Login</a>
         <a href="contact.html">Contact</a>
         <a href="privacy.html">Privacy Policy</a>
@@ -158,7 +158,7 @@
               const g = JUKEBOX_GAMES.find((x) => x.id === gid);
               const label = g ? `${g.code}: ${g.title}` : gid;
               const done = Boolean(earnedBadges[gid]);
-              return `<a href="index.html?play=${encodeURIComponent(gid)}#jukebox" class="filter-btn ${done ? "active" : ""}" style="text-decoration:none;${done ? "border-color:var(--neon-teal);background:rgba(24,230,220,0.16);" : ""}">${done ? "✓ Completed:" : "▶ Play:"} ${label}</a>`;
+              return `<a href="./?play=${encodeURIComponent(gid)}#jukebox" class="filter-btn ${done ? "active" : ""}" style="text-decoration:none;${done ? "border-color:var(--neon-teal);background:rgba(24,230,220,0.16);" : ""}">${done ? "✓ Completed:" : "▶ Play:"} ${label}</a>`;
             })
             .join("");
 

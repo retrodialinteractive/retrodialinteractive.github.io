@@ -1,0 +1,243 @@
+{
+ "memories": [
+  {
+   "decade": "1980s",
+   "example": false,
+   "id": "larry-kmart",
+   "name": "Larry",
+   "photo": "",
+   "related": {
+    "label": "Play the Golden Girls set",
+    "url": "shows/golden-girls.html"
+   },
+   "story": "One of my fondest memories is going to K-Mart. I really loved that store — the blue light specials, the snack bar, wandering the aisles when there was nowhere else you had to be. When it changed to Super-K, it just wasn't the same anymore, and I didn't like it. Walmart became the alternative, but I've never liked shopping there. Some stores you just miss.",
+   "title": "The Blue Light Special Days",
+   "town": "Nebraska"
+  },
+  {
+   "decade": "1970s",
+   "example": false,
+   "id": "larry-drivein",
+   "name": "Larry",
+   "photo": "",
+   "related": {
+    "label": "Play the Smokey and the Bandit set",
+    "url": "shows/smokey-and-the-bandit.html"
+   },
+   "story": "I miss the outdoor drive-in theatre. I loved the whole nighttime scene — the gravel, the concession stand, the sky going dark while the previews rolled. When they started using the radio to hear the movie, I loved that too, clear as could be. But now I would do anything to get those bulky window speakers back again, crackle and all. I guess I can be grateful there are any drive-ins left at all.",
+   "title": "Bring Back the Window Speaker",
+   "town": "Nebraska"
+  },
+  {
+   "decade": "1960s",
+   "example": false,
+   "id": "larry-aw",
+   "name": "Larry",
+   "photo": "",
+   "related": {
+    "label": "Play the Happy Days set",
+    "url": "shows/happy-days.html"
+   },
+   "story": "I loved going to A&W and getting food, and I was always spoiled enough to get a root beer float too. Back in my hometown of McCook, Nebraska, they served you on roller skates in the summertime — tray on the window, frosty mug sweating in the heat. I truly think A&W root beer had a different taste then than what you get in a can nowadays. Maybe it's just the memories that add the flavor.",
+   "title": "Maybe It's the Memories That Add the Flavor",
+   "town": "Nebraska"
+  },
+  {
+   "decade": "1950s",
+   "example": false,
+   "id": "larry-laundry",
+   "name": "Larry",
+   "photo": "",
+   "related": {
+    "label": "Play the Donna Reed set",
+    "url": "shows/donna-reed.html"
+   },
+   "story": "I remember my mother in the backyard washing laundry in an old washer with two tubs. One did the washing with an agitator, the second was for the rinse, and between them sat a roller wringer. She'd feed each piece through to wring out the soapy water, then swing the wringer to another position and wring out the clean rinse water, and the clothes would drop down into a laundry basket. Then she'd hang every garment on the clothesline to dry. Nothing smelled like line-dried sheets. Did your mother ever do this?",
+   "title": "Laundry Day in the Backyard",
+   "town": "Nebraska"
+  },
+  {
+   "decade": "1970s",
+   "example": false,
+   "id": "larry-music",
+   "name": "Larry",
+   "photo": "",
+   "related": {
+    "label": "Play the Fleetwood Mac set",
+    "url": "shows/fleetwood-mac.html"
+   },
+   "story": "I have always said this: the music artists of the 1970s and 1980s created the very best in pop and rock — everything we now call classic rock. They did such a great job that they didn't leave anything for future artists to create. Every sound, every style, every great song structure — hands down, they did it ALL. Agree or argue with me.",
+   "title": "They Did It All",
+   "town": "Nebraska"
+  },
+  {
+   "decade": "1990s",
+   "example": false,
+   "id": "larry-technology",
+   "name": "Larry",
+   "photo": "",
+   "related": {
+    "label": "Play the Seinfeld set",
+    "url": "shows/seinfeld.html"
+   },
+   "story": "The thing I miss most of all is what technology is taking away: real friends hanging together, talking, just enjoying everyday life. Now it's social media friends online, not really spending quality time together. We used to sit on porches and in kitchens and talk until the coffee went cold. I built this site partly because of that — a place to remember how it felt, and maybe talk to each other again.",
+   "title": "What Technology Is Taking Away",
+   "town": "Nebraska"
+  },
+  {
+   "decade": "1960s",
+   "example": false,
+   "id": "larry-caroling",
+   "name": "Larry",
+   "photo": "",
+   "related": {
+    "label": "Play the Andy Griffith set",
+    "url": "shows/mayberry.html"
+   },
+   "story": "I remember at Christmas time going door to door singing Christmas songs and spreading cheer. Neighbors would open the door, smile, sometimes sing along, sometimes hand you a cookie for the road. That is rare these days. When was the last time carolers came to your door?",
+   "title": "Door to Door at Christmas",
+   "town": "Nebraska"
+  },
+  {
+   "decade": "1950s",
+   "example": true,
+   "id": "seed-50s-tv",
+   "name": "Example card",
+   "photo": "",
+   "related": {
+    "label": "Play the I Love Lucy set",
+    "url": "shows/lucy-desilu.html"
+   },
+   "story": "This is where your memory will go. Tell us about the first television in your house — who controlled the dial, and what did the whole family gather to watch?",
+   "title": "First TV in the house",
+   "town": ""
+  },
+  {
+   "decade": "1950s",
+   "example": true,
+   "id": "seed-50s-dial",
+   "name": "Example card",
+   "photo": "",
+   "related": {
+    "label": "Play the Mayberry set",
+    "url": "shows/mayberry.html"
+   },
+   "story": "Three channels and one knob. Share who ruled the dial at your house, and the show nobody was allowed to talk through.",
+   "title": "Who controlled the dial?",
+   "town": ""
+  },
+  {
+   "decade": "1960s",
+   "example": true,
+   "id": "seed-60s-cartoons",
+   "name": "Example card",
+   "photo": "",
+   "related": {
+    "label": "Play the Brady Bunch set",
+    "url": "shows/brady-bunch.html"
+   },
+   "story": "Bowl of cereal, pajamas, and the TV all to yourself. Tell us your Saturday morning lineup and how early you got up for it.",
+   "title": "Saturday morning cartoons",
+   "town": ""
+  },
+  {
+   "decade": "1960s",
+   "example": true,
+   "id": "seed-60s-record",
+   "name": "Example card",
+   "photo": "",
+   "related": {
+    "label": "Play the Grease set",
+    "url": "shows/grease.html"
+   },
+   "story": "Your own money, your own 45. Share the first record you ever bought and where you played it until it wore out.",
+   "title": "First record you bought",
+   "town": ""
+  },
+  {
+   "decade": "1970s",
+   "example": true,
+   "id": "seed-70s-remote",
+   "name": "Example card",
+   "photo": "",
+   "related": {
+    "label": "Play the M*A*S*H set",
+    "url": "shows/mash.html"
+   },
+   "story": "Before remotes, somebody had to get up. Tell us who had that job at your house — and whether they complained every single time.",
+   "title": "Who was your human remote?",
+   "town": ""
+  },
+  {
+   "decade": "1970s",
+   "example": true,
+   "id": "seed-70s-kitchen",
+   "name": "Example card",
+   "photo": "",
+   "related": {
+    "label": "Play the Happy Days set",
+    "url": "shows/happy-days.html"
+   },
+   "story": "Avocado fridge, harvest-gold stove, and something always on the burner. Share a kitchen memory from the seventies.",
+   "title": "Harvest-gold kitchen memories",
+   "town": ""
+  },
+  {
+   "decade": "1980s",
+   "example": true,
+   "id": "seed-80s-video",
+   "name": "Example card",
+   "photo": "",
+   "related": {
+    "label": "Play the Cheers set",
+    "url": "shows/cheers.html"
+   },
+   "story": "Be kind, rewind. Tell us about Friday night at the video store — who picked, and what happened if your movie was already rented out.",
+   "title": "Video rental Friday night",
+   "town": ""
+  },
+  {
+   "decade": "1980s",
+   "example": true,
+   "id": "seed-80s-mixtape",
+   "name": "Example card",
+   "photo": "",
+   "related": {
+    "label": "Play the Golden Girls set",
+    "url": "shows/golden-girls.html"
+   },
+   "story": "Finger hovering over the record button, waiting for the DJ to stop talking. Share the mixtape you made and who it was for.",
+   "title": "The mixtape you made",
+   "town": ""
+  },
+  {
+   "decade": "1990s",
+   "example": true,
+   "id": "seed-90s-dialup",
+   "name": "Example card",
+   "photo": "",
+   "related": {
+    "label": "Play the Seinfeld set",
+    "url": "shows/seinfeld.html"
+   },
+   "story": "That screech meant the whole house had to stay off the phone. Tell us your dial-up memory — bonus points if someone picked up the extension.",
+   "title": "Dial-up sounds",
+   "town": ""
+  },
+  {
+   "decade": "1990s",
+   "example": true,
+   "id": "seed-90s-tgif",
+   "name": "Example card",
+   "photo": "",
+   "related": {
+    "label": "Play the Friends set",
+    "url": "shows/friends.html"
+   },
+   "story": "Friday night, pizza, and a lineup you never missed. Share the shows your whole family agreed on.",
+   "title": "Your TGIF lineup",
+   "town": ""
+  }
+ ],
+ "note": "Seed example cards only, clearly labelled on the page. Real approved memories replace/add to these via the Memory Lane Apps Script feed or a Muse export push. Larry's own seed memories to be added when he provides them (text only, no photo)."
+}

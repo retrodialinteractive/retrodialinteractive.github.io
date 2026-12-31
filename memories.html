@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Lane — Share Your Stories &amp; Photos | Retro Dial Interactive</title>
+  <meta name="description" content="Memory Lane is where Retro Dial visitors share their own stories and photos by decade — first TV, human remotes, video rental Fridays, dial-up screeches. Reviewed weekly, first name and town only." />
+  <link rel="canonical" href="https://retrodialinteractive.com/memories.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Retro Dial Interactive" />
+  <meta property="og:title" content="Memory Lane — Share Your Stories &amp; Photos" />
+  <meta property="og:description" content="Your memories, decade by decade: stories and photos from the people who lived it. Share yours on Memory Lane." />
+  <meta property="og:url" content="https://retrodialinteractive.com/memories.html" />
+  <meta property="og:image" content="https://retrodialinteractive.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://retrodialinteractive.com/images/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Memory Lane — Share Your Stories &amp; Photos" />
+  <meta name="twitter:description" content="Your memories, decade by decade. Share yours on Memory Lane." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tilt+Neon&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DVZVTSDQDG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DVZVTSDQDG');
+</script>
+<style>
+.ml-console{background:linear-gradient(160deg,#241a2e,#171226 55%,#0d0b16);border:3px solid #4d3a5e;border-radius:22px;padding:1.2rem;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.ml-screen{background:radial-gradient(ellipse at center,#1d1b26 0%,#09080e 75%);border:2px solid #3a3f4d;border-radius:16px;padding:1.4rem 1rem;text-align:center}
+.ml-knobs{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1rem 0 .4rem}
+.ml-knob{font-family:var(--font-marquee);letter-spacing:.06em;font-size:1.05rem;background:#1a1924;color:var(--text-light);border:2px solid #4d5363;border-radius:999px;padding:.45rem 1.1rem;cursor:pointer}
+.ml-knob[aria-selected="true"]{border-color:var(--gold);color:var(--gold-core);box-shadow:0 0 14px rgba(255,179,44,.45)}
+.ml-knob:focus-visible,.ml-form button:focus-visible,.ml-form input:focus-visible,.ml-form textarea:focus-visible,.ml-form select:focus-visible{outline:3px solid var(--neon-teal);outline-offset:2px}
+.ml-shelf{margin-top:2.2rem}
+.ml-shelf-title{font-family:var(--font-marquee);font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:.04em;margin:0 0 .4rem}
+.ml-shelf-title span{color:var(--gold)}
+.ml-prompt{color:var(--text-muted);margin:0 0 1rem}
+.ml-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1.1rem}
+.ml-card{background:var(--bg-cabinet);border:1px solid #34304a;border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.55rem}
+.ml-card h3{margin:0;font-size:1.08rem;line-height:1.35}
+.ml-card p{margin:0;color:var(--text-muted);font-size:.95rem}
+.ml-card img{width:100%;border-radius:10px;display:block}
+.ml-card-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.ml-tag{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--neon-teal-core);border:1px solid var(--neon-teal);border-radius:999px;padding:.12rem .55rem}
+.ml-example{color:var(--gold-core);border-color:var(--gold)}
+.ml-byline{font-family:var(--font-mono);color:var(--gold-core);font-size:.85rem}
+.ml-cross a{color:var(--gold-core)}
+.ml-badgebar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1.2rem;background:#14121f;border:1px dashed var(--gold);border-radius:12px;padding:.9rem 1rem}
+.ml-badgebar p{margin:0}
+.ml-standard{max-width:760px;margin:1rem auto 0;color:var(--text-muted);text-align:center}
+.ml-form{background:var(--bg-cabinet);border:1px solid #34304a;border-radius:14px;padding:1.2rem;margin-top:1rem;display:grid;gap:.9rem}
+.ml-form label{font-weight:600;display:grid;gap:.35rem}
+.ml-form .hint{font-weight:400;color:var(--text-muted);font-size:.85rem}
+.ml-form input[type=text],.ml-form input[type=email],.ml-form select,.ml-form textarea{background:#121118;color:var(--text-light);border:1px solid #4d5363;border-radius:8px;padding:.6rem .7rem;font:inherit;width:100%;box-sizing:border-box}
+.ml-form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:.9rem}
+.ml-check{font-weight:400!important;display:flex!important;gap:.6rem;align-items:flex-start}
+.ml-check input{margin-top:.25rem}
+.ml-honeypot{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+#mlPhotoPreview{max-width:320px;border-radius:10px;display:none}
+#mlFormMsg{margin:0}
+.ml-error{color:#ff8a8a}
+.ml-ok{color:var(--neon-teal-core)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <header class="channel-bar">
+    <div class="container channel-inner">
+      <a href="./" class="brand-lockup" aria-label="Retro Dial Interactive Home">
+        <span class="brand-words"><span class="brand-main">RETRO DIAL</span><span class="brand-sub">INTERACTIVE</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./#jukebox">Jukebox Games</a>
+        <a href="./#scramble">Memory Scramble <span class="nav-pill">FREE</span></a>
+        <a href="./#stories">Story Vault</a>
+        <a href="commercials.html">Commercial Break</a>
+        <a href="sounds.html">Sound Booth</a>
+        <a href="memories.html" aria-current="page">Memory Lane</a>
+        <a href="timecapsule.html">Time Capsule</a>
+        <a href="badges.html">My Badge Case <span id="navBadgeCount" class="badge-count">0</span></a>
+        <a href="rewards.html">🎁 Free Gifts</a>
+        <a href="box-office.html">Box Office</a>
+        <a href="members.html">Member Login</a>
+      </nav>
+      <div class="nav-actions"><a href="box-office.html" class="btn btn-gold btn-sm">★ Unlock All-Access</a></div>
+    </div>
+  </header>
+  <main class="container" style="padding:2.5rem 1rem 3rem">
+    <div class="ml-console">
+      <div class="ml-screen">
+        <h1 style="margin:0;font-family:var(--font-marquee);font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:.04em">MEMORY <span style="color:var(--gold)">LANE</span></h1>
+        <p style="color:var(--text-muted);max-width:680px;margin:.6rem auto 0">The games are ours — the memories are yours. Share a story or photo from the decade you lived it in, and take a stroll down the lane.</p>
+        <div class="ml-knobs" role="tablist" aria-label="Decade shelves">
+          <button type="button" class="ml-knob" role="tab" aria-selected="true" data-target="shelf-1950s">1950s</button>
+          <button type="button" class="ml-knob" role="tab" aria-selected="false" data-target="shelf-1960s">1960s</button>
+          <button type="button" class="ml-knob" role="tab" aria-selected="false" data-target="shelf-1970s">1970s</button>
+          <button type="button" class="ml-knob" role="tab" aria-selected="false" data-target="shelf-1980s">1980s</button>
+          <button type="button" class="ml-knob" role="tab" aria-selected="false" data-target="shelf-1990s">1990s</button>
+          <button type="button" class="ml-knob" role="tab" aria-selected="false" data-target="share">✍️ Share yours</button>
+        </div>
+      </div>
+      <p class="ml-standard">Every memory is reviewed before it posts — usually within a week. We show first name and town only, never your email. Submitters must be 18 or older, and photos must be your own with nobody under 18 identifiable. Full rules in our <a href="terms.html">Terms</a>.</p>
+    </div>
+
+    <div id="mlShelves" aria-live="polite"></div>
+
+    <section class="ml-shelf" id="share">
+      <h2 class="ml-shelf-title">Share <span>your memory</span></h2>
+      <p class="ml-prompt">Pick a decade, tell it like you'd tell it on the porch. A photo is welcome — it gets resized right here in your browser and its location data is stripped before it ever leaves your device.</p>
+      <form class="ml-form" id="mlForm" novalidate>
+        <div class="row">
+          <label>First name (required)
+            <input type="text" name="firstName" maxlength="40" autocomplete="given-name" required />
+          </label>
+          <label>Town &amp; state <span class="hint">(optional, shown with your memory)</span>
+            <input type="text" name="town" maxlength="60" placeholder="Crete, NE" />
+          </label>
+        </div>
+        <label>Email (required, never published)
+          <span class="hint">Only so we can tell you when your memory posts, or reach you about a removal request.</span>
+          <input type="email" name="email" maxlength="120" autocomplete="email" required />
+        </label>
+        <div class="row">
+          <label>Decade
+            <select name="decade" required>
+              <option value="1950s">1950s</option>
+              <option value="1960s">1960s</option>
+              <option value="1970s" selected>1970s</option>
+              <option value="1980s">1980s</option>
+              <option value="1990s">1990s</option>
+            </select>
+          </label>
+          <label>Title <span class="hint">(optional — or answer a shelf prompt)</span>
+            <input type="text" name="title" maxlength="90" placeholder="Who was your human remote?" />
+          </label>
+        </div>
+        <label>Your memory (50–1,000 characters, no links please)
+          <textarea name="story" rows="6" minlength="50" maxlength="1000" required></textarea>
+          <span class="hint"><span id="mlCount">0</span> / 1,000</span>
+        </label>
+        <label>Photo <span class="hint">(optional, JPG or PNG — your own photo, nobody under 18 identifiable)</span>
+          <input type="file" name="photo" accept="image/jpeg,image/png" />
+        </label>
+        <img id="mlPhotoPreview" alt="Your photo, resized for Memory Lane" />
+        <label>Related show, movie, or artist <span class="hint">(optional)</span>
+          <input type="text" name="related" maxlength="80" placeholder="The Andy Griffith Show" />
+        </label>
+        <div class="ml-honeypot" aria-hidden="true">
+          <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <label class="ml-check"><input type="checkbox" name="consentAge" required /> <span>I am 18 or older.</span></label>
+        <label class="ml-check"><input type="checkbox" name="consentRights" required /> <span>This is my own story and photo (or I have permission to share them), nobody under 18 is identifiable in the photo, and I grant Retro Dial Interactive a non-exclusive license to display it on this site, in the newsletter, and on our social pages. I can ask for removal any time at support@retrodialinteractive.com.</span></label>
+        <label class="ml-check"><input type="checkbox" name="consentReview" required /> <span>I understand submissions are reviewed before posting and may be edited for length or clarity, or declined.</span></label>
+        <p id="mlFormMsg" aria-live="polite"></p>
+        <button type="submit" class="btn btn-gold" id="mlSubmit">Send my memory for review</button>
+      </form>
+      <div class="ml-badgebar" style="justify-content:center"><p id="mlProgress" aria-live="polite"></p><p>Free games for every decade: <a href="./#jukebox">play the sets</a> · Members get the full compendiums: <a href="box-office.html">Box Office</a></p></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><div class="footer-brand">RETRO DIAL INTERACTIVE</div><p class="footer-tag">Classic Games. Real Legends. Neon Nights.</p></div>
+      <div class="footer-links">
+        <a href="./#jukebox">Jukebox Games</a><a href="./#scramble">Memory Scramble</a>
+        <a href="./#stories">Story Vault</a><a href="commercials.html">Commercial Break</a>
+        <a href="sounds.html">Sound Booth</a><a href="memories.html">Memory Lane</a><a href="timecapsule.html">Time Capsule</a>
+        <a href="badges.html">My Badge Case</a><a href="rewards.html">Free Gifts</a>
+        <a href="box-office.html">Box Office</a><a href="members.html">Member Login</a>
+        <a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a>
+      </div>
+      <p class="footer-copy">© <span id="yearSpan"></span> RetroDialInteractive.com</p>
+    </div>
+  </footer>
+<script src="sounds.js"></script>
+<script>
+(function(){
+  document.getElementById('yearSpan').textContent=new Date().getFullYear();
+  /* Replace with the deployed Apps Script /exec URL (see memory-lane-larry-steps.md).
+     Until then the form validates and queues the draft on this device only. */
+  var MEMORY_SUBMIT_URL = "REPLACE_WITH_MEMORIES_APPS_SCRIPT_EXEC_URL";
+  var DECADES=['1950s','1960s','1970s','1980s','1990s'];
+  var PROMPTS={
+    '1950s':'First TV in the house — who controlled the dial?',
+    '1960s':'Saturday morning cartoons, the sock hop, or the first record you bought.',
+    '1970s':'Who was your human remote? Harvest-gold kitchen memories welcome.',
+    '1980s':'Video rental Friday night, or the mixtape you made.',
+    '1990s':'Dial-up sounds, your first cell phone, or your TGIF lineup.'
+  };
+  var FALLBACK_SEEDS=[
+    {example:true,decade:'1950s',title:'First TV in the house',name:'Example card',town:'',story:'This is where your memory will go. Tell us about the first television in your house — who controlled the dial, and what did the whole family gather to watch?',photo:'',related:{label:'Play the I Love Lucy set',url:'shows/lucy-desilu.html'}},
+    {example:true,decade:'1970s',title:'Who was your human remote?',name:'Example card',town:'',story:'Before remotes, somebody had to get up. Tell us who had that job at your house — and whether they complained every single time.',photo:'',related:{label:'Play the M*A*S*H set',url:'shows/mash.html'}},
+    {example:true,decade:'1990s',title:'Dial-up sounds',name:'Example card',town:'',story:'That screech meant the whole house had to stay off the phone. Tell us your dial-up memory — bonus points if someone picked up the extension.',photo:'',related:{label:'Play the Seinfeld set',url:'shows/seinfeld.html'}}
+  ];
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function card(m){
+    var byline=m.example?'Example — yours could be here':esc(m.name)+(m.town?', '+esc(m.town):'');
+    return '<article class="ml-card"><div class="ml-card-head"><span class="ml-tag">'+esc(m.decade)+'</span>'+
+      (m.example?'<span class="ml-tag ml-example">EXAMPLE</span>':'')+'</div>'+
+      (m.photo?'<img src="'+esc(m.photo)+'" alt="'+esc(m.title||'Memory Lane photo')+'" loading="lazy" />':'')+
+      '<h3>'+esc(m.title||'A memory')+'</h3><p>'+esc(m.story)+'</p>'+
+      '<p class="ml-byline">— '+byline+'</p>'+
+      (m.related&&m.related.url?'<p class="ml-cross"><a href="'+esc(m.related.url)+'">'+esc(m.related.label||'Play the related set')+' →</a></p>':'')+
+      '</article>';
+  }
+  function render(memories){
+    var html=DECADES.map(function(d){
+      var list=memories.filter(function(m){return m.decade===d});
+      return '<section class="ml-shelf" id="shelf-'+d+'"><h2 class="ml-shelf-title">'+d.slice(0,3)+'<span>'+d.slice(3)+'</span> memories</h2>'+
+        '<p class="ml-prompt">Prompt: '+esc(PROMPTS[d])+'</p>'+
+        '<div class="ml-grid">'+(list.length?list.map(card).join(''):'<article class="ml-card"><h3>Be the first on this shelf</h3><p>No memories here yet — yours could open the '+d+' shelf.</p></article>')+'</div>'+
+        '<div class="ml-badgebar"><p>🏅 Strolled the '+d+' shelf?</p><button type="button" class="btn btn-gold btn-sm ml-claim" data-decade="'+d+'">Claim '+d+' Memory Lane badge</button><span class="ml-claim-msg" aria-live="polite"></span></div></section>';
+    }).join('');
+    document.getElementById('mlShelves').innerHTML=html;
+    wireClaims(); refresh();
+  }
+  /* Wall data: approved feed from Apps Script if deployed, else memories.json seeds. */
+  function loadWall(){
+    if(MEMORY_SUBMIT_URL.indexOf('REPLACE_')!==0){
+      fetch(MEMORY_SUBMIT_URL+'?action=approved').then(function(r){return r.json()}).then(function(d){
+        if(d&&d.ok&&Array.isArray(d.memories)&&d.memories.length){render(d.memories);return;}
+        loadSeeds();
+      }).catch(loadSeeds);
+    } else loadSeeds();
+  }
+  function loadSeeds(){
+    fetch('memories.json').then(function(r){return r.json()}).then(function(d){render(d.memories||FALLBACK_SEEDS)}).catch(function(){render(FALLBACK_SEEDS)});
+  }
+  /* Badges — same localStorage shape as Commercial Break / Sound Booth */
+  var KEY='rdi_earned_badges';
+  function badges(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function save(b){localStorage.setItem(KEY,JSON.stringify(b))}
+  function refresh(){
+    var b=badges(),n=DECADES.filter(function(d){return b['memory-'+d]}).length;
+    document.getElementById('navBadgeCount').textContent=Object.keys(b).length;
+    document.getElementById('mlProgress').textContent=n+' of 5 decade badges claimed'+(b['memory-complete']?' · Completion badge earned 🏆':'');
+    document.querySelectorAll('.ml-claim').forEach(function(btn){
+      var d=btn.dataset.decade,msg=btn.parentElement.querySelector('.ml-claim-msg');
+      if(b['memory-'+d]){btn.disabled=true;btn.textContent='🏅 '+d+' badge claimed';msg.textContent='In your Badge Case.';}
+    });
+  }
+  function wireClaims(){
+    document.querySelectorAll('.ml-claim').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var d=btn.dataset.decade,b=badges(),i=DECADES.indexOf(d)+1;
+        b['memory-'+d]={id:'memory-'+d,title:d+' Memory Lane',series:'Memory Lane Series',card:'Card #0'+i+' of 06',tier:'Free',stat:d+' shelf strolled',seal:'★ MEMORY LANE ★',fact:'Stories and photos from the '+d+', shared by visitors.',player:localStorage.getItem('rdi_collector_name')||'Retro Legend',earnedAt:new Date().toLocaleDateString()};
+        if(DECADES.every(function(x){return b['memory-'+x]})){
+          b['memory-complete']={id:'memory-complete',title:'Memory Lane Completion',series:'Memory Lane Series',card:'Card #06 of 06',tier:'Free',stat:'All 5 decades strolled',seal:'★ DOWN MEMORY LANE ★',fact:'Every decade shelf, 1950s through 1990s.',player:localStorage.getItem('rdi_collector_name')||'Retro Legend',earnedAt:new Date().toLocaleDateString()};
+        }
+        save(b);refresh();
+        if(window.RDISound) RDISound.play('badge');
+      });
+    });
+  }
+  document.querySelectorAll('.ml-knob').forEach(function(k){
+    k.addEventListener('click',function(){
+      document.querySelectorAll('.ml-knob').forEach(function(x){x.setAttribute('aria-selected','false')});
+      k.setAttribute('aria-selected','true');
+      var el=document.getElementById(k.dataset.target);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  /* Submission form */
+  var form=document.getElementById('mlForm'),msg=document.getElementById('mlFormMsg'),startedAt=Date.now(),photoData='';
+  var storyEl=form.elements.story;
+  storyEl.addEventListener('input',function(){document.getElementById('mlCount').textContent=storyEl.value.length});
+  form.elements.photo.addEventListener('change',function(){
+    photoData='';
+    var f=this.files&&this.files[0],prev=document.getElementById('mlPhotoPreview');
+    prev.style.display='none';
+    if(!f) return;
+    if(!/^image\/(jpeg|png)$/.test(f.type)){showMsg('Photo must be a JPG or PNG.',true);this.value='';return;}
+    if(f.size>5*1024*1024){showMsg('Photo is over 5 MB — please pick a smaller one.',true);this.value='';return;}
+    var img=new Image(),url=URL.createObjectURL(f);
+    img.onload=function(){
+      /* Canvas re-encode: resizes to max 1200px and strips EXIF/GPS. */
+      var scale=Math.min(1,1200/Math.max(img.width,img.height));
+      var c=document.createElement('canvas');
+      c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      photoData=c.toDataURL('image/jpeg',0.82);
+      prev.src=photoData;prev.style.display='block';
+      URL.revokeObjectURL(url);
+      showMsg('Photo ready — resized and location data stripped.',false);
+    };
+    img.onerror=function(){showMsg('That photo could not be read. Try another JPG or PNG.',true);};
+    img.src=url;
+  });
+  function showMsg(t,isErr){msg.textContent=t;msg.className=isErr?'ml-error':'ml-ok';}
+  function hasLink(s){return /(https?:\/\/|www\.|[a-z0-9-]+\.(com|net|org|io|co|tv|me|info|biz)\b)/i.test(s)}
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var fd=new FormData(form);
+    var data={
+      action:'submitMemory',
+      firstName:String(fd.get('firstName')||'').trim(),
+      town:String(fd.get('town')||'').trim(),
+      email:String(fd.get('email')||'').trim(),
+      decade:String(fd.get('decade')||''),
+      title:String(fd.get('title')||'').trim(),
+      story:String(fd.get('story')||'').trim(),
+      related:String(fd.get('related')||'').trim(),
+      photo:photoData,
+      consentAge:!!fd.get('consentAge'),
+      consentRights:!!fd.get('consentRights'),
+      consentReview:!!fd.get('consentReview'),
+      website:String(fd.get('website')||''),
+      elapsedMs:Date.now()-startedAt
+    };
+    if(data.website){showMsg('Thanks! Your memory is in the review queue.',false);return;} /* honeypot: silent drop */
+    if(!data.firstName){showMsg('Please add your first name.',true);return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){showMsg('Please add a valid email (never published).',true);return;}
+    if(DECADES.indexOf(data.decade)<0){showMsg('Please pick a decade.',true);return;}
+    if(data.story.length<50||data.story.length>1000){showMsg('Your memory needs to be 50–1,000 characters (currently '+data.story.length+').',true);return;}
+    if(hasLink(data.story)||hasLink(data.title)){showMsg('Please remove links from your memory — plain words only.',true);return;}
+    if(!data.consentAge||!data.consentRights||!data.consentReview){showMsg('Please check all three consent boxes.',true);return;}
+    if(data.elapsedMs<3000){showMsg('That was fast — take a breath and press send again.',true);return;}
+    var btn=document.getElementById('mlSubmit');
+    if(MEMORY_SUBMIT_URL.indexOf('REPLACE_')===0){
+      try{localStorage.setItem('rdi_memory_draft',JSON.stringify(data));}catch(e){}
+      showMsg('Memory Lane submissions open at launch — your draft is saved on this device. Want it in sooner? Email it to support@retrodialinteractive.com.',false);
+      return;
+    }
+    btn.disabled=true;showMsg('Sending…',false);
+    fetch(MEMORY_SUBMIT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)})
+      .then(function(r){return r.json()})
+      .then(function(d){
+        if(d&&d.ok){
+          form.reset();photoData='';document.getElementById('mlPhotoPreview').style.display='none';
+          document.getElementById('mlCount').textContent='0';startedAt=Date.now();
+          showMsg('Thank you! Your memory is in the review queue — we look at new ones weekly and will email you when it posts.',false);
+          if(window.RDISound) RDISound.play('win');
+        }else{
+          showMsg('Sorry, that did not go through ('+((d&&d.reason)||'unknown')+'). Please try again, or email support@retrodialinteractive.com.',true);
+        }
+      })
+      .catch(function(){showMsg('Sorry, that did not go through. Please try again, or email support@retrodialinteractive.com.',true);})
+      .finally(function(){btn.disabled=false;});
+  });
+  loadWall();
+})();
+</script>
+</body>
+</html>

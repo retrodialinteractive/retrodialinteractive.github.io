@@ -37,7 +37,7 @@
 
   <header class="channel-bar">
     <div class="container channel-inner">
-      <a href="index.html" class="brand-lockup" aria-label="Retro Dial Interactive Home">
+      <a href="./" class="brand-lockup" aria-label="Retro Dial Interactive Home">
         <span class="brand-words">
           <span class="brand-main">RETRO DIAL</span>
           <span class="brand-sub">COLLECTOR'S CASE</span>
@@ -45,16 +45,16 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="index.html#jukebox">Jukebox Games</a>
-        <a href="index.html#scramble">Memory Scramble <span class="nav-pill">FREE</span></a>
-        <a href="index.html#stories">Story Vault</a>
+        <a href="./#jukebox">Jukebox Games</a>
+        <a href="./#scramble">Memory Scramble <span class="nav-pill">FREE</span></a>
+        <a href="./#stories">Story Vault</a>
         <a href="badges.html" style="color:#fff;">My Badge Case <span id="navBadgeCount" class="badge-count">0</span></a>
         <a href="rewards.html">🎁 Free Gifts</a>
-        <a href="index.html#box-office">Box Office</a>
+        <a href="./#box-office">Box Office</a>
       </nav>
 
       <div class="nav-actions">
-        <a id="badgesNavCta" href="index.html#box-office" class="btn btn-gold btn-sm">★ Unlock All-Access</a>
+        <a id="badgesNavCta" href="./#box-office" class="btn btn-gold btn-sm">★ Unlock All-Access</a>
         <button id="badgesMobileBtn" class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
@@ -70,7 +70,7 @@
           Every Memory Scramble, Word Find, and Trivia Quiz awards a numbered retro plaque engraved with your name. Save any earned badge as a PNG card and show it off on social media!
         </p>
         <div class="hero-ctas">
-          <a href="index.html#jukebox" class="btn btn-neon-red">▶ Play Jukebox Games</a>
+          <a href="./#jukebox" class="btn btn-neon-red">▶ Play Jukebox Games</a>
           <a href="rewards.html" class="btn btn-neon-teal">🎁 Claim Free Set PDFs</a>
         </div>
         <div class="marquee-bulbs-bottom" aria-hidden="true"></div>
@@ -137,9 +137,9 @@
         <p class="footer-tag">Classic Games. Real Legends. Neon Nights.</p>
       </div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#jukebox">Jukebox Games</a>
-        <a href="index.html#scramble">Memory Scramble</a>
+        <a href="./">Home</a>
+        <a href="./#jukebox">Jukebox Games</a>
+        <a href="./#scramble">Memory Scramble</a>
         <a href="rewards.html">Free Gifts</a>
         <a href="members.html">Member Login</a>
         <a href="contact.html">Contact</a>
@@ -224,6 +224,26 @@
             source: `Jukebox ${g.code}`,
             playUrl: `index.html?play=${encodeURIComponent(g.id)}#jukebox`
           })),
+          ...["1950s","1960s","1970s","1980s","1990s"].map((d,i)=>({
+            id:`commercial-${d}`,title:`${d} Commercial Break`,series:"Commercial Break Series",
+            card:`Card #0${i+1} of 06`,source:"Commercial Break",playUrl:`commercials.html#shelf-${d}`
+          })),
+          {id:"commercial-complete",title:"Commercial Break Completion",series:"Commercial Break Series",
+           card:"Card #06 of 06",source:"Commercial Break",playUrl:"commercials.html"},
+          ...["1950s","1960s","1970s","1980s","1990s"].map((d,i)=>({
+            id:`sound-${d}`,title:`${d} Sound Booth`,series:"Sound Booth Series",
+            card:`Card #0${i+1} of 06`,source:"Sound Booth",playUrl:`sounds.html#shelf-${d}`
+          })),
+          {id:"sound-complete",title:"Sound Booth Completion",series:"Sound Booth Series",
+           card:"Card #06 of 06",source:"Sound Booth",playUrl:"sounds.html"},
+          ...["1950s","1960s","1970s","1980s","1990s"].map((d,i)=>({
+            id:`memory-${d}`,title:`${d} Memory Lane`,series:"Memory Lane Series",
+            card:`Card #0${i+1} of 06`,source:"Memory Lane",playUrl:`memories.html#shelf-${d}`
+          })),
+          {id:"memory-complete",title:"Memory Lane Completion",series:"Memory Lane Series",
+           card:"Card #06 of 06",source:"Memory Lane",playUrl:"memories.html"},
+          {id:"timecapsule",title:"Time Capsule Opener",series:"Time Capsule Series",
+           card:"Card #01 of 01",source:"Time Capsule",playUrl:"timecapsule.html"},
           ...VIP_COLLECTOR_TEASERS.map((v) => ({
             id: v.id,
             title: v.title,

@@ -1473,7 +1473,11 @@
     const totalBadges =
       MEMORY_SCRAMBLES.length +
       JUKEBOX_GAMES.filter((g) => g.type !== "coming-soon").length +
-      VIP_COLLECTOR_TEASERS.length;
+      VIP_COLLECTOR_TEASERS.length +
+      6 + // Commercial Break badges (5 decades + completion)
+      6 + // Sound Booth badges (5 decades + completion)
+      6 + // Memory Lane badges (5 decades + completion)
+      1; // Time Capsule badge
 
     const unlockedCount = Object.keys(earnedBadges).length;
     document.getElementById("navBadgeCount").textContent = unlockedCount;

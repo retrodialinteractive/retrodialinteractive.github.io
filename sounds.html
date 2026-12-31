@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sound Booth — Nostalgia Sounds by Decade | Retro Dial Interactive</title>
+  <meta name="description" content="Hear the decades: rotary dials, channel knobs, arcade coins, cassette hiss, and the full 29-second dial-up handshake. Six sounds per decade, 1950s–1990s, each with its story." />
+  <link rel="canonical" href="https://retrodialinteractive.com/sounds.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Retro Dial Interactive" />
+  <meta property="og:title" content="Sound Booth — Nostalgia Sounds by Decade" />
+  <meta property="og:description" content="30 nostalgia sounds, six per decade, 1950s–1990s — rotary dial to dial-up modem, each with its true story." />
+  <meta property="og:url" content="https://retrodialinteractive.com/sounds.html" />
+  <meta property="og:image" content="https://retrodialinteractive.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://retrodialinteractive.com/images/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sound Booth — Nostalgia Sounds by Decade" />
+  <meta name="twitter:description" content="30 nostalgia sounds, six per decade, 1950s–1990s — rotary dial to dial-up modem." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tilt+Neon&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DVZVTSDQDG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DVZVTSDQDG');
+</script>
+<style>
+.sb-console{background:linear-gradient(160deg,#241a2e,#171226 55%,#0d0b16);border:3px solid #4d3a5e;border-radius:22px;padding:1.2rem;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.sb-screen{background:radial-gradient(ellipse at center,#1d1b26 0%,#09080e 75%);border:2px solid #3a3f4d;border-radius:16px;padding:1.4rem 1rem;text-align:center}
+.sb-knobs{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1rem 0 .4rem}
+.sb-knob{font-family:var(--font-marquee);letter-spacing:.06em;font-size:1.05rem;background:#1a1924;color:var(--text-light);border:2px solid #4d5363;border-radius:999px;padding:.45rem 1.1rem;cursor:pointer}
+.sb-knob[aria-selected="true"]{border-color:var(--gold);color:var(--gold-core);box-shadow:0 0 14px rgba(255,179,44,.45)}
+.sb-knob:focus-visible,.sb-play:focus-visible{outline:3px solid var(--neon-teal);outline-offset:2px}
+.sb-shelf{margin-top:2.2rem}
+.sb-shelf-title{font-family:var(--font-marquee);font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:.04em;margin:0 0 1rem}
+.sb-shelf-title span{color:var(--gold)}
+.sb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1.1rem}
+.sb-card{background:var(--bg-cabinet);border:1px solid #34304a;border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.55rem}
+.sb-card h3{margin:0;font-size:1.08rem;line-height:1.35}
+.sb-card p{margin:0;color:var(--text-muted);font-size:.95rem}
+.sb-card-head{display:flex;justify-content:space-between;align-items:center}
+.sb-tag{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--neon-teal-core);border:1px solid var(--neon-teal);border-radius:999px;padding:.12rem .55rem}
+.sb-year{font-family:var(--font-mono);color:var(--gold-core)}
+.sb-play{width:100%;border:2px dashed #4d5363;border-radius:10px;background:#121118;color:var(--text-light);padding:.9rem;cursor:pointer;font:inherit;font-size:1rem}
+.sb-play .sb-icon{font-size:1.6rem;color:var(--neon-red-core);text-shadow:0 0 12px var(--neon-red);display:block}
+.sb-play small{color:var(--text-muted);font-size:.75rem}
+.sb-license{font-size:.78rem!important;border-top:1px solid #34304a;padding-top:.5rem}
+.sb-cross a{color:var(--gold-core)}
+.sb-badgebar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1.2rem;background:#14121f;border:1px dashed var(--gold);border-radius:12px;padding:.9rem 1rem}
+.sb-badgebar p{margin:0}
+.sb-standard{max-width:760px;margin:1rem auto 0;color:var(--text-muted);text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <header class="channel-bar">
+    <div class="container channel-inner">
+      <a href="./" class="brand-lockup" aria-label="Retro Dial Interactive Home">
+        <span class="brand-words"><span class="brand-main">RETRO DIAL</span><span class="brand-sub">INTERACTIVE</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./#jukebox">Jukebox Games</a>
+        <a href="./#scramble">Memory Scramble <span class="nav-pill">FREE</span></a>
+        <a href="./#stories">Story Vault</a>
+        <a href="commercials.html">Commercial Break</a>
+        <a href="sounds.html" aria-current="page">Sound Booth</a>
+        <a href="memories.html">Memory Lane</a>
+        <a href="timecapsule.html">Time Capsule</a>
+        <a href="badges.html">My Badge Case <span id="navBadgeCount" class="badge-count">0</span></a>
+        <a href="rewards.html">🎁 Free Gifts</a>
+        <a href="box-office.html">Box Office</a>
+        <a href="members.html">Member Login</a>
+      </nav>
+      <div class="nav-actions"><a href="box-office.html" class="btn btn-gold btn-sm">★ Unlock All-Access</a></div>
+    </div>
+  </header>
+  <main class="container" style="padding:2.5rem 0 3.5rem">
+    <div class="sb-console">
+      <div class="sb-screen">
+        <p class="neon-sign neon-red">Now Hearing</p>
+        <h1 class="section-title" style="margin:.2rem 0">🔊 Sound Booth</h1>
+        <p style="max-width:720px;margin:.4rem auto;color:var(--text-muted)">The sounds the decades made — six per decade, 1950s through 1990s. Rotary dials, channel knobs, arcade coins, cassette hiss, and the full dial-up handshake, each with its story. Press play on any card; nothing plays until you ask.</p>
+        <div class="sb-knobs" role="tablist" aria-label="Choose a decade">
+<button type="button" class="sb-knob" role="tab" data-target="shelf-1950s" aria-selected="true">1950s</button><button type="button" class="sb-knob" role="tab" data-target="shelf-1960s" aria-selected="false">1960s</button><button type="button" class="sb-knob" role="tab" data-target="shelf-1970s" aria-selected="false">1970s</button><button type="button" class="sb-knob" role="tab" data-target="shelf-1980s" aria-selected="false">1980s</button><button type="button" class="sb-knob" role="tab" data-target="shelf-1990s" aria-selected="false">1990s</button>
+        </div>
+        <p class="sb-standard"><strong>Our standard:</strong> most exhibits are original synth performances made in your browser — no recordings, no themes, no jingles. The few real recordings are verified public-domain or CC0, credited on their cards. Site sounds are off by default; use the Sound toggle in the header to hear decade tabs and game sounds across the site.</p>
+      </div>
+    </div>
+<section class="sb-shelf" id="shelf-1950s" data-decade="1950s" aria-label="1950s sounds">
+<h2 class="sb-shelf-title">1950s <span>Sound Booth</span></h2>
+<div class="sb-grid">
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1955</span></div>
+<h3>Rotary Dial — Dialing a Full Number</h3>
+<button type="button" class="sb-play" data-synth="ex-rotary-full" aria-label="Play Rotary Dial — Dialing a Full Number"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Each digit wound the dial to the finger stop, then the spring dragged it home clicking out pulses the exchange counted. A zero took longest — which is why numbers were kept short. Touch-tone didn&#x27;t arrive until 1963.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/lucy-desilu.html">I Love Lucy set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1952</span></div>
+<h3>Party-Line Telephone Ring</h3>
+<button type="button" class="sb-play" data-synth="ex-party-ring" aria-label="Play Party-Line Telephone Ring"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Neighbors shared one line and knew whose call it was by the ring pattern — two longs and a short meant the Johnsons. Privacy meant hoping nobody quietly picked up.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/leave-it-to-beaver.html">Leave It to Beaver set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1956</span></div>
+<h3>Jukebox Mechanism &amp; Needle Drop</h3>
+<button type="button" class="sb-play" data-synth="ex-jukebox-mech" aria-label="Play Jukebox Mechanism &amp; Needle Drop"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>A nickel, a clunk, and the carousel hunted your record, lifted it, and dropped the needle into crackle. The whole ritual took half a minute before the song even started.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/buddy-holly.html">Buddy Holly set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1957</span></div>
+<h3>Drive-In Speaker Crackle</h3>
+<button type="button" class="sb-play" data-synth="ex-drivein" aria-label="Play Drive-In Speaker Crackle"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>The window speaker hung by a cord, tinny and buzzing, with the concession stand announcements bleeding through. Half the movie lived in your imagination.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/some-like-it-hot.html">Some Like It Hot set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1954</span></div>
+<h3>TV Test-Pattern Tone</h3>
+<button type="button" class="sb-play" data-synth="ex-testtone" aria-label="Play TV Test-Pattern Tone"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Stations signed off at night and left the Indian-head test pattern humming a steady 1,000 Hz tone until morning. If you heard it, you had stayed up too late.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/honeymooners.html">The Honeymooners set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1958</span></div>
+<h3>Manual Typewriter &amp; Margin Bell</h3>
+<button type="button" class="sb-play" data-synth="ex-typewriter" aria-label="Play Manual Typewriter &amp; Margin Bell"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Keys hammered ribbon into paper, and a bell warned you the margin was coming so you could throw the carriage back. Every typo was permanent unless the correction fluid saved you.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/donna-reed.html">The Donna Reed Show set →</a></p>
+</article>
+</div>
+<div class="sb-badgebar"><p>🏅 Listened to the 1950s shelf?</p><button type="button" class="btn btn-gold btn-sm sb-claim" data-decade="1950s">Claim 1950s Sound Booth badge</button><span class="sb-claim-msg" aria-live="polite"></span></div>
+</section>
+<section class="sb-shelf" id="shelf-1960s" data-decade="1960s" aria-label="1960s sounds">
+<h2 class="sb-shelf-title">1960s <span>Sound Booth</span></h2>
+<div class="sb-grid">
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1964</span></div>
+<h3>Channel Knob Through All 13 Channels</h3>
+<button type="button" class="sb-play" data-synth="ex-channel13" aria-label="Play Channel Knob Through All 13 Channels"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>VHF meant channels 2 through 13, turned by a chunky knob with a clunk and a burst of static between stations. The human remote was whoever sat closest.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/bewitched.html">Bewitched set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1965</span></div>
+<h3>Transistor Radio Tuning</h3>
+<button type="button" class="sb-play" data-synth="ex-transistor" aria-label="Play Transistor Radio Tuning"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>A pocket radio, one earphone, and a thumb-wheel sliding through static until the song locked in. It made music private and portable for the first time.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/the-beatles.html">The Beatles set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1966</span></div>
+<h3>Slide Projector Advance</h3>
+<button type="button" class="sb-play" data-synth="ex-projector" aria-label="Play Slide Projector Advance"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Vacation slides, a hot bulb, a fan humming, and the clunk-whir of each slide dropping in — usually upside down, always out of order.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/dick-van-dyke.html">The Dick Van Dyke Show set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1963</span></div>
+<h3>View-Master Click</h3>
+<button type="button" class="sb-play" data-synth="ex-viewmaster" aria-label="Play View-Master Click"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Seven stereo scenes on a cardboard reel, advanced with a lever click. Disneyland in 3-D without leaving the couch.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/mary-poppins.html">Mary Poppins set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1967</span></div>
+<h3>Rotary Payphone Coin Drop</h3>
+<button type="button" class="sb-play" data-synth="ex-payphone" aria-label="Play Rotary Payphone Coin Drop"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>A dime in the slot, bells as it fell through the coin path, then dial tone. Phone booths were the original mobile phone — if you could find one that worked.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/gilligans-island.html">Gilligan&#x27;s Island set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">▶ Recording</span><span class="sb-year">c. 1968</span></div>
+<h3>Telephone Intercept Tones</h3>
+<button type="button" class="sb-play" data-audio="sounds/phone-sit-tones.mp3" aria-label="Play Telephone Intercept Tones"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Real recording, loads only when you press play</small></button>
+<p>The three-tone &#x27;this number is no longer in service&#x27; signal, played before the recorded announcement so automatic equipment knew why the call failed.</p>
+<p class="sb-license">Source / rights: Recording: “VC SIT” tones, public domain (Lexlexlex, Wikimedia Commons), trimmed/re-encoded by us.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/addams-family.html">The Addams Family set →</a></p>
+</article>
+</div>
+<div class="sb-badgebar"><p>🏅 Listened to the 1960s shelf?</p><button type="button" class="btn btn-gold btn-sm sb-claim" data-decade="1960s">Claim 1960s Sound Booth badge</button><span class="sb-claim-msg" aria-live="polite"></span></div>
+</section>
+<section class="sb-shelf" id="shelf-1970s" data-decade="1970s" aria-label="1970s sounds">
+<h2 class="sb-shelf-title">1970s <span>Sound Booth</span></h2>
+<div class="sb-grid">
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1976</span></div>
+<h3>Pinball Flippers &amp; Bumpers</h3>
+<button type="button" class="sb-play" data-synth="ex-pinball" aria-label="Play Pinball Flippers &amp; Bumpers"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Electromechanical bells, chimes, and the thunk of flippers — a good machine announced your score to the whole arcade. Tilt it and it shut you down.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/happy-days.html">Happy Days set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">1972</span></div>
+<h3>Pong-Style Paddle Blips</h3>
+<button type="button" class="sb-play" data-synth="ex-pong" aria-label="Play Pong-Style Paddle Blips"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Two paddles, one square ball, and a blip that sped up as the rally went on. Generic synth homage — the sound that started home video games.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/mash.html">M*A*S*H set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1977</span></div>
+<h3>CB Radio Squelch &amp; Roger Beep</h3>
+<button type="button" class="sb-play" data-synth="ex-cb" aria-label="Play CB Radio Squelch &amp; Roger Beep"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Breaker one-nine: squelch hiss, a handle instead of a name, and a beep when you let go of the mic key. The original social network had a 5-mile range.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/smokey-and-the-bandit.html">Smokey and the Bandit set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1975</span></div>
+<h3>8-Track Track-Change Clunk</h3>
+<button type="button" class="sb-play" data-synth="ex-eight-track" aria-label="Play 8-Track Track-Change Clunk"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Songs faded out mid-chorus, the head shifted with a solid clunk, and the song faded back in on the next program. Albums were rearranged to fit four loops of tape.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/fleetwood-mac.html">Fleetwood Mac set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1974</span></div>
+<h3>Instant Camera Eject</h3>
+<button type="button" class="sb-play" data-synth="ex-polaroid" aria-label="Play Instant Camera Eject"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Click, whir, and the print slid out to develop in your hand while everyone shook it — which the instructions said not to do.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/brady-bunch.html">The Brady Bunch set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1979</span></div>
+<h3>Arcade Coin — Ka-Ching</h3>
+<button type="button" class="sb-play" data-synth="decade-1970s" aria-label="Play Arcade Coin — Ka-Ching"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>The quarter dropping through the coin mech and the credit registering. Our 1970s tab sound, chosen by Larry himself.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/star-wars.html">Star Wars set →</a></p>
+</article>
+</div>
+<div class="sb-badgebar"><p>🏅 Listened to the 1970s shelf?</p><button type="button" class="btn btn-gold btn-sm sb-claim" data-decade="1970s">Claim 1970s Sound Booth badge</button><span class="sb-claim-msg" aria-live="polite"></span></div>
+</section>
+<section class="sb-shelf" id="shelf-1980s" data-decade="1980s" aria-label="1980s sounds">
+<h2 class="sb-shelf-title">1980s <span>Sound Booth</span></h2>
+<div class="sb-grid">
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1984</span></div>
+<h3>Cassette Rewind Whir</h3>
+<button type="button" class="sb-play" data-synth="ex-cassette-rewind" aria-label="Play Cassette Rewind Whir"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Be kind, rewind: the tape pack spun faster and faster, pitch climbing, until the hard clunk of the end. A pencil could do the same job for free.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/back-to-the-future.html">Back to the Future set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1986</span></div>
+<h3>VHS Tracking Noise</h3>
+<button type="button" class="sb-play" data-synth="ex-vhs-tracking" aria-label="Play VHS Tracking Noise"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>The picture rolled, the hi-fi hissed, and you nudged the tracking knob until the noise bar crawled off the screen. Rental tapes came pre-worn.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/top-gun.html">Top Gun set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1985</span></div>
+<h3>Boombox Button Row</h3>
+<button type="button" class="sb-play" data-synth="ex-boombox" aria-label="Play Boombox Button Row"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Chunky piano-key buttons — play, stop, record — pressed in combination, with tape hiss swelling under the first bass note.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/madonna.html">Madonna set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1983</span></div>
+<h3>Arcade Attract Mode</h3>
+<button type="button" class="sb-play" data-synth="ex-arcade-attract" aria-label="Play Arcade Attract Mode"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Coin in, then the machine showed off with demo blips to pull the next quarter out of the next kid. Generic original blips, no game&#x27;s actual sounds.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/ghostbusters.html">Ghostbusters set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1988</span></div>
+<h3>Answering Machine Beep</h3>
+<button type="button" class="sb-play" data-synth="ex-answering" aria-label="Play Answering Machine Beep"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Wait for the beep, then talk to a cassette. The blinking light when you got home was the original notification badge.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/cheers.html">Cheers set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">▶ Recording</span><span class="sb-year">1984</span></div>
+<h3>IBM Model F Keyboard (1984)</h3>
+<button type="button" class="sb-play" data-audio="sounds/model-f-keyboard-1984.mp3" aria-label="Play IBM Model F Keyboard (1984)"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Real recording, loads only when you press play</small></button>
+<p>Buckling-spring keys with a metallic ping — the keyboard people still hunt for. This is a real 1984 Model F, recorded.</p>
+<p class="sb-license">Source / rights: Recording: IBM Model F 122 typing, CC0 (Raymangold22, Wikimedia Commons), trimmed/re-encoded by us.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/golden-girls.html">The Golden Girls set →</a></p>
+</article>
+</div>
+<div class="sb-badgebar"><p>🏅 Listened to the 1980s shelf?</p><button type="button" class="btn btn-gold btn-sm sb-claim" data-decade="1980s">Claim 1980s Sound Booth badge</button><span class="sb-claim-msg" aria-live="polite"></span></div>
+</section>
+<section class="sb-shelf" id="shelf-1990s" data-decade="1990s" aria-label="1990s sounds">
+<h2 class="sb-shelf-title">1990s <span>Sound Booth</span></h2>
+<div class="sb-grid">
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">▶ Recording</span><span class="sb-year">c. 1997</span></div>
+<h3>Dial-Up Handshake — The Full 29 Seconds</h3>
+<button type="button" class="sb-play" data-audio="sounds/modem-handshake-full.mp3" aria-label="Play Dial-Up Handshake — The Full 29 Seconds"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Real recording, loads only when you press play</small></button>
+<p>DTMF beeps, the answer tone, the screeching negotiation, then hiss settling into connection. The whole ritual, uncut — nobody could use the phone while you were online.</p>
+<p class="sb-license">Source / rights: Recording: “Dial up modem noises,” public domain (William Termini, Wikimedia Commons), re-encoded by us. Full 29s.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/seinfeld.html">Seinfeld set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">▶ Recording</span><span class="sb-year">c. 1996</span></div>
+<h3>Dial-Up Connection (Short Cut)</h3>
+<button type="button" class="sb-play" data-audio="sounds/dial-up-short.mp3" aria-label="Play Dial-Up Connection (Short Cut)"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Real recording, loads only when you press play</small></button>
+<p>The condensed version for the impatient — the same handshake, trimmed. Our 1990s tab uses an even shorter synth nod to it.</p>
+<p class="sb-license">Source / rights: Recording: “Dial-up connection (short),” CC0 (Ezwa/Ocaasi, Wikimedia Commons), re-encoded by us.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/friends.html">Friends set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1994</span></div>
+<h3>Floppy Drive Seek</h3>
+<button type="button" class="sb-play" data-synth="ex-floppy" aria-label="Play Floppy Drive Seek"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>The head stepper grinding back and forth reading 1.44 MB, one clunk at a time. Saving a document was an audible event.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/jurassic-park.html">Jurassic Park set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1995</span></div>
+<h3>CD Tray &amp; Skip</h3>
+<button type="button" class="sb-play" data-synth="ex-cdtray" aria-label="Play CD Tray &amp; Skip"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>The tray whirred out, the disc spun up, and a scratched favorite track stuttered on the same half-second until you skipped it.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/mariah-carey.html">Mariah Carey set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1993</span></div>
+<h3>Pager Beep</h3>
+<button type="button" class="sb-play" data-synth="ex-pager" aria-label="Play Pager Beep"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Beep-beep-beep meant find a payphone and call this number. Codes like 143 meant &#x27;I love you&#x27; to anyone who knew.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/fresh-prince.html">The Fresh Prince set →</a></p>
+</article>
+<article class="sb-card">
+<div class="sb-card-head"><span class="sb-tag">♪ Synth</span><span class="sb-year">c. 1991</span></div>
+<h3>Dot-Matrix Printer</h3>
+<button type="button" class="sb-play" data-synth="ex-dotmatrix" aria-label="Play Dot-Matrix Printer"><span class="sb-icon">▶</span><span>Click to play</span><br><small>Original synth performance, made in your browser</small></button>
+<p>Nine pins hammering an ink ribbon, line by screeching line, on fanfold paper with tear-off edges. Homework sounded like a small factory.</p>
+<p class="sb-license">Source / rights: Original Retro Dial synth performance (WebAudio) — no recording, no license needed.</p>
+<p class="sb-cross">Keep the dial turning: <a href="shows/home-improvement.html">Home Improvement set →</a></p>
+</article>
+</div>
+<div class="sb-badgebar"><p>🏅 Listened to the 1990s shelf?</p><button type="button" class="btn btn-gold btn-sm sb-claim" data-decade="1990s">Claim 1990s Sound Booth badge</button><span class="sb-claim-msg" aria-live="polite"></span></div>
+</section>
+    <div class="sb-badgebar" style="justify-content:center"><p id="sbProgress" aria-live="polite"></p><p>Free games for every decade: <a href="./#jukebox">play the sets</a> · Members get the full compendiums: <a href="box-office.html">Box Office</a></p></div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><div class="footer-brand">RETRO DIAL INTERACTIVE</div><p class="footer-tag">Classic Games. Real Legends. Neon Nights.</p></div>
+      <div class="footer-links">
+        <a href="./#jukebox">Jukebox Games</a><a href="./#scramble">Memory Scramble</a>
+        <a href="./#stories">Story Vault</a><a href="commercials.html">Commercial Break</a>
+        <a href="sounds.html">Sound Booth</a><a href="memories.html">Memory Lane</a><a href="timecapsule.html">Time Capsule</a>
+        <a href="badges.html">My Badge Case</a><a href="rewards.html">Free Gifts</a>
+        <a href="box-office.html">Box Office</a><a href="members.html">Member Login</a>
+        <a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a>
+      </div>
+      <p class="footer-copy">© <span id="yearSpan"></span> RetroDialInteractive.com</p>
+    </div>
+  </footer>
+<script src="sounds.js"></script>
+<script>
+(function(){
+  document.getElementById('yearSpan').textContent=new Date().getFullYear();
+  var KEY='rdi_earned_badges';
+  function badges(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function save(b){localStorage.setItem(KEY,JSON.stringify(b))}
+  var DECADES=['1950s','1960s','1970s','1980s','1990s'];
+  function refresh(){
+    var b=badges(),n=DECADES.filter(function(d){return b['sound-'+d]}).length;
+    document.getElementById('navBadgeCount').textContent=Object.keys(b).length;
+    document.getElementById('sbProgress').textContent=n+' of 5 decade badges claimed'+(b['sound-complete']?' · Completion badge earned 🏆':'');
+    document.querySelectorAll('.sb-claim').forEach(function(btn){
+      var d=btn.dataset.decade,msg=btn.parentElement.querySelector('.sb-claim-msg');
+      if(b['sound-'+d]){btn.disabled=true;btn.textContent='🏅 '+d+' badge claimed';msg.textContent='In your Badge Case.';}
+    });
+  }
+  document.querySelectorAll('.sb-knob').forEach(function(k){
+    k.addEventListener('click',function(){
+      document.querySelectorAll('.sb-knob').forEach(function(x){x.setAttribute('aria-selected','false')});
+      k.setAttribute('aria-selected','true');
+      document.getElementById(k.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  var current=null;
+  document.querySelectorAll('.sb-play[data-synth]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(current){current.pause();current=null;}
+      if(window.RDISound) RDISound.play(btn.dataset.synth,{exhibit:true});
+    });
+  });
+  document.querySelectorAll('.sb-play[data-audio]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(window.RDISound) RDISound.stop();
+      if(current && current.dataset.src===btn.dataset.audio && !current.paused){current.pause();return;}
+      if(current) current.pause();
+      current=new Audio(btn.dataset.audio); /* lazy: created on play click only */
+      current.dataset.src=btn.dataset.audio; current.preload='none';
+      current.play();
+    });
+  });
+  document.querySelectorAll('.sb-claim').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var d=btn.dataset.decade,b=badges(),i=DECADES.indexOf(d)+1;
+      b['sound-'+d]={id:'sound-'+d,title:d+' Sound Booth',series:'Sound Booth Series',card:'Card #0'+i+' of 06',tier:'Free',stat:d+' shelf heard',seal:'★ SOUND BOOTH ★',fact:'Six sounds of the '+d+', stories included.',player:localStorage.getItem('rdi_collector_name')||'Retro Legend',earnedAt:new Date().toLocaleDateString()};
+      if(DECADES.every(function(x){return b['sound-'+x]})){
+        b['sound-complete']={id:'sound-complete',title:'Sound Booth Completion',series:'Sound Booth Series',card:'Card #06 of 06',tier:'Free',stat:'All 5 decades heard',seal:'★ NOW HEARING ★',fact:'Every decade shelf, 1950s through 1990s.',player:localStorage.getItem('rdi_collector_name')||'Retro Legend',earnedAt:new Date().toLocaleDateString()};
+      }
+      save(b);refresh();
+      if(window.RDISound) RDISound.play('badge');
+    });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
